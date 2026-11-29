@@ -30,4 +30,5 @@ test-results
 .gstack/
 
 # Claude Code local state (agent worktrees)
-.claude/
+.claude/*
+!.claude/settings.json
