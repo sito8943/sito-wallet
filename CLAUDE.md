@@ -4,7 +4,7 @@ Consumes `@sito/dashboard-app` and `@sito/dashboard`.
 
 ## Hard rules (always)
 
-- Style/arch docs below are source of truth; `../shared-docs/*` wins over older references. Don't import from internal `@sito/dashboard-app` paths.
+- Style/arch docs below are source of truth; `../shared-docs/SUMMARY.md` (then full `../shared-docs/*` only if the summary points there or isn't enough) wins over older references. Don't import from internal `@sito/dashboard-app` paths.
 - Never use `any`; types go in `types.ts`; use `useNotification()` for all user feedback.
 - `.tsx`: never `t("key", { defaultValue })`; add the key to `src/lang/*/*.json` and call `t("key")`.
 - Icons: FontAwesome only (one name per glyph, no aliases like `faAdd`/`faSearch`); no emojis/Unicode glyphs in JSX.
@@ -17,7 +17,7 @@ Consumes `@sito/dashboard-app` and `@sito/dashboard`.
 
 ## On-demand docs (read before the matching work; paths relative to this repo)
 
-- `../shared-docs/*` (README, usage-guide, getting-started, table-guide, table-state, style-customization, translations-reference, `app/*`): MUST read before writing code or proposing a plan that touches dashboard/dashboard-app tables, forms, layout, theme or translations.
+- `../shared-docs/SUMMARY.md`: MUST read first before writing code or proposing a plan that touches dashboard/dashboard-app tables, forms, layout, theme or translations. Full `../shared-docs/*` (README, usage-guide, getting-started, table-guide, table-state, style-customization, translations-reference, `app/*`) only when the summary points there or isn't enough.
 - `../ARCHITECTURE_RULES.md`: MUST read before adding a module/feature, moving files, or changing providers/routing.
 - `AGENTS.md`: MUST read before UI/styling, icons, form dialogs, offline/IndexedDB or sync changes (full tables and examples).
 - `STYLE_GUIDE.md`: MUST read before creating/changing CSS, tokens or component styles.
