@@ -1,19 +1,12 @@
 # sito-wallet web (token-lean notes)
 
+Before changing code: load skill `sito-web` (releases: `sito-release`). This file only holds what is specific to this repo; it wins over the skill.
 Consumes `@sito/dashboard-app` and `@sito/dashboard`.
 
 ## Hard rules (always)
 
-- Style/arch docs below are source of truth; `../shared-docs/SUMMARY.md` (then full `../shared-docs/*` only if the summary points there or isn't enough) wins over older references. Don't import from internal `@sito/dashboard-app` paths.
-- Never use `any`; types go in `types.ts`; use `useNotification()` for all user feedback.
-- `.tsx`: never `t("key", { defaultValue })`; add the key to `src/lang/*/*.json` and call `t("key")`.
-- Icons: FontAwesome only (one name per glyph, no aliases like `faAdd`/`faSearch`); no emojis/Unicode glyphs in JSX.
-- Status classes: use `status-*`; never define global `.success`/`.error` (reserved by shared UI). Status text on surfaces: `text-text-success`/`text-text-error`.
-- Early-return guard goes before JSX, with the state the component renders in (`if (isOnline) return null;` for an offline banner).
-- Form dialogs: hook returns `useFormDialog` result spread flat; dialog takes one props object spread into `<FormDialog {...props}>`; parent passes `<Dialog {...hook} />`; props type extends `FormDialogPropsType`/`TriggerFormDialogPropsType`.
 - Offline: IndexedDB clients only in `src/lib/api/offline/` (extend `IndexedDBClient`; stub offline-unavailable methods); seed with `.seed(items).catch(() => {})`; `OfflineManager` instantiated only in `SWManagerProvider.tsx`; never `useOfflineManager()` in SSR/Node.
 - Sync: use `offlineSyncService`/`syncSocketService` from `lib`; flow `status -> session/start -> bulk/{entity} -> session/finish` (or `session/cancel`); socket events handled only in `OfflineSyncProvider`.
-- Architecture (`../ARCHITECTURE_RULES.md`): Context+Provider (no prop-drilling), managers exposed via providers, one component/hook per file with sibling `constants.ts`/`utils.ts`/`types.ts`/`index.ts`, routes in a central `routes.ts` (no hardcoded paths), i18n for all user strings, exceptions documented in PR.
 
 ## On-demand docs (read before the matching work; paths relative to this repo)
 
@@ -45,9 +38,7 @@ Consumes `@sito/dashboard-app` and `@sito/dashboard`.
 
 ## Conventions
 
-- Styling: semantic Tailwind tokens from `src/styles/variables.css` (e.g. `bg-bg-warning text-warning`, `text-text-muted`, `bg-base`, `border-border`), never raw palette colors. See STYLE_GUIDE.md.
-- Reuse `@sito/*` components/hooks before writing new ones.
-- Add/update tests next to changed code (`__tests__`).
+- Styling: tokens in `src/styles/variables.css`; some inline utilities allowed. See STYLE_GUIDE.md.
 
 ## Don't read
 
