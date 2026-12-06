@@ -1,7 +1,7 @@
 @reference "../../styles/variables.css";
 
 .mcp-access-badge {
-  @apply inline-flex w-fit items-center gap-1 rounded-full border border-border bg-base px-2 py-0.5 text-xs font-medium;
+  @apply inline-flex w-fit items-center gap-1 rounded-md border border-border bg-base px-2 py-0.5 text-xs font-medium;
 }
 
 .mcp-access-badge--read {

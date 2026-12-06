@@ -9,7 +9,7 @@
 }
 
 .notifications-filter-group {
-  @apply inline-flex items-center gap-2 rounded-full border border-border bg-base p-1;
+  @apply inline-flex items-center gap-2 rounded-xl border border-border bg-base p-1;
 }
 
 .notifications-list {
@@ -50,7 +50,7 @@
 }
 
 .notifications-item-status {
-  @apply rounded-full px-2 py-0.5 text-xs font-semibold;
+  @apply rounded-md px-2 py-0.5 text-xs font-semibold;
 }
 
 .notifications-item-status-unread {

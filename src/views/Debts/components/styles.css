@@ -25,7 +25,7 @@
 }
 
 .debt-card-status {
-  @apply inline-flex w-fit rounded-full px-2 py-0.5 text-xs;
+  @apply inline-flex w-fit rounded-md px-2 py-0.5 text-xs;
 }
 
 .debt-card-title-row {
