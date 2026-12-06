@@ -3,7 +3,7 @@
    reference-only, so Tailwind emits an empty `@layer theme`. */
 
 .table-headers-cell {
-  @apply rounded-4xl;
+  @apply rounded-xl;
 }
 
 .table-row-cell {
@@ -82,7 +82,7 @@ select > option {
 }
 
 .filter-dropdown-button {
-  @apply flex cursor-pointer items-center justify-center gap-2 rounded-4xl !px-4 !py-1;
+  @apply flex cursor-pointer items-center justify-center gap-2 rounded-lg !px-4 !py-1;
 }
 
 .filter-dropdown-cancel {
@@ -90,7 +90,7 @@ select > option {
 }
 
 .button {
-  @apply flex cursor-pointer items-center justify-center gap-2 rounded-4xl px-4 py-2 text-sm font-medium text-text transition duration-300;
+  @apply flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-text transition duration-300;
 }
 
 .button.close {

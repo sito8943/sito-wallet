@@ -52,6 +52,12 @@
   --breakpoint-xs: 28rem;
 }
 
+/* @sito/ui buttons read this token for their corner radius (default 1.5rem
+   pill). Soft square instead of a pill. */
+:root {
+  --sito-ui-radius-pill: var(--radius-lg);
+}
+
 /* Class-based dark mode: `dark:` utilities follow `<html class="dark">`
    (toggled by ThemeProvider), not the OS media query. */
 @custom-variant dark (&:where(.dark, .dark *));
