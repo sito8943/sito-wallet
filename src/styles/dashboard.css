@@ -11,7 +11,7 @@
 }
 
 .chip-main {
-  @apply py-1;
+  @apply rounded-lg py-1;
 }
 
 .text-input,
@@ -268,4 +268,19 @@ main,
 .dialog .select-input-options-container,
 .dialog .autocomplete-suggestions-container {
   z-index: 50;
+}
+
+/* Soft square radius instead of the libs' pills (dashboard-app dialogs,
+   @sito/dashboard row actions, import preview, auth shell). */
+.dialog .button,
+.text-action {
+  @apply rounded-lg;
+}
+
+.import-preview-chip {
+  @apply rounded-md;
+}
+
+.auth-screen-shell {
+  @apply rounded-2xl;
 }

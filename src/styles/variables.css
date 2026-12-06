@@ -53,8 +53,8 @@
 }
 
 /* @sito/ui buttons read this token for their corner radius (default 1.5rem
-   pill). Soft square instead of a pill. */
-:root {
+   pill). Soft square instead of a pill; `html:root` outranks the lib `:root`. */
+html:root {
   --sito-ui-radius-pill: var(--radius-lg);
 }
 
