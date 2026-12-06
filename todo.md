@@ -47,6 +47,7 @@
 - [ ] Tooltip en categoría de la descripción (o nueva columna)
 - [ ] Revisar que al editar una transaction con init salga init en el select
 - [ ] Mobile el listado de categories, mas simple y con checkboxes para las acciones multiples
+- [ ] Al borrar una categoría con movimientos, preguntar a qué categoría (mismo tipo) moverlos, o dejarlos en la borrada. Si no, el histórico sigue saliendo con la categoría borrada (caso real: Diezmo borrado y recreado, sus 8 movimientos quedaron en el viejo). Android lo trae en 0.4.7
 
 ### 💱 Currency
 
