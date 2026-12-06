@@ -1,7 +1,7 @@
 @reference "../../../../../styles/variables.css";
 
 .type-resume-amount {
-  @apply text-xl max-md:text-lg font-bold whitespace-nowrap;
+  @apply text-xl font-bold whitespace-nowrap max-md:text-lg;
 }
 
 .type-resume-totals {
@@ -78,11 +78,11 @@
 }
 
 .type-resume-compare-header {
-  @apply text-xs uppercase tracking-wide text-text-muted text-right whitespace-nowrap;
+  @apply text-right text-xs tracking-wide whitespace-nowrap text-text-muted uppercase;
 }
 
 .type-resume-compare-amount {
-  @apply text-xl max-md:text-lg font-bold whitespace-nowrap text-right;
+  @apply text-right text-xl font-bold whitespace-nowrap max-md:text-lg;
 }
 
 .type-resume-compare-amount--previous {
@@ -90,7 +90,7 @@
 }
 
 .type-resume-actions {
-  @apply flex items-center gap-1 justify-end w-full;
+  @apply flex w-full items-center justify-end gap-1;
 }
 
 .dashboard-card-select-container {
@@ -98,7 +98,7 @@
 }
 
 .dashboard-card-toggle-container {
-  @apply flex flex-col mb-4;
+  @apply mb-4 flex flex-col;
 }
 
 .type-resume-prediction {
@@ -131,7 +131,7 @@
 }
 
 .type-resume-prediction-status-title {
-  @apply text-base font-bold;
+  @apply font-bold text-base;
 }
 
 .type-resume-prediction-status-description {

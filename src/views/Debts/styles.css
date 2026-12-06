@@ -1,7 +1,7 @@
 @reference "../../styles/variables.css";
 
 .debt-editor-layout {
-  @apply grid w-full max-w-7xl self-center gap-4 py-3 lg:grid-cols-[minmax(0,1fr)_22rem];
+  @apply grid w-full max-w-7xl gap-4 self-center py-3 lg:grid-cols-[minmax(0,1fr)_22rem];
 }
 
 .debt-editor-form {
@@ -21,7 +21,7 @@
 }
 
 .debt-editor-sidebar {
-  @apply bg-base-light border-border sticky top-14 flex h-fit flex-col gap-4 rounded-2xl border p-4;
+  @apply sticky top-14 flex h-fit flex-col gap-4 rounded-2xl border border-border bg-base-light p-4;
 }
 
 .debt-activity-section {
@@ -29,7 +29,7 @@
 }
 
 .debt-activity-section-title {
-  @apply text-text font-semibold;
+  @apply font-semibold text-text;
 }
 
 .debt-activity-loading {
@@ -41,13 +41,13 @@
 }
 
 .debt-activity-item {
-  @apply bg-base border-border rounded-xl border p-3;
+  @apply rounded-xl border border-border bg-base p-3;
 }
 
 .debt-activity-meta {
-  @apply text-text-muted text-xs;
+  @apply text-xs text-text-muted;
 }
 
 .debt-activity-empty {
-  @apply text-text-muted text-sm;
+  @apply text-sm text-text-muted;
 }

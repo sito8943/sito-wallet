@@ -5,7 +5,7 @@
 }
 
 .card-rewards-content {
-  @apply flex flex-col gap-3 w-full;
+  @apply flex w-full flex-col gap-3;
 }
 
 .card-rewards-hint,

@@ -22,7 +22,7 @@
 }
 
 .oauth-consent-title {
-  @apply text-xl font-semibold leading-snug sm:text-2xl;
+  @apply text-xl leading-snug font-semibold sm:text-2xl;
 }
 
 .oauth-consent-subtitle {

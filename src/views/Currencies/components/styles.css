@@ -1,7 +1,7 @@
 @reference "../../../styles/variables.css";
 
 .currency-card-title-main {
-  @apply min-w-0 flex items-baseline gap-1;
+  @apply flex min-w-0 items-baseline gap-1;
 }
 
 .currency-card-symbol-inline {
@@ -9,7 +9,7 @@
 }
 
 .currency-card-symbol-badge {
-  @apply hidden max-xs:inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-base-light px-2 py-0.5 text-xs text-text-muted;
+  @apply hidden shrink-0 items-center justify-center rounded-full border border-border bg-base-light px-2 py-0.5 text-xs text-text-muted max-xs:inline-flex;
 }
 
 .currency-card-content {
@@ -21,7 +21,7 @@
 }
 
 .currency-card-description {
-  @apply text-start max-xs:w-full max-xs:overflow-hidden max-xs:text-ellipsis max-xs:whitespace-nowrap max-xs:text-sm max-xs:text-text-muted;
+  @apply text-start max-xs:w-full max-xs:overflow-hidden max-xs:text-sm max-xs:text-ellipsis max-xs:whitespace-nowrap max-xs:text-text-muted;
 }
 
 .currency-table {

@@ -1,12 +1,12 @@
 @reference "../../../../styles/variables.css";
 
 .account-slider {
-  @apply w-full flex flex-col gap-2;
+  @apply flex w-full flex-col gap-2;
 }
 
 /* Horizontal pan is owned by the gesture; vertical scroll still passes through. */
 .account-slider-viewport {
-  @apply w-full overflow-hidden touch-pan-y select-none;
+  @apply w-full touch-pan-y overflow-hidden select-none;
 }
 
 .account-slider-track {
@@ -30,7 +30,7 @@
 }
 
 .account-slider-card {
-  @apply w-full h-44;
+  @apply h-44 w-full;
 }
 
 .account-slider-toolbar {
@@ -42,7 +42,7 @@
 }
 
 .account-slider-dot {
-  @apply h-2 w-2 rounded-full bg-border transition-all duration-200 cursor-pointer;
+  @apply h-2 w-2 cursor-pointer rounded-full bg-border transition-all duration-200;
 }
 
 .account-slider-dot--active {
@@ -50,15 +50,15 @@
 }
 
 .account-slider-filter {
-  @apply !w-10 !h-10 !min-w-10 ml-auto;
+  @apply ml-auto !h-10 !w-10 !min-w-10;
 }
 
 .account-slider-sticky-trigger {
-  @apply h-px w-full pointer-events-none;
+  @apply pointer-events-none h-px w-full;
 }
 
 .account-slider-sticky {
-  @apply fixed left-0 top-12 z-30 w-full bg-base-light px-4 py-2 shadow-md shadow-border/40 flex flex-col gap-1 touch-pan-y select-none;
+  @apply fixed top-12 left-0 z-30 flex w-full touch-pan-y flex-col gap-1 bg-base-light px-4 py-2 shadow-md shadow-border/40 select-none;
 }
 
 .account-slider-sticky--dragging {

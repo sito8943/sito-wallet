@@ -7,7 +7,7 @@
 }
 
 .transaction-card-type {
-  @apply bg-base-dark px-3 py-3.5 rounded-full;
+  @apply rounded-full bg-base-dark px-3 py-3.5;
 }
 
 .transaction-card-type--compact {
@@ -16,7 +16,7 @@
 
 /* Ring + background use the card surface so the badge reads in light/dark. */
 .transaction-card-avatar-badge {
-  @apply absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-base ring-2 ring-base text-[10px] transition;
+  @apply absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-base text-[10px] ring-2 ring-base transition;
 }
 
 .transaction-card-avatar--compact .transaction-card-avatar-badge {

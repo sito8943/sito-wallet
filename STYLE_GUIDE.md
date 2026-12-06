@@ -55,7 +55,7 @@ Examples (real excerpts):
 @reference "../../styles/variables.css";
 
 .my-component {
-  @apply flex items-center gap-2 bg-base p-3 rounded-2xl;
+  @apply flex items-center gap-2 rounded-2xl bg-base p-3;
 }
 
 .my-component.primary {

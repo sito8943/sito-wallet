@@ -5,9 +5,9 @@
 }
 
 .balance-history-content {
-  @apply flex flex-col gap-2 w-full;
+  @apply flex w-full flex-col gap-2;
 }
 
 .balance-history-adjustment {
-  @apply flex items-center gap-2 text-xs bg-bg-warning text-warning p-2 rounded-xl;
+  @apply flex items-center gap-2 rounded-xl bg-bg-warning p-2 text-xs text-warning;
 }

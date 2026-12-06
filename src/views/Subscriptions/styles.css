@@ -1,7 +1,7 @@
 @reference "../../styles/variables.css";
 
 .subscription-editor-layout {
-  @apply grid w-full max-w-7xl self-center gap-4 py-3 lg:grid-cols-[minmax(0,1fr)_22rem];
+  @apply grid w-full max-w-7xl gap-4 self-center py-3 lg:grid-cols-[minmax(0,1fr)_22rem];
 }
 
 .subscription-editor-form {
@@ -21,7 +21,7 @@
 }
 
 .subscription-editor-sidebar {
-  @apply bg-base-light border-border sticky top-14 flex h-fit flex-col gap-4 rounded-2xl border p-4;
+  @apply sticky top-14 flex h-fit flex-col gap-4 rounded-2xl border border-border bg-base-light p-4;
 }
 
 .subscription-activity-section {
@@ -29,7 +29,7 @@
 }
 
 .subscription-activity-section-title {
-  @apply text-text text-base font-semibold;
+  @apply font-semibold text-base text-text;
 }
 
 .subscription-activity-loading {
@@ -41,13 +41,13 @@
 }
 
 .subscription-activity-item {
-  @apply bg-base border-border flex flex-col rounded-xl border p-3;
+  @apply flex flex-col rounded-xl border border-border bg-base p-3;
 }
 
 .subscription-activity-meta {
-  @apply text-text-muted text-xs;
+  @apply text-xs text-text-muted;
 }
 
 .subscription-activity-empty {
-  @apply text-text-muted text-sm;
+  @apply text-sm text-text-muted;
 }

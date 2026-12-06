@@ -1,17 +1,17 @@
 @reference "../../../styles/variables.css";
 
 .account-description {
-  @apply text-start mb-2;
+  @apply mb-2 text-start;
 }
 
 .account-card-container {
-  @apply md:w-100 max-md:w-full;
+  @apply max-md:w-full md:w-100;
 }
 
 /* Bank-branded account card: brand background comes from inline styles; here we
    drop the default border/hover and force inner text to inherit the brand color. */
 .account-card--branded {
-  @apply md:w-100 max-md:w-full !border-0 shadow-md shadow-black/15 h-54;
+  @apply h-54 !border-0 shadow-md shadow-black/15 max-md:w-full md:w-100;
 }
 
 .account-card--branded .item-card-title--active {
@@ -19,7 +19,7 @@
 }
 
 .account-card-bank {
-  @apply text-xs font-medium uppercase tracking-wide mb-1;
+  @apply mb-1 text-xs font-medium tracking-wide uppercase;
 }
 
 /* Controls layered on the brand background pick up contrast tokens set inline
@@ -108,11 +108,11 @@
 }
 
 .adjust-balance-current {
-  @apply flex items-center gap-2 text-text-muted text-sm;
+  @apply flex items-center gap-2 text-sm text-text-muted;
 }
 
 .type-group-wrapper {
-  @apply w-full my-2 max-sm:px-3;
+  @apply my-2 w-full max-sm:px-3;
 }
 
 .type-group-grid {
@@ -120,7 +120,7 @@
 }
 
 .type-group {
-  @apply bg-base rounded-xl p-2 px-3 flex flex-row items-center justify-between gap-2;
+  @apply flex flex-row items-center justify-between gap-2 rounded-xl bg-base p-2 px-3;
 }
 
 .type-group-title {

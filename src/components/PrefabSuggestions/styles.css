@@ -1,7 +1,7 @@
 @reference "../../styles/variables.css";
 
 .prefab-suggestions {
-  @apply flex flex-col gap-4 w-full;
+  @apply flex w-full flex-col gap-4;
 }
 
 .prefab-suggestions-hint {
@@ -17,13 +17,13 @@
 }
 
 .prefab-suggestions-grid {
-  @apply grid w-full gap-3 grid-cols-2 sm:grid-cols-3;
+  @apply grid w-full grid-cols-2 gap-3 sm:grid-cols-3;
 }
 
 .prefab-suggestions-card {
-  @apply flex items-center gap-3 rounded-lg border border-border bg-base-light p-3 text-left text-text transition cursor-pointer;
+  @apply flex cursor-pointer items-center gap-3 rounded-lg border border-border bg-base-light p-3 text-left text-text transition;
   @apply hover:border-primary hover:bg-base;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base;
+  @apply focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base focus-visible:outline-none;
 }
 
 .prefab-suggestions-card-selected {
@@ -31,7 +31,7 @@
 }
 
 .prefab-suggestions-card-symbol {
-  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bg-primary text-on-brand text-lg font-semibold;
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bg-primary text-lg font-semibold text-on-brand;
 }
 
 .prefab-suggestions-card-dot {
@@ -51,11 +51,11 @@
 }
 
 .prefab-suggestions-empty {
-  @apply flex items-center justify-center min-h-32 text-text-muted;
+  @apply flex min-h-32 items-center justify-center text-text-muted;
 }
 
 .prefab-suggestions-error {
-  @apply px-3 py-2 rounded-lg;
+  @apply rounded-lg px-3 py-2;
 }
 
 .prefab-suggestions-actions {

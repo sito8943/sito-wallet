@@ -5,27 +5,27 @@
 }
 
 .transaction-category-form-type-icon {
-  @apply absolute left-2 -translate-y-[50%] text-text text-sm;
+  @apply absolute left-2 -translate-y-[50%] text-sm text-text;
 }
 
 .transaction-category-card-color-dot {
-  @apply w-2 h-2 rounded-full block;
+  @apply block h-2 w-2 rounded-full;
 }
 
 .transaction-category-card-mobile-type {
-  @apply sm:!hidden max-xs:inline-flex shrink-0 items-center justify-center gap-1 rounded-full border !px-2 !py-1 text-xs max-xs:px-1.5 max-xs:py-0.5;
+  @apply shrink-0 items-center justify-center gap-1 rounded-full border !px-2 !py-1 text-xs max-xs:inline-flex max-xs:px-1.5 max-xs:py-0.5 sm:!hidden;
 }
 
 .transaction-category-card-mobile-type--income {
-  @apply bg-bg-success/10 !text-text-success border-bg-success/30;
+  @apply border-bg-success/30 bg-bg-success/10 !text-text-success;
 }
 
 .transaction-category-card-mobile-type--expense {
-  @apply bg-bg-error/10 !text-text-error border-bg-error/30;
+  @apply border-bg-error/30 bg-bg-error/10 !text-text-error;
 }
 
 .transaction-category-card-mobile-type-text {
-  @apply flex gap-2 items-center justify-center text-xs;
+  @apply flex items-center justify-center gap-2 text-xs;
 }
 
 .transaction-category-card-mobile-type-label {
@@ -41,7 +41,7 @@
 }
 
 .transaction-category-card-description {
-  @apply text-start mb-2 max-xs:mb-0 max-xs:w-full max-xs:overflow-hidden max-xs:text-ellipsis max-xs:whitespace-nowrap max-sm:!text-xs max-xs:text-text-muted;
+  @apply mb-2 text-start max-sm:!text-xs max-xs:mb-0 max-xs:w-full max-xs:overflow-hidden max-xs:text-ellipsis max-xs:whitespace-nowrap max-xs:text-text-muted;
 }
 
 .transaction-category-card-desktop-type {
@@ -49,5 +49,5 @@
 }
 
 .transaction-category-card-desktop-type-text {
-  @apply flex gap-2 items-center justify-center;
+  @apply flex items-center justify-center gap-2;
 }

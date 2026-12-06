@@ -6,7 +6,7 @@
 }
 
 .transactions-export-toggle {
-  @apply flex items-center gap-2 cursor-pointer;
+  @apply flex cursor-pointer items-center gap-2;
 }
 
 .transactions-export-toggle-input {
@@ -18,7 +18,7 @@
 }
 
 .transactions-empty-icon {
-  @apply text-5xl max-md:text-3xl text-text-muted;
+  @apply text-5xl text-text-muted max-md:text-3xl;
 }
 
 .transactions-desktop-tabs {
@@ -26,7 +26,7 @@
 }
 
 .transactions-mobile-account-shower {
-  @apply sm:hidden mb-4;
+  @apply mb-4 sm:hidden;
 }
 
 .transactions-mobile-tabs {
@@ -38,7 +38,7 @@
 }
 
 .mobile-account-tabs {
-  @apply sticky top-14 z-10 bg-base-light py-3 overflow-auto mb-0 hidden;
+  @apply sticky top-14 z-10 mb-0 hidden overflow-auto bg-base-light py-3;
 }
 
 .transactions-table-body {
