@@ -49,7 +49,7 @@
 }
 
 .feedback-kind {
-  @apply rounded-full px-2 py-0.5 text-xs font-semibold;
+  @apply rounded-md px-2 py-0.5 text-xs font-semibold;
 }
 
 .feedback-kind--bug {

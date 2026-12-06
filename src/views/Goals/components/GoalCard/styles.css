@@ -41,7 +41,7 @@
 }
 
 .goal-card-days {
-  @apply rounded-full bg-base-dark px-2 py-0.5 text-xs text-text;
+  @apply rounded-md bg-base-dark px-2 py-0.5 text-xs text-text;
 }
 
 .goal-card-days--today {
@@ -57,7 +57,7 @@
 }
 
 .goal-card-chip {
-  @apply inline-flex w-fit items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs;
+  @apply inline-flex w-fit items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs;
 }
 
 .goal-card-chip--completed {
@@ -69,5 +69,5 @@
 }
 
 .goal-card-reached-badge {
-  @apply inline-flex items-center gap-1 rounded-full bg-bg-success px-3 py-1 text-sm font-semibold text-success;
+  @apply inline-flex items-center gap-1 rounded-lg bg-bg-success px-3 py-1 text-sm font-semibold text-success;
 }

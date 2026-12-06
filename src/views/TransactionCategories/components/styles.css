@@ -13,7 +13,7 @@
 }
 
 .transaction-category-card-mobile-type {
-  @apply shrink-0 items-center justify-center gap-1 rounded-full border !px-2 !py-1 text-xs max-xs:inline-flex max-xs:px-1.5 max-xs:py-0.5 sm:!hidden;
+  @apply shrink-0 items-center justify-center gap-1 rounded-lg border !px-2 !py-1 text-xs max-xs:inline-flex max-xs:px-1.5 max-xs:py-0.5 sm:!hidden;
 }
 
 .transaction-category-card-mobile-type--income {
