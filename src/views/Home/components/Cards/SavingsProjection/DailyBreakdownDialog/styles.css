@@ -21,7 +21,7 @@
 }
 
 .savings-projection-daily-table th {
-  @apply sticky top-0 bg-base-light px-2 py-2 text-end font-semibold text-text-muted whitespace-nowrap;
+  @apply sticky top-0 bg-base-light px-2 py-2 text-end font-semibold whitespace-nowrap text-text-muted;
 }
 
 .savings-projection-daily-table th:first-child,
@@ -30,9 +30,9 @@
 }
 
 .savings-projection-daily-table td {
-  @apply border-t border-border px-2 py-1.5 text-end tabular-nums whitespace-nowrap;
+  @apply border-t border-border px-2 py-1.5 text-end whitespace-nowrap tabular-nums;
 }
 
 .savings-projection-daily-table tr.credited td {
-  @apply text-text-primary font-semibold;
+  @apply font-semibold text-text-primary;
 }

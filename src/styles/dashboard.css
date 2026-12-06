@@ -30,12 +30,12 @@ select > option {
 }
 
 .autocomplete-suggestions-container {
-  @apply border-2 border-border/40 rounded-lg;
+  @apply rounded-lg border-2 border-border/40;
 }
 
 .text-input,
 .select-input {
-  @apply border-2 border-border/40 rounded-lg pl-3;
+  @apply rounded-lg border-2 border-border/40 pl-3;
 }
 
 .text-input-label {
@@ -43,7 +43,7 @@ select > option {
 }
 
 .select-input-label {
-  @apply left-0 peer-focus:!left-0 top-2;
+  @apply top-2 left-0 peer-focus:!left-0;
 }
 
 .autocomplete-input-container,
@@ -74,23 +74,23 @@ select > option {
 }
 
 .filter-dropdown-submit {
-  @apply bg-bg-primary hover:bg-hover-primary text-on-brand;
+  @apply bg-bg-primary text-on-brand hover:bg-hover-primary;
 }
 
 .filter-container {
-  @apply mb-4 grid grid-cols-4 max-lg:grid-cols-3 max-md:grid-cols-2 max-xs:grid-cols-1 gap-x-6 gap-y-8 p-3;
+  @apply mb-4 grid grid-cols-4 gap-x-6 gap-y-8 p-3 max-lg:grid-cols-3 max-md:grid-cols-2 max-xs:grid-cols-1;
 }
 
 .filter-dropdown-button {
-  @apply rounded-4xl !px-4 !py-1 cursor-pointer flex items-center gap-2 justify-center;
+  @apply flex cursor-pointer items-center justify-center gap-2 rounded-4xl !px-4 !py-1;
 }
 
 .filter-dropdown-cancel {
-  @apply border-border text-text border-2 hover:bg-border;
+  @apply border-2 border-border text-text hover:bg-border;
 }
 
 .button {
-  @apply text-sm font-medium text-text transition duration-300 flex items-center gap-2 justify-center rounded-4xl px-4 py-2 cursor-pointer;
+  @apply flex cursor-pointer items-center justify-center gap-2 rounded-4xl px-4 py-2 text-sm font-medium text-text transition duration-300;
 }
 
 .button.close {
@@ -114,7 +114,7 @@ select > option {
 }
 
 .button.outlined {
-  @apply bg-base border-border text-text border-2;
+  @apply border-2 border-border bg-base text-text;
 }
 
 .button.outlined:enabled:hover {
@@ -126,7 +126,7 @@ select > option {
 }
 
 .button.outlined.primary:enabled:hover {
-  @apply bg-primary border-primary text-on-brand;
+  @apply border-primary bg-primary text-on-brand;
 }
 
 .button.submit.primary {
@@ -142,7 +142,7 @@ select > option {
 }
 
 .button.outlined.secondary:enabled:hover {
-  @apply bg-secondary border-secondary text-on-brand;
+  @apply border-secondary bg-secondary text-on-brand;
 }
 
 .button.submit.secondary {
@@ -166,7 +166,7 @@ select > option {
 }
 
 .button.outlined.tertiary:enabled:hover {
-  @apply bg-tertiary border-tertiary text-on-brand;
+  @apply border-tertiary bg-tertiary text-on-brand;
 }
 
 .button.submit.quaternary {
@@ -182,15 +182,15 @@ select > option {
 }
 
 .button.outlined.quaternary:enabled:hover {
-  @apply bg-quaternary border-quaternary text-on-brand;
+  @apply border-quaternary bg-quaternary text-on-brand;
 }
 
 .filter-dropdown-backdrop.opened {
-  @apply border-hover-primary/20 border-1 rounded-xl;
+  @apply rounded-xl border-1 border-hover-primary/20;
 }
 
 .dropdown-main {
-  @apply p-0 bg-base;
+  @apply bg-base p-0;
 }
 
 .action-dropdown-item {
@@ -206,7 +206,7 @@ select > option {
 }
 
 .table-selection-bar {
-  @apply top-28 sticky z-10;
+  @apply sticky top-28 z-10;
 }
 
 .page-header {

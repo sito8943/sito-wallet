@@ -5,15 +5,15 @@
 }
 
 .category-average-content {
-  @apply flex flex-col gap-3 w-full;
+  @apply flex w-full flex-col gap-3;
 }
 
 .category-average-amount {
-  @apply text-3xl font-semibold leading-none flex items-baseline gap-1 flex-wrap;
+  @apply flex flex-wrap items-baseline gap-1 text-3xl leading-none font-semibold;
 }
 
 .category-average-period {
-  @apply text-sm text-text-muted font-normal;
+  @apply text-sm font-normal text-text-muted;
 }
 
 .category-average-stats {
@@ -21,7 +21,7 @@
 }
 
 .category-average-breakdown {
-  @apply flex flex-col gap-1 w-full;
+  @apply flex w-full flex-col gap-1;
 }
 
 .category-average-breakdown-item {
@@ -33,11 +33,11 @@
 }
 
 .category-average-breakdown-dot {
-  @apply inline-block w-2 h-2 rounded-full shrink-0;
+  @apply inline-block h-2 w-2 shrink-0 rounded-full;
 }
 
 .category-average-breakdown-value {
-  @apply flex items-baseline gap-1 shrink-0;
+  @apply flex shrink-0 items-baseline gap-1;
 }
 
 .category-average-breakdown-period {

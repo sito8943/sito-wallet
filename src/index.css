@@ -60,7 +60,7 @@ label,
 main {
   height: 100%;
   width: 100%;
-  @apply flex flex-col flex-1;
+  @apply flex flex-1 flex-col;
 }
 
 .opacity {
@@ -221,7 +221,7 @@ main {
 }
 
 .base-border {
-  @apply border-hover-primary/20 border-1 rounded-xl;
+  @apply rounded-xl border-1 border-hover-primary/20;
 }
 
 .horizontal-center {

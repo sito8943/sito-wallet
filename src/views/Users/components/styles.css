@@ -5,7 +5,7 @@
 }
 
 .reset-user-dialog-description {
-  @apply text-sm text-text-muted text-balance;
+  @apply text-sm text-balance text-text-muted;
 }
 
 .reset-user-dialog-toggle-input {

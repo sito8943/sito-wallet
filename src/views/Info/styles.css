@@ -1,7 +1,7 @@
 @reference "../../styles/variables.css";
 
 .about-link {
-  @apply underline font-bold!;
+  @apply font-bold! underline;
 }
 
 .about-how-to-title {
@@ -13,7 +13,7 @@
 }
 
 .about-steps {
-  @apply mt-5 grid gap-5 grid-cols-3 max-lg:grid-cols-2 max-sm:grid-cols-1;
+  @apply mt-5 grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1;
 }
 
 .about-step {
@@ -25,7 +25,7 @@
 }
 
 .about-step-items {
-  @apply mt-2 list-disc list-inside space-y-1;
+  @apply mt-2 list-inside list-disc space-y-1;
 }
 
 .about-legal-section {

@@ -21,7 +21,7 @@
 }
 
 .debt-card-meta {
-  @apply text-sm text-text-muted text-start;
+  @apply text-start text-sm text-text-muted;
 }
 
 .debt-card-status {

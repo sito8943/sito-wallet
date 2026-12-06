@@ -1,5 +1,5 @@
 @reference "../../styles/variables.css";
 
 .accounts-grid-item {
-  @apply max-md:w-full w-auto;
+  @apply w-auto max-md:w-full;
 }

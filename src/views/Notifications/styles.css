@@ -46,7 +46,7 @@
 }
 
 .notifications-item-title {
-  @apply text-base font-semibold text-text;
+  @apply font-semibold text-base text-text;
 }
 
 .notifications-item-status {

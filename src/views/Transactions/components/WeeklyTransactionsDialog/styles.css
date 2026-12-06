@@ -5,7 +5,7 @@
 }
 
 .weekly-transactions-dialog-period {
-  @apply text-sm text-text-muted mb-3;
+  @apply mb-3 text-sm text-text-muted;
 }
 
 .weekly-transactions-dialog-loading {
@@ -13,7 +13,7 @@
 }
 
 .weekly-transactions-table-wrapper {
-  @apply border border-border rounded-xl bg-base-light;
+  @apply rounded-xl border border-border bg-base-light;
 }
 
 .weekly-transactions-table-wrapper--desktop {
@@ -25,7 +25,7 @@
 }
 
 .weekly-transactions-dialog-mobile-list {
-  @apply flex flex-col gap-2 max-h-[60vh] overflow-auto pb-1;
+  @apply flex max-h-[60vh] flex-col gap-2 overflow-auto pb-1;
 }
 
 .weekly-transactions-dialog-mobile-list--mobile {

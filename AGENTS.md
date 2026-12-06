@@ -71,7 +71,7 @@ src/components/MyComponent/
 @reference "../../styles/variables.css"; /* adjust depth */
 
 .my-component {
-  @apply flex items-center gap-2 bg-base p-3 rounded-2xl;
+  @apply flex items-center gap-2 rounded-2xl bg-base p-3;
 }
 
 .my-component.warning {

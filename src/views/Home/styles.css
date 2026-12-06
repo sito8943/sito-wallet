@@ -1,7 +1,7 @@
 @reference "../../styles/variables.css";
 
 .home {
-  @apply items-center justify-start gap-10 md:pt-20 max-md:gap-5 max-md:pt-10 max-sm:pt-5;
+  @apply items-center justify-start gap-10 max-md:gap-5 max-md:pt-10 max-sm:pt-5 md:pt-20;
 }
 
 .home-title {

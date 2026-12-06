@@ -9,5 +9,5 @@
 }
 
 .debt-filters-section-title {
-  @apply text-text font-semibold;
+  @apply font-semibold text-text;
 }

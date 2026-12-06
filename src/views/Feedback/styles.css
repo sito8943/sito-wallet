@@ -13,7 +13,7 @@
 }
 
 .feedback-card-title {
-  @apply text-xs uppercase tracking-wide text-text-muted;
+  @apply text-xs tracking-wide text-text-muted uppercase;
 }
 
 .feedback-muted {
@@ -41,7 +41,7 @@
 }
 
 .feedback-entry-text {
-  @apply whitespace-pre-wrap text-sm [overflow-wrap:anywhere];
+  @apply text-sm [overflow-wrap:anywhere] whitespace-pre-wrap;
 }
 
 .feedback-entry-meta {

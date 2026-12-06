@@ -12,7 +12,7 @@ input {
 }
 
 .input {
-  @apply text-text bg-base border-border border-2 px-4 py-1 rounded-sm;
+  @apply rounded-sm border-2 border-border bg-base px-4 py-1 text-text;
 }
 
 .input.error {
@@ -78,7 +78,7 @@ a.primary {
 .subscription-provider-selection-bar,
 .transaction-category-selection-bar,
 .currency-selection-bar {
-  @apply sm:hidden top-12 sticky z-10 py-2;
+  @apply sticky top-12 z-10 py-2 sm:hidden;
 }
 
 .account-selection-bar,
@@ -113,7 +113,7 @@ a.primary {
 .subscription-providers-empty-icon,
 .transaction-categories-empty-icon,
 .currencies-empty-icon {
-  @apply text-5xl max-md:text-3xl text-text-muted;
+  @apply text-5xl text-text-muted max-md:text-3xl;
 }
 
 .account-action-icon,

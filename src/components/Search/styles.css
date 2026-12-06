@@ -13,7 +13,7 @@
 }
 
 .search-modal {
-  @apply md:w-1/2! w-5/6!;
+  @apply w-5/6! md:w-1/2!;
 }
 
 .search-modal-backdrop.dialog-backdrop.sito-ui-dialog-backdrop {
@@ -46,7 +46,7 @@
 }
 
 .search-page-result {
-  @apply flex gap-2 items-center p-2 text-text hover:text-on-brand hover:bg-bg-primary rounded;
+  @apply flex items-center gap-2 rounded p-2 text-text hover:bg-bg-primary hover:text-on-brand;
 }
 
 .search-page-result-label {
@@ -62,15 +62,15 @@
 }
 
 .search-page-result-time {
-  @apply text-xs flex-1 text-end text-text-muted group-hover:text-on-brand/60;
+  @apply flex-1 text-end text-xs text-text-muted group-hover:text-on-brand/60;
 }
 
 .search-results {
-  @apply flex flex-col gap-2 w-full p-2 rounded-md mt-2;
+  @apply mt-2 flex w-full flex-col gap-2 rounded-md p-2;
 }
 
 .search-results--dropdown {
-  @apply z-10 bg-base absolute;
+  @apply absolute z-10 bg-base;
 }
 
 .search-results--open {
@@ -86,7 +86,7 @@
 }
 
 .search-results-loading {
-  @apply flex gap-2 items-center justify-start pl-1;
+  @apply flex items-center justify-start gap-2 pl-1;
 }
 
 .search-results-loader {
@@ -94,7 +94,7 @@
 }
 
 .search-results-loader-icon {
-  @apply w-10 h-10;
+  @apply h-10 w-10;
 }
 
 .search-results-list {
@@ -106,7 +106,7 @@
 }
 
 .search-results-title {
-  @apply text-xs uppercase tracking-wide opacity-70;
+  @apply text-xs tracking-wide uppercase opacity-70;
 }
 
 .search-results-empty-recent {

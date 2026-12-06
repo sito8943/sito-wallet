@@ -11,7 +11,7 @@
 }
 
 .splash-screen-title {
-  @apply text-3xl font-bold uppercase text-text-primary;
+  @apply text-3xl font-bold text-text-primary uppercase;
 }
 
 /* The lib's .loading fills its parent; keep it to the spinner's size */

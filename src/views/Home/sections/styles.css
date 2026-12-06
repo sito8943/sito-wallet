@@ -5,7 +5,7 @@
 }
 
 .dashboard {
-  @apply w-full box-border gap-5 p-5 m-auto columns-3 max-sm:pb-5 max-xl:columns-2 max-md:columns-1;
+  @apply m-auto box-border w-full columns-3 gap-5 p-5 max-xl:columns-2 max-md:columns-1 max-sm:pb-5;
 }
 
 .dashboard.empty {
@@ -13,7 +13,7 @@
 }
 
 .dashboard-item {
-  @apply list-none transition-all duration-200 mb-5 break-inside-avoid;
+  @apply mb-5 list-none break-inside-avoid transition-all duration-200;
 }
 
 /* while a card is held, mute everything that is not part of the drop */
@@ -33,7 +33,7 @@
 }
 
 .dashboard-item--dragging .base-card {
-  @apply shadow-2xl ring-2 ring-bg-primary/20 rotate-1;
+  @apply rotate-1 shadow-2xl ring-2 ring-bg-primary/20;
 }
 
 /* drop target: highlighted card + insertion bar on the landing side */

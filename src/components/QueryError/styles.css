@@ -6,5 +6,5 @@
 }
 
 .query-error-compact .error-message {
-  @apply text-text-error text-left text-sm;
+  @apply text-left text-sm text-text-error;
 }

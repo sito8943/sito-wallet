@@ -13,7 +13,7 @@
 }
 
 .activity-item--clickable .activity-item-main {
-  @apply cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base;
+  @apply cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base focus-visible:outline-none;
 }
 
 .activity-item-actions {

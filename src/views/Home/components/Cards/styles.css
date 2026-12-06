@@ -1,7 +1,7 @@
 @reference "../../../../styles/variables.css";
 
 .base-card {
-  @apply relative items-center justify-start flex flex-col gap-3 p-5 min-w-60;
+  @apply relative flex min-w-60 flex-col items-center justify-start gap-3 p-5;
 }
 
 .base-card--add {
@@ -79,7 +79,7 @@
 }
 
 .dashboard-card-autocomplete-grow {
-  @apply flex-1 !w-[unset];
+  @apply !w-[unset] flex-1;
 }
 
 .dashboard-card-range-row {
@@ -143,7 +143,7 @@
 }
 
 .renewals-dialog-list {
-  @apply flex sm:max-h-[60vh] flex-col gap-2 overflow-y-auto py-2;
+  @apply flex flex-col gap-2 overflow-y-auto py-2 sm:max-h-[60vh];
 }
 
 .renewals-dialog-item {
@@ -231,7 +231,7 @@
 }
 
 .type-resume-dialog-list {
-  @apply flex sm:max-h-[60vh] flex-col gap-3 overflow-y-auto p-2 bg-base-light rounded-2xl;
+  @apply flex flex-col gap-3 overflow-y-auto rounded-2xl bg-base-light p-2 sm:max-h-[60vh];
 }
 
 .type-resume-dialog-item {
@@ -275,7 +275,7 @@
 }
 
 .type-resume-dialog-accordion {
-  @apply mt-1 flex-nowrap flex-col items-stretch justify-start gap-2;
+  @apply mt-1 flex-col flex-nowrap items-stretch justify-start gap-2;
 }
 
 .type-resume-dialog-transactions-loading {

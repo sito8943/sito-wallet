@@ -21,7 +21,7 @@
 }
 
 .ai-agents-card-title {
-  @apply text-xs uppercase tracking-wide text-text-muted;
+  @apply text-xs tracking-wide text-text-muted uppercase;
 }
 
 .ai-agents-subtitle {
@@ -101,11 +101,11 @@
 }
 
 .ai-agents-snippet-code {
-  @apply min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-xs leading-relaxed;
+  @apply min-w-0 flex-1 overflow-x-auto font-mono text-xs leading-relaxed whitespace-pre;
 }
 
 .ai-agents-snippet-code--wrap {
-  @apply whitespace-pre-wrap break-all;
+  @apply break-all whitespace-pre-wrap;
 }
 
 .ai-agents-snippet-copy {
@@ -114,7 +114,7 @@
 
 /* Four client tabs don't fit a phone: scroll them sideways instead of the page. */
 .ai-agents-setup-tabs {
-  @apply min-w-0 max-w-full;
+  @apply max-w-full min-w-0;
 }
 
 .ai-agents-setup-tabs > .tabs-container {

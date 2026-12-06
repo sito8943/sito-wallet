@@ -1,7 +1,7 @@
 @reference "../../../../styles/variables.css";
 
 .transaction-grid-selection-bar {
-  @apply top-27 pb-2 sticky z-10;
+  @apply sticky top-27 z-10 pb-2;
 }
 
 .transaction-grid-selection-bar .table-selection-bar {
@@ -9,7 +9,7 @@
 }
 
 .transaction-grid {
-  @apply max-sm:pb-6 max-sm:px-3;
+  @apply max-sm:px-3 max-sm:pb-6;
 }
 
 .transaction-grid-item {
@@ -17,15 +17,15 @@
 }
 
 .transaction-grid-empty-icon {
-  @apply text-5xl max-md:text-3xl text-text-muted;
+  @apply text-5xl text-text-muted max-md:text-3xl;
 }
 
 .transaction-table-empty-icon {
-  @apply text-5xl max-md:text-3xl text-text-muted;
+  @apply text-5xl text-text-muted max-md:text-3xl;
 }
 
 .transaction-table-category-button {
-  @apply flex items-center gap-2 text-text-primary hover:underline cursor-pointer;
+  @apply flex cursor-pointer items-center gap-2 text-text-primary hover:underline;
 }
 
 .transaction-table-category-label {

@@ -36,7 +36,7 @@ export function FeedbackListItem(props: FeedbackListItemPropsType) {
 
   return (
     <li
-      className={`feedback-entry${resolved ? " feedback-entry--resolved" : ""}`}
+      className={`feedback-entry${resolved ? "feedback-entry--resolved" : ""}`}
     >
       <div className="feedback-entry-content">
         <span

@@ -1,11 +1,11 @@
 @reference "../../styles/variables.css";
 
 .add-card {
-  @apply shadow-md shadow-black/50 flex items-center justify-center h-14 w-14 max-xs:h-10 max-xs:w-10 rounded-full fixed bottom-3 right-3 bg-bg-primary hover:bg-primary border-bg-primary hover:border-primary;
+  @apply fixed right-3 bottom-3 flex h-14 w-14 items-center justify-center rounded-full border-bg-primary bg-bg-primary shadow-md shadow-black/50 hover:border-primary hover:bg-primary max-xs:h-10 max-xs:w-10;
 }
 
 .chip-container {
-  @apply flex gap-2 flex-wrap;
+  @apply flex flex-wrap gap-2;
 }
 
 .swipe-delete-shell {
@@ -25,15 +25,15 @@
 }
 
 .item-card {
-  @apply flex flex-col justify-between items-start min-h-40 w-full rounded-2xl p-3 bg-base;
+  @apply flex min-h-40 w-full flex-col items-start justify-between rounded-2xl bg-base p-3;
 }
 
 .item-card--deleted {
-  @apply !border-bg-error border-2 opacity-60;
+  @apply border-2 !border-bg-error opacity-60;
 }
 
 .item-card--selected {
-  @apply !border-bg-success border-2;
+  @apply border-2 !border-bg-success;
 }
 
 .item-card--idle {
@@ -41,11 +41,11 @@
 }
 
 .item-card-content {
-  @apply h-full w-full flex flex-col justify-start items-start;
+  @apply flex h-full w-full flex-col items-start justify-start;
 }
 
 .item-card-content--clickable {
-  @apply cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base;
+  @apply cursor-pointer rounded-lg focus-visible:ring-2 focus-visible:ring-text-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base focus-visible:outline-none;
 }
 
 .item-card-selection-indicator {
@@ -61,7 +61,7 @@
 }
 
 .item-card-title {
-  @apply max-sm:text-sm flex items-center gap-2 text-start;
+  @apply flex items-center gap-2 text-start max-sm:text-sm;
 }
 
 .item-card-title--deleted {

@@ -14,5 +14,5 @@
 }
 
 .accordion-content {
-  @apply flex max-xs:flex-col flex-wrap min-xs:items-center justify-between gap-2 gap-y-6 transition-all duration-300 ease-in-out overflow-hidden;
+  @apply flex flex-wrap justify-between gap-2 gap-y-6 overflow-hidden transition-all duration-300 ease-in-out max-xs:flex-col min-xs:items-center;
 }
