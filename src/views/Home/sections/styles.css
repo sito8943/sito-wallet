@@ -46,7 +46,7 @@
 }
 
 .dashboard-item--drop-target[data-drop-side]::after {
-  @apply absolute right-1 left-1 h-1 rounded-full bg-bg-primary;
+  @apply absolute right-1 left-1 h-1 rounded-xs bg-bg-primary;
   content: "";
 }
 

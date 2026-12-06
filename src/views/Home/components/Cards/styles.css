@@ -251,7 +251,7 @@
 }
 
 .type-resume-dialog-item-color {
-  @apply block h-2 w-full shrink-0 rounded-full;
+  @apply block h-2 w-full shrink-0 rounded-xs;
 }
 
 .type-resume-dialog-item-chevron {
