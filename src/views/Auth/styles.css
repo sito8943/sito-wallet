@@ -1,7 +1,7 @@
 @reference "../../styles/variables.css";
 
 .auth-form {
-  @apply flex w-108 flex-col items-center justify-start gap-2 rounded-3xl px-5 py-5 pt-5 transition duration-300;
+  @apply flex w-108 flex-col items-center justify-start gap-2 rounded-2xl px-5 py-5 pt-5 transition duration-300;
 }
 
 .auth-title {

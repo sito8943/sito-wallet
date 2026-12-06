@@ -1,7 +1,7 @@
 @reference "../../styles/variables.css";
 
 .oauth-consent-card {
-  @apply flex w-full max-w-md flex-col gap-5 rounded-3xl bg-base-light p-5 sm:p-8;
+  @apply flex w-full max-w-md flex-col gap-5 rounded-2xl bg-base-light p-5 sm:p-8;
 }
 
 .oauth-consent-card--centered {
