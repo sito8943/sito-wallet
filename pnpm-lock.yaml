@@ -46,6 +46,9 @@ importers:
       '@loadable/component':
         specifier: 5.16.7
         version: 5.16.7(react@19.2.7)
+      '@sito/app-core':
+        specifier: 0.1.0-alpha.2
+        version: 0.1.0-alpha.2(@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.2.7))(@tanstack/react-query@5.83.0(react@19.2.7))(react@19.2.7)
       '@sito/dashboard':
         specifier: 0.4.8
         version: 0.4.8(@sito/ui@0.11.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -1371,6 +1374,21 @@ packages:
     resolution: {integrity: sha512-/W1LBsMeQAdiCuH3Z2gkRspl3mlxL+butknhq4vXjmxO45vuT08BqhehxDoE4YS+m6s9lhpq6M9/PjTEAg8PYw==}
     cpu: [x64]
     os: [win32]
+
+  '@sito/app-core@0.1.0-alpha.2':
+    resolution: {integrity: sha512-f9giHhMIN2yylbpLmZzdXkhx7J5/2sKE1O3rRfxK9SA+sX7AKmRIPYDjvwRIaoGvM/+mEAfdq7Tg86WJfa8DbQ==}
+    version: 0.1.0-alpha.2
+    peerDependencies:
+      '@sito/feature-usage': ^0.1.0-alpha
+      '@tanstack/react-query': '>=5.0.0 <6'
+      react: ^19.0.0
+    peerDependenciesMeta:
+      '@sito/feature-usage':
+        optional: true
+      '@tanstack/react-query':
+        optional: true
+      react:
+        optional: true
 
   '@sito/dashboard-app@0.4.3':
     resolution: {integrity: sha512-koMZTSXHFXrV9t7TyDgyB+Vwoo2HMb57nYE4PFd920TkiEMC6+5qdzej/Zy4xmjbw12c+f+cCLDDHZPPBNX06Q==}
@@ -4611,6 +4629,12 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.68.8':
     optional: true
+
+  '@sito/app-core@0.1.0-alpha.2(@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.2.7))(@tanstack/react-query@5.83.0(react@19.2.7))(react@19.2.7)':
+    optionalDependencies:
+      '@sito/feature-usage': https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.2.7)
+      '@tanstack/react-query': 5.83.0(react@19.2.7)
+      react: 19.2.7
 
   '@sito/dashboard-app@0.4.3(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.4.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.2.7))(@sito/dashboard@0.4.8(@sito/ui@0.11.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@sito/ui@0.11.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@supabase/supabase-js@2.110.6)(@tanstack/react-query@5.83.0(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-hook-form@7.81.0(react@19.2.7))(react@19.2.7)':
     dependencies:
