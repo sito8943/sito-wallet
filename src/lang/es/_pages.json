@@ -179,6 +179,9 @@
         }
       },
       "currentBalance": {
+        "defaultTitle": "Cuentas",
+        "noAccounts": "No tienes cuentas",
+        "accountsHelper": "Vacío: todas tus cuentas. Con una sola cuenta ves deudas y últimas transacciones.",
         "configTitle": "Configurar saldo actual",
         "placeholder": "Escribe un título",
         "refresh": "Actualizar saldo",

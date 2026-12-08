@@ -179,6 +179,9 @@
         }
       },
       "currentBalance": {
+        "defaultTitle": "Accounts",
+        "noAccounts": "You have no accounts",
+        "accountsHelper": "Empty: all your accounts. With a single account you can show debts and latest transactions.",
         "configTitle": "Configure current balance",
         "placeholder": "Type the title",
         "refresh": "Refresh balance",

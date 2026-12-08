@@ -8,7 +8,7 @@ import type { QueryResult } from "@sito/dashboard-app";
 import { useAuth } from "@sito/dashboard-app";
 
 // types
-import type { UseFetchPropsType } from "./types.ts";
+import type { UseAccountsListPropsType } from "./types.ts";
 
 // lib
 import type { AccountDto, FilterAccountDto } from "lib";
@@ -22,9 +22,13 @@ import { useHideDeletedEntitiesPreference } from "./useHideDeletedEntitiesPrefer
 import { AccountsQueryKeys } from "./queryKeys/accountsQueryKeys";
 
 export function useAccountsList(
-  props: UseFetchPropsType<AccountDto, FilterAccountDto>,
+  props: UseAccountsListPropsType,
 ): UseQueryResult<QueryResult<AccountDto>> {
-  const { filters = defaultAccountsListFilters, query = {} } = props;
+  const {
+    filters = defaultAccountsListFilters,
+    query = {},
+    enabled = true,
+  } = props;
   const hideDeletedEntities = useHideDeletedEntitiesPreference();
 
   const normalizedFilters = useMemo(
@@ -51,7 +55,7 @@ export function useAccountsList(
   return useQuery({
     placeholderData: keepPreviousData,
     ...AccountsQueryKeys.list(parsedQuery, normalizedFilters),
-    enabled: !!account?.id,
+    enabled: !!account?.id && enabled,
     queryFn: () => manager.Accounts.get(parsedQuery, { ...normalizedFilters }),
   });
 }

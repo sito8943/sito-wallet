@@ -304,3 +304,19 @@
 .weekly-spent-amount {
   @apply self-end text-4xl font-bold text-text-error;
 }
+
+.current-balance-list {
+  @apply flex w-full flex-col;
+}
+
+.current-balance-row {
+  @apply flex w-full items-center gap-2 py-1 text-sm;
+}
+
+.current-balance-row-name {
+  @apply min-w-0 flex-1 truncate text-text;
+}
+
+.current-balance-row-amount {
+  @apply ml-auto flex shrink-0 items-baseline gap-1 text-text;
+}
