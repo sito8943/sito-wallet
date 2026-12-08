@@ -213,7 +213,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
                   </dl>
                 </>
               )}
-              {formConfig.view !== "CATEGORIES" && (
+              {formConfig.view === "FULL" && (
                 <AccountsBlock
                   data={data}
                   ownCurrency={formConfig.accountsInOwnCurrency}

@@ -54,16 +54,16 @@ describe("MonthSummary utils", () => {
   });
 
   it("round-trips the config through formToDto", () => {
-    const form = {
-      ...parseFormConfig(null),
-      accountsInOwnCurrency: true,
-      userId: 1,
-      id: 2,
-    };
+    const form = { ...parseFormConfig(null), userId: 1, id: 2 };
 
     const dto = formToDto(form);
 
-    expect(parseFormConfig(dto.config).accountsInOwnCurrency).toBe(true);
+    // Saving always writes the categories card and drops the legacy toggle.
+    expect(JSON.parse(dto.config)).toEqual({
+      view: "CATEGORIES",
+      categoryIds: [],
+      showFiltersAsBadge: false,
+    });
     expect(dto.id).toBe(2);
   });
 
@@ -200,8 +200,7 @@ describe("getDefaultTitleKey", () => {
     expect(getDefaultTitleKey("FULL", "")).toBe("full");
     expect(getDefaultTitleKey("FULL", "INCOME")).toBe("full");
     expect(getDefaultTitleKey("CATEGORIES", "EXPENSES")).toBe("expenses");
-    expect(getDefaultTitleKey("CATEGORIES", "")).toBe("full");
-    expect(getDefaultTitleKey("ACCOUNTS", "")).toBe("accounts");
+    expect(getDefaultTitleKey("CATEGORIES", "")).toBe("categories");
   });
 });
 
@@ -209,6 +208,14 @@ describe("month summary config", () => {
   it("defaults to the FULL view", () => {
     expect(parseFormConfig(null).view).toBe("FULL");
     expect(parseFormConfig('{"view":"nope"}').view).toBe("FULL");
+  });
+
+  it("reads the old ACCOUNTS view as unfiltered CATEGORIES", () => {
+    expect(
+      parseFormConfig(
+        '{"view":"ACCOUNTS","section":"INCOME","categoryIds":[3]}',
+      ),
+    ).toMatchObject({ view: "CATEGORIES", section: "", categoryIds: [] });
   });
 
   it("round-trips the CATEGORIES config", () => {

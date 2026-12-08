@@ -26,8 +26,10 @@ export const DEFAULT_MONTH_SUMMARY_PERIOD = MonthSummaryPeriod.Month;
 export const MONTH_SUMMARY_VIEWS: MonthSummaryViewType[] = [
   "FULL",
   "CATEGORIES",
-  "ACCOUNTS",
 ];
+
+/** A stored view from an older build that now means "CATEGORIES, no filter". */
+export const LEGACY_ACCOUNTS_VIEW = "ACCOUNTS";
 
 export const MONTH_SUMMARY_SECTION_KEYS: MonthSummarySectionKeyType[] = [
   "INCOME",

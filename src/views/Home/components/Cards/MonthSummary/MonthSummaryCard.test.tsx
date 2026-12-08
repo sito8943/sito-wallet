@@ -283,20 +283,20 @@ describe("MonthSummaryCard", () => {
     ).toBeTruthy();
   });
 
-  it("ACCOUNTS view draws only the account closings", () => {
-    renderCard('{"view":"ACCOUNTS","accountsInOwnCurrency":true}');
+  it("a stored ACCOUNTS view renders as unfiltered categories", () => {
+    renderCard('{"view":"ACCOUNTS"}');
 
     expect(
       screen.getByText(
-        "_pages:home.dashboard.monthSummary.defaultTitles.accounts",
+        "_pages:home.dashboard.monthSummary.defaultTitles.categories",
       ),
     ).toBeTruthy();
-    expect(screen.getByText("100$")).toBeTruthy();
-    expect(
-      screen.queryByText("_pages:home.dashboard.monthSummary.sections.income"),
-    ).toBeNull();
+    expect(screen.getByText("Salary")).toBeTruthy();
     expect(
       screen.queryByText("_pages:home.dashboard.monthSummary.available"),
+    ).toBeNull();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.accounts"),
     ).toBeNull();
   });
 });

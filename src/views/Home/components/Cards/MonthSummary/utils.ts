@@ -14,6 +14,7 @@ import type {
 import type { StoredMonthSummaryConfigType } from "./types";
 import {
   MONTH_SUMMARY_SECTION_KEYS,
+  LEGACY_ACCOUNTS_VIEW,
   MONTH_SUMMARY_VIEWS,
   WEEK_PERIODS,
   defaultConfig,
@@ -42,13 +43,9 @@ export const formToDto = (
   userId: data.userId,
   id: data.id,
   config: JSON.stringify({
-    view: data.view || "FULL",
-    ...(data.view === "CATEGORIES" && data.section
-      ? { section: data.section }
-      : {}),
-    categoryIds:
-      data.view === "CATEGORIES" ? normalizeIds(data.categoryIds) : [],
-    accountsInOwnCurrency: !!data.accountsInOwnCurrency,
+    view: "CATEGORIES",
+    ...(data.section ? { section: data.section } : {}),
+    categoryIds: normalizeIds(data.categoryIds),
     showFiltersAsBadge: !!data.showFiltersAsBadge,
   }),
 });
@@ -57,19 +54,28 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
   parseCardConfig<StoredMonthSummaryConfigType, MonthSummaryFormType>(
     cfg,
     defaultConfig,
-    (parsed) => ({
-      view: MONTH_SUMMARY_VIEWS.includes(parsed.view as MonthSummaryViewType)
-        ? (parsed.view as MonthSummaryViewType)
-        : "FULL",
-      section: MONTH_SUMMARY_SECTION_KEYS.includes(
-        parsed.section as MonthSummarySectionKeyType,
-      )
-        ? (parsed.section as MonthSummarySectionKeyType)
-        : "",
-      categoryIds: normalizeIds(parsed.categoryIds),
-      accountsInOwnCurrency: !!parsed.accountsInOwnCurrency,
-      showFiltersAsBadge: !!parsed.showFiltersAsBadge,
-    }),
+    (parsed) => {
+      // The old ACCOUNTS view is a categories card without filters.
+      const legacyAccounts =
+        (parsed.view as string | undefined) === LEGACY_ACCOUNTS_VIEW;
+      return {
+        view: legacyAccounts
+          ? "CATEGORIES"
+          : MONTH_SUMMARY_VIEWS.includes(parsed.view as MonthSummaryViewType)
+            ? (parsed.view as MonthSummaryViewType)
+            : "FULL",
+        section:
+          !legacyAccounts &&
+          MONTH_SUMMARY_SECTION_KEYS.includes(
+            parsed.section as MonthSummarySectionKeyType,
+          )
+            ? (parsed.section as MonthSummarySectionKeyType)
+            : "",
+        categoryIds: legacyAccounts ? [] : normalizeIds(parsed.categoryIds),
+        accountsInOwnCurrency: !!parsed.accountsInOwnCurrency,
+        showFiltersAsBadge: !!parsed.showFiltersAsBadge,
+      };
+    },
   );
 
 export const getActiveFiltersCount = (
@@ -214,18 +220,17 @@ export const getDefaultTitleKey = (
   view: MonthSummaryViewType,
   section: MonthSummarySectionKeyType | "",
 ): string =>
-  view === "ACCOUNTS"
-    ? "accounts"
-    : view === "CATEGORIES" && section
+  view === "CATEGORIES"
+    ? section
       ? section.toLowerCase()
-      : "full";
+      : "categories"
+    : "full";
 
 /** Nothing to draw for this card instance. */
 export const isViewEmpty = (
   data: MonthSummaryDto,
   config: Pick<MonthSummaryFormType, "view" | "section" | "categoryIds">,
 ): boolean => {
-  if (config.view === "ACCOUNTS") return data.accounts.length === 0;
   if (config.view === "CATEGORIES")
     return (
       filterMonthSummarySections(data, config.section, config.categoryIds)

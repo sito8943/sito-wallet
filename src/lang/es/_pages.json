@@ -341,13 +341,7 @@
           "income": "Ingresos",
           "allocations": "Asignaciones",
           "expenses": "Gastos",
-          "accounts": "Cuentas"
-        },
-        "viewLabel": "Vista",
-        "views": {
-          "FULL": "Resumen completo",
-          "CATEGORIES": "Categorías",
-          "ACCOUNTS": "Cuentas"
+          "categories": "Categorías"
         },
         "sectionLabel": "Sección",
         "sectionAll": "Todas las secciones",
@@ -359,9 +353,7 @@
         "categoriesLabel": "Categorías o grupos",
         "categoriesPlaceholder": "Todas",
         "categoriesHelper": "Un grupo incluye todas sus categorías. Vacío: sin filtrar.",
-        "configTitle": "Configurar resumen mensual",
-        "ownCurrencyLabel": "Mostrar cuentas en su propia moneda",
-        "ownCurrencyHelper": "Desactivado: los saldos finales se convierten a tu moneda base.",
+        "configTitle": "Configurar categorías",
         "ownCurrencyBadge": "Moneda propia",
         "previousMonth": "Mes anterior",
         "nextMonth": "Mes siguiente",

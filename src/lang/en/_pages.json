@@ -341,13 +341,7 @@
           "income": "Income",
           "allocations": "Allocations",
           "expenses": "Expenses",
-          "accounts": "Accounts"
-        },
-        "viewLabel": "View",
-        "views": {
-          "FULL": "Full summary",
-          "CATEGORIES": "Categories",
-          "ACCOUNTS": "Accounts"
+          "categories": "Categories"
         },
         "sectionLabel": "Section",
         "sectionAll": "All sections",
@@ -359,9 +353,7 @@
         "categoriesLabel": "Categories or groups",
         "categoriesPlaceholder": "All",
         "categoriesHelper": "A group includes all its categories. Empty: no filter.",
-        "configTitle": "Configure monthly summary",
-        "ownCurrencyLabel": "Show accounts in their own currency",
-        "ownCurrencyHelper": "Off: closing balances are converted to your base currency.",
+        "configTitle": "Configure categories",
         "ownCurrencyBadge": "Own currency",
         "previousMonth": "Previous month",
         "nextMonth": "Next month",

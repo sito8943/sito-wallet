@@ -18,7 +18,7 @@ export type {
 
 export type MonthSummaryPropsType = DashboardCardItemPropsType;
 
-export type MonthSummaryViewType = "FULL" | "CATEGORIES" | "ACCOUNTS";
+export type MonthSummaryViewType = "FULL" | "CATEGORIES";
 
 export type MonthSummarySectionKeyType = "INCOME" | "ALLOCATIONS" | "EXPENSES";
 
@@ -31,7 +31,7 @@ export interface MonthSummaryFormType
   section: MonthSummarySectionKeyType | "";
   /** Group or category ids that narrow the CATEGORIES view; empty = all. */
   categoryIds: number[];
-  /** Accounts show their closing balance in their own currency. */
+  /** Legacy FULL cards only: accounts show their closing in their own currency. */
   accountsInOwnCurrency: boolean;
   showFiltersAsBadge: boolean;
 }
