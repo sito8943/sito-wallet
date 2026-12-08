@@ -43,10 +43,6 @@
         "balanceHistory": "Historial de saldo",
         "goals": "Metas"
       },
-      "empty": {
-        "message": "Todavía no tienes tarjetas en tu inicio",
-        "useDefault": "Usar el diseño de la app"
-      },
       "transactionTypeResume": {
         "title": "{{transactionType}} por rango",
         "configTitle": "Configurar resumen de transacciones",

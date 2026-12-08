@@ -43,10 +43,6 @@
         "balanceHistory": "Balance history",
         "goals": "Goals"
       },
-      "empty": {
-        "message": "You have no cards on your home yet",
-        "useDefault": "Use the app layout"
-      },
       "transactionTypeResume": {
         "title": "{{transactionType}} per range",
         "configTitle": "Configure transaction summary",
