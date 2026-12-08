@@ -358,8 +358,20 @@
         "categoriesHelper": "Un grupo incluye todas sus categorías. Vacío: sin filtrar.",
         "configTitle": "Configurar categorías",
         "ownCurrencyBadge": "Moneda propia",
-        "previousMonth": "Mes anterior",
-        "nextMonth": "Mes siguiente",
+        "monthLabel": "Mes",
+        "monthOptions": {
+          "CURRENT": "Mes actual",
+          "PREVIOUS": "Mes anterior"
+        },
+        "periodOptions": {
+          "MONTH": "Mes",
+          "W1": "S1",
+          "W2": "S2",
+          "W3": "S3",
+          "W4": "S4",
+          "YTD": "Año hasta hoy"
+        },
+        "ytdUntil": "Año hasta {{month}}",
         "periodLabel": "Periodo",
         "periods": {
           "MONTH": "Mes",

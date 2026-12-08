@@ -19,7 +19,11 @@ import type { CommonTransactionCategoryDto } from "lib";
 import { Tables } from "lib";
 
 // constants
-import { MONTH_SUMMARY_SECTION_KEYS } from "./constants";
+import {
+  MONTH_SUMMARY_MONTH_CHOICES,
+  MONTH_SUMMARY_PERIODS,
+  MONTH_SUMMARY_SECTION_KEYS,
+} from "./constants";
 
 // types
 import type { ConfigFormDialogPropsType, MonthSummaryFormType } from "./types";
@@ -44,6 +48,22 @@ export const ConfigFormDialog = (
     ],
     [t],
   );
+  const periodOptions = useMemo<Option[]>(
+    () =>
+      MONTH_SUMMARY_PERIODS.map((value) => ({
+        id: value,
+        value: t(`_pages:home.dashboard.monthSummary.periodOptions.${value}`),
+      })),
+    [t],
+  );
+  const monthOptions = useMemo<Option[]>(
+    () =>
+      MONTH_SUMMARY_MONTH_CHOICES.map((value) => ({
+        id: value,
+        value: t(`_pages:home.dashboard.monthSummary.monthOptions.${value}`),
+      })),
+    [t],
+  );
   const categoryOptions = useMemo<CommonTransactionCategoryDto[]>(
     () =>
       (transactionCategories.data ?? []).map((category) => ({
@@ -60,6 +80,34 @@ export const ConfigFormDialog = (
       title={t("_pages:home.dashboard.monthSummary.configTitle")}
       {...props}
     >
+      <Controller
+        control={control}
+        name="period"
+        render={({ field: { value, onChange, ...rest } }) => (
+          <SelectInput
+            options={periodOptions}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            label={t("_pages:home.dashboard.monthSummary.periodLabel")}
+            inputClassName="dashboard-card-select-input"
+            {...rest}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="month"
+        render={({ field: { value, onChange, ...rest } }) => (
+          <SelectInput
+            options={monthOptions}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            label={t("_pages:home.dashboard.monthSummary.monthLabel")}
+            inputClassName="dashboard-card-select-input"
+            {...rest}
+          />
+        )}
+      />
       <Controller
         control={control}
         name="section"

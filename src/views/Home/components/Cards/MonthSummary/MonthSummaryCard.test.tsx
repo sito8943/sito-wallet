@@ -184,13 +184,17 @@ describe("MonthSummaryCard", () => {
     expect(screen.getByText("Main job")).toBeTruthy();
   });
 
-  it("requests another period and shows weekly bars for a week", () => {
+  it("does not render the month navigator or the period picker", () => {
     renderCard();
 
-    expect(screen.queryByText("200")).toBeNull();
-    fireEvent.click(
-      screen.getByText("_pages:home.dashboard.monthSummary.periods.W2"),
-    );
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.periods.W2"),
+    ).toBeNull();
+    expect(screen.queryByRole("group")).toBeNull();
+  });
+
+  it("requests the configured period and shows weekly bars for a week", () => {
+    renderCard('{"period":"W2"}');
 
     expect(mockUseMonthSummary).toHaveBeenLastCalledWith(
       expect.objectContaining({ period: "W2" }),
@@ -200,18 +204,29 @@ describe("MonthSummaryCard", () => {
     ).toBeTruthy();
   });
 
-  it("disables next at the current month and goes back one month", () => {
+  it("requests the previous month (year wraps in January)", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date(2026, 0, 15));
+      renderCard('{"period":"YTD","month":"PREVIOUS"}');
+      expect(mockUseMonthSummary).toHaveBeenLastCalledWith({
+        year: 2025,
+        month: 12,
+        period: "YTD",
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("defaults to the current month and period MONTH", () => {
     renderCard();
-
-    const next = screen.getByLabelText(
-      "_pages:home.dashboard.monthSummary.nextMonth",
-    ) as HTMLButtonElement;
-    expect(next.disabled).toBe(true);
-
-    fireEvent.click(
-      screen.getByLabelText("_pages:home.dashboard.monthSummary.previousMonth"),
-    );
-    expect(next.disabled).toBe(false);
+    const now = new Date();
+    expect(mockUseMonthSummary).toHaveBeenLastCalledWith({
+      year: now.getFullYear(),
+      month: now.getMonth() + 1,
+      period: "MONTH",
+    });
   });
 
   it("warns about currencies without exchange rate", () => {

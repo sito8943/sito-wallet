@@ -8,30 +8,6 @@
   @apply flex w-full flex-col gap-3;
 }
 
-.month-summary-navigator {
-  @apply flex items-center justify-between gap-2;
-}
-
-.month-summary-month {
-  @apply font-semibold text-base text-text capitalize;
-}
-
-.month-summary-nav-button {
-  @apply flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors duration-200 hover:bg-base-dark hover:text-text disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent motion-reduce:transition-none;
-}
-
-.month-summary-chips {
-  @apply flex flex-wrap gap-1;
-}
-
-.month-summary-chip {
-  @apply rounded-lg border border-border px-2.5 py-1 text-xs text-text-muted transition-colors duration-200 hover:bg-base-dark motion-reduce:transition-none;
-}
-
-.month-summary-chip--active {
-  @apply border-bg-primary bg-bg-primary text-on-brand hover:bg-bg-primary;
-}
-
 .month-summary-notice {
   @apply flex items-center gap-2 rounded-xl bg-bg-warning p-2 text-xs text-warning;
 }

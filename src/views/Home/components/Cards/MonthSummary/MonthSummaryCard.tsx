@@ -15,27 +15,19 @@ import { useMonthSummary } from "hooks";
 import { Money, QueryError } from "components";
 import { ConfigFormDialog } from "./ConfigFormDialog";
 import { ActiveFilters } from "./ActiveFilters";
-import { MonthNavigator } from "./MonthNavigator";
-import { PeriodChips } from "./PeriodChips";
 import { SummarySection } from "./SummarySection";
 import { AccountsBlock } from "./AccountsBlock";
 import { WeeklyBars } from "./WeeklyBars";
 import { DashboardCard } from "../DashboardCard";
 import { resolveCardConfig } from "../utils";
 
-// lib
-import { MonthSummaryPeriod } from "lib";
-
 // styles
 import "../styles.css";
 import "./styles.css";
 
 // types
-import type { MonthSummaryMonthType, MonthSummaryPropsType } from "./types";
+import type { MonthSummaryPropsType } from "./types";
 import type { CardConfigOverrideType } from "../types";
-
-// constants
-import { DEFAULT_MONTH_SUMMARY_PERIOD } from "./constants";
 
 // utils
 import {
@@ -44,28 +36,20 @@ import {
   filterMonthSummarySections,
   getDefaultTitleKey,
   getActiveFiltersCount,
-  getCurrentMonth,
   getSelectedWeek,
-  isCurrentOrFutureMonth,
   isViewEmpty,
   parseFormConfig,
-  shiftMonth,
+  resolveMonth,
   shouldShowWeeklyBars,
   toFilters,
 } from "./utils";
 
 export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
   const { title, config, id, user, onDelete, dragHandleProps } = props;
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [configOverride, setConfigOverride] =
     useState<CardConfigOverrideType | null>(null);
   const effectiveConfig = resolveCardConfig(config, configOverride);
-
-  // In-card navigation state; not persisted in the card config.
-  const [month, setMonth] = useState<MonthSummaryMonthType>(getCurrentMonth);
-  const [period, setPeriod] = useState<MonthSummaryPeriod>(
-    DEFAULT_MONTH_SUMMARY_PERIOD,
-  );
 
   const defaultTitle = useMemo(() => {
     const { view, section } = parseFormConfig(effectiveConfig);
@@ -74,7 +58,14 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
     );
   }, [effectiveConfig, t]);
 
-  const filters = useMemo(() => toFilters(month, period), [month, period]);
+  const { period, month } = useMemo(
+    () => parseFormConfig(effectiveConfig),
+    [effectiveConfig],
+  );
+  const filters = useMemo(
+    () => toFilters(resolveMonth(month), period),
+    [month, period],
+  );
   const { data, isLoading, error } = useMonthSummary(filters);
 
   return (
@@ -104,19 +95,13 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
         <ActiveFilters
           accountsInOwnCurrency={formConfig.accountsInOwnCurrency}
           view={formConfig.view}
+          period={formConfig.period}
+          month={formConfig.month}
         />
       )}
     >
       {({ formConfig }) => (
         <div className="month-summary-content">
-          <MonthNavigator
-            value={month}
-            locale={i18n.language}
-            canGoNext={!isCurrentOrFutureMonth(month)}
-            onPrevious={() => setMonth((value) => shiftMonth(value, -1))}
-            onNext={() => setMonth((value) => shiftMonth(value, 1))}
-          />
-          <PeriodChips value={period} onChange={setPeriod} />
           {error ? (
             <QueryError error={error} compact />
           ) : !data ? null : isViewEmpty(data, formConfig) ? (

@@ -6,6 +6,7 @@ import type {
 import { MonthSummaryPeriod } from "lib";
 import type {
   MonthSummaryFormType,
+  MonthSummaryMonthChoiceType,
   MonthSummaryMonthType,
   MonthSummarySectionEntryType,
   MonthSummarySectionKeyType,
@@ -16,6 +17,10 @@ import {
   MONTH_SUMMARY_SECTION_KEYS,
   LEGACY_ACCOUNTS_VIEW,
   MONTH_SUMMARY_VIEWS,
+  MONTH_SUMMARY_PERIODS,
+  MONTH_SUMMARY_MONTH_CHOICES,
+  DEFAULT_MONTH_SUMMARY_PERIOD,
+  DEFAULT_MONTH_SUMMARY_MONTH,
   WEEK_PERIODS,
   defaultConfig,
 } from "./constants";
@@ -30,12 +35,26 @@ export const CONFIG_KEYS = [
   "categoryIds",
   "accountsInOwnCurrency",
   "showFiltersAsBadge",
+  "period",
+  "month",
 ] as const;
 
 const normalizeIds = (value: unknown): number[] =>
   Array.isArray(value)
     ? value.filter((id): id is number => typeof id === "number")
     : [];
+
+export const normalizePeriod = (value: unknown): MonthSummaryPeriod =>
+  MONTH_SUMMARY_PERIODS.includes(value as MonthSummaryPeriod)
+    ? (value as MonthSummaryPeriod)
+    : DEFAULT_MONTH_SUMMARY_PERIOD;
+
+export const normalizeMonthChoice = (
+  value: unknown,
+): MonthSummaryMonthChoiceType =>
+  MONTH_SUMMARY_MONTH_CHOICES.includes(value as MonthSummaryMonthChoiceType)
+    ? (value as MonthSummaryMonthChoiceType)
+    : DEFAULT_MONTH_SUMMARY_MONTH;
 
 export const formToDto = (
   data: MonthSummaryFormType,
@@ -47,6 +66,8 @@ export const formToDto = (
     ...(data.section ? { section: data.section } : {}),
     categoryIds: normalizeIds(data.categoryIds),
     showFiltersAsBadge: !!data.showFiltersAsBadge,
+    period: normalizePeriod(data.period),
+    month: normalizeMonthChoice(data.month),
   }),
 });
 
@@ -74,6 +95,8 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
         categoryIds: legacyAccounts ? [] : normalizeIds(parsed.categoryIds),
         accountsInOwnCurrency: !!parsed.accountsInOwnCurrency,
         showFiltersAsBadge: !!parsed.showFiltersAsBadge,
+        period: normalizePeriod(parsed.period),
+        month: normalizeMonthChoice(parsed.month),
       };
     },
   );
@@ -81,7 +104,11 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
 export const getActiveFiltersCount = (
   formConfig: MonthSummaryFormType,
 ): number =>
-  formConfig.view !== "CATEGORIES" && formConfig.accountsInOwnCurrency ? 1 : 0;
+  (formConfig.view !== "CATEGORIES" && formConfig.accountsInOwnCurrency
+    ? 1
+    : 0) +
+  (formConfig.period !== DEFAULT_MONTH_SUMMARY_PERIOD ? 1 : 0) +
+  (formConfig.month !== DEFAULT_MONTH_SUMMARY_MONTH ? 1 : 0);
 
 export const getCurrentMonth = (
   now: Date = new Date(),
@@ -99,14 +126,14 @@ export const shiftMonth = (
   return { year: Math.floor(index / 12), month: (index % 12) + 1 };
 };
 
-/** True when `value` is the current month or a later one. */
-export const isCurrentOrFutureMonth = (
-  value: MonthSummaryMonthType,
+/** Month for a CURRENT/PREVIOUS choice, relative to `now`. */
+export const resolveMonth = (
+  choice: MonthSummaryMonthChoiceType,
   now: Date = new Date(),
-): boolean => {
-  const current = getCurrentMonth(now);
-  return value.year * 12 + value.month >= current.year * 12 + current.month;
-};
+): MonthSummaryMonthType =>
+  choice === "PREVIOUS"
+    ? shiftMonth(getCurrentMonth(now), -1)
+    : getCurrentMonth(now);
 
 export const toFilters = (
   value: MonthSummaryMonthType,
@@ -119,13 +146,17 @@ export const getSelectedWeek = (period: MonthSummaryPeriod): number | null => {
   return index === -1 ? null : index;
 };
 
-export const formatMonthLabel = (
+/** Long month name ("diciembre"), lowercase in most locales. */
+export const formatMonthName = (
   value: MonthSummaryMonthType,
   locale: string,
 ): string =>
-  new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(
+  new Intl.DateTimeFormat(locale, { month: "long" }).format(
     new Date(value.year, value.month - 1, 1),
   );
+
+export const capitalize = (value: string): string =>
+  value.charAt(0).toUpperCase() + value.slice(1);
 
 /** Percent with at most one decimal: "12.5%" / "12,5 %" per locale. */
 export const formatPercent = (value: number, locale: string): string =>

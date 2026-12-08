@@ -10,7 +10,8 @@ import {
   formToDto,
   getActiveFiltersCount,
   getSelectedWeek,
-  isCurrentOrFutureMonth,
+  resolveMonth,
+  formatMonthName,
   isOverBudget,
   isSummaryEmpty,
   parseFormConfig,
@@ -49,6 +50,8 @@ describe("MonthSummary utils", () => {
       categoryIds: [],
       accountsInOwnCurrency: false,
       showFiltersAsBadge: false,
+      period: "MONTH",
+      month: "CURRENT",
     });
     expect(parseFormConfig("{not json").accountsInOwnCurrency).toBe(false);
   });
@@ -63,6 +66,8 @@ describe("MonthSummary utils", () => {
       view: "CATEGORIES",
       categoryIds: [],
       showFiltersAsBadge: false,
+      period: "MONTH",
+      month: "CURRENT",
     });
     expect(dto.id).toBe(2);
   });
@@ -91,11 +96,45 @@ describe("MonthSummary utils", () => {
     });
   });
 
-  it("blocks navigating past the current month", () => {
-    const now = new Date(2026, 11, 8);
+  it("defaults period and month when missing or invalid", () => {
+    expect(parseFormConfig(null)).toMatchObject({
+      period: "MONTH",
+      month: "CURRENT",
+    });
+    expect(parseFormConfig('{"period":"X","month":"NEXT"}')).toMatchObject({
+      period: "MONTH",
+      month: "CURRENT",
+    });
+    expect(
+      parseFormConfig('{"period":"YTD","month":"PREVIOUS"}'),
+    ).toMatchObject({ period: "YTD", month: "PREVIOUS" });
+  });
 
-    expect(isCurrentOrFutureMonth({ year: 2026, month: 12 }, now)).toBe(true);
-    expect(isCurrentOrFutureMonth({ year: 2026, month: 11 }, now)).toBe(false);
+  it("counts a non-default period or month as active filters", () => {
+    expect(
+      getActiveFiltersCount(
+        parseFormConfig('{"period":"W2","month":"PREVIOUS"}'),
+      ),
+    ).toBe(2);
+  });
+
+  it("resolves the month relative to today, wrapping January", () => {
+    expect(resolveMonth("CURRENT", new Date(2026, 11, 8))).toEqual({
+      year: 2026,
+      month: 12,
+    });
+    expect(resolveMonth("PREVIOUS", new Date(2026, 11, 8))).toEqual({
+      year: 2026,
+      month: 11,
+    });
+    expect(resolveMonth("PREVIOUS", new Date(2026, 0, 15))).toEqual({
+      year: 2025,
+      month: 12,
+    });
+  });
+
+  it("formats the month name", () => {
+    expect(formatMonthName({ year: 2026, month: 12 }, "en")).toBe("December");
   });
 
   it("maps week periods to bar indexes", () => {

@@ -18,6 +18,8 @@ export type {
 
 export type MonthSummaryPropsType = DashboardCardItemPropsType;
 
+export type MonthSummaryMonthChoiceType = "CURRENT" | "PREVIOUS";
+
 export type MonthSummaryViewType = "FULL" | "CATEGORIES";
 
 export type MonthSummarySectionKeyType = "INCOME" | "ALLOCATIONS" | "EXPENSES";
@@ -34,6 +36,9 @@ export interface MonthSummaryFormType
   /** Legacy FULL cards only: accounts show their closing in their own currency. */
   accountsInOwnCurrency: boolean;
   showFiltersAsBadge: boolean;
+  period: MonthSummaryPeriod;
+  /** Relative to today: this month or the one before. */
+  month: MonthSummaryMonthChoiceType;
 }
 
 export type StoredMonthSummaryConfigType = Partial<MonthSummaryFormType>;
@@ -41,25 +46,14 @@ export type StoredMonthSummaryConfigType = Partial<MonthSummaryFormType>;
 export type ActiveFiltersPropsType = {
   accountsInOwnCurrency: boolean;
   view?: MonthSummaryViewType;
+  period: MonthSummaryPeriod;
+  month: MonthSummaryMonthChoiceType;
 };
 
-/** Month shown by the card navigator; `month` is 1-12. */
+/** Month requested by the card; `month` is 1-12. */
 export type MonthSummaryMonthType = {
   year: number;
   month: number;
-};
-
-export type MonthSummaryNavigatorPropsType = {
-  value: MonthSummaryMonthType;
-  locale: string;
-  canGoNext: boolean;
-  onPrevious: () => void;
-  onNext: () => void;
-};
-
-export type MonthSummaryPeriodChipsPropsType = {
-  value: MonthSummaryPeriod;
-  onChange: (period: MonthSummaryPeriod) => void;
 };
 
 export type MonthSummarySectionPropsType = {
