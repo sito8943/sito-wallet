@@ -70,6 +70,7 @@ export const BalanceHistoryCard = (props: BalanceHistoryPropsType) => {
       id={id}
       userId={user?.id ?? 0}
       title={title}
+      defaultTitle={t("_pages:home.dashboard.defaultTitles.balanceHistory")}
       config={effectiveConfig}
       className="balance-history-card"
       onDelete={onDelete}

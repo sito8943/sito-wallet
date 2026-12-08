@@ -74,6 +74,7 @@ export const DashboardCard = <TForm extends FieldValues>(
     id,
     userId,
     title,
+    defaultTitle,
     config,
     onDelete,
     dragHandleProps,
@@ -198,9 +199,10 @@ export const DashboardCard = <TForm extends FieldValues>(
         <input
           className="dashboard-card-title poppins"
           value={cardTitle}
-          placeholder={t(
-            "_pages:home.dashboard.transactionTypeResume.placeholder",
-          )}
+          placeholder={
+            defaultTitle ||
+            t("_pages:home.dashboard.transactionTypeResume.placeholder")
+          }
           onChange={(e) => {
             setCardTitle(e.target.value);
             debounced(e.target.value);

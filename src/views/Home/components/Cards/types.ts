@@ -25,6 +25,8 @@ type Common = {
   id: number;
   userId?: number;
   title: string | null;
+  /** Shown (as the placeholder) while the stored title is empty. */
+  defaultTitle?: string;
   config?: string | null;
   onDelete: () => void;
   dragHandleProps?: DashboardCardDragHandlePropsType;

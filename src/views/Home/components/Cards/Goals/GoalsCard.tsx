@@ -84,6 +84,7 @@ export const GoalsCard = (props: GoalsCardPropsType) => {
       id={id}
       userId={user?.id ?? 0}
       title={title}
+      defaultTitle={t("_pages:home.dashboard.defaultTitles.goals")}
       config={effectiveConfig}
       className="goals-card"
       onDelete={onDelete}
