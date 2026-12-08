@@ -41,11 +41,13 @@ import { DEFAULT_MONTH_SUMMARY_PERIOD } from "./constants";
 import {
   formToDto,
   CONFIG_KEYS,
+  filterMonthSummarySections,
+  getDefaultTitleKey,
   getActiveFiltersCount,
   getCurrentMonth,
   getSelectedWeek,
   isCurrentOrFutureMonth,
-  isSummaryEmpty,
+  isViewEmpty,
   parseFormConfig,
   shiftMonth,
   shouldShowWeeklyBars,
@@ -65,6 +67,13 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
     DEFAULT_MONTH_SUMMARY_PERIOD,
   );
 
+  const defaultTitle = useMemo(() => {
+    const { view, section } = parseFormConfig(effectiveConfig);
+    return t(
+      `_pages:home.dashboard.monthSummary.defaultTitles.${getDefaultTitleKey(view, section)}`,
+    );
+  }, [effectiveConfig, t]);
+
   const filters = useMemo(() => toFilters(month, period), [month, period]);
   const { data, isLoading, error } = useMonthSummary(filters);
 
@@ -73,6 +82,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
       id={id}
       userId={user?.id ?? 0}
       title={title}
+      defaultTitle={defaultTitle}
       config={effectiveConfig}
       className="month-summary-card"
       onDelete={onDelete}
@@ -93,6 +103,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
       renderActiveFilters={({ formConfig }) => (
         <ActiveFilters
           accountsInOwnCurrency={formConfig.accountsInOwnCurrency}
+          view={formConfig.view}
         />
       )}
     >
@@ -108,7 +119,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
           <PeriodChips value={period} onChange={setPeriod} />
           {error ? (
             <QueryError error={error} compact />
-          ) : !data ? null : isSummaryEmpty(data) ? (
+          ) : !data ? null : isViewEmpty(data, formConfig) ? (
             <p className="card-empty">
               {t("_pages:home.dashboard.monthSummary.empty")}
             </p>
@@ -126,68 +137,95 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
                   {t("_pages:home.dashboard.monthSummary.missingRates")}
                 </p>
               )}
-              <SummarySection
-                title={t("_pages:home.dashboard.monthSummary.sections.income")}
-                section={data.income}
-                currency={data.baseCurrency}
-              />
-              <SummarySection
-                title={t(
-                  "_pages:home.dashboard.monthSummary.sections.allocations",
-                )}
-                section={data.allocations}
-                currency={data.baseCurrency}
-              />
-              <SummarySection
-                title={t(
-                  "_pages:home.dashboard.monthSummary.sections.expenses",
-                )}
-                section={data.expenses}
-                currency={data.baseCurrency}
-                showBudget
-              />
-              <dl className="month-summary-totals">
-                <div className="month-summary-total-row">
-                  <dt>{t("_pages:home.dashboard.monthSummary.available")}</dt>
-                  <dd
-                    className={classNames(
-                      "poppins",
-                      data.available < 0 && "month-summary-negative",
+              {formConfig.view === "CATEGORIES" &&
+                filterMonthSummarySections(
+                  data,
+                  formConfig.section,
+                  formConfig.categoryIds,
+                ).map(({ key, section }) => (
+                  <SummarySection
+                    key={key}
+                    title={t(
+                      `_pages:home.dashboard.monthSummary.sections.${key.toLowerCase()}`,
                     )}
-                  >
-                    <Money
-                      amount={Math.abs(data.available)}
-                      currency={data.baseCurrency}
-                    />
-                  </dd>
-                </div>
-                <div className="month-summary-total-row">
-                  <dt>{t("_pages:home.dashboard.monthSummary.profit")}</dt>
-                  <dd
-                    className={classNames(
-                      "poppins",
-                      data.profit < 0
-                        ? "month-summary-negative"
-                        : "month-summary-positive",
+                    section={section}
+                    currency={data.baseCurrency}
+                    showBudget={key === "EXPENSES"}
+                  />
+                ))}
+              {formConfig.view === "FULL" && (
+                <>
+                  <SummarySection
+                    title={t(
+                      "_pages:home.dashboard.monthSummary.sections.income",
                     )}
-                  >
-                    <Money
-                      amount={Math.abs(data.profit)}
-                      currency={data.baseCurrency}
-                    />
-                  </dd>
-                </div>
-              </dl>
-              <AccountsBlock
-                data={data}
-                ownCurrency={formConfig.accountsInOwnCurrency}
-              />
-              {shouldShowWeeklyBars(period, data.weeklyExpenses) && (
-                <WeeklyBars
-                  values={data.weeklyExpenses}
-                  selectedWeek={getSelectedWeek(period)}
+                    section={data.income}
+                    currency={data.baseCurrency}
+                  />
+                  <SummarySection
+                    title={t(
+                      "_pages:home.dashboard.monthSummary.sections.allocations",
+                    )}
+                    section={data.allocations}
+                    currency={data.baseCurrency}
+                  />
+                  <SummarySection
+                    title={t(
+                      "_pages:home.dashboard.monthSummary.sections.expenses",
+                    )}
+                    section={data.expenses}
+                    currency={data.baseCurrency}
+                    showBudget
+                  />
+                  <dl className="month-summary-totals">
+                    <div className="month-summary-total-row">
+                      <dt>
+                        {t("_pages:home.dashboard.monthSummary.available")}
+                      </dt>
+                      <dd
+                        className={classNames(
+                          "poppins",
+                          data.available < 0 && "month-summary-negative",
+                        )}
+                      >
+                        <Money
+                          amount={Math.abs(data.available)}
+                          currency={data.baseCurrency}
+                        />
+                      </dd>
+                    </div>
+                    <div className="month-summary-total-row">
+                      <dt>{t("_pages:home.dashboard.monthSummary.profit")}</dt>
+                      <dd
+                        className={classNames(
+                          "poppins",
+                          data.profit < 0
+                            ? "month-summary-negative"
+                            : "month-summary-positive",
+                        )}
+                      >
+                        <Money
+                          amount={Math.abs(data.profit)}
+                          currency={data.baseCurrency}
+                        />
+                      </dd>
+                    </div>
+                  </dl>
+                </>
+              )}
+              {formConfig.view !== "CATEGORIES" && (
+                <AccountsBlock
+                  data={data}
+                  ownCurrency={formConfig.accountsInOwnCurrency}
                 />
               )}
+              {formConfig.view === "FULL" &&
+                shouldShowWeeklyBars(period, data.weeklyExpenses) && (
+                  <WeeklyBars
+                    values={data.weeklyExpenses}
+                    selectedWeek={getSelectedWeek(period)}
+                  />
+                )}
             </>
           )}
         </div>

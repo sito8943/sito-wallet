@@ -1,5 +1,9 @@
 import { MonthSummaryPeriod } from "lib";
-import type { MonthSummaryFormType } from "./types";
+import type {
+  MonthSummaryFormType,
+  MonthSummarySectionKeyType,
+  MonthSummaryViewType,
+} from "./types";
 
 export const MONTH_SUMMARY_PERIODS: MonthSummaryPeriod[] = [
   MonthSummaryPeriod.Month,
@@ -19,7 +23,22 @@ export const WEEK_PERIODS: MonthSummaryPeriod[] = [
 
 export const DEFAULT_MONTH_SUMMARY_PERIOD = MonthSummaryPeriod.Month;
 
+export const MONTH_SUMMARY_VIEWS: MonthSummaryViewType[] = [
+  "FULL",
+  "CATEGORIES",
+  "ACCOUNTS",
+];
+
+export const MONTH_SUMMARY_SECTION_KEYS: MonthSummarySectionKeyType[] = [
+  "INCOME",
+  "ALLOCATIONS",
+  "EXPENSES",
+];
+
 export const defaultConfig: MonthSummaryFormType = {
+  view: "FULL",
+  section: "",
+  categoryIds: [],
   accountsInOwnCurrency: false,
   showFiltersAsBadge: false,
 };

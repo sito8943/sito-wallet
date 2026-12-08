@@ -39,6 +39,10 @@
     "appName": "Sito Wallet",
     "welcome": "Welcome {{user}}",
     "dashboard": {
+      "defaultTitles": {
+        "balanceHistory": "Balance history",
+        "goals": "Goals"
+      },
       "empty": {
         "message": "You have no cards on your home yet",
         "useDefault": "Use the app layout"
@@ -332,6 +336,29 @@
         "viewAll": "View all goals"
       },
       "monthSummary": {
+        "defaultTitles": {
+          "full": "Month summary",
+          "income": "Income",
+          "allocations": "Allocations",
+          "expenses": "Expenses",
+          "accounts": "Accounts"
+        },
+        "viewLabel": "View",
+        "views": {
+          "FULL": "Full summary",
+          "CATEGORIES": "Categories",
+          "ACCOUNTS": "Accounts"
+        },
+        "sectionLabel": "Section",
+        "sectionAll": "All sections",
+        "sectionOptions": {
+          "INCOME": "Income",
+          "ALLOCATIONS": "Allocations",
+          "EXPENSES": "Expenses"
+        },
+        "categoriesLabel": "Categories or groups",
+        "categoriesPlaceholder": "All",
+        "categoriesHelper": "A group includes all its categories. Empty: no filter.",
         "configTitle": "Configure monthly summary",
         "ownCurrencyLabel": "Show accounts in their own currency",
         "ownCurrencyHelper": "Off: closing balances are converted to your base currency.",

@@ -42,11 +42,18 @@ vi.mock("../DashboardCard", () => ({
     children,
     parseFormConfig,
     config,
+    defaultTitle,
   }: {
+    defaultTitle?: string;
     children: (args: { formConfig: unknown }) => ReactNode;
     parseFormConfig: (config?: string | null) => unknown;
     config?: string | null;
-  }) => <div>{children({ formConfig: parseFormConfig(config) })}</div>,
+  }) => (
+    <div>
+      <h3>{defaultTitle}</h3>
+      {children({ formConfig: parseFormConfig(config) })}
+    </div>
+  ),
 }));
 
 import { MonthSummaryCard } from "./MonthSummaryCard";
@@ -246,5 +253,50 @@ describe("MonthSummaryCard", () => {
     renderCard();
 
     expect(screen.getByText("query-error")).toBeTruthy();
+  });
+
+  it("CATEGORIES view draws only the chosen section with a default title", () => {
+    renderCard('{"view":"CATEGORIES","section":"INCOME"}');
+
+    expect(
+      screen.getByText(
+        "_pages:home.dashboard.monthSummary.defaultTitles.income",
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText("Salary")).toBeTruthy();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.uncategorized"),
+    ).toBeNull();
+    expect(screen.queryByText("90€")).toBeNull();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.available"),
+    ).toBeNull();
+  });
+
+  it("CATEGORIES view narrows to a line id", () => {
+    renderCard('{"view":"CATEGORIES","section":"INCOME","categoryIds":[10]}');
+
+    expect(screen.getByText("Salary")).toBeTruthy();
+    renderCard('{"view":"CATEGORIES","section":"INCOME","categoryIds":[999]}');
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.empty"),
+    ).toBeTruthy();
+  });
+
+  it("ACCOUNTS view draws only the account closings", () => {
+    renderCard('{"view":"ACCOUNTS","accountsInOwnCurrency":true}');
+
+    expect(
+      screen.getByText(
+        "_pages:home.dashboard.monthSummary.defaultTitles.accounts",
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText("100$")).toBeTruthy();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.sections.income"),
+    ).toBeNull();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.available"),
+    ).toBeNull();
   });
 });

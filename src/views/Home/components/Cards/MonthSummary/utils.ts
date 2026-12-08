@@ -4,18 +4,37 @@ import type {
   UpdateDashboardCardConfigDto,
 } from "lib";
 import { MonthSummaryPeriod } from "lib";
-import type { MonthSummaryFormType, MonthSummaryMonthType } from "./types";
+import type {
+  MonthSummaryFormType,
+  MonthSummaryMonthType,
+  MonthSummarySectionEntryType,
+  MonthSummarySectionKeyType,
+  MonthSummaryViewType,
+} from "./types";
 import type { StoredMonthSummaryConfigType } from "./types";
-import { WEEK_PERIODS, defaultConfig } from "./constants";
+import {
+  MONTH_SUMMARY_SECTION_KEYS,
+  MONTH_SUMMARY_VIEWS,
+  WEEK_PERIODS,
+  defaultConfig,
+} from "./constants";
 import { parseCardConfig } from "../utils";
 
 /**
  * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
  */
 export const CONFIG_KEYS = [
+  "view",
+  "section",
+  "categoryIds",
   "accountsInOwnCurrency",
   "showFiltersAsBadge",
 ] as const;
+
+const normalizeIds = (value: unknown): number[] =>
+  Array.isArray(value)
+    ? value.filter((id): id is number => typeof id === "number")
+    : [];
 
 export const formToDto = (
   data: MonthSummaryFormType,
@@ -23,6 +42,12 @@ export const formToDto = (
   userId: data.userId,
   id: data.id,
   config: JSON.stringify({
+    view: data.view || "FULL",
+    ...(data.view === "CATEGORIES" && data.section
+      ? { section: data.section }
+      : {}),
+    categoryIds:
+      data.view === "CATEGORIES" ? normalizeIds(data.categoryIds) : [],
     accountsInOwnCurrency: !!data.accountsInOwnCurrency,
     showFiltersAsBadge: !!data.showFiltersAsBadge,
   }),
@@ -33,6 +58,15 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
     cfg,
     defaultConfig,
     (parsed) => ({
+      view: MONTH_SUMMARY_VIEWS.includes(parsed.view as MonthSummaryViewType)
+        ? (parsed.view as MonthSummaryViewType)
+        : "FULL",
+      section: MONTH_SUMMARY_SECTION_KEYS.includes(
+        parsed.section as MonthSummarySectionKeyType,
+      )
+        ? (parsed.section as MonthSummarySectionKeyType)
+        : "",
+      categoryIds: normalizeIds(parsed.categoryIds),
       accountsInOwnCurrency: !!parsed.accountsInOwnCurrency,
       showFiltersAsBadge: !!parsed.showFiltersAsBadge,
     }),
@@ -40,7 +74,8 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
 
 export const getActiveFiltersCount = (
   formConfig: MonthSummaryFormType,
-): number => (formConfig.accountsInOwnCurrency ? 1 : 0);
+): number =>
+  formConfig.view !== "CATEGORIES" && formConfig.accountsInOwnCurrency ? 1 : 0;
 
 export const getCurrentMonth = (
   now: Date = new Date(),
@@ -118,3 +153,83 @@ export const shouldShowWeeklyBars = (
 /** Bar height as a percent of the tallest bar. */
 export const barHeightPercent = (value: number, max: number): number =>
   max > 0 ? Math.round((Math.abs(value) / max) * 100) : 0;
+
+const SECTION_FIELDS: Record<
+  MonthSummarySectionKeyType,
+  "income" | "allocations" | "expenses"
+> = {
+  INCOME: "income",
+  ALLOCATIONS: "allocations",
+  EXPENSES: "expenses",
+};
+
+/**
+ * Sections drawn by the CATEGORIES view. `section` picks one (undefined/empty =
+ * all three, in response order). Non-empty `categoryIds` narrow it: a group id
+ * keeps the whole group; a line id keeps that line inside its group and the
+ * group total becomes the sum of the kept lines. Unknown ids are ignored and
+ * the uncategorized group (id null) only shows without narrowing. Sections
+ * left without groups are dropped.
+ */
+export const filterMonthSummarySections = (
+  data: MonthSummaryDto,
+  section: MonthSummarySectionKeyType | "" | null | undefined,
+  categoryIds: number[] | null | undefined,
+): MonthSummarySectionEntryType[] => {
+  const ids = new Set(categoryIds ?? []);
+  const narrowed = ids.size > 0;
+  const keys = section ? [section] : MONTH_SUMMARY_SECTION_KEYS;
+
+  return keys
+    .map((key) => {
+      const source = data[SECTION_FIELDS[key]];
+      if (!narrowed) return { key, section: source };
+
+      const groups = source.groups.flatMap((group) => {
+        if (group.id === null) return [];
+        if (ids.has(group.id)) return [group];
+        const categories = group.categories.filter((line) => ids.has(line.id));
+        if (categories.length === 0) return [];
+        return [
+          {
+            ...group,
+            categories,
+            total: categories.reduce((sum, line) => sum + line.total, 0),
+          },
+        ];
+      });
+      return {
+        key,
+        section: {
+          groups,
+          total: groups.reduce((sum, group) => sum + group.total, 0),
+        },
+      };
+    })
+    .filter((entry) => entry.section.groups.length > 0);
+};
+
+/** i18n key (under monthSummary.defaultTitles) for a card instance. */
+export const getDefaultTitleKey = (
+  view: MonthSummaryViewType,
+  section: MonthSummarySectionKeyType | "",
+): string =>
+  view === "ACCOUNTS"
+    ? "accounts"
+    : view === "CATEGORIES" && section
+      ? section.toLowerCase()
+      : "full";
+
+/** Nothing to draw for this card instance. */
+export const isViewEmpty = (
+  data: MonthSummaryDto,
+  config: Pick<MonthSummaryFormType, "view" | "section" | "categoryIds">,
+): boolean => {
+  if (config.view === "ACCOUNTS") return data.accounts.length === 0;
+  if (config.view === "CATEGORIES")
+    return (
+      filterMonthSummarySections(data, config.section, config.categoryIds)
+        .length === 0
+    );
+  return isSummaryEmpty(data);
+};

@@ -9,10 +9,10 @@ import type { ActiveFiltersPropsType } from "./types";
 import "../styles.css";
 
 export const ActiveFilters = (props: ActiveFiltersPropsType) => {
-  const { accountsInOwnCurrency } = props;
+  const { accountsInOwnCurrency, view } = props;
   const { t } = useTranslation();
 
-  if (!accountsInOwnCurrency) return null;
+  if (!accountsInOwnCurrency || view === "CATEGORIES") return null;
 
   return (
     <div className="dashboard-card-active-filters">

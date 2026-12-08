@@ -5,6 +5,8 @@ import { MonthSummaryPeriod } from "lib";
 
 import {
   barHeightPercent,
+  filterMonthSummarySections,
+  getDefaultTitleKey,
   formToDto,
   getActiveFiltersCount,
   getSelectedWeek,
@@ -42,6 +44,9 @@ const summary = (
 describe("MonthSummary utils", () => {
   it("falls back to defaults for an empty or malformed config", () => {
     expect(parseFormConfig(null)).toEqual({
+      view: "FULL",
+      section: "",
+      categoryIds: [],
       accountsInOwnCurrency: false,
       showFiltersAsBadge: false,
     });
@@ -126,5 +131,96 @@ describe("MonthSummary utils", () => {
   it("scales bars against the tallest one", () => {
     expect(barHeightPercent(50, 100)).toBe(50);
     expect(barHeightPercent(5, 0)).toBe(0);
+  });
+});
+
+describe("filterMonthSummarySections", () => {
+  const line = (id: number, total: number) => ({
+    id,
+    code: null,
+    name: `L${id}`,
+    color: null,
+    total,
+    actualPercent: null,
+  });
+  const group = (id: number | null, categories: ReturnType<typeof line>[]) => ({
+    id,
+    code: null,
+    name: id === null ? null : `G${id}`,
+    color: null,
+    budgetPercent: null,
+    total: categories.reduce((sum, c) => sum + c.total, 0),
+    actualPercent: null,
+    categories,
+  });
+  const data = {
+    income: { total: 50, groups: [group(1, [line(10, 50)])] },
+    allocations: { total: 0, groups: [] },
+    expenses: {
+      total: 60,
+      groups: [
+        group(2, [line(20, 10), line(21, 20)]),
+        group(3, [line(30, 5)]),
+        group(null, [line(40, 25)]),
+      ],
+    },
+  } as unknown as MonthSummaryDto;
+
+  it("returns non-empty sections in order without narrowing", () => {
+    const keys = filterMonthSummarySections(data, "", []).map((e) => e.key);
+    expect(keys).toEqual(["INCOME", "EXPENSES"]);
+  });
+
+  it("keeps the uncategorized group only without narrowing", () => {
+    const all = filterMonthSummarySections(data, "EXPENSES", undefined);
+    expect(all[0].section.groups).toHaveLength(3);
+    const narrowed = filterMonthSummarySections(data, "EXPENSES", [2]);
+    expect(narrowed[0].section.groups.map((g) => g.id)).toEqual([2]);
+  });
+
+  it("a group id keeps the whole group", () => {
+    const [entry] = filterMonthSummarySections(data, "EXPENSES", [2]);
+    expect(entry.section.groups[0].categories).toHaveLength(2);
+    expect(entry.section.total).toBe(30);
+  });
+
+  it("a line id keeps the line and re-sums the group", () => {
+    const [entry] = filterMonthSummarySections(data, "EXPENSES", [21, 30]);
+    expect(entry.section.groups.map((g) => g.total)).toEqual([20, 5]);
+    expect(entry.section.total).toBe(25);
+  });
+
+  it("ignores unknown ids and drops empty sections", () => {
+    expect(filterMonthSummarySections(data, "", [999])).toEqual([]);
+  });
+});
+
+describe("getDefaultTitleKey", () => {
+  it("maps view and section", () => {
+    expect(getDefaultTitleKey("FULL", "")).toBe("full");
+    expect(getDefaultTitleKey("FULL", "INCOME")).toBe("full");
+    expect(getDefaultTitleKey("CATEGORIES", "EXPENSES")).toBe("expenses");
+    expect(getDefaultTitleKey("CATEGORIES", "")).toBe("full");
+    expect(getDefaultTitleKey("ACCOUNTS", "")).toBe("accounts");
+  });
+});
+
+describe("month summary config", () => {
+  it("defaults to the FULL view", () => {
+    expect(parseFormConfig(null).view).toBe("FULL");
+    expect(parseFormConfig('{"view":"nope"}').view).toBe("FULL");
+  });
+
+  it("round-trips the CATEGORIES config", () => {
+    const form = parseFormConfig(
+      '{"view":"CATEGORIES","section":"EXPENSES","categoryIds":[3,"x",4]}',
+    );
+    expect(form.categoryIds).toEqual([3, 4]);
+    const dto = formToDto({ ...form, userId: 1, id: 2 });
+    expect(JSON.parse(dto.config)).toMatchObject({
+      view: "CATEGORIES",
+      section: "EXPENSES",
+      categoryIds: [3, 4],
+    });
   });
 });

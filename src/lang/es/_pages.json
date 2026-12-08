@@ -39,6 +39,10 @@
     "appName": "Sito Wallet",
     "welcome": "Bienvenido {{user}}",
     "dashboard": {
+      "defaultTitles": {
+        "balanceHistory": "Historial de saldo",
+        "goals": "Metas"
+      },
       "empty": {
         "message": "Todavía no tienes tarjetas en tu inicio",
         "useDefault": "Usar el diseño de la app"
@@ -332,6 +336,29 @@
         "viewAll": "Ver todas las metas"
       },
       "monthSummary": {
+        "defaultTitles": {
+          "full": "Resumen del mes",
+          "income": "Ingresos",
+          "allocations": "Asignaciones",
+          "expenses": "Gastos",
+          "accounts": "Cuentas"
+        },
+        "viewLabel": "Vista",
+        "views": {
+          "FULL": "Resumen completo",
+          "CATEGORIES": "Categorías",
+          "ACCOUNTS": "Cuentas"
+        },
+        "sectionLabel": "Sección",
+        "sectionAll": "Todas las secciones",
+        "sectionOptions": {
+          "INCOME": "Ingresos",
+          "ALLOCATIONS": "Asignaciones",
+          "EXPENSES": "Gastos"
+        },
+        "categoriesLabel": "Categorías o grupos",
+        "categoriesPlaceholder": "Todas",
+        "categoriesHelper": "Un grupo incluye todas sus categorías. Vacío: sin filtrar.",
         "configTitle": "Configurar resumen mensual",
         "ownCurrencyLabel": "Mostrar cuentas en su propia moneda",
         "ownCurrencyHelper": "Desactivado: los saldos finales se convierten a tu moneda base.",

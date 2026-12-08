@@ -18,10 +18,19 @@ export type {
 
 export type MonthSummaryPropsType = DashboardCardItemPropsType;
 
+export type MonthSummaryViewType = "FULL" | "CATEGORIES" | "ACCOUNTS";
+
+export type MonthSummarySectionKeyType = "INCOME" | "ALLOCATIONS" | "EXPENSES";
+
 export interface MonthSummaryFormType
   extends
     Omit<UpdateDashboardCardConfigDto, "config" | "userId" | "id">,
     FieldValues {
+  view: MonthSummaryViewType;
+  /** Empty string = the three sections. */
+  section: MonthSummarySectionKeyType | "";
+  /** Group or category ids that narrow the CATEGORIES view; empty = all. */
+  categoryIds: number[];
   /** Accounts show their closing balance in their own currency. */
   accountsInOwnCurrency: boolean;
   showFiltersAsBadge: boolean;
@@ -31,6 +40,7 @@ export type StoredMonthSummaryConfigType = Partial<MonthSummaryFormType>;
 
 export type ActiveFiltersPropsType = {
   accountsInOwnCurrency: boolean;
+  view?: MonthSummaryViewType;
 };
 
 /** Month shown by the card navigator; `month` is 1-12. */
@@ -75,4 +85,9 @@ export type MonthSummaryWeeklyBarsPropsType = {
   values: number[];
   /** 0-3, or null when no week is selected. */
   selectedWeek: number | null;
+};
+
+export type MonthSummarySectionEntryType = {
+  key: MonthSummarySectionKeyType;
+  section: MonthSummarySectionDto;
 };
