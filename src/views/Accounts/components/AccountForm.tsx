@@ -23,7 +23,7 @@ import type { AccountFormPropsType } from "../types";
 import {
   Tables,
   AccountType,
-  TransactionType,
+  filterAllocationCategories,
   ACCOUNT_BANK_OPTIONS,
   isCardAccountType,
   isSavingAccountType,
@@ -59,15 +59,13 @@ export function AccountForm(props: AccountFormPropsType) {
     [currencies.data],
   );
 
-  // The category DTO carries no group kind, so offer every OUT category; the
-  // backend rejects ones outside an ALLOCATION group.
   const categories = useTransactionCategoriesCommon();
   const allocationOptions = useMemo(
     () => [
       { id: "", name: t("_entities:account.allocationCategory.none") },
-      ...(categories.data ?? [])
-        .filter((category) => category.type === TransactionType.Out)
-        .map(({ id, name }) => ({ id, name })),
+      ...filterAllocationCategories(categories.data ?? []).map(
+        ({ id, name }) => ({ id, name }),
+      ),
     ],
     [categories.data, t],
   );

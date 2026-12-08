@@ -6,6 +6,11 @@ export interface TransactionCategoryDto extends BaseEntityDto {
   auto: boolean;
   description: string;
   color: string | null;
+  code?: string | null;
+  parentId?: number | null;
+  /** 0 expense, 1 allocation; set on groups only, leaves inherit from parent. */
+  kind?: number | null;
+  budgetPercent?: number | null;
   type: TransactionType;
   user: CommonUserDto | null;
 }

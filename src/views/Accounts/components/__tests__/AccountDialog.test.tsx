@@ -175,7 +175,7 @@ vi.mock("hooks/queries/useTransactionCategoriesCommon", () => ({
 
 vi.mock("lib", () => ({
   Tables: { Accounts: "accounts" },
-  TransactionType: { Out: 0, In: 1 },
+  filterAllocationCategories: () => [],
   AccountType: { Physical: 0, Card: 1, Saving: 2 },
   isSavingAccountType: (type: unknown) => Number(type) === 2,
   isCardAccountType: (type: unknown) => Number(type) === 1,

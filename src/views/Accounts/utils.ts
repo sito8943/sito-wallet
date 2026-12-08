@@ -157,7 +157,8 @@ export const formToUpdateDto = ({
     ),
     type,
     bankName: normalizeBankName(type, bankName),
-    allocationCategoryId: parseNullableNumber(rest.allocationCategoryId),
+    // 0 clears the link on update (null would keep it).
+    allocationCategoryId: parseNullableNumber(rest.allocationCategoryId) ?? 0,
     currencyId: currency?.id ?? 0,
     userId: userId,
   };

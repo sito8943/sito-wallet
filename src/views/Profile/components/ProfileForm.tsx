@@ -143,9 +143,8 @@ export function ProfileForm({ profile }: ProfileFormPropsType) {
       hideDeletedEntities: values.hideDeletedEntities,
       publicCatalogs: values.publicCatalogs,
       hideSharedCatalogs: values.hideSharedCatalogs,
-      ...(values.baseCurrencyId
-        ? { baseCurrencyId: Number(values.baseCurrencyId) }
-        : {}),
+      // 0 clears the base currency (null would keep it).
+      baseCurrencyId: values.baseCurrencyId ? Number(values.baseCurrencyId) : 0,
     };
 
     try {
