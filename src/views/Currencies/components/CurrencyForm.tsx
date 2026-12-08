@@ -79,6 +79,32 @@ export function CurrencyForm(props: CurrencyFormPropsType) {
       />
       <Controller
         control={control}
+        name="exchangeRate"
+        disabled={isLoading}
+        rules={{
+          validate: (value) =>
+            value === null ||
+            value === undefined ||
+            String(value).trim() === "" ||
+            Number(value) > 0 ||
+            t("_entities:currency.exchangeRate.greaterThanZero"),
+        }}
+        render={({ field: { value, ...rest } }) => (
+          <TextInput
+            type="number"
+            min={0}
+            step="any"
+            value={value ?? ""}
+            autoComplete="off"
+            label={t("_entities:currency.exchangeRate.label")}
+            placeholder={t("_entities:currency.exchangeRate.placeholder")}
+            helperText={t("_entities:currency.exchangeRate.helper")}
+            {...rest}
+          />
+        )}
+      />
+      <Controller
+        control={control}
         name="description"
         disabled={isLoading}
         render={({ field: { value, ...rest } }) => (

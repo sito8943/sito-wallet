@@ -425,6 +425,13 @@
       "required": "Symbol is required",
       "label": "Symbol",
       "placeholder": "Ex: $"
+    },
+    "exchangeRate": {
+      "label": "Exchange rate",
+      "placeholder": "Ex: 1.08",
+      "helper": "Value of 1 unit in your base currency (optional)",
+      "greaterThanZero": "The rate must be greater than 0",
+      "display": "1 = {{rate}} (base currency)"
     }
   },
   "subscription": {

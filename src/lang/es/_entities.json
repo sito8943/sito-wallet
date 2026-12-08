@@ -425,6 +425,13 @@
       "required": "El símbolo es requerido",
       "label": "Símbolo",
       "placeholder": "Ej: $"
+    },
+    "exchangeRate": {
+      "label": "Tasa de cambio",
+      "placeholder": "Ej: 1.08",
+      "helper": "Valor de 1 unidad en tu moneda base (opcional)",
+      "greaterThanZero": "La tasa debe ser mayor que 0",
+      "display": "1 = {{rate}} (moneda base)"
     }
   },
   "subscription": {
