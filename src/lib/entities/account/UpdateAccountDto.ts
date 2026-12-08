@@ -16,4 +16,6 @@ export interface UpdateAccountDto
    * Create: null/absent = none. Update: null/absent = keep, [] = clear.
    */
   rewardsExcludedCategoryIds?: number[] | null;
+  /** OUT category (ALLOCATION group) that receives this account's savings; null = none. */
+  allocationCategoryId?: number | null;
 }

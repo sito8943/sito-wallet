@@ -309,6 +309,11 @@
         "placeholder": "Ej: Transferencias a personas, Comisiones",
         "hint": "Los gastos en estas categorías (o en sus grupos) no suman puntos"
       }
+    },
+    "allocationCategory": {
+      "label": "Ahorro de la asignación",
+      "helper": "Categoría de gasto a la que se destina el dinero de esta cuenta (opcional).",
+      "none": "Ninguna"
     }
   },
   "transaction": {

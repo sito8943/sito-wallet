@@ -309,6 +309,11 @@
         "placeholder": "Ex: Transfers to people, Fees",
         "hint": "Spends in these categories (or in their groups) don't earn points"
       }
+    },
+    "allocationCategory": {
+      "label": "Savings for allocation",
+      "helper": "Expense category that this account's money is set aside for (optional).",
+      "none": "None"
     }
   },
   "transaction": {
