@@ -11,6 +11,7 @@ import type { CommonAccountDto, FilterAccountDto } from "lib";
 import {
   applyHideDeletedEntitiesPreference,
   normalizeCommonFilters,
+  sortAccountsByPosition,
 } from "lib";
 import { useHideDeletedEntitiesPreference } from "./useHideDeletedEntitiesPreference";
 
@@ -37,5 +38,6 @@ export function useAccountsCommon(
     ...AccountsQueryKeys.common(commonFilters),
     enabled: !!account?.id && enabled,
     queryFn: () => manager.Accounts.commonGet(commonFilters),
+    select: sortAccountsByPosition,
   });
 }

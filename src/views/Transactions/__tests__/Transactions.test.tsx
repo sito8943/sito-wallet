@@ -374,6 +374,7 @@ vi.mock("lib", () => ({
   Tables: { Transactions: "transactions", Accounts: "accounts" },
   TransactionType: { In: "in", Out: "out" },
   RouteQueryParam: { accountId: "accountId" },
+  sortAccountsByPosition: <T,>(items: T[]) => items,
   AppRoutes: {
     home: "/",
     profile: "/profile",

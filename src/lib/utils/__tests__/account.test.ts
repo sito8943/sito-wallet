@@ -8,6 +8,7 @@ import {
   hasRewardsConfigured,
   isCardAccountType,
   isSavingAccountType,
+  sortAccountsByPosition,
   supportsBankName,
 } from "../account";
 import { parseNullableNumber } from "../number";
@@ -126,5 +127,33 @@ describe("hasRewardsConfigured", () => {
         rewardsPointsPerUnit: 1,
       }),
     ).toBe(false);
+  });
+});
+
+describe("sortAccountsByPosition", () => {
+  it("orders by position, then name, with unpositioned accounts last", () => {
+    const sorted = sortAccountsByPosition([
+      { name: "Zeta" },
+      { name: "Beta", position: 2 },
+      { name: "Alpha", position: 2 },
+      { name: "Cash", position: 1 },
+      { name: "Alfa" },
+    ]);
+    expect(sorted.map((a) => a.name)).toEqual([
+      "Cash",
+      "Alpha",
+      "Beta",
+      "Alfa",
+      "Zeta",
+    ]);
+  });
+
+  it("does not mutate the input", () => {
+    const input = [
+      { name: "B", position: 2 },
+      { name: "A", position: 1 },
+    ];
+    sortAccountsByPosition(input);
+    expect(input[0].name).toBe("B");
   });
 });

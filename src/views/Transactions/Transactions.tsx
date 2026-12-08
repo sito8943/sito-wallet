@@ -76,6 +76,7 @@ import {
   normalizeListFilters,
   RouteQueryParam,
   getTransactionsRouteWithAccountId,
+  sortAccountsByPosition,
 } from "lib";
 
 // providers
@@ -151,7 +152,7 @@ export function Transactions() {
   // #region accounts
 
   const {
-    data: accounts,
+    data: accountsData,
     isLoading: isAccountLoading,
     error: accountError,
   } = useAccountsList({
@@ -160,6 +161,15 @@ export function Transactions() {
       sortingOrder: SortOrder.DESC,
     },
   });
+
+  // Carousel order follows the manual position (Android), then name.
+  const accounts = useMemo(
+    () =>
+      accountsData
+        ? { ...accountsData, items: sortAccountsByPosition(accountsData.items) }
+        : accountsData,
+    [accountsData],
+  );
 
   useEffect(() => {
     if (

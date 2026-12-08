@@ -11,6 +11,8 @@ import type { TransactionDto } from "../transaction/TransactionDto";
 export interface AccountDto
   extends BaseEntityDto, AccountInterestConfigDto, AccountRewardsConfigDto {
   name: string;
+  /** Manual order set from the Android app (lower first); may be absent. */
+  position?: number;
   description: string;
   currency: CommonCurrencyDto | null;
   type: AccountType;
