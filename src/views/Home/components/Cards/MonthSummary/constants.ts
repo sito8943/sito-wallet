@@ -2,7 +2,6 @@ import { MonthSummaryPeriod } from "lib";
 import type {
   MonthSummaryFormType,
   MonthSummaryMonthChoiceType,
-  MonthSummarySectionKeyType,
   MonthSummaryViewType,
 } from "./types";
 
@@ -32,12 +31,6 @@ export const MONTH_SUMMARY_VIEWS: MonthSummaryViewType[] = [
 /** A stored view from an older build that now means "CATEGORIES, no filter". */
 export const LEGACY_ACCOUNTS_VIEW = "ACCOUNTS";
 
-export const MONTH_SUMMARY_SECTION_KEYS: MonthSummarySectionKeyType[] = [
-  "INCOME",
-  "ALLOCATIONS",
-  "EXPENSES",
-];
-
 export const MONTH_SUMMARY_MONTH_CHOICES: MonthSummaryMonthChoiceType[] = [
   "CURRENT",
   "PREVIOUS",
@@ -48,7 +41,6 @@ export const DEFAULT_MONTH_SUMMARY_MONTH: MonthSummaryMonthChoiceType =
 
 export const defaultConfig: MonthSummaryFormType = {
   view: "FULL",
-  section: "",
   categoryIds: [],
   accountsInOwnCurrency: false,
   showFiltersAsBadge: false,

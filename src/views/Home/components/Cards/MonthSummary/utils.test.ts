@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import type { MonthSummaryDto } from "lib";
 import { MonthSummaryPeriod } from "lib";
 
+import { mergeCardConfig } from "../utils";
 import {
+  CONFIG_KEYS,
   barHeightPercent,
   filterMonthSummarySections,
   getDefaultTitleKey,
@@ -46,7 +48,6 @@ describe("MonthSummary utils", () => {
   it("falls back to defaults for an empty or malformed config", () => {
     expect(parseFormConfig(null)).toEqual({
       view: "FULL",
-      section: "",
       categoryIds: [],
       accountsInOwnCurrency: false,
       showFiltersAsBadge: false,
@@ -207,41 +208,47 @@ describe("filterMonthSummarySections", () => {
     },
   } as unknown as MonthSummaryDto;
 
-  it("returns non-empty sections in order without narrowing", () => {
-    const keys = filterMonthSummarySections(data, "", []).map((e) => e.key);
-    expect(keys).toEqual(["INCOME", "EXPENSES"]);
+  it("returns the groups of every section in response order", () => {
+    const { groups, total } = filterMonthSummarySections(data, []);
+    expect(groups.map((g) => g.id)).toEqual([1, 2, 3, null]);
+    expect(total).toBe(groups.reduce((sum, g) => sum + g.total, 0));
   });
 
   it("keeps the uncategorized group only without narrowing", () => {
-    const all = filterMonthSummarySections(data, "EXPENSES", undefined);
-    expect(all[0].section.groups).toHaveLength(3);
-    const narrowed = filterMonthSummarySections(data, "EXPENSES", [2]);
-    expect(narrowed[0].section.groups.map((g) => g.id)).toEqual([2]);
+    expect(
+      filterMonthSummarySections(data, undefined).groups.map((g) => g.id),
+    ).toContain(null);
+    expect(
+      filterMonthSummarySections(data, [2]).groups.map((g) => g.id),
+    ).toEqual([2]);
   });
 
   it("a group id keeps the whole group", () => {
-    const [entry] = filterMonthSummarySections(data, "EXPENSES", [2]);
-    expect(entry.section.groups[0].categories).toHaveLength(2);
-    expect(entry.section.total).toBe(30);
+    const { groups, total } = filterMonthSummarySections(data, [2]);
+    expect(groups[0].categories).toHaveLength(2);
+    expect(total).toBe(30);
   });
 
   it("a line id keeps the line and re-sums the group", () => {
-    const [entry] = filterMonthSummarySections(data, "EXPENSES", [21, 30]);
-    expect(entry.section.groups.map((g) => g.total)).toEqual([20, 5]);
-    expect(entry.section.total).toBe(25);
+    const { groups, total } = filterMonthSummarySections(data, [21, 30]);
+    expect(groups.map((g) => g.total)).toEqual([20, 5]);
+    expect(total).toBe(25);
   });
 
-  it("ignores unknown ids and drops empty sections", () => {
-    expect(filterMonthSummarySections(data, "", [999])).toEqual([]);
+  it("mixes ids across sections", () => {
+    const { groups } = filterMonthSummarySections(data, [10, 2]);
+    expect(groups.map((g) => g.id)).toEqual([1, 2]);
+  });
+
+  it("ignores unknown ids", () => {
+    expect(filterMonthSummarySections(data, [999]).groups).toEqual([]);
   });
 });
 
 describe("getDefaultTitleKey", () => {
-  it("maps view and section", () => {
-    expect(getDefaultTitleKey("FULL", "")).toBe("full");
-    expect(getDefaultTitleKey("FULL", "INCOME")).toBe("full");
-    expect(getDefaultTitleKey("CATEGORIES", "EXPENSES")).toBe("expenses");
-    expect(getDefaultTitleKey("CATEGORIES", "")).toBe("categories");
+  it("maps the view", () => {
+    expect(getDefaultTitleKey("FULL")).toBe("full");
+    expect(getDefaultTitleKey("CATEGORIES")).toBe("categories");
   });
 });
 
@@ -256,7 +263,7 @@ describe("month summary config", () => {
       parseFormConfig(
         '{"view":"ACCOUNTS","section":"INCOME","categoryIds":[3]}',
       ),
-    ).toMatchObject({ view: "CATEGORIES", section: "", categoryIds: [] });
+    ).toMatchObject({ view: "CATEGORIES", categoryIds: [] });
   });
 
   it("round-trips the CATEGORIES config", () => {
@@ -267,8 +274,22 @@ describe("month summary config", () => {
     const dto = formToDto({ ...form, userId: 1, id: 2 });
     expect(JSON.parse(dto.config)).toMatchObject({
       view: "CATEGORIES",
-      section: "EXPENSES",
       categoryIds: [3, 4],
     });
+    expect(JSON.parse(dto.config)).not.toHaveProperty("section");
+  });
+
+  it("a save drops a stored section", () => {
+    const form = parseFormConfig('{"view":"CATEGORIES","section":"INCOME"}');
+    const dto = formToDto({ ...form, userId: 1, id: 2 });
+    const merged = JSON.parse(
+      mergeCardConfig(
+        '{"view":"CATEGORIES","section":"INCOME","other":1}',
+        dto.config,
+        CONFIG_KEYS,
+      ),
+    );
+    expect(merged).not.toHaveProperty("section");
+    expect(merged.other).toBe(1);
   });
 });

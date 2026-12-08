@@ -337,17 +337,7 @@
       "monthSummary": {
         "defaultTitles": {
           "full": "Month summary",
-          "income": "Income",
-          "allocations": "Allocations",
-          "expenses": "Expenses",
           "categories": "Categories"
-        },
-        "sectionLabel": "Section",
-        "sectionAll": "All sections",
-        "sectionOptions": {
-          "INCOME": "Income",
-          "ALLOCATIONS": "Allocations",
-          "EXPENSES": "Expenses"
         },
         "categoriesLabel": "Categories or groups",
         "categoriesPlaceholder": "All",
@@ -385,6 +375,7 @@
           "allocations": "Allocations",
           "expenses": "Expenses"
         },
+        "total": "Total",
         "available": "Available",
         "profit": "Profit",
         "accounts": "Accounts",

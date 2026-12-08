@@ -64,4 +64,18 @@ describe("ActiveFilters", () => {
       ),
     ).toBeTruthy();
   });
+
+  it("shows a badge per picked category", () => {
+    render(
+      <ActiveFilters
+        categoryNames={["Salary", "Rent"]}
+        accountsInOwnCurrency={false}
+        period={MonthSummaryPeriod.Month}
+        month="CURRENT"
+        hidePeriod
+      />,
+    );
+    expect(screen.getByText("Salary")).toBeTruthy();
+    expect(screen.getByText("Rent")).toBeTruthy();
+  });
 });

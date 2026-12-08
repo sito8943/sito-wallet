@@ -9,7 +9,7 @@ import { faWarning } from "@fortawesome/free-solid-svg-icons";
 import { classNames } from "@sito/dashboard-app";
 
 // hooks
-import { useMonthSummary } from "hooks";
+import { useMonthSummary, useTransactionCategoriesCommon } from "hooks";
 
 // components
 import { Money, QueryError } from "components";
@@ -59,9 +59,9 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
   const effectiveConfig = resolveCardConfig(config, configOverride);
 
   const defaultTitle = useMemo(() => {
-    const { view, section } = parseFormConfig(effectiveConfig);
+    const { view } = parseFormConfig(effectiveConfig);
     return t(
-      `_pages:home.dashboard.monthSummary.defaultTitles.${getDefaultTitleKey(view, section)}`,
+      `_pages:home.dashboard.monthSummary.defaultTitles.${getDefaultTitleKey(view)}`,
     );
   }, [effectiveConfig, t]);
 
@@ -95,6 +95,15 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
     [showPeriodPicker, pickerMonth, configMonth, period],
   );
   const { data, isLoading, error } = useMonthSummary(filters);
+  const transactionCategories = useTransactionCategoriesCommon();
+  const getCategoryNames = (ids: number[]): string[] =>
+    (transactionCategories.data ?? [])
+      .filter((category) => ids.includes(category.id))
+      .map((category) =>
+        category.auto
+          ? t("_entities:transactionCategory.name.init")
+          : category.name,
+      );
 
   return (
     <DashboardCard
@@ -121,6 +130,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
       getActiveFiltersCount={getActiveFiltersCount}
       renderActiveFilters={({ formConfig }) => (
         <ActiveFilters
+          categoryNames={getCategoryNames(formConfig.categoryIds)}
           accountsInOwnCurrency={formConfig.accountsInOwnCurrency}
           view={formConfig.view}
           period={formConfig.period}
@@ -163,22 +173,16 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
                   {t("_pages:home.dashboard.monthSummary.missingRates")}
                 </p>
               )}
-              {formConfig.view === "CATEGORIES" &&
-                filterMonthSummarySections(
-                  data,
-                  formConfig.section,
-                  formConfig.categoryIds,
-                ).map(({ key, section }) => (
-                  <SummarySection
-                    key={key}
-                    title={t(
-                      `_pages:home.dashboard.monthSummary.sections.${key.toLowerCase()}`,
-                    )}
-                    section={section}
-                    currency={data.baseCurrency}
-                    showBudget={key === "EXPENSES"}
-                  />
-                ))}
+              {formConfig.view === "CATEGORIES" && (
+                <SummarySection
+                  section={filterMonthSummarySections(
+                    data,
+                    formConfig.categoryIds,
+                  )}
+                  currency={data.baseCurrency}
+                  showBudget
+                />
+              )}
               {formConfig.view === "FULL" && (
                 <>
                   <SummarySection

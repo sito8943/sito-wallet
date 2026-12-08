@@ -337,17 +337,7 @@
       "monthSummary": {
         "defaultTitles": {
           "full": "Resumen del mes",
-          "income": "Ingresos",
-          "allocations": "Asignaciones",
-          "expenses": "Gastos",
           "categories": "Categorías"
-        },
-        "sectionLabel": "Sección",
-        "sectionAll": "Todas las secciones",
-        "sectionOptions": {
-          "INCOME": "Ingresos",
-          "ALLOCATIONS": "Asignaciones",
-          "EXPENSES": "Gastos"
         },
         "categoriesLabel": "Categorías o grupos",
         "categoriesPlaceholder": "Todas",
@@ -385,6 +375,7 @@
           "allocations": "Asignaciones",
           "expenses": "Gastos"
         },
+        "total": "Total",
         "available": "Disponible",
         "profit": "Beneficio",
         "accounts": "Cuentas",

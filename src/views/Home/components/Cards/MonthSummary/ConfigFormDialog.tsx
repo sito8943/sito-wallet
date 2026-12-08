@@ -22,7 +22,6 @@ import { Tables } from "lib";
 import {
   MONTH_SUMMARY_MONTH_CHOICES,
   MONTH_SUMMARY_PERIODS,
-  MONTH_SUMMARY_SECTION_KEYS,
 } from "./constants";
 
 // types
@@ -38,16 +37,6 @@ export const ConfigFormDialog = (
 
   const transactionCategories = useTransactionCategoriesCommon();
 
-  const sectionOptions = useMemo<Option[]>(
-    () => [
-      { id: "", value: t("_pages:home.dashboard.monthSummary.sectionAll") },
-      ...MONTH_SUMMARY_SECTION_KEYS.map((value) => ({
-        id: value,
-        value: t(`_pages:home.dashboard.monthSummary.sectionOptions.${value}`),
-      })),
-    ],
-    [t],
-  );
   const periodOptions = useMemo<Option[]>(
     () =>
       MONTH_SUMMARY_PERIODS.map((value) => ({
@@ -64,14 +53,21 @@ export const ConfigFormDialog = (
       })),
     [t],
   );
+  // Every category of any type: groups first, then leaves, each by name.
   const categoryOptions = useMemo<CommonTransactionCategoryDto[]>(
     () =>
-      (transactionCategories.data ?? []).map((category) => ({
-        ...category,
-        name: category.auto
-          ? t("_entities:transactionCategory.name.init")
-          : category.name,
-      })),
+      (transactionCategories.data ?? [])
+        .map((category) => ({
+          ...category,
+          name: category.auto
+            ? t("_entities:transactionCategory.name.init")
+            : category.name,
+        }))
+        .sort(
+          (a, b) =>
+            Number(!!a.parentId) - Number(!!b.parentId) ||
+            a.name.localeCompare(b.name),
+        ),
     [t, transactionCategories.data],
   );
 
@@ -120,20 +116,6 @@ export const ConfigFormDialog = (
             inputClassName="dashboard-card-toggle-input"
             containerClassName="dashboard-card-toggle"
             onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
-      />
-      <Controller
-        control={control}
-        name="section"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <SelectInput
-            options={sectionOptions}
-            value={value ?? ""}
-            onChange={(e) => onChange(e.target.value)}
-            label={t("_pages:home.dashboard.monthSummary.sectionLabel")}
-            inputClassName="dashboard-card-select-input"
-            {...rest}
           />
         )}
       />

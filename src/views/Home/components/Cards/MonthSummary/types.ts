@@ -22,15 +22,11 @@ export type MonthSummaryMonthChoiceType = "CURRENT" | "PREVIOUS";
 
 export type MonthSummaryViewType = "FULL" | "CATEGORIES";
 
-export type MonthSummarySectionKeyType = "INCOME" | "ALLOCATIONS" | "EXPENSES";
-
 export interface MonthSummaryFormType
   extends
     Omit<UpdateDashboardCardConfigDto, "config" | "userId" | "id">,
     FieldValues {
   view: MonthSummaryViewType;
-  /** Empty string = the three sections. */
-  section: MonthSummarySectionKeyType | "";
   /** Group or category ids that narrow the CATEGORIES view; empty = all. */
   categoryIds: number[];
   /** Legacy FULL cards only: accounts show their closing in their own currency. */
@@ -46,6 +42,8 @@ export interface MonthSummaryFormType
 export type StoredMonthSummaryConfigType = Partial<MonthSummaryFormType>;
 
 export type ActiveFiltersPropsType = {
+  /** Names of the picked categories, shown as badges. */
+  categoryNames?: string[];
   accountsInOwnCurrency: boolean;
   view?: MonthSummaryViewType;
   period: MonthSummaryPeriod;
@@ -74,7 +72,8 @@ export type MonthSummaryPeriodChipsPropsType = {
 };
 
 export type MonthSummarySectionPropsType = {
-  title: string;
+  /** Without a title the section is a plain list with no heading. */
+  title?: string;
   section: MonthSummarySectionDto;
   currency: MonthSummaryCurrencyDto | null;
   /** Show actual vs budget percent on groups that define a budget. */
@@ -96,9 +95,4 @@ export type MonthSummaryWeeklyBarsPropsType = {
   values: number[];
   /** 0-3, or null when no week is selected. */
   selectedWeek: number | null;
-};
-
-export type MonthSummarySectionEntryType = {
-  key: MonthSummarySectionKeyType;
-  section: MonthSummarySectionDto;
 };

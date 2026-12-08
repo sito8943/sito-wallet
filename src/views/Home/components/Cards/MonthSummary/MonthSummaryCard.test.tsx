@@ -24,6 +24,7 @@ vi.mock("@sito/dashboard-app", async (importOriginal) => ({
 const mockUseMonthSummary = vi.fn();
 vi.mock("hooks", () => ({
   useMonthSummary: (filters: unknown) => mockUseMonthSummary(filters),
+  useTransactionCategoriesCommon: () => ({ data: [] }),
 }));
 
 vi.mock("components", () => ({
@@ -303,29 +304,31 @@ describe("MonthSummaryCard", () => {
     expect(screen.getByText("query-error")).toBeTruthy();
   });
 
-  it("CATEGORIES view draws only the chosen section with a default title", () => {
+  it("CATEGORIES view draws all sections as one list with a default title and one total", () => {
     renderCard('{"view":"CATEGORIES","section":"INCOME"}');
 
     expect(
       screen.getByText(
-        "_pages:home.dashboard.monthSummary.defaultTitles.income",
+        "_pages:home.dashboard.monthSummary.defaultTitles.categories",
       ),
     ).toBeTruthy();
     expect(screen.getByText("Salary")).toBeTruthy();
     expect(
-      screen.queryByText("_pages:home.dashboard.monthSummary.uncategorized"),
+      screen.queryByText("_pages:home.dashboard.monthSummary.sections.income"),
     ).toBeNull();
-    expect(screen.queryByText("90€")).toBeNull();
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.total"),
+    ).toBeTruthy();
     expect(
       screen.queryByText("_pages:home.dashboard.monthSummary.available"),
     ).toBeNull();
   });
 
   it("CATEGORIES view narrows to a line id", () => {
-    renderCard('{"view":"CATEGORIES","section":"INCOME","categoryIds":[10]}');
+    renderCard('{"view":"CATEGORIES","categoryIds":[10]}');
 
     expect(screen.getByText("Salary")).toBeTruthy();
-    renderCard('{"view":"CATEGORIES","section":"INCOME","categoryIds":[999]}');
+    renderCard('{"view":"CATEGORIES","categoryIds":[999]}');
     expect(
       screen.getByText("_pages:home.dashboard.monthSummary.empty"),
     ).toBeTruthy();
