@@ -17,6 +17,7 @@ import { useAddTransaction } from "../../../../Transactions/hooks";
 // utils
 import {
   formToDto,
+  CONFIG_KEYS,
   getActiveFiltersCount,
   getCurrentPeriodLabelKey,
   getOppositeTransactionType,
@@ -310,6 +311,7 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
         loadingOverlay={isLoading}
         parseFormConfig={parseFormConfig}
         formToDto={formToDto}
+        configKeys={CONFIG_KEYS}
         onConfigSaved={(savedConfig) => {
           setConfigOverride({ baseConfig: config, savedConfig });
           onTypeResumeConfigSaved?.(id, config, savedConfig);

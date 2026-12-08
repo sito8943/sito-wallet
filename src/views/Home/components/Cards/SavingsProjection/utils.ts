@@ -25,6 +25,17 @@ import {
 } from "./constants";
 import { parseCardConfig } from "../utils";
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
+ */
+export const CONFIG_KEYS = [
+  "account",
+  "horizon",
+  "monthlyDeposit",
+  "depositDay",
+  "showFiltersAsBadge",
+] as const;
+
 export const formToDto = (
   data: SavingsProjectionFormType,
 ): UpdateDashboardCardConfigDto => {

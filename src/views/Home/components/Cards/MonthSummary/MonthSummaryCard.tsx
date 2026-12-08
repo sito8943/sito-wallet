@@ -40,6 +40,7 @@ import { DEFAULT_MONTH_SUMMARY_PERIOD } from "./constants";
 // utils
 import {
   formToDto,
+  CONFIG_KEYS,
   getActiveFiltersCount,
   getCurrentMonth,
   getSelectedWeek,
@@ -80,6 +81,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
       loadingOverlay={isLoading}
       parseFormConfig={parseFormConfig}
       formToDto={formToDto}
+      configKeys={CONFIG_KEYS}
       onConfigSaved={(savedConfig) =>
         setConfigOverride({ baseConfig: config, savedConfig })
       }

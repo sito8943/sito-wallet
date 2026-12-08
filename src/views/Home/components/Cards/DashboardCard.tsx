@@ -36,6 +36,7 @@ import type {
 // local
 import { BaseCard } from "./BaseCard";
 import type { DashboardCardProps } from "./types";
+import { mergeCardConfig } from "./utils";
 
 // providers
 import { useManager } from "providers";
@@ -81,6 +82,7 @@ export const DashboardCard = <TForm extends FieldValues>(
     loadingOverlay = false,
     parseFormConfig,
     formToDto,
+    configKeys,
     onConfigSaved,
     ConfigFormDialog,
     renderActiveFilters,
@@ -148,7 +150,13 @@ export const DashboardCard = <TForm extends FieldValues>(
   >({
     defaultValues: formConfig as DefaultValues<TForm>,
     queryKey: ["dashboards", "card-config", id],
-    formToDto: (data: TForm) => formToDto({ ...data, userId: userId ?? 0, id }),
+    formToDto: (data: TForm) => {
+      const dto = formToDto({ ...data, userId: userId ?? 0, id });
+      return {
+        ...dto,
+        config: mergeCardConfig(config, dto.config, configKeys),
+      };
+    },
     mutationFn: async (data: UpdateDashboardCardConfigDto) => {
       return await manager.Dashboard.updateCardConfig(data);
     },
@@ -167,11 +175,10 @@ export const DashboardCard = <TForm extends FieldValues>(
       userId: userId ?? 0,
       id,
     });
-    submittedConfigStore.current = resolveSavedConfig(
-      dto.config,
-      data,
-      userId ?? 0,
-      id,
+    submittedConfigStore.current = mergeCardConfig(
+      config,
+      resolveSavedConfig(dto.config, data, userId ?? 0, id),
+      configKeys,
     );
     return formProps.onSubmit(data);
   };

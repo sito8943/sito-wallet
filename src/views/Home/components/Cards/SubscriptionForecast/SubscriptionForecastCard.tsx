@@ -52,6 +52,7 @@ import type { CardConfigOverrideType } from "../types";
 // utils
 import {
   formToDto,
+  CONFIG_KEYS,
   getActiveFiltersCount,
   parseFormConfig,
   resolveCurrency,
@@ -166,6 +167,7 @@ export const SubscriptionForecastCard = (
         loadingOverlay={isLoading}
         parseFormConfig={parseFormConfig}
         formToDto={formToDto}
+        configKeys={CONFIG_KEYS}
         onConfigSaved={(savedConfig) =>
           setConfigOverride({ baseConfig: config, savedConfig })
         }

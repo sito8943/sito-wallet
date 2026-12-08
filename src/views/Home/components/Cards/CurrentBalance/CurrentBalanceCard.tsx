@@ -43,6 +43,7 @@ import type { FilterTransactionDto } from "lib";
 // utils
 import {
   formToDto,
+  CONFIG_KEYS,
   getActiveFiltersCount,
   parseFormConfig,
   roundCurrency,
@@ -118,6 +119,7 @@ export const CurrentBalanceCard = (props: CurrentBalancePropsType) => {
         loadingOverlay={isLoading}
         parseFormConfig={parseFormConfig}
         formToDto={formToDto}
+        configKeys={CONFIG_KEYS}
         onConfigSaved={(savedConfig) =>
           setConfigOverride({ baseConfig: config, savedConfig })
         }

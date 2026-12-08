@@ -14,6 +14,11 @@ const toGoalOption = (value: unknown): GoalsCardGoalOption | null => {
   return { id, name: typeof name === "string" ? name : "" };
 };
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
+ */
+export const CONFIG_KEYS = ["goals"] as const;
+
 export const formToDto = (
   data: GoalsCardFormType,
 ): UpdateDashboardCardConfigDto => ({

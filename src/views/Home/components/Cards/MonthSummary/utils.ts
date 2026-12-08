@@ -9,6 +9,14 @@ import type { StoredMonthSummaryConfigType } from "./types";
 import { WEEK_PERIODS, defaultConfig } from "./constants";
 import { parseCardConfig } from "../utils";
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
+ */
+export const CONFIG_KEYS = [
+  "accountsInOwnCurrency",
+  "showFiltersAsBadge",
+] as const;
+
 export const formToDto = (
   data: MonthSummaryFormType,
 ): UpdateDashboardCardConfigDto => ({

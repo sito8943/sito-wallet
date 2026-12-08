@@ -9,6 +9,16 @@ export const defaultConfig: CurrentBalanceFormType = {
   showLastTransactions: false,
 };
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
+ */
+export const CONFIG_KEYS = [
+  "account",
+  "showFiltersAsBadge",
+  "showDebts",
+  "showLastTransactions",
+] as const;
+
 export const formToDto = (
   data: CurrentBalanceFormType,
 ): UpdateDashboardCardConfigDto => {

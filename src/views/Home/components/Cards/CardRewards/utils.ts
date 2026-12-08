@@ -14,6 +14,15 @@ import {
 import { NOT_CONFIGURED_STATUS, defaultConfig } from "./constants";
 import { parseCardConfig } from "../utils";
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
+ */
+export const CONFIG_KEYS = [
+  "accountId",
+  "account",
+  "showFiltersAsBadge",
+] as const;
+
 export const formToDto = (
   data: CardRewardsFormType,
 ): UpdateDashboardCardConfigDto => {

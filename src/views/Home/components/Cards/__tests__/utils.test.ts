@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { parseCardConfig } from "../utils";
+import { mergeCardConfig, parseCardConfig } from "../utils";
 import { parseFilterConfig } from "../WeeklySpent/utils";
 
 type StoredType = { limit?: number };
@@ -60,6 +60,49 @@ describe("parseFilterConfig (weekly spent)", () => {
     expect(parseFilterConfig('{"type":0,"accounts":"oops"}')).toEqual({
       type: 1,
       accounts: [],
+    });
+  });
+});
+
+describe("mergeCardConfig", () => {
+  const owned = ["a", "b"] as const;
+
+  it("keeps stored keys this client does not own", () => {
+    const merged = mergeCardConfig(
+      '{"a":1,"android":{"x":true}}',
+      '{"a":2,"b":3}',
+      owned,
+    );
+    expect(JSON.parse(merged)).toEqual({ a: 2, b: 3, android: { x: true } });
+  });
+
+  it("drops owned keys that the new config no longer writes", () => {
+    const merged = mergeCardConfig('{"a":1,"b":2,"keep":1}', '{"a":5}', owned);
+    expect(JSON.parse(merged)).toEqual({ a: 5, keep: 1 });
+  });
+
+  it("without owned keys only overwrites the emitted ones", () => {
+    const merged = mergeCardConfig('{"a":1,"b":2}', '{"a":5}');
+    expect(JSON.parse(merged)).toEqual({ a: 5, b: 2 });
+  });
+
+  it("returns the new config when nothing valid is stored", () => {
+    expect(mergeCardConfig(null, '{"a":1}', owned)).toBe('{"a":1}');
+    expect(mergeCardConfig("not json", '{"a":1}', owned)).toBe('{"a":1}');
+    expect(mergeCardConfig("[1]", '{"a":1}', owned)).toBe('{"a":1}');
+  });
+
+  it("BalanceHistory: legacy account is dropped once accounts is written", () => {
+    const merged = mergeCardConfig(
+      '{"account":{"id":1},"preset":"30D","extra":1}',
+      '{"accounts":[{"id":1}],"preset":"30D","showFiltersAsBadge":false}',
+      ["accounts", "account", "preset", "showFiltersAsBadge"],
+    );
+    expect(JSON.parse(merged)).toEqual({
+      accounts: [{ id: 1 }],
+      preset: "30D",
+      showFiltersAsBadge: false,
+      extra: 1,
     });
   });
 });
