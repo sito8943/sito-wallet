@@ -41,6 +41,8 @@ export const DEFAULT_MONTH_SUMMARY_MONTH: MonthSummaryMonthChoiceType =
 
 export const defaultConfig: MonthSummaryFormType = {
   view: "FULL",
+  groupIds: [],
+  pickCategories: false,
   categoryIds: [],
   accountsInOwnCurrency: false,
   showFiltersAsBadge: false,

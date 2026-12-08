@@ -130,6 +130,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
       getActiveFiltersCount={getActiveFiltersCount}
       renderActiveFilters={({ formConfig }) => (
         <ActiveFilters
+          groupNames={getCategoryNames(formConfig.groupIds)}
           categoryNames={getCategoryNames(formConfig.categoryIds)}
           accountsInOwnCurrency={formConfig.accountsInOwnCurrency}
           view={formConfig.view}
@@ -175,10 +176,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
               )}
               {formConfig.view === "CATEGORIES" && (
                 <SummarySection
-                  section={filterMonthSummarySections(
-                    data,
-                    formConfig.categoryIds,
-                  )}
+                  section={filterMonthSummarySections(data, formConfig)}
                   currency={data.baseCurrency}
                   showBudget
                 />

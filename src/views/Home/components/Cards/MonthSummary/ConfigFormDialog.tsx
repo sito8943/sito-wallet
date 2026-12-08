@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Controller } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
@@ -24,6 +24,9 @@ import {
   MONTH_SUMMARY_PERIODS,
 } from "./constants";
 
+// utils
+import { getCategoryOptions, getGroupOptions, pruneCategoryIds } from "./utils";
+
 // types
 import type { ConfigFormDialogPropsType, MonthSummaryFormType } from "./types";
 
@@ -32,7 +35,7 @@ import "../styles.css";
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<MonthSummaryFormType>,
 ) => {
-  const { control } = props;
+  const { control, setValue } = props;
   const { t } = useTranslation();
 
   const transactionCategories = useTransactionCategoriesCommon();
@@ -53,22 +56,28 @@ export const ConfigFormDialog = (
       })),
     [t],
   );
-  // Every category of any type: groups first, then leaves, each by name.
-  const categoryOptions = useMemo<CommonTransactionCategoryDto[]>(
+  const groupIds: number[] = useWatch({ control, name: "groupIds" }) ?? [];
+  const pickedCategoryIds: number[] =
+    useWatch({ control, name: "categoryIds" }) ?? [];
+  const pickCategories = !!useWatch({ control, name: "pickCategories" });
+
+  const namedCategories = useMemo<CommonTransactionCategoryDto[]>(
     () =>
-      (transactionCategories.data ?? [])
-        .map((category) => ({
-          ...category,
-          name: category.auto
-            ? t("_entities:transactionCategory.name.init")
-            : category.name,
-        }))
-        .sort(
-          (a, b) =>
-            Number(!!a.parentId) - Number(!!b.parentId) ||
-            a.name.localeCompare(b.name),
-        ),
+      (transactionCategories.data ?? []).map((category) => ({
+        ...category,
+        name: category.auto
+          ? t("_entities:transactionCategory.name.init")
+          : category.name,
+      })),
     [t, transactionCategories.data],
+  );
+  const groupOptions = useMemo(
+    () => getGroupOptions(namedCategories),
+    [namedCategories],
+  );
+  const categoryOptions = useMemo(
+    () => getCategoryOptions(namedCategories, groupIds),
+    [namedCategories, groupIds],
   );
 
   return (
@@ -121,34 +130,84 @@ export const ConfigFormDialog = (
       />
       <Controller
         control={control}
-        name="categoryIds"
+        name="groupIds"
         render={({ field: { value, onChange, ...rest } }) => (
           <AutocompleteInput
-            value={categoryOptions.filter((category) =>
-              ((value as number[] | undefined) ?? []).includes(category.id),
+            value={groupOptions.filter((group) =>
+              ((value as number[] | undefined) ?? []).includes(group.id),
             )}
             multiple
-            label={t("_pages:home.dashboard.monthSummary.categoriesLabel")}
+            label={t("_pages:home.dashboard.monthSummary.groupsLabel")}
             placeholder={t(
-              "_pages:home.dashboard.monthSummary.categoriesPlaceholder",
+              "_pages:home.dashboard.monthSummary.groupsPlaceholder",
             )}
-            helperText={t(
-              "_pages:home.dashboard.monthSummary.categoriesHelper",
-            )}
-            autoComplete={`${Tables.Transactions}-month-summary-categories`}
-            onChange={(nextValue) =>
-              onChange(
-                (
-                  (nextValue as CommonTransactionCategoryDto[] | null) ?? []
-                ).map((category) => category.id),
-              )
-            }
-            options={categoryOptions}
+            helperText={t("_pages:home.dashboard.monthSummary.groupsHelper")}
+            autoComplete={`${Tables.Transactions}-month-summary-groups`}
+            onChange={(nextValue) => {
+              const nextGroupIds = (
+                (nextValue as CommonTransactionCategoryDto[] | null) ?? []
+              ).map((group) => group.id);
+              onChange(nextGroupIds);
+              // Drop picked categories that left with their group.
+              const current = pickedCategoryIds;
+              const pruned = pruneCategoryIds(
+                namedCategories,
+                nextGroupIds,
+                current,
+              );
+              if (pruned.length !== current.length)
+                setValue?.("categoryIds", pruned);
+            }}
+            options={groupOptions}
             containerClassName="dashboard-card-autocomplete-full"
             {...rest}
           />
         )}
       />
+      <Controller
+        control={control}
+        name="pickCategories"
+        render={({ field: { value, onChange, ...rest } }) => (
+          <CheckInput
+            {...rest}
+            id="month-summary-pick-categories"
+            checked={!!value}
+            label={t("_pages:home.dashboard.monthSummary.pickCategories")}
+            inputClassName="dashboard-card-toggle-input"
+            containerClassName="dashboard-card-toggle"
+            onChange={(event) => onChange(event.currentTarget.checked)}
+          />
+        )}
+      />
+      {pickCategories && (
+        <Controller
+          control={control}
+          name="categoryIds"
+          render={({ field: { value, onChange, ...rest } }) => (
+            <AutocompleteInput
+              value={categoryOptions.filter((category) =>
+                ((value as number[] | undefined) ?? []).includes(category.id),
+              )}
+              multiple
+              label={t("_pages:home.dashboard.monthSummary.categoriesLabel")}
+              placeholder={t(
+                "_pages:home.dashboard.monthSummary.categoriesPlaceholder",
+              )}
+              autoComplete={`${Tables.Transactions}-month-summary-categories`}
+              onChange={(nextValue) =>
+                onChange(
+                  (
+                    (nextValue as CommonTransactionCategoryDto[] | null) ?? []
+                  ).map((category) => category.id),
+                )
+              }
+              options={categoryOptions}
+              containerClassName="dashboard-card-autocomplete-full"
+              {...rest}
+            />
+          )}
+        />
+      )}
       <Controller
         control={control}
         name="showFiltersAsBadge"

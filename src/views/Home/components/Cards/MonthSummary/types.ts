@@ -27,7 +27,11 @@ export interface MonthSummaryFormType
     Omit<UpdateDashboardCardConfigDto, "config" | "userId" | "id">,
     FieldValues {
   view: MonthSummaryViewType;
-  /** Group or category ids that narrow the CATEGORIES view; empty = all. */
+  /** Group ids (categories without parent) kept whole; empty = all. */
+  groupIds: number[];
+  /** Show the picker of specific categories. */
+  pickCategories: boolean;
+  /** Category ids that narrow the groups; empty = whole groups. */
   categoryIds: number[];
   /** Legacy FULL cards only: accounts show their closing in their own currency. */
   accountsInOwnCurrency: boolean;
@@ -42,6 +46,8 @@ export interface MonthSummaryFormType
 export type StoredMonthSummaryConfigType = Partial<MonthSummaryFormType>;
 
 export type ActiveFiltersPropsType = {
+  /** Names of the picked groups, shown as badges. */
+  groupNames?: string[];
   /** Names of the picked categories, shown as badges. */
   categoryNames?: string[];
   accountsInOwnCurrency: boolean;

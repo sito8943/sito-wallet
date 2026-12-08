@@ -31,6 +31,8 @@ export const CONFIG_KEYS = [
   "view",
   // Retired: no longer written, kept owned so a save drops a stored value.
   "section",
+  "groupIds",
+  "pickCategories",
   "categoryIds",
   "accountsInOwnCurrency",
   "showFiltersAsBadge",
@@ -63,7 +65,9 @@ export const formToDto = (
   id: data.id,
   config: JSON.stringify({
     view: "CATEGORIES",
-    categoryIds: normalizeIds(data.categoryIds),
+    groupIds: normalizeIds(data.groupIds),
+    pickCategories: !!data.pickCategories,
+    categoryIds: data.pickCategories ? normalizeIds(data.categoryIds) : [],
     showFiltersAsBadge: !!data.showFiltersAsBadge,
     showPeriodPicker: !!data.showPeriodPicker,
     period: normalizePeriod(data.period),
@@ -85,6 +89,12 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
           : MONTH_SUMMARY_VIEWS.includes(parsed.view as MonthSummaryViewType)
             ? (parsed.view as MonthSummaryViewType)
             : "FULL",
+        groupIds: legacyAccounts ? [] : normalizeIds(parsed.groupIds),
+        pickCategories: legacyAccounts
+          ? false
+          : typeof parsed.pickCategories === "boolean"
+            ? parsed.pickCategories
+            : normalizeIds(parsed.categoryIds).length > 0,
         categoryIds: legacyAccounts ? [] : normalizeIds(parsed.categoryIds),
         accountsInOwnCurrency: !!parsed.accountsInOwnCurrency,
         showFiltersAsBadge: !!parsed.showFiltersAsBadge,
@@ -202,28 +212,94 @@ export const shouldShowWeeklyBars = (
 export const barHeightPercent = (value: number, max: number): number =>
   max > 0 ? Math.round((Math.abs(value) / max) * 100) : 0;
 
+/** A group is a category without a parent. */
+export const isCategoryGroup = (category: {
+  parentId?: number | null;
+}): boolean => !category.parentId;
+
+/** Options of the "Groups" picker: only categories without a parent. */
+export const getGroupOptions = <
+  T extends { parentId?: number | null; name: string },
+>(
+  categories: T[],
+): T[] =>
+  categories
+    .filter(isCategoryGroup)
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+/**
+ * Options of the "Categories" picker: only categories with a parent, limited
+ * to the children of the picked groups (all of them when no group is picked).
+ */
+export const getCategoryOptions = <
+  T extends { parentId?: number | null; name: string },
+>(
+  categories: T[],
+  groupIds: number[],
+): T[] =>
+  categories
+    .filter(
+      (category) =>
+        !isCategoryGroup(category) &&
+        (groupIds.length === 0 ||
+          groupIds.includes(category.parentId as number)),
+    )
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+/** Picked category ids that still belong to a picked group. */
+export const pruneCategoryIds = (
+  categories: { id: number; parentId?: number | null }[],
+  groupIds: number[],
+  categoryIds: number[],
+): number[] =>
+  groupIds.length === 0
+    ? categoryIds
+    : categoryIds.filter((id) => {
+        const parentId = categories.find((c) => c.id === id)?.parentId;
+        return !!parentId && groupIds.includes(parentId);
+      });
+
 /**
  * Groups drawn by the CATEGORIES view, from all three response sections in
- * response order. Non-empty `categoryIds` narrow it: a group id keeps the whole
- * group; a line id keeps that line inside its group and the group total becomes
- * the sum of the kept lines. Unknown ids are ignored and the uncategorized
- * group (id null) only shows without narrowing. `total` sums the kept groups.
+ * response order. Non-empty `categoryIds` keep only those lines inside their
+ * groups (group total re-summed); else non-empty `groupIds` keep those whole
+ * groups; else everything. Unknown ids are ignored and the uncategorized group
+ * (id null) only shows without narrowing. Legacy: with no `groupIds`, ids in
+ * `categoryIds` that match a response group id are treated as group ids.
+ * `total` sums the kept groups.
  */
 export const filterMonthSummarySections = (
   data: MonthSummaryDto,
-  categoryIds: number[] | null | undefined,
+  filter: {
+    groupIds?: number[] | null;
+    categoryIds?: number[] | null;
+  } = {},
 ): MonthSummarySectionDto => {
-  const ids = new Set(categoryIds ?? []);
-  const narrowed = ids.size > 0;
   const all = [data.income, data.allocations, data.expenses].flatMap(
     (source) => source.groups,
   );
+  const picked = filter.categoryIds ?? [];
+  const legacy = !filter.groupIds?.length;
+  const responseGroupIds = new Set(all.map((group) => group.id));
+  const wholeGroups = new Set(
+    legacy
+      ? picked.filter((id) => responseGroupIds.has(id))
+      : (filter.groupIds ?? []),
+  );
+  const lineIds = new Set(
+    legacy ? picked.filter((id) => !wholeGroups.has(id)) : picked,
+  );
+  const narrowed = wholeGroups.size > 0 || lineIds.size > 0;
+  // Picked lines win over whole groups, except legacy ids (a union before).
+  const linesOnly = lineIds.size > 0 && !legacy;
 
   const groups = narrowed
     ? all.flatMap((group) => {
         if (group.id === null) return [];
-        if (ids.has(group.id)) return [group];
-        const categories = group.categories.filter((line) => ids.has(line.id));
+        if (!linesOnly && wholeGroups.has(group.id)) return [group];
+        const categories = group.categories.filter((line) =>
+          lineIds.has(line.id),
+        );
         if (categories.length === 0) return [];
         return [
           {
@@ -248,11 +324,9 @@ export const getDefaultTitleKey = (view: MonthSummaryViewType): string =>
 /** Nothing to draw for this card instance. */
 export const isViewEmpty = (
   data: MonthSummaryDto,
-  config: Pick<MonthSummaryFormType, "view" | "categoryIds">,
+  config: Pick<MonthSummaryFormType, "view" | "groupIds" | "categoryIds">,
 ): boolean => {
   if (config.view === "CATEGORIES")
-    return (
-      filterMonthSummarySections(data, config.categoryIds).groups.length === 0
-    );
+    return filterMonthSummarySections(data, config).groups.length === 0;
   return isSummaryEmpty(data);
 };

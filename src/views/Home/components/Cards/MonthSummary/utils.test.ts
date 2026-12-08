@@ -8,6 +8,9 @@ import {
   CONFIG_KEYS,
   barHeightPercent,
   filterMonthSummarySections,
+  getCategoryOptions,
+  getGroupOptions,
+  pruneCategoryIds,
   getDefaultTitleKey,
   formToDto,
   getActiveFiltersCount,
@@ -48,6 +51,8 @@ describe("MonthSummary utils", () => {
   it("falls back to defaults for an empty or malformed config", () => {
     expect(parseFormConfig(null)).toEqual({
       view: "FULL",
+      groupIds: [],
+      pickCategories: false,
       categoryIds: [],
       accountsInOwnCurrency: false,
       showFiltersAsBadge: false,
@@ -66,6 +71,8 @@ describe("MonthSummary utils", () => {
     // Saving always writes the categories card and drops the legacy toggle.
     expect(JSON.parse(dto.config)).toEqual({
       view: "CATEGORIES",
+      groupIds: [],
+      pickCategories: false,
       categoryIds: [],
       showFiltersAsBadge: false,
       showPeriodPicker: false,
@@ -209,39 +216,67 @@ describe("filterMonthSummarySections", () => {
   } as unknown as MonthSummaryDto;
 
   it("returns the groups of every section in response order", () => {
-    const { groups, total } = filterMonthSummarySections(data, []);
+    const { groups, total } = filterMonthSummarySections(data, {});
     expect(groups.map((g) => g.id)).toEqual([1, 2, 3, null]);
     expect(total).toBe(groups.reduce((sum, g) => sum + g.total, 0));
   });
 
   it("keeps the uncategorized group only without narrowing", () => {
+    expect(filterMonthSummarySections(data).groups.map((g) => g.id)).toContain(
+      null,
+    );
     expect(
-      filterMonthSummarySections(data, undefined).groups.map((g) => g.id),
-    ).toContain(null);
-    expect(
-      filterMonthSummarySections(data, [2]).groups.map((g) => g.id),
+      filterMonthSummarySections(data, { groupIds: [2] }).groups.map(
+        (g) => g.id,
+      ),
     ).toEqual([2]);
   });
 
   it("a group id keeps the whole group", () => {
-    const { groups, total } = filterMonthSummarySections(data, [2]);
+    const { groups, total } = filterMonthSummarySections(data, {
+      groupIds: [2],
+    });
     expect(groups[0].categories).toHaveLength(2);
     expect(total).toBe(30);
   });
 
   it("a line id keeps the line and re-sums the group", () => {
-    const { groups, total } = filterMonthSummarySections(data, [21, 30]);
+    const { groups, total } = filterMonthSummarySections(data, {
+      categoryIds: [21, 30],
+    });
     expect(groups.map((g) => g.total)).toEqual([20, 5]);
     expect(total).toBe(25);
   });
 
-  it("mixes ids across sections", () => {
-    const { groups } = filterMonthSummarySections(data, [10, 2]);
+  it("groups from several sections", () => {
+    const { groups } = filterMonthSummarySections(data, { groupIds: [1, 2] });
     expect(groups.map((g) => g.id)).toEqual([1, 2]);
   });
 
+  it("picked categories win over picked groups", () => {
+    const { groups } = filterMonthSummarySections(data, {
+      groupIds: [2, 3],
+      categoryIds: [21],
+    });
+    expect(groups.map((g) => g.id)).toEqual([2]);
+    expect(groups[0].categories.map((c) => c.id)).toEqual([21]);
+  });
+
   it("ignores unknown ids", () => {
-    expect(filterMonthSummarySections(data, [999]).groups).toEqual([]);
+    expect(
+      filterMonthSummarySections(data, { groupIds: [999] }).groups,
+    ).toEqual([]);
+    expect(
+      filterMonthSummarySections(data, { categoryIds: [999] }).groups,
+    ).toEqual([]);
+  });
+
+  it("legacy: group ids stored in categoryIds act as groupIds", () => {
+    const { groups, total } = filterMonthSummarySections(data, {
+      categoryIds: [2],
+    });
+    expect(groups.map((g) => g.id)).toEqual([2]);
+    expect(total).toBe(30);
   });
 });
 
@@ -271,12 +306,25 @@ describe("month summary config", () => {
       '{"view":"CATEGORIES","section":"EXPENSES","categoryIds":[3,"x",4]}',
     );
     expect(form.categoryIds).toEqual([3, 4]);
+    expect(form.pickCategories).toBe(true);
     const dto = formToDto({ ...form, userId: 1, id: 2 });
     expect(JSON.parse(dto.config)).toMatchObject({
       view: "CATEGORIES",
       categoryIds: [3, 4],
     });
     expect(JSON.parse(dto.config)).not.toHaveProperty("section");
+  });
+
+  it("saves categoryIds empty when the switch is off", () => {
+    const form = parseFormConfig(
+      '{"view":"CATEGORIES","groupIds":[1],"pickCategories":false,"categoryIds":[3]}',
+    );
+    const dto = formToDto({ ...form, userId: 1, id: 2 });
+    expect(JSON.parse(dto.config)).toMatchObject({
+      groupIds: [1],
+      pickCategories: false,
+      categoryIds: [],
+    });
   });
 
   it("a save drops a stored section", () => {
@@ -291,5 +339,36 @@ describe("month summary config", () => {
     );
     expect(merged).not.toHaveProperty("section");
     expect(merged.other).toBe(1);
+  });
+});
+
+describe("category pickers", () => {
+  const cats = [
+    { id: 1, name: "Necesidades", parentId: null },
+    { id: 2, name: "Ocio", parentId: null },
+    { id: 11, name: "Asilo", parentId: 1 },
+    { id: 12, name: "Comida", parentId: 1 },
+    { id: 21, name: "Cine", parentId: 2 },
+  ];
+
+  it("groups picker lists only categories without parent", () => {
+    expect(getGroupOptions([...cats]).map((c) => c.id)).toEqual([1, 2]);
+  });
+
+  it("categories picker lists children of the picked groups", () => {
+    expect(getCategoryOptions([...cats], [1]).map((c) => c.id)).toEqual([
+      11, 12,
+    ]);
+  });
+
+  it("categories picker lists every child when no group is picked", () => {
+    expect(getCategoryOptions([...cats], []).map((c) => c.id)).toEqual([
+      11, 21, 12,
+    ]);
+  });
+
+  it("prunes picked categories that left their group", () => {
+    expect(pruneCategoryIds(cats, [2], [11, 21])).toEqual([21]);
+    expect(pruneCategoryIds(cats, [], [11, 21])).toEqual([11, 21]);
   });
 });

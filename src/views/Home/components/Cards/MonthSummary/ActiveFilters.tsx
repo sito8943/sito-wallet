@@ -16,6 +16,7 @@ import "../styles.css";
 
 export const ActiveFilters = (props: ActiveFiltersPropsType) => {
   const {
+    groupNames = [],
     categoryNames = [],
     accountsInOwnCurrency,
     view,
@@ -40,7 +41,7 @@ export const ActiveFilters = (props: ActiveFiltersPropsType) => {
   return (
     <div className="dashboard-card-active-filters">
       {hidePeriod ? null : <Chip text={<p>{periodLabel}</p>} />}
-      {categoryNames.map((name) => (
+      {[...groupNames, ...categoryNames].map((name) => (
         <Chip key={name} text={<p>{name}</p>} />
       ))}
       {accountsInOwnCurrency && view !== "CATEGORIES" ? (

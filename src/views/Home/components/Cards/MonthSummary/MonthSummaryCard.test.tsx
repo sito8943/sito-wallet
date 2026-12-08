@@ -334,6 +334,13 @@ describe("MonthSummaryCard", () => {
     ).toBeTruthy();
   });
 
+  it("CATEGORIES view keeps the whole picked group", () => {
+    renderCard('{"view":"CATEGORIES","groupIds":[999]}');
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.empty"),
+    ).toBeTruthy();
+  });
+
   it("a stored ACCOUNTS view renders as unfiltered categories", () => {
     renderCard('{"view":"ACCOUNTS"}');
 
