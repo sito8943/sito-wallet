@@ -39,6 +39,10 @@
     "appName": "Sito Wallet",
     "welcome": "Bienvenido {{user}}",
     "dashboard": {
+      "empty": {
+        "message": "Todavía no tienes tarjetas en tu inicio",
+        "useDefault": "Usar el diseño de la app"
+      },
       "transactionTypeResume": {
         "title": "{{transactionType}} por rango",
         "configTitle": "Configurar resumen de transacciones",

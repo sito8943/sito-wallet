@@ -8,6 +8,10 @@
   @apply m-auto box-border w-full columns-3 gap-5 p-5 max-xl:columns-2 max-md:columns-1 max-sm:pb-5;
 }
 
+.dashboard-empty {
+  @apply m-auto flex flex-col items-center gap-3 px-5 pt-5;
+}
+
 .dashboard.empty {
   @apply columns-1;
 }

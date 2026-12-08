@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
 import {
   useDeleteDialog,
   ConfirmationDialog,
+  Button,
+  Empty,
   classNames,
 } from "@sito/dashboard-app";
 
@@ -40,7 +43,7 @@ import {
   useDashboardsList,
   useTransactionTypeResumeBatch,
 } from "hooks";
-import { useAddDashboardCard } from "../hooks";
+import { useAddDashboardCard, useDefaultDashboard } from "../hooks";
 
 // lib
 import { DashboardCardType } from "lib";
@@ -52,7 +55,10 @@ import { useDashboardReorder } from "./useDashboardReorder";
 import { sortDashboardItems } from "./utils";
 
 export const Dashboard = () => {
+  const { t } = useTranslation();
   const { data, isLoading, error } = useDashboardsList({});
+  const isEmpty = !isLoading && !error && !!data && data.items.length === 0;
+  const defaultDashboard = useDefaultDashboard({ isEmpty });
 
   const manager = useManager();
   const { isFeatureEnabled } = useFeatureFlags();
@@ -305,6 +311,19 @@ export const Dashboard = () => {
 
   return !error ? (
     <section id="dashboard" className="dashboard-section">
+      {isEmpty && (
+        <div className="dashboard-empty">
+          <Empty message={t("_pages:home.dashboard.empty.message")} />
+          <Button
+            type="button"
+            variant="outlined"
+            disabled={defaultDashboard.isApplying}
+            onClick={() => void defaultDashboard.applyDefault()}
+          >
+            {t("_pages:home.dashboard.empty.useDefault")}
+          </Button>
+        </div>
+      )}
       <ul
         className={classNames(
           "dashboard",
