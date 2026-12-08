@@ -31,6 +31,8 @@ select > option {
 
 .autocomplete-suggestions-container {
   @apply rounded-lg border-2 border-border/40;
+  /* The lib list has no fill: rows below showed through the open list. */
+  background-color: var(--color-base-light);
 }
 
 .text-input,
