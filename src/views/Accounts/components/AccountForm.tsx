@@ -23,6 +23,7 @@ import type { AccountFormPropsType } from "../types";
 import {
   Tables,
   AccountType,
+  filterAllocationCategories,
   ACCOUNT_BANK_OPTIONS,
   isCardAccountType,
   isSavingAccountType,
@@ -38,6 +39,7 @@ import { CardRewardsField } from "./CardRewardsField";
 
 // hooks
 import { useCurrenciesCommon } from "hooks/queries/useCurrenciesCommon";
+import { useTransactionCategoriesCommon } from "hooks/queries/useTransactionCategoriesCommon";
 
 import "./styles.css";
 
@@ -55,6 +57,17 @@ export function AccountForm(props: AccountFormPropsType) {
   const currencyOptions = useMemo(
     () => [...(currencies?.data ?? [])] as Option[],
     [currencies.data],
+  );
+
+  const categories = useTransactionCategoriesCommon();
+  const allocationOptions = useMemo(
+    () => [
+      { id: "", name: t("_entities:account.allocationCategory.none") },
+      ...filterAllocationCategories(categories.data ?? []).map(
+        ({ id, name }) => ({ id, name }),
+      ),
+    ],
+    [categories.data, t],
   );
 
   const typeOptions = useMemo(
@@ -218,6 +231,24 @@ export function AccountForm(props: AccountFormPropsType) {
           isLoading={isLoading}
         />
       )}
+      <Controller
+        control={control}
+        name="allocationCategoryId"
+        disabled={isLoading}
+        render={({ field: { value, onChange, ...rest } }) => (
+          <SelectInput
+            id="allocationCategoryId"
+            options={allocationOptions}
+            value={value ?? ""}
+            onChange={(e) =>
+              onChange(e.target.value ? Number(e.target.value) : null)
+            }
+            label={t("_entities:account.allocationCategory.label")}
+            helperText={t("_entities:account.allocationCategory.helper")}
+            {...rest}
+          />
+        )}
+      />
       <Controller
         control={control}
         name="description"

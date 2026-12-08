@@ -25,4 +25,6 @@ export interface AccountDto
   rewardsBalance?: number | null;
   /** Categories (or groups) whose spends earn no points; empty for non-card. */
   rewardsExcludedCategoryIds?: number[];
+  /** OUT category (ALLOCATION group) that receives this account's savings; null = none. */
+  allocationCategoryId?: number | null;
 }

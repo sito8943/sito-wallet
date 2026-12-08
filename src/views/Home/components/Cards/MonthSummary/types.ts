@@ -1,0 +1,78 @@
+import type { FieldValues } from "react-hook-form";
+
+// lib
+import type {
+  MonthSummaryCurrencyDto,
+  MonthSummaryDto,
+  MonthSummaryGroupDto,
+  MonthSummaryPeriod,
+  MonthSummarySectionDto,
+  UpdateDashboardCardConfigDto,
+} from "lib";
+import type { DashboardCardItemPropsType } from "../types";
+
+export type {
+  ConfigFormDialogPropsType,
+  DashboardCardDragHandlePropsType,
+} from "../types";
+
+export type MonthSummaryPropsType = DashboardCardItemPropsType;
+
+export interface MonthSummaryFormType
+  extends
+    Omit<UpdateDashboardCardConfigDto, "config" | "userId" | "id">,
+    FieldValues {
+  /** Accounts show their closing balance in their own currency. */
+  accountsInOwnCurrency: boolean;
+  showFiltersAsBadge: boolean;
+}
+
+export type StoredMonthSummaryConfigType = Partial<MonthSummaryFormType>;
+
+export type ActiveFiltersPropsType = {
+  accountsInOwnCurrency: boolean;
+};
+
+/** Month shown by the card navigator; `month` is 1-12. */
+export type MonthSummaryMonthType = {
+  year: number;
+  month: number;
+};
+
+export type MonthSummaryNavigatorPropsType = {
+  value: MonthSummaryMonthType;
+  locale: string;
+  canGoNext: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+};
+
+export type MonthSummaryPeriodChipsPropsType = {
+  value: MonthSummaryPeriod;
+  onChange: (period: MonthSummaryPeriod) => void;
+};
+
+export type MonthSummarySectionPropsType = {
+  title: string;
+  section: MonthSummarySectionDto;
+  currency: MonthSummaryCurrencyDto | null;
+  /** Show actual vs budget percent on groups that define a budget. */
+  showBudget?: boolean;
+};
+
+export type MonthSummaryGroupRowPropsType = {
+  group: MonthSummaryGroupDto;
+  currency: MonthSummaryCurrencyDto | null;
+  showBudget: boolean;
+};
+
+export type MonthSummaryAccountsPropsType = {
+  data: MonthSummaryDto;
+  ownCurrency: boolean;
+};
+
+export type MonthSummaryWeeklyBarsPropsType = {
+  values: number[];
+  /** 0-3, or null when no week is selected. */
+  selectedWeek: number | null;
+};

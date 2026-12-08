@@ -309,6 +309,11 @@
         "placeholder": "Ex: Transfers to people, Fees",
         "hint": "Spends in these categories (or in their groups) don't earn points"
       }
+    },
+    "allocationCategory": {
+      "label": "Savings for allocation",
+      "helper": "Expense category that this account's money is set aside for (optional).",
+      "none": "None"
     }
   },
   "transaction": {
@@ -425,6 +430,13 @@
       "required": "Symbol is required",
       "label": "Symbol",
       "placeholder": "Ex: $"
+    },
+    "exchangeRate": {
+      "label": "Exchange rate",
+      "placeholder": "Ex: 1.08",
+      "helper": "Value of 1 unit in your base currency (optional)",
+      "greaterThanZero": "The rate must be greater than 0",
+      "display": "1 = {{rate}} (base currency)"
     }
   },
   "subscription": {
@@ -576,7 +588,8 @@
         "CategoryAverage": "Category Average",
         "SavingsProjection": "Savings Projection",
         "CardRewards": "Card Rewards",
-        "Goals": "Goals"
+        "Goals": "Goals",
+        "MonthSummary": "Month Summary"
       }
     }
   },

@@ -1,12 +1,15 @@
 import type { CurrencyDto, UpdateCurrencyDto } from "lib";
+import { parseNullableNumber } from "lib";
 import type { CurrencyFormType } from "../types";
 
 export const formToDto = (data: CurrencyFormType): UpdateCurrencyDto => ({
   ...data,
+  exchangeRate: parseNullableNumber(data.exchangeRate),
 });
 
 export const dtoToForm = (dto: CurrencyDto): CurrencyFormType => ({
   ...dto,
+  exchangeRate: dto.exchangeRate ?? null,
   userId: dto.user?.id ?? 0,
 });
 
@@ -14,6 +17,7 @@ export const addEmptyCurrency: Omit<CurrencyFormType, "id"> = {
   name: "",
   description: "",
   symbol: "",
+  exchangeRate: null,
   userId: 0,
 };
 
@@ -22,6 +26,7 @@ export const emptyCurrency: CurrencyFormType = {
   name: "",
   description: "",
   symbol: "",
+  exchangeRate: null,
   userId: 0,
 };
 

@@ -14,4 +14,6 @@ export interface ProfileDto extends BaseEntityDto {
   publicCatalogs?: boolean;
   /** Hides other users' public catalogs from the user's pickers and lists. */
   hideSharedCatalogs?: boolean;
+  /** Currency the monthly summary converts into; null when unset. */
+  baseCurrencyId?: number | null;
 }

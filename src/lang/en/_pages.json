@@ -326,6 +326,38 @@
         "empty": "You don't have active goals",
         "error": "The goals could not be loaded",
         "viewAll": "View all goals"
+      },
+      "monthSummary": {
+        "configTitle": "Configure monthly summary",
+        "ownCurrencyLabel": "Show accounts in their own currency",
+        "ownCurrencyHelper": "Off: closing balances are converted to your base currency.",
+        "ownCurrencyBadge": "Own currency",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "periodLabel": "Period",
+        "periods": {
+          "MONTH": "Month",
+          "W1": "W1",
+          "W2": "W2",
+          "W3": "W3",
+          "W4": "W4",
+          "YTD": "Year"
+        },
+        "sections": {
+          "income": "Incomes",
+          "allocations": "Allocations",
+          "expenses": "Expenses"
+        },
+        "available": "Available",
+        "profit": "Profit",
+        "accounts": "Accounts",
+        "uncategorized": "Uncategorized",
+        "budgetHint": "Budget: {{percent}} of income",
+        "weeklyTitle": "Weekly expenses",
+        "weekLabel": "W{{number}}",
+        "missingRates": "Some currencies have no exchange rate, so they are left out of the totals.",
+        "noBaseCurrency": "Set a base currency in your profile to convert amounts.",
+        "empty": "No movements in this period"
       }
     }
   },
@@ -388,7 +420,8 @@
       "theme": "Theme",
       "publicCatalogs": "Public catalogs",
       "hideSharedCatalogs": "Hide other users' public catalogs",
-      "analytics": "Anonymous usage analytics"
+      "analytics": "Anonymous usage analytics",
+      "baseCurrency": "Base currency"
     },
     "helper": {
       "photo": "Allowed types: JPG, PNG, WEBP. Max size: 5 MB.",
@@ -400,7 +433,8 @@
       "publicCatalogs": "Your currencies, categories, products, sellers and subscription providers are offered to other users. Using one creates a copy in their account; yours stay yours.",
       "hideSharedCatalogs": "When on, you won't see the currencies, categories, products, sellers or providers other users share. Only yours are shown.",
       "analytics": "Counts which screens are used, with no data about you or your device. You can change it at any time.",
-      "aiAgents": "Let AI agents such as ChatGPT, Claude, Claude Code or Codex read your finances and record transactions for you."
+      "aiAgents": "Let AI agents such as ChatGPT, Claude, Claude Code or Codex read your finances and record transactions for you.",
+      "baseCurrency": "Currency used to convert and total amounts in the monthly summary."
     },
     "messages": {
       "updated": "Profile updated successfully",
@@ -422,7 +456,8 @@
       "analytics": {
         "allowed": "Allowed",
         "denied": "Not allowed"
-      }
+      },
+      "baseCurrencyNone": "None"
     },
     "errors": {
       "nameRequired": "Name is required",

@@ -169,8 +169,13 @@ vi.mock("hooks/queries/useCurrenciesCommon", () => ({
   useCurrenciesCommon: () => mockCurrenciesCommon(),
 }));
 
+vi.mock("hooks/queries/useTransactionCategoriesCommon", () => ({
+  useTransactionCategoriesCommon: () => ({ data: [] }),
+}));
+
 vi.mock("lib", () => ({
   Tables: { Accounts: "accounts" },
+  filterAllocationCategories: () => [],
   AccountType: { Physical: 0, Card: 1, Saving: 2 },
   isSavingAccountType: (type: unknown) => Number(type) === 2,
   isCardAccountType: (type: unknown) => Number(type) === 1,

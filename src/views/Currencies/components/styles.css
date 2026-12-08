@@ -47,3 +47,7 @@
 .currency-table-symbol {
   @apply text-xs text-text-muted;
 }
+
+.currency-card-rate {
+  @apply text-start text-sm text-text-muted;
+}

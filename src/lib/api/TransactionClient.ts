@@ -18,6 +18,8 @@ import type {
   TransactionTypeResumeDto,
   TransactionCategoryAverageDto,
   FilterTransactionCategoryAverageDto,
+  FilterMonthSummaryDto,
+  MonthSummaryDto,
   TransactionTypeResumeBatchDto,
   TransactionTypeResumeBatchRequestDto,
   FilterTransactionTypeResumeDto,
@@ -251,6 +253,23 @@ export default class TransactionClient extends BaseClient<
 
     return await this.api.doQuery<TransactionCategoryAverageDto>(
       builtUrl,
+      Methods.GET,
+      undefined,
+      this.api.defaultTokenAcquirer(),
+    );
+  }
+
+  async getMonthSummary(
+    filters: FilterMonthSummaryDto,
+  ): Promise<MonthSummaryDto> {
+    const searchParams = new URLSearchParams({
+      year: String(filters.year),
+      month: String(filters.month),
+      period: filters.period,
+    });
+
+    return await this.api.doQuery<MonthSummaryDto>(
+      `${Tables.Transactions}/month-summary?${searchParams.toString()}`,
       Methods.GET,
       undefined,
       this.api.defaultTokenAcquirer(),

@@ -1,0 +1,250 @@
+import type { ReactNode } from "react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+
+import type { MonthSummaryDto } from "lib";
+import { MonthSummaryPeriod } from "lib";
+
+// ─── Module mocks ──────────────────────────────────────────────────────────
+
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (key: string) => key,
+    i18n: { language: "en" },
+  }),
+}));
+
+vi.mock("@sito/dashboard-app", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@sito/dashboard-app")>()),
+  Chip: () => null,
+  CheckInput: () => null,
+  FormDialog: () => null,
+}));
+
+const mockUseMonthSummary = vi.fn();
+vi.mock("hooks", () => ({
+  useMonthSummary: (filters: unknown) => mockUseMonthSummary(filters),
+}));
+
+vi.mock("components", () => ({
+  Money: ({
+    amount,
+    currency,
+  }: {
+    amount: number;
+    currency?: { symbol: string } | null;
+  }) => <span>{`${amount}${currency?.symbol ?? ""}`}</span>,
+  QueryError: () => <p>query-error</p>,
+}));
+
+vi.mock("../DashboardCard", () => ({
+  DashboardCard: ({
+    children,
+    parseFormConfig,
+    config,
+  }: {
+    children: (args: { formConfig: unknown }) => ReactNode;
+    parseFormConfig: (config?: string | null) => unknown;
+    config?: string | null;
+  }) => <div>{children({ formConfig: parseFormConfig(config) })}</div>,
+}));
+
+import { MonthSummaryCard } from "./MonthSummaryCard";
+
+// ─── Fixtures ──────────────────────────────────────────────────────────────
+
+const eur = { id: 1, name: "Euro", symbol: "€" };
+const usd = { id: 2, name: "Dollar", symbol: "$" };
+
+const data: MonthSummaryDto = {
+  year: 2026,
+  month: 12,
+  period: MonthSummaryPeriod.Month,
+  from: "2026-12-01",
+  to: "2026-12-31",
+  baseCurrency: eur,
+  missingRateCurrencyIds: [],
+  income: {
+    total: 1000,
+    groups: [
+      {
+        id: 1,
+        code: "SALARY",
+        name: "Salary",
+        color: null,
+        budgetPercent: null,
+        total: 1000,
+        actualPercent: null,
+        categories: [
+          {
+            id: 10,
+            code: null,
+            name: "Main job",
+            color: null,
+            total: 1000,
+            actualPercent: 100,
+          },
+        ],
+      },
+    ],
+  },
+  allocations: { total: 0, groups: [] },
+  expenses: {
+    total: 400,
+    groups: [
+      {
+        id: null,
+        code: null,
+        name: null,
+        color: null,
+        budgetPercent: 30,
+        total: 400,
+        actualPercent: 40,
+        categories: [],
+      },
+    ],
+  },
+  available: 600,
+  profit: 600,
+  accounts: [
+    {
+      accountId: 1,
+      name: "Cash USD",
+      currency: usd,
+      opening: 0,
+      incoming: 0,
+      outgoing: 0,
+      closing: 90,
+      closingInOwnCurrency: 100,
+    },
+  ],
+  weeklyExpenses: [0, 200, 100, 100],
+};
+
+const baseProps = {
+  id: 1,
+  title: "Summary",
+  config: null,
+  user: null,
+  onDelete: vi.fn(),
+};
+
+const renderCard = (config: string | null = null) =>
+  render(
+    <MonthSummaryCard
+      {...(baseProps as unknown as Parameters<typeof MonthSummaryCard>[0])}
+      config={config}
+    />,
+  );
+
+describe("MonthSummaryCard", () => {
+  beforeEach(() => {
+    mockUseMonthSummary.mockReset();
+    mockUseMonthSummary.mockReturnValue({
+      data,
+      isLoading: false,
+      error: null,
+    });
+  });
+
+  it("renders sections, over-budget groups and base-currency accounts", () => {
+    renderCard();
+
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.sections.income"),
+    ).toBeTruthy();
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.uncategorized"),
+    ).toBeTruthy();
+    expect(screen.getByText("40% / 30%").className).toContain(
+      "month-summary-budget--over",
+    );
+    expect(screen.getByText("90€")).toBeTruthy();
+    expect(screen.queryByText("100$")).toBeNull();
+  });
+
+  it("shows accounts in their own currency when configured", () => {
+    renderCard('{"accountsInOwnCurrency":true}');
+
+    expect(screen.getByText("100$")).toBeTruthy();
+  });
+
+  it("expands a group to its categories", () => {
+    renderCard();
+
+    expect(screen.queryByText("Main job")).toBeNull();
+    fireEvent.click(screen.getByText("Salary"));
+    expect(screen.getByText("Main job")).toBeTruthy();
+  });
+
+  it("requests another period and shows weekly bars for a week", () => {
+    renderCard();
+
+    expect(screen.queryByText("200")).toBeNull();
+    fireEvent.click(
+      screen.getByText("_pages:home.dashboard.monthSummary.periods.W2"),
+    );
+
+    expect(mockUseMonthSummary).toHaveBeenLastCalledWith(
+      expect.objectContaining({ period: "W2" }),
+    );
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.weeklyTitle"),
+    ).toBeTruthy();
+  });
+
+  it("disables next at the current month and goes back one month", () => {
+    renderCard();
+
+    const next = screen.getByLabelText(
+      "_pages:home.dashboard.monthSummary.nextMonth",
+    ) as HTMLButtonElement;
+    expect(next.disabled).toBe(true);
+
+    fireEvent.click(
+      screen.getByLabelText("_pages:home.dashboard.monthSummary.previousMonth"),
+    );
+    expect(next.disabled).toBe(false);
+  });
+
+  it("warns about currencies without exchange rate", () => {
+    mockUseMonthSummary.mockReturnValue({
+      data: { ...data, missingRateCurrencyIds: [2] },
+      isLoading: false,
+      error: null,
+    });
+    renderCard();
+
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.missingRates"),
+    ).toBeTruthy();
+  });
+
+  it("shows the empty state when every total is zero", () => {
+    mockUseMonthSummary.mockReturnValue({
+      data: {
+        ...data,
+        income: { total: 0, groups: [] },
+        expenses: { total: 0, groups: [] },
+      },
+      isLoading: false,
+      error: null,
+    });
+    renderCard();
+
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.empty"),
+    ).toBeTruthy();
+  });
+
+  it("shows the query error", () => {
+    mockUseMonthSummary.mockReturnValue({
+      data: undefined,
+      isLoading: false,
+      error: new Error("boom"),
+    });
+    renderCard();
+
+    expect(screen.getByText("query-error")).toBeTruthy();
+  });
+});

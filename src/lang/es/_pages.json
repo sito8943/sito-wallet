@@ -326,6 +326,38 @@
         "empty": "No tienes metas activas",
         "error": "No se pudieron cargar las metas",
         "viewAll": "Ver todas las metas"
+      },
+      "monthSummary": {
+        "configTitle": "Configurar resumen mensual",
+        "ownCurrencyLabel": "Mostrar cuentas en su propia moneda",
+        "ownCurrencyHelper": "Desactivado: los saldos finales se convierten a tu moneda base.",
+        "ownCurrencyBadge": "Moneda propia",
+        "previousMonth": "Mes anterior",
+        "nextMonth": "Mes siguiente",
+        "periodLabel": "Periodo",
+        "periods": {
+          "MONTH": "Mes",
+          "W1": "S1",
+          "W2": "S2",
+          "W3": "S3",
+          "W4": "S4",
+          "YTD": "Año"
+        },
+        "sections": {
+          "income": "Ingresos",
+          "allocations": "Asignaciones",
+          "expenses": "Gastos"
+        },
+        "available": "Disponible",
+        "profit": "Beneficio",
+        "accounts": "Cuentas",
+        "uncategorized": "Sin categoría",
+        "budgetHint": "Presupuesto: {{percent}} de los ingresos",
+        "weeklyTitle": "Gastos semanales",
+        "weekLabel": "S{{number}}",
+        "missingRates": "Algunas monedas no tienen tasa de cambio, por eso no se incluyen en los totales.",
+        "noBaseCurrency": "Define una moneda base en tu perfil para convertir los importes.",
+        "empty": "Sin movimientos en este periodo"
       }
     }
   },
@@ -388,7 +420,8 @@
       "theme": "Tema",
       "publicCatalogs": "Catálogos públicos",
       "hideSharedCatalogs": "Ocultar catálogos públicos de otros",
-      "analytics": "Analítica anónima de uso"
+      "analytics": "Analítica anónima de uso",
+      "baseCurrency": "Moneda base"
     },
     "helper": {
       "photo": "Tipos permitidos: JPG, PNG, WEBP. Tamaño máximo: 5 MB.",
@@ -400,7 +433,8 @@
       "publicCatalogs": "Tus monedas, categorías, productos, vendedores y proveedores de suscripción aparecerán a otros usuarios para que los usen. Al usarlos se crea una copia en su cuenta; los tuyos siguen siendo solo tuyos.",
       "hideSharedCatalogs": "Si está activado, no verás las monedas, categorías, productos, vendedores ni proveedores que otros usuarios comparten. Solo verás los tuyos.",
       "analytics": "Cuenta qué pantallas se usan, sin datos tuyos ni de tu dispositivo. Puedes cambiarlo cuando quieras.",
-      "aiAgents": "Permite que agentes de IA como ChatGPT, Claude, Claude Code o Codex consulten tus finanzas y registren transacciones por ti."
+      "aiAgents": "Permite que agentes de IA como ChatGPT, Claude, Claude Code o Codex consulten tus finanzas y registren transacciones por ti.",
+      "baseCurrency": "Moneda en la que se convierten y suman los importes del resumen mensual."
     },
     "messages": {
       "updated": "Perfil actualizado correctamente",
@@ -422,7 +456,8 @@
       "analytics": {
         "allowed": "Permitida",
         "denied": "No permitida"
-      }
+      },
+      "baseCurrencyNone": "Ninguna"
     },
     "errors": {
       "nameRequired": "El nombre es requerido",

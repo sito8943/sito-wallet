@@ -9,4 +9,6 @@ export interface UpdateProfileDto extends DeleteDto {
   publicCatalogs?: boolean;
   /** Hides other users' public catalogs from the user's pickers and lists. */
   hideSharedCatalogs?: boolean;
+  /** Base currency id; null/absent = keep, 0 = clear. */
+  baseCurrencyId?: number | null;
 }

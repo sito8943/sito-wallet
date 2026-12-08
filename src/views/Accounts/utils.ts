@@ -157,6 +157,8 @@ export const formToUpdateDto = ({
     ),
     type,
     bankName: normalizeBankName(type, bankName),
+    // 0 clears the link on update (null would keep it).
+    allocationCategoryId: parseNullableNumber(rest.allocationCategoryId) ?? 0,
     currencyId: currency?.id ?? 0,
     userId: userId,
   };
@@ -182,6 +184,7 @@ export const formToAddDto = ({
     ),
     type,
     bankName: normalizeBankName(type, bankName),
+    allocationCategoryId: parseNullableNumber(rest.allocationCategoryId),
     currencyId: currency?.id ?? 0,
     userId: userId,
   };
@@ -190,6 +193,7 @@ export const formToAddDto = ({
 export const dtoToForm = (dto: AccountDto): AccountFormType => ({
   ...dto,
   rewardsExcludedCategoryIds: dto.rewardsExcludedCategoryIds ?? [],
+  allocationCategoryId: dto.allocationCategoryId ?? null,
   userId: dto.user?.id ?? 0,
 });
 
@@ -200,6 +204,7 @@ export const addEmptyAccount: Omit<AccountFormType, "if"> = {
   type: AccountType.Physical,
   bankName: "",
   currency: null,
+  allocationCategoryId: null,
   userId: 0,
   ...EMPTY_INTEREST_CONFIG,
   ...EMPTY_REWARDS_CONFIG,
@@ -214,6 +219,7 @@ export const emptyAccount: AccountFormType = {
   type: AccountType.Physical,
   bankName: "",
   currency: null,
+  allocationCategoryId: null,
   userId: 0,
   ...EMPTY_INTEREST_CONFIG,
   ...EMPTY_REWARDS_CONFIG,

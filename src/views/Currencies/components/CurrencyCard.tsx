@@ -23,6 +23,7 @@ export function CurrencyCard(props: CurrencyCardPropsType) {
     name,
     description,
     symbol,
+    exchangeRate,
     deletedAt,
     swipeDeleteOpen,
     onSwipeDelete,
@@ -59,6 +60,11 @@ export function CurrencyCard(props: CurrencyCardPropsType) {
       className="currency-card-content"
       containerClassName="currency-card-container"
     >
+      {exchangeRate ? (
+        <p className="currency-card-rate">
+          {t("_entities:currency.exchangeRate.display", { rate: exchangeRate })}
+        </p>
+      ) : null}
       {description ? (
         <p
           className={classNames(
