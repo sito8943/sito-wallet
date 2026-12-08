@@ -588,7 +588,8 @@
         "CategoryAverage": "Promedio por categoría",
         "SavingsProjection": "Proyección de ahorro",
         "CardRewards": "Puntos de tarjeta",
-        "Goals": "Metas"
+        "Goals": "Metas",
+        "MonthSummary": "Resumen mensual"
       }
     }
   },

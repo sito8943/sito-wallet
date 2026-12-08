@@ -588,7 +588,8 @@
         "CategoryAverage": "Category Average",
         "SavingsProjection": "Savings Projection",
         "CardRewards": "Card Rewards",
-        "Goals": "Goals"
+        "Goals": "Goals",
+        "MonthSummary": "Month Summary"
       }
     }
   },

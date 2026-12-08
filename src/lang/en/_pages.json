@@ -326,6 +326,38 @@
         "empty": "You don't have active goals",
         "error": "The goals could not be loaded",
         "viewAll": "View all goals"
+      },
+      "monthSummary": {
+        "configTitle": "Configure monthly summary",
+        "ownCurrencyLabel": "Show accounts in their own currency",
+        "ownCurrencyHelper": "Off: closing balances are converted to your base currency.",
+        "ownCurrencyBadge": "Own currency",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "periodLabel": "Period",
+        "periods": {
+          "MONTH": "Month",
+          "W1": "W1",
+          "W2": "W2",
+          "W3": "W3",
+          "W4": "W4",
+          "YTD": "Year"
+        },
+        "sections": {
+          "income": "Incomes",
+          "allocations": "Allocations",
+          "expenses": "Expenses"
+        },
+        "available": "Available",
+        "profit": "Profit",
+        "accounts": "Accounts",
+        "uncategorized": "Uncategorized",
+        "budgetHint": "Budget: {{percent}} of income",
+        "weeklyTitle": "Weekly expenses",
+        "weekLabel": "W{{number}}",
+        "missingRates": "Some currencies have no exchange rate, so they are left out of the totals.",
+        "noBaseCurrency": "Set a base currency in your profile to convert amounts.",
+        "empty": "No movements in this period"
       }
     }
   },

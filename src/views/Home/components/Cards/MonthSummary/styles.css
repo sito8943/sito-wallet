@@ -1,0 +1,144 @@
+@reference "../../../../../styles/variables.css";
+
+.month-summary-card {
+  @apply !h-auto overflow-hidden;
+}
+
+.month-summary-content {
+  @apply flex w-full flex-col gap-3;
+}
+
+.month-summary-navigator {
+  @apply flex items-center justify-between gap-2;
+}
+
+.month-summary-month {
+  @apply font-semibold text-base text-text capitalize;
+}
+
+.month-summary-nav-button {
+  @apply flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors duration-200 hover:bg-base-dark hover:text-text disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent motion-reduce:transition-none;
+}
+
+.month-summary-chips {
+  @apply flex flex-wrap gap-1;
+}
+
+.month-summary-chip {
+  @apply rounded-lg border border-border px-2.5 py-1 text-xs text-text-muted transition-colors duration-200 hover:bg-base-dark motion-reduce:transition-none;
+}
+
+.month-summary-chip--active {
+  @apply border-bg-primary bg-bg-primary text-on-brand hover:bg-bg-primary;
+}
+
+.month-summary-notice {
+  @apply flex items-center gap-2 rounded-xl bg-bg-warning p-2 text-xs text-warning;
+}
+
+.month-summary-section {
+  @apply flex flex-col gap-1;
+}
+
+.month-summary-section-title {
+  @apply flex items-baseline justify-between gap-2 border-b border-border pb-1 text-sm font-semibold text-text-muted uppercase;
+}
+
+.month-summary-section-total {
+  @apply font-semibold text-base text-text normal-case;
+}
+
+.month-summary-list,
+.month-summary-categories {
+  @apply flex flex-col;
+}
+
+.month-summary-categories {
+  @apply ml-5 border-l border-border pl-2;
+}
+
+.month-summary-row,
+.month-summary-category {
+  @apply flex w-full items-center gap-2 py-1 text-start text-sm;
+}
+
+.month-summary-row--toggle {
+  @apply rounded-lg transition-colors duration-200 hover:bg-base-dark motion-reduce:transition-none;
+}
+
+.month-summary-caret {
+  @apply shrink-0 text-xs text-text-muted transition-transform duration-200 motion-reduce:transition-none;
+}
+
+.month-summary-caret--open {
+  @apply rotate-180;
+}
+
+.month-summary-dot {
+  @apply inline-block h-2 w-2 shrink-0 rounded-full bg-border;
+}
+
+.month-summary-row-name {
+  @apply min-w-0 flex-1 truncate text-text;
+}
+
+.month-summary-row-total {
+  @apply ml-auto flex shrink-0 items-baseline gap-1 text-text;
+}
+
+.month-summary-row-total--over {
+  @apply text-text-error;
+}
+
+.month-summary-percent,
+.month-summary-budget {
+  @apply shrink-0 text-xs text-text-muted;
+}
+
+.month-summary-budget--over {
+  @apply font-semibold text-text-error;
+}
+
+.month-summary-totals {
+  @apply flex flex-col gap-1 rounded-xl bg-base-dark p-3;
+}
+
+.month-summary-total-row {
+  @apply flex items-baseline justify-between gap-2 text-sm font-semibold text-text;
+}
+
+.month-summary-positive {
+  @apply text-text-success;
+}
+
+.month-summary-negative {
+  @apply text-text-error;
+}
+
+.month-summary-weeks {
+  @apply grid grid-cols-4 gap-2;
+}
+
+.month-summary-week {
+  @apply flex flex-col items-center gap-1 text-xs text-text-muted;
+}
+
+.month-summary-week-track {
+  @apply flex h-20 w-full items-end justify-center rounded-lg bg-base-dark px-2;
+}
+
+.month-summary-week-bar {
+  @apply w-full rounded-sm bg-border transition-[height] duration-300 motion-reduce:transition-none;
+}
+
+.month-summary-week--selected {
+  @apply font-semibold text-text;
+}
+
+.month-summary-week--selected .month-summary-week-bar {
+  @apply bg-bg-primary;
+}
+
+.dark .month-summary-week--selected .month-summary-week-bar {
+  @apply bg-text-primary;
+}

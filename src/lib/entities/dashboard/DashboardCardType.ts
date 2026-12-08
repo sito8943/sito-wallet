@@ -9,4 +9,5 @@ export enum DashboardCardType {
   SavingsProjection = 7,
   CardRewards = 8,
   Goals = 9,
+  MonthSummary = 10,
 }

@@ -326,6 +326,38 @@
         "empty": "No tienes metas activas",
         "error": "No se pudieron cargar las metas",
         "viewAll": "Ver todas las metas"
+      },
+      "monthSummary": {
+        "configTitle": "Configurar resumen mensual",
+        "ownCurrencyLabel": "Mostrar cuentas en su propia moneda",
+        "ownCurrencyHelper": "Desactivado: los saldos finales se convierten a tu moneda base.",
+        "ownCurrencyBadge": "Moneda propia",
+        "previousMonth": "Mes anterior",
+        "nextMonth": "Mes siguiente",
+        "periodLabel": "Periodo",
+        "periods": {
+          "MONTH": "Mes",
+          "W1": "S1",
+          "W2": "S2",
+          "W3": "S3",
+          "W4": "S4",
+          "YTD": "Año"
+        },
+        "sections": {
+          "income": "Ingresos",
+          "allocations": "Asignaciones",
+          "expenses": "Gastos"
+        },
+        "available": "Disponible",
+        "profit": "Beneficio",
+        "accounts": "Cuentas",
+        "uncategorized": "Sin categoría",
+        "budgetHint": "Presupuesto: {{percent}} de los ingresos",
+        "weeklyTitle": "Gastos semanales",
+        "weekLabel": "S{{number}}",
+        "missingRates": "Algunas monedas no tienen tasa de cambio, por eso no se incluyen en los totales.",
+        "noBaseCurrency": "Define una moneda base en tu perfil para convertir los importes.",
+        "empty": "Sin movimientos en este periodo"
       }
     }
   },
