@@ -6,6 +6,8 @@ export type ProfileFormType = {
   hideDeletedEntities: boolean;
   publicCatalogs: boolean;
   hideSharedCatalogs: boolean;
+  /** Selected currency id as string; "" means none. */
+  baseCurrencyId: string;
 };
 
 export type ChangePasswordFormType = {

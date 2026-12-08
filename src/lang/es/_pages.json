@@ -388,7 +388,8 @@
       "theme": "Tema",
       "publicCatalogs": "Catálogos públicos",
       "hideSharedCatalogs": "Ocultar catálogos públicos de otros",
-      "analytics": "Analítica anónima de uso"
+      "analytics": "Analítica anónima de uso",
+      "baseCurrency": "Moneda base"
     },
     "helper": {
       "photo": "Tipos permitidos: JPG, PNG, WEBP. Tamaño máximo: 5 MB.",
@@ -400,7 +401,8 @@
       "publicCatalogs": "Tus monedas, categorías, productos, vendedores y proveedores de suscripción aparecerán a otros usuarios para que los usen. Al usarlos se crea una copia en su cuenta; los tuyos siguen siendo solo tuyos.",
       "hideSharedCatalogs": "Si está activado, no verás las monedas, categorías, productos, vendedores ni proveedores que otros usuarios comparten. Solo verás los tuyos.",
       "analytics": "Cuenta qué pantallas se usan, sin datos tuyos ni de tu dispositivo. Puedes cambiarlo cuando quieras.",
-      "aiAgents": "Permite que agentes de IA como ChatGPT, Claude, Claude Code o Codex consulten tus finanzas y registren transacciones por ti."
+      "aiAgents": "Permite que agentes de IA como ChatGPT, Claude, Claude Code o Codex consulten tus finanzas y registren transacciones por ti.",
+      "baseCurrency": "Moneda en la que se convierten y suman los importes del resumen mensual."
     },
     "messages": {
       "updated": "Perfil actualizado correctamente",
@@ -422,7 +424,8 @@
       "analytics": {
         "allowed": "Permitida",
         "denied": "No permitida"
-      }
+      },
+      "baseCurrencyNone": "Ninguna"
     },
     "errors": {
       "nameRequired": "El nombre es requerido",

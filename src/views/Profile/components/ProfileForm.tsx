@@ -16,6 +16,7 @@ import {
 
 // providers
 import { useManager } from "providers";
+import { useCurrenciesCommon } from "hooks/queries/useCurrenciesCommon";
 
 // hooks
 import { ProfileQueryKeys, useInvalidateCatalogs } from "hooks";
@@ -60,8 +61,10 @@ export function ProfileForm({ profile }: ProfileFormPropsType) {
       hideDeletedEntities: false,
       publicCatalogs: false,
       hideSharedCatalogs: false,
+      baseCurrencyId: "",
     },
   });
+  const currencies = useCurrenciesCommon();
 
   const updateProfile = useMutation<void, unknown, UpdateProfileDto>({
     mutationFn: async (data) => {
@@ -78,6 +81,9 @@ export function ProfileForm({ profile }: ProfileFormPropsType) {
       hideDeletedEntities: !!profile.hideDeletedEntities,
       publicCatalogs: !!profile.publicCatalogs,
       hideSharedCatalogs: !!profile.hideSharedCatalogs,
+      baseCurrencyId: profile.baseCurrencyId
+        ? String(profile.baseCurrencyId)
+        : "",
     });
   }, [i18n.language, i18n.resolvedLanguage, profile, reset]);
 
@@ -94,6 +100,18 @@ export function ProfileForm({ profile }: ProfileFormPropsType) {
         },
       ] as Option[],
     [t],
+  );
+
+  const currencyOptions = useMemo(
+    () =>
+      [
+        { id: "", name: t("_pages:profile.values.baseCurrencyNone") },
+        ...(currencies.data ?? []).map((currency) => ({
+          id: String(currency.id),
+          name: `${currency.name} (${currency.symbol})`,
+        })),
+      ] as Option[],
+    [currencies.data, t],
   );
 
   const currentName = useWatch({ control, name: "name" }) ?? "";
@@ -125,6 +143,9 @@ export function ProfileForm({ profile }: ProfileFormPropsType) {
       hideDeletedEntities: values.hideDeletedEntities,
       publicCatalogs: values.publicCatalogs,
       hideSharedCatalogs: values.hideSharedCatalogs,
+      ...(values.baseCurrencyId
+        ? { baseCurrencyId: Number(values.baseCurrencyId) }
+        : {}),
     };
 
     try {
@@ -145,6 +166,7 @@ export function ProfileForm({ profile }: ProfileFormPropsType) {
         hideDeletedEntities: !!payload.hideDeletedEntities,
         publicCatalogs: !!payload.publicCatalogs,
         hideSharedCatalogs: !!payload.hideSharedCatalogs,
+        baseCurrencyId: values.baseCurrencyId,
       });
       showSuccessNotification({
         message: t("_pages:profile.messages.updated"),
@@ -249,6 +271,24 @@ export function ProfileForm({ profile }: ProfileFormPropsType) {
                   onChange={(event) =>
                     field.onChange(normalizeProfileLanguage(event.target.value))
                   }
+                />
+              )}
+            />
+
+            <Controller
+              control={control}
+              name="baseCurrencyId"
+              disabled={formDisabled}
+              render={({ field }) => (
+                <SelectInput
+                  id="profile-base-currency"
+                  label={t("_pages:profile.labels.baseCurrency")}
+                  options={currencyOptions}
+                  value={field.value ?? ""}
+                  disabled={formDisabled}
+                  helperText={t("_pages:profile.helper.baseCurrency")}
+                  onBlur={field.onBlur}
+                  onChange={(event) => field.onChange(event.target.value)}
                 />
               )}
             />
