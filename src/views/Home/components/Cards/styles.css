@@ -42,6 +42,12 @@
   @apply w-full text-3xl max-sm:text-lg;
 }
 
+/* An untitled card with a default title reads as titled, not as an empty field. */
+.dashboard-card-title--default::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
 .dashboard-card-title-loading {
   @apply mt-1 w-10;
 }

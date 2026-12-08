@@ -197,7 +197,10 @@ export const DashboardCard = <TForm extends FieldValues>(
       {loadingOverlay ? <Loading className="dashboard-card-loading" /> : null}
       <div className="dashboard-card-header">
         <input
-          className="dashboard-card-title poppins"
+          className={classNames(
+            "dashboard-card-title poppins",
+            defaultTitle && "dashboard-card-title--default",
+          )}
           value={cardTitle}
           placeholder={
             defaultTitle ||
