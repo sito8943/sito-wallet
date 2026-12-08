@@ -50,6 +50,7 @@ describe("MonthSummary utils", () => {
       categoryIds: [],
       accountsInOwnCurrency: false,
       showFiltersAsBadge: false,
+      showPeriodPicker: false,
       period: "MONTH",
       month: "CURRENT",
     });
@@ -66,6 +67,7 @@ describe("MonthSummary utils", () => {
       view: "CATEGORIES",
       categoryIds: [],
       showFiltersAsBadge: false,
+      showPeriodPicker: false,
       period: "MONTH",
       month: "CURRENT",
     });

@@ -36,6 +36,8 @@ export interface MonthSummaryFormType
   /** Legacy FULL cards only: accounts show their closing in their own currency. */
   accountsInOwnCurrency: boolean;
   showFiltersAsBadge: boolean;
+  /** Show the in-card month navigator and period chips. */
+  showPeriodPicker: boolean;
   period: MonthSummaryPeriod;
   /** Relative to today: this month or the one before. */
   month: MonthSummaryMonthChoiceType;
@@ -48,12 +50,27 @@ export type ActiveFiltersPropsType = {
   view?: MonthSummaryViewType;
   period: MonthSummaryPeriod;
   month: MonthSummaryMonthChoiceType;
+  /** The in-card picker already shows the period. */
+  hidePeriod?: boolean;
 };
 
 /** Month requested by the card; `month` is 1-12. */
 export type MonthSummaryMonthType = {
   year: number;
   month: number;
+};
+
+export type MonthSummaryNavigatorPropsType = {
+  value: MonthSummaryMonthType;
+  locale: string;
+  canGoNext: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+};
+
+export type MonthSummaryPeriodChipsPropsType = {
+  value: MonthSummaryPeriod;
+  onChange: (period: MonthSummaryPeriod) => void;
 };
 
 export type MonthSummarySectionPropsType = {

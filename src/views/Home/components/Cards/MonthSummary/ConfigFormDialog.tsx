@@ -110,6 +110,21 @@ export const ConfigFormDialog = (
       />
       <Controller
         control={control}
+        name="showPeriodPicker"
+        render={({ field: { value, onChange, ...rest } }) => (
+          <CheckInput
+            {...rest}
+            id="month-summary-show-period-picker"
+            checked={!!value}
+            label={t("_pages:home.dashboard.monthSummary.showPeriodPicker")}
+            inputClassName="dashboard-card-toggle-input"
+            containerClassName="dashboard-card-toggle"
+            onChange={(event) => onChange(event.currentTarget.checked)}
+          />
+        )}
+      />
+      <Controller
+        control={control}
         name="section"
         render={({ field: { value, onChange, ...rest } }) => (
           <SelectInput

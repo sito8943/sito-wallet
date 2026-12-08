@@ -15,7 +15,7 @@ import { capitalize, formatMonthName, resolveMonth } from "./utils";
 import "../styles.css";
 
 export const ActiveFilters = (props: ActiveFiltersPropsType) => {
-  const { accountsInOwnCurrency, view, period, month } = props;
+  const { accountsInOwnCurrency, view, period, month, hidePeriod } = props;
   const { t, i18n } = useTranslation();
 
   const monthName = formatMonthName(resolveMonth(month), i18n.language);
@@ -32,7 +32,7 @@ export const ActiveFilters = (props: ActiveFiltersPropsType) => {
 
   return (
     <div className="dashboard-card-active-filters">
-      <Chip text={<p>{periodLabel}</p>} />
+      {hidePeriod ? null : <Chip text={<p>{periodLabel}</p>} />}
       {accountsInOwnCurrency && view !== "CATEGORIES" ? (
         <Chip
           text={

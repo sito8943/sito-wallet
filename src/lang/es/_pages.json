@@ -358,6 +358,9 @@
         "categoriesHelper": "Un grupo incluye todas sus categorías. Vacío: sin filtrar.",
         "configTitle": "Configurar categorías",
         "ownCurrencyBadge": "Moneda propia",
+        "previousMonth": "Mes anterior",
+        "nextMonth": "Mes siguiente",
+        "showPeriodPicker": "Mostrar selector de periodo",
         "monthLabel": "Mes",
         "monthOptions": {
           "CURRENT": "Mes actual",

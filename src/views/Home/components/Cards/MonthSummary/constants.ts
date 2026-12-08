@@ -52,6 +52,7 @@ export const defaultConfig: MonthSummaryFormType = {
   categoryIds: [],
   accountsInOwnCurrency: false,
   showFiltersAsBadge: false,
+  showPeriodPicker: false,
   period: DEFAULT_MONTH_SUMMARY_PERIOD,
   month: DEFAULT_MONTH_SUMMARY_MONTH,
 };

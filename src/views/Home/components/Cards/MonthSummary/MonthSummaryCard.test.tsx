@@ -193,6 +193,39 @@ describe("MonthSummaryCard", () => {
     expect(screen.queryByRole("group")).toBeNull();
   });
 
+  it("shows the in-card picker only when showPeriodPicker is on", () => {
+    renderCard('{"showPeriodPicker":true,"period":"W2","month":"PREVIOUS"}');
+
+    expect(
+      screen.getByLabelText("_pages:home.dashboard.monthSummary.previousMonth"),
+    ).toBeTruthy();
+    expect(
+      screen
+        .getByText("_pages:home.dashboard.monthSummary.periods.W2")
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
+    const initial = mockUseMonthSummary.mock.calls.at(-1)?.[0];
+    expect(initial).toEqual(expect.objectContaining({ period: "W2" }));
+  });
+
+  it("navigating the picker changes the request params", () => {
+    renderCard('{"showPeriodPicker":true,"month":"PREVIOUS"}');
+    const before = mockUseMonthSummary.mock.calls.at(-1)?.[0];
+
+    fireEvent.click(
+      screen.getByLabelText("_pages:home.dashboard.monthSummary.previousMonth"),
+    );
+    const afterPrev = mockUseMonthSummary.mock.calls.at(-1)?.[0];
+    expect(afterPrev).not.toEqual(before);
+
+    fireEvent.click(
+      screen.getByText("_pages:home.dashboard.monthSummary.periods.W3"),
+    );
+    expect(mockUseMonthSummary).toHaveBeenLastCalledWith(
+      expect.objectContaining({ period: "W3" }),
+    );
+  });
+
   it("requests the configured period and shows weekly bars for a week", () => {
     renderCard('{"period":"W2"}');
 

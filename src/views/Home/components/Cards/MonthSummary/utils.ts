@@ -35,6 +35,7 @@ export const CONFIG_KEYS = [
   "categoryIds",
   "accountsInOwnCurrency",
   "showFiltersAsBadge",
+  "showPeriodPicker",
   "period",
   "month",
 ] as const;
@@ -66,6 +67,7 @@ export const formToDto = (
     ...(data.section ? { section: data.section } : {}),
     categoryIds: normalizeIds(data.categoryIds),
     showFiltersAsBadge: !!data.showFiltersAsBadge,
+    showPeriodPicker: !!data.showPeriodPicker,
     period: normalizePeriod(data.period),
     month: normalizeMonthChoice(data.month),
   }),
@@ -95,6 +97,7 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
         categoryIds: legacyAccounts ? [] : normalizeIds(parsed.categoryIds),
         accountsInOwnCurrency: !!parsed.accountsInOwnCurrency,
         showFiltersAsBadge: !!parsed.showFiltersAsBadge,
+        showPeriodPicker: !!parsed.showPeriodPicker,
         period: normalizePeriod(parsed.period),
         month: normalizeMonthChoice(parsed.month),
       };
@@ -134,6 +137,23 @@ export const resolveMonth = (
   choice === "PREVIOUS"
     ? shiftMonth(getCurrentMonth(now), -1)
     : getCurrentMonth(now);
+
+/** True when `value` is the current month or a later one. */
+export const isCurrentOrFutureMonth = (
+  value: MonthSummaryMonthType,
+  now: Date = new Date(),
+): boolean => {
+  const current = getCurrentMonth(now);
+  return value.year * 12 + value.month >= current.year * 12 + current.month;
+};
+
+export const formatMonthLabel = (
+  value: MonthSummaryMonthType,
+  locale: string,
+): string =>
+  new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(
+    new Date(value.year, value.month - 1, 1),
+  );
 
 export const toFilters = (
   value: MonthSummaryMonthType,
