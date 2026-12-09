@@ -165,7 +165,12 @@ export function PurchaseProviders() {
                   {...item}
                   actions={actions}
                   showPhoto
-                  onClick={(id) => editPurchaseProvider.openDialog(id)}
+                  onClick={() =>
+                    editPurchaseProvider.openDialog({
+                      id: item.id,
+                      entity: item,
+                    })
+                  }
                   editLabel={t("_pages:purchaseProviders.forms.edit")}
                   editAriaLabel={t("_pages:purchaseProviders.forms.editAria")}
                   swipeDeleteOpen={swipeDelete.swipedId === item.id}

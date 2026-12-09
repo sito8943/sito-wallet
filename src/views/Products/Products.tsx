@@ -147,7 +147,9 @@ export function Products() {
                   {...item}
                   actions={actions}
                   showPhoto
-                  onClick={(id) => editProduct.openDialog(id)}
+                  onClick={() =>
+                    editProduct.openDialog({ id: item.id, entity: item })
+                  }
                   editLabel={t("_pages:products.forms.edit")}
                   editAriaLabel={t("_pages:products.forms.editAria")}
                   swipeDeleteOpen={swipeDelete.swipedId === item.id}
