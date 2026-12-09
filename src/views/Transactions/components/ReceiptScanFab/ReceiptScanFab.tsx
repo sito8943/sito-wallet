@@ -8,9 +8,35 @@ import { IconButton, classNames } from "@sito/dashboard-app";
 import { RECEIPT_SCAN_ACCEPT, RECEIPT_SCAN_INPUT_ID } from "./constants";
 
 // types
-import type { ReceiptScanFabPropsType } from "./types";
+import type {
+  ReceiptScanFabPropsType,
+  ReceiptScanInputPropsType,
+} from "./types";
 
 import "./styles.css";
+
+/**
+ * Hidden file input every scan action opens by id (`RECEIPT_SCAN_INPUT_ID`):
+ * the mobile FAB, the desktop toolbar and Home's quick actions.
+ */
+export function ReceiptScanInput(props: ReceiptScanInputPropsType) {
+  const { onScan } = props;
+
+  return (
+    <input
+      id={RECEIPT_SCAN_INPUT_ID}
+      className="receipt-scan-input"
+      type="file"
+      accept={RECEIPT_SCAN_ACCEPT}
+      capture="environment"
+      onChange={(event) => {
+        const file = event.currentTarget.files?.[0];
+        event.currentTarget.value = "";
+        if (file) onScan(file);
+      }}
+    />
+  );
+}
 
 /**
  * Mobile FAB above the bottom navigation. The file input is always rendered:
@@ -42,18 +68,7 @@ export function ReceiptScanFab(props: ReceiptScanFabPropsType) {
           isScanning && "scanning",
         )}
       />
-      <input
-        id={RECEIPT_SCAN_INPUT_ID}
-        className="receipt-scan-input"
-        type="file"
-        accept={RECEIPT_SCAN_ACCEPT}
-        capture="environment"
-        onChange={(event) => {
-          const file = event.currentTarget.files?.[0];
-          event.currentTarget.value = "";
-          if (file) onScan(file);
-        }}
-      />
+      <ReceiptScanInput onScan={onScan} />
     </>
   );
 }

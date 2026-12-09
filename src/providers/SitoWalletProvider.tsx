@@ -25,6 +25,7 @@ import { FeatureUsageProvider } from "./FeatureUsage";
 import { NotificationsProvider } from "./Notifications";
 import { OnlineStatusSyncProvider } from "./OnlineStatusSyncProvider";
 import { ProfileLanguageSyncProvider } from "./ProfileLanguageSyncProvider";
+import { DeviceRegistrationProvider } from "./DeviceRegistrationProvider";
 import { QueryPersistenceProvider } from "./QueryPersistence";
 
 // config
@@ -102,15 +103,17 @@ export const SitoWalletProvider = ({ children }: BasicProviderPropTypes) => {
             <OnlineStatusSyncProvider>
               <AuthAccountPersistenceProvider>
                 <ProfileLanguageSyncProvider>
-                  <FeatureFlagsProvider>
-                    <ConsentProvider>
-                      <FeatureUsageProvider>
-                        <NotificationsProvider>
-                          {children}
-                        </NotificationsProvider>
-                      </FeatureUsageProvider>
-                    </ConsentProvider>
-                  </FeatureFlagsProvider>
+                  <DeviceRegistrationProvider>
+                    <FeatureFlagsProvider>
+                      <ConsentProvider>
+                        <FeatureUsageProvider>
+                          <NotificationsProvider>
+                            {children}
+                          </NotificationsProvider>
+                        </FeatureUsageProvider>
+                      </ConsentProvider>
+                    </FeatureFlagsProvider>
+                  </DeviceRegistrationProvider>
                 </ProfileLanguageSyncProvider>
               </AuthAccountPersistenceProvider>
             </OnlineStatusSyncProvider>

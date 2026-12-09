@@ -134,7 +134,7 @@ describe("card config", () => {
       horizon: SavingsProjectionHorizon.OneYear,
       monthlyDeposit: null,
       depositDay: 1,
-      showFiltersAsBadge: false,
+      showFiltersAsBadge: true,
     });
     expect(parseFormConfig("{broken").monthlyDeposit).toBeNull();
     expect(parseFormConfig('{"horizon":"bad"}').horizon).toBe(

@@ -9,8 +9,13 @@
   scroll-behavior: smooth;
 }
 
+/* Above dialogs (z-50) too, or tooltips inside them show behind */
 .react-tooltip {
-  z-index: 21;
+  z-index: 60;
+  /* Long texts wrap instead of crossing the screen */
+  max-width: min(20rem, calc(100vw - 2rem));
+  white-space: normal;
+  line-height: 1.4;
 }
 
 /* `@sito/dashboard` table sticky actions currently mount a legacy inline

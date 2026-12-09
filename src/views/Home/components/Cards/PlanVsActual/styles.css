@@ -1,0 +1,50 @@
+@reference "../../../../../styles/variables.css";
+
+.plan-vs-actual-content {
+  @apply flex flex-col gap-3;
+}
+
+.plan-vs-actual-rows {
+  @apply m-0 flex list-none flex-col gap-3 p-0;
+}
+
+.plan-vs-actual-row {
+  @apply flex flex-col gap-1;
+}
+
+.plan-vs-actual-row-head {
+  @apply flex items-baseline gap-2;
+}
+
+.plan-vs-actual-row-name {
+  @apply flex-1 truncate font-semibold text-text;
+}
+
+.plan-vs-actual-row-value {
+  @apply text-sm text-text-muted tabular-nums;
+}
+
+/* The bar is the real share; the mark is the target, on the same scale */
+.plan-vs-actual-bar {
+  @apply relative h-3 rounded-full bg-border;
+}
+
+.plan-vs-actual-bar-fill {
+  @apply h-full rounded-full bg-bg-success transition-[width] duration-300 motion-reduce:transition-none;
+}
+
+.plan-vs-actual-bar-marker {
+  @apply absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-text;
+}
+
+.plan-vs-actual-row-note {
+  @apply text-sm text-text-muted;
+}
+
+.plan-vs-actual-row--over .plan-vs-actual-bar-fill {
+  @apply bg-bg-warning;
+}
+
+.plan-vs-actual-row--over .plan-vs-actual-row-note {
+  @apply text-text-warning;
+}

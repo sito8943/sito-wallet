@@ -36,8 +36,8 @@ export const ActiveFilters = (props: ActiveFiltersPropsType) => {
       <Chip
         text={
           <p
-            data-tooltip-id="tooltip"
-            data-tooltip-content={windowLabel || label}
+            data-tooltip-id={windowLabel ? "tooltip" : undefined}
+            data-tooltip-content={windowLabel || undefined}
           >
             {label}
           </p>

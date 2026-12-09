@@ -589,7 +589,10 @@
         "SavingsProjection": "Savings Projection",
         "CardRewards": "Card Rewards",
         "Goals": "Goals",
-        "MonthSummary": "Categories"
+        "MonthSummary": "Categories",
+        "PlanVsActual": "Actual vs target",
+        "CategoryShares": "Spending by category",
+        "MonthFlow": "Money in and out by month"
       }
     }
   },

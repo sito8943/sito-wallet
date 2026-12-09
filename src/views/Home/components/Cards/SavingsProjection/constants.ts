@@ -25,7 +25,7 @@ export const defaultConfig: SavingsProjectionFormType = {
   horizon: DEFAULT_SAVINGS_PROJECTION_HORIZON,
   monthlyDeposit: null,
   depositDay: DEFAULT_SAVINGS_DEPOSIT_DAY,
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
 };
 
 /** Deposit day options for the config dialog (1–31). */

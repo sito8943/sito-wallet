@@ -1,0 +1,45 @@
+@reference "../../../../../styles/variables.css";
+
+.month-flow-content {
+  @apply flex flex-col gap-3;
+}
+
+.month-flow-chart {
+  @apply relative w-full;
+  height: 220px;
+}
+
+/* Scrolls on its own at phone width instead of the page */
+.month-flow-table-wrap {
+  @apply w-full overflow-x-auto;
+}
+
+.month-flow-table {
+  @apply w-full border-collapse text-sm tabular-nums;
+}
+
+.month-flow-table th,
+.month-flow-table td {
+  @apply px-1.5 py-1 text-right whitespace-nowrap;
+}
+
+.month-flow-table th:first-child {
+  @apply text-left;
+}
+
+.month-flow-table thead th {
+  @apply border-b border-border font-semibold text-text-muted;
+}
+
+.month-flow-table tbody th {
+  @apply font-medium text-text;
+}
+
+/* The month closed at a loss */
+.month-flow-loss {
+  @apply text-text-error;
+}
+
+.month-flow-note {
+  @apply m-0 text-xs text-text-muted;
+}

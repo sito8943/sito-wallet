@@ -1,0 +1,75 @@
+@reference "../../../../styles/variables.css";
+
+/* Bottom-right on every width; the menu stacks above the toggle (over the
+   to-top button, z-10). */
+.quick-actions {
+  @apply pointer-events-none fixed right-4 bottom-5 z-30 flex flex-col items-end gap-3;
+}
+
+.quick-actions-toggle {
+  @apply pointer-events-auto shadow-lg shadow-black/25 dark:shadow-black/60;
+  /* lib IconButton size token (48px), no `!h-12 !w-12` */
+  --sito-ui-icon-button-container-size: var(--sito-ui-size-icon-button-lg);
+}
+
+/* IconButton doesn't take an icon class, so the spinner is animated here
+   (`rotate` keyframes live in index.css). */
+.quick-actions-toggle.scanning svg,
+.quick-actions-button svg.fa-circle-notch {
+  animation: rotate 1000ms linear infinite;
+}
+
+.quick-actions-menu {
+  /* Mounted while closed: it must not catch clicks meant for the page */
+  @apply pointer-events-none m-0 flex list-none flex-col items-end gap-2 p-0;
+}
+
+/* Closed: faded down towards the toggle; open: in place (delays per item) */
+.quick-actions-item {
+  @apply pointer-events-none flex translate-y-3 scale-90 items-center gap-2 opacity-0 transition duration-200 ease-out motion-reduce:transition-none;
+}
+
+.quick-actions--open .quick-actions-item {
+  @apply pointer-events-auto translate-y-0 scale-100 opacity-100;
+}
+
+/* The dots turn horizontal while open */
+.quick-actions-toggle svg {
+  @apply transition-transform duration-200 ease-out motion-reduce:transition-none;
+}
+
+.quick-actions--open .quick-actions-toggle svg {
+  @apply rotate-90;
+}
+
+/* The to-top button sits behind the open menu */
+body:has(.quick-actions--open) .to-top {
+  @apply pointer-events-none opacity-0;
+}
+
+.quick-actions-label {
+  @apply rounded-lg bg-base-light px-2 py-1 text-sm whitespace-nowrap text-text shadow-md shadow-black/20 dark:shadow-black/60;
+}
+
+/* Size, radius and padding are the IconButton defaults. Two classes beat the
+   lib base background; its hover uses `--sito-ui-button-light`. */
+.quick-actions-button.sito-ui-button {
+  @apply mr-1 bg-base-light shadow-md shadow-black/20 dark:shadow-black/60;
+  --sito-ui-button-light: var(--color-border);
+}
+
+.home-prediction-empty {
+  @apply py-4 text-text-muted;
+}
+
+.home-prediction-actions {
+  @apply mt-3 flex justify-end gap-2;
+}
+
+/* A bit larger than the card's inline actions: they are the dialog's only
+   buttons. The default hover matches the dialog background, so use the
+   border tone. */
+.home-prediction-actions .sito-ui-button {
+  @apply bg-base-light text-lg;
+  --sito-ui-button-light: var(--color-border);
+}

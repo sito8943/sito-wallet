@@ -16,6 +16,7 @@ import { useAddTransaction } from "../../../../Transactions/hooks";
 
 // utils
 import {
+  buildTypeResumePrediction,
   formToDto,
   CONFIG_KEYS,
   getActiveFiltersCount,
@@ -24,13 +25,9 @@ import {
   getPreviousPeriodLabelKey,
   getComparisonTotal,
   getTypeResumeDifference,
-  getPeriodProgress,
-  getTypeResumePrediction,
   isCompareToDate,
-  isPredictableTime,
   normalizeExcludedCategoryIds,
   parseFormConfig,
-  parseMinBalance,
   toTypeResumeFilterConfig,
 } from "./utils";
 
@@ -217,57 +214,13 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
   const isOppositeLoading =
     resolvedFormConfig.showOppositeType &&
     (batchResult?.isLoading ?? oppositeTypeResume.isLoading);
-  const primaryComparison = (batchResult?.primary ?? typeResume.data)
-    ?.comparison;
   const oppositeResume = resolvedFormConfig.showOppositeType
     ? (batchResult?.opposite ?? oppositeTypeResume.data)
     : undefined;
-  const progress = useMemo(
-    () =>
-      isPredictableTime(resolvedFormConfig.time) &&
-      primaryComparison &&
-      startDate &&
-      endDate
-        ? getPeriodProgress(startDate, endDate)
-        : null,
-    [endDate, primaryComparison, resolvedFormConfig.time, startDate],
-  );
-  const primaryRemaining = primaryComparison?.remainingTotal;
-  const oppositeComparison = oppositeResume?.comparison;
   const prediction = useMemo(
-    () =>
-      progress && primaryComparison && primaryRemaining !== undefined
-        ? getTypeResumePrediction({
-            type: resolvedFormConfig.type,
-            progress,
-            primary: {
-              current: data?.total ?? 0,
-              previous: primaryComparison.total,
-              previousRemaining: primaryRemaining,
-            },
-            opposite:
-              oppositeResume && oppositeComparison?.remainingTotal !== undefined
-                ? {
-                    current: oppositeResume.total,
-                    previous: oppositeComparison.total,
-                    previousRemaining: oppositeComparison.remainingTotal,
-                  }
-                : undefined,
-            minBalance: parseMinBalance(resolvedFormConfig.minBalance),
-          })
-        : null,
-    [
-      data?.total,
-      oppositeComparison,
-      oppositeResume,
-      primaryComparison,
-      primaryRemaining,
-      progress,
-      resolvedFormConfig.minBalance,
-      resolvedFormConfig.type,
-    ],
+    () => buildTypeResumePrediction(resolvedFormConfig, data, oppositeResume),
+    [data, oppositeResume, resolvedFormConfig],
   );
-
   const calculatorAccountId = resolvedFormConfig.account?.id;
   // Only fetched while the calculator is open (start balance)
   const calculatorAccount = useAccountById({

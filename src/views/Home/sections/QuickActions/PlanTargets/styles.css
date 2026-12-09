@@ -1,0 +1,161 @@
+@reference "../../../../../styles/variables.css";
+
+/*
+ * Desktop: fixed width and height, so changing month or scope never resizes
+ * the dialog; the content scrolls inside. Phones keep the full-screen dialog.
+ */
+.plan-targets-dialog.dialog.sito-ui-dialog {
+  @apply sm:!h-[min(46rem,calc(100dvh-4rem))] sm:!w-[36rem] sm:!max-w-[calc(100vw-2rem)] sm:!overflow-y-auto;
+}
+
+.plan-targets {
+  @apply flex flex-col gap-3;
+}
+
+/* Another month loads: the last one stays, dimmed, so nothing jumps */
+.plan-targets--refreshing .plan-targets-banner,
+.plan-targets--refreshing .plan-targets-rows {
+  @apply opacity-60 transition-opacity duration-200 motion-reduce:transition-none;
+}
+
+.plan-targets-repeat {
+  @apply flex flex-col gap-1;
+}
+
+/* Two halves, like the phone */
+.plan-targets-scope {
+  @apply grid grid-cols-2 gap-1;
+}
+
+.plan-targets-scope-option {
+  @apply w-full py-1.5 text-sm;
+}
+
+/* Room for the label, which floats above the field */
+.plan-targets-form {
+  @apply mt-5 flex flex-col gap-2;
+}
+
+/* Clear of the in-field buttons; no number spinners next to them */
+.plan-targets-input {
+  @apply [appearance:textfield] !pr-24 sm:!pr-64 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none;
+}
+
+.plan-targets-input-actions {
+  @apply absolute inset-y-0 right-2 flex items-center gap-1;
+}
+
+/*
+ * Icon only on phones; icon + text when there is room. Colour and hover come
+ * from the Button's `color`; this adds the surface, hover and size.
+ */
+.plan-targets-input-actions .plan-targets-input-action {
+  @apply h-9 min-w-9 gap-2 rounded-lg bg-base-light px-2 py-0 text-sm sm:px-3;
+}
+
+.plan-targets-input-actions .plan-targets-input-action:enabled:hover {
+  @apply bg-border;
+}
+
+.plan-targets-input-action > span {
+  @apply hidden sm:inline;
+}
+
+.plan-targets-info {
+  @apply cursor-help text-text-muted outline-none hover:text-text focus-visible:text-text;
+}
+
+.plan-targets-divider {
+  @apply border-border;
+}
+
+.plan-targets-caption {
+  @apply text-sm text-text-muted;
+}
+
+.plan-targets-error {
+  @apply text-sm text-text-error;
+}
+
+.plan-targets-banner {
+  @apply flex items-center gap-3 rounded-2xl p-3 font-semibold text-text;
+}
+
+.plan-targets-banner > svg {
+  @apply shrink-0 text-xl;
+}
+
+.plan-targets-banner--ok {
+  @apply bg-bg-success text-success;
+}
+
+.plan-targets-banner--warning {
+  @apply bg-bg-warning text-warning;
+}
+
+.plan-targets-banner--exceeded {
+  @apply bg-bg-error text-error;
+}
+
+.plan-targets-rows {
+  @apply m-0 flex list-none flex-col gap-3 p-0;
+}
+
+.plan-targets-row {
+  @apply flex flex-col gap-1;
+}
+
+.plan-targets-row-head {
+  @apply flex items-center gap-2;
+}
+
+.plan-targets-row-name {
+  @apply flex-1 truncate font-semibold text-text;
+}
+
+.plan-targets-row-status {
+  @apply text-xs text-text-muted;
+}
+
+.plan-targets-bar {
+  @apply h-2 overflow-hidden rounded-full bg-border;
+}
+
+.plan-targets-bar-fill {
+  @apply h-full rounded-full bg-text-muted transition-[width] duration-300 motion-reduce:transition-none;
+}
+
+.plan-targets-row-values {
+  @apply text-sm text-text-muted;
+}
+
+/* Status colours: "on track" uses the brand, like the phone */
+.plan-targets-row--reached .plan-targets-row-status,
+.plan-targets-row--ok .plan-targets-row-status {
+  @apply text-text-success;
+}
+
+.plan-targets-row--reached .plan-targets-bar-fill,
+.plan-targets-row--ok .plan-targets-bar-fill {
+  @apply bg-bg-success;
+}
+
+.plan-targets-row--warning .plan-targets-row-status {
+  @apply text-text-warning;
+}
+
+.plan-targets-row--warning .plan-targets-bar-fill {
+  @apply bg-bg-warning;
+}
+
+.plan-targets-row--exceeded .plan-targets-row-status {
+  @apply text-text-error;
+}
+
+.plan-targets-row--exceeded .plan-targets-bar-fill {
+  @apply bg-bg-error;
+}
+
+.plan-targets-row--onTrack .plan-targets-bar-fill {
+  @apply bg-bg-primary;
+}

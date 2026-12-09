@@ -589,7 +589,10 @@
         "SavingsProjection": "Proyección de ahorro",
         "CardRewards": "Puntos de tarjeta",
         "Goals": "Metas",
-        "MonthSummary": "Categorías"
+        "MonthSummary": "Categorías",
+        "PlanVsActual": "Real contra objetivo",
+        "CategoryShares": "Gasto por categoría",
+        "MonthFlow": "Entradas y salidas por mes"
       }
     }
   },

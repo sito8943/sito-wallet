@@ -12,10 +12,6 @@
   @apply w-full;
 }
 
-.transaction-account-shower-filter-button {
-  @apply !h-10 !w-10 !min-w-10;
-}
-
 .transaction-account-shower-loading {
   @apply flex items-center justify-start gap-2 pl-1;
 }

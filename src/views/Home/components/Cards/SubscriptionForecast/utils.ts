@@ -5,7 +5,7 @@ import { parseCardConfig } from "../utils";
 
 export const defaultConfig: SubscriptionForecastFormType = {
   range: RenewalRangePreset.CurrentMonth,
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
 };
 
 /**

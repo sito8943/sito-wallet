@@ -214,13 +214,17 @@ export type GetPredictionStatusParamsType = {
   minBalance?: number;
 };
 
-export type TypeResumePredictionDialogPropsType = {
-  open: boolean;
-  closeDialog: () => void;
+export type TypeResumePredictionContentPropsType = {
   prediction: TypeResumePredictionType;
   currencyName?: string;
   currencySymbol?: string;
 };
+
+export type TypeResumePredictionDialogPropsType =
+  TypeResumePredictionContentPropsType & {
+    open: boolean;
+    closeDialog: () => void;
+  };
 
 export type TypeResumePredictionRowPropsType = {
   label: string;

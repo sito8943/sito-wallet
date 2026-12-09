@@ -41,7 +41,10 @@
     "dashboard": {
       "defaultTitles": {
         "balanceHistory": "Balance history",
-        "goals": "Goals"
+        "goals": "Goals",
+        "planVsActual": "Actual vs target",
+        "categoryShares": "Spending by category",
+        "monthFlow": "Money in and out by month"
       },
       "transactionTypeResume": {
         "title": "{{transactionType}} per range",
@@ -389,6 +392,86 @@
         "missingRates": "Some currencies have no exchange rate, so they are left out of the totals.",
         "noBaseCurrency": "Set a base currency in your profile to convert amounts.",
         "empty": "No movements in this period"
+      },
+      "planVsActual": {
+        "configTitle": "Set up actual vs target",
+        "showMonthPicker": "Show the month picker on the card",
+        "value": "{{actual}} % / {{target}} %",
+        "within": "within the target",
+        "over": "{{points}} points over the target",
+        "description": "{{name}}: {{actual}} % of income, target {{target}} %",
+        "empty": {
+          "noIncome": "There is no income this month, so there is nothing to measure the targets against.",
+          "noTargets": "No group has a target percent. Set one in Categories."
+        }
+      },
+      "categoryShares": {
+        "configTitle": "Set up spending by category",
+        "showMonthPicker": "Show the month picker on the card",
+        "byGroupDefault": "Start grouped by group",
+        "modeLabel": "Group by",
+        "byCategory": "Category",
+        "byGroup": "Group",
+        "others": "Others",
+        "empty": "No expenses this month."
+      },
+      "monthFlow": {
+        "configTitle": "Configure money in and out by month",
+        "showMonthPicker": "Show the month picker on the card",
+        "lastMonthLabel": "Last month",
+        "monthsLabel": "Months",
+        "monthsOption_one": "{{count}} month",
+        "monthsOption_other": "{{count}} months",
+        "monthColumn": "Month",
+        "note": "Money in leaves out the opening balance.",
+        "empty": "No movements in these months."
+      }
+    },
+    "quickActions": {
+      "title": "Quick actions",
+      "prediction": {
+        "empty": "No prediction yet: it needs the previous month to compare against and an ongoing period.",
+        "loading": "Working out the prediction…",
+        "filters": "Prediction filters"
+      },
+      "planTargets": {
+        "title": "Monthly finances",
+        "scopeLabel": "Period",
+        "scope": {
+          "MONTH": "Month",
+          "YEAR": "Year"
+        },
+        "incomeTarget": "Income target for the month",
+        "clear": "Remove target",
+        "noTarget": "Write the income target to add the plan column (target and progress for each line).",
+        "caption": {
+          "MONTH": "Targets for {{month}}, from the income target and the percentages in Categories.",
+          "YEAR": "January to {{month}}: real against the sum of those months' targets."
+        },
+        "of": "of",
+        "loading": "Loading…",
+        "loadFailed": "Monthly finances could not be loaded.",
+        "status": {
+          "pending": "Pending",
+          "onTrack": "On track",
+          "reached": "Reached",
+          "ok": "OK",
+          "warning": "Warning",
+          "exceeded": "Exceeded"
+        },
+        "overall": {
+          "ok": "All on track",
+          "warning": "Expenses above {{percent}}% of their target",
+          "exceeded": "Expenses above their target"
+        },
+        "errors": {
+          "required": "Write an amount",
+          "notPositive": "It must be greater than 0",
+          "noCurrency": "Add an account first"
+        },
+        "saveFailed": "The target could not be saved. Try again.",
+        "repeat": "Repeat every month",
+        "repeatHint": "The target is copied to the next 12 months that have none, and changing it updates the months that were a copy. If you remove a month's target, that month is not refilled until you save an earlier one with Repeat on. This setting is per device."
       }
     }
   },

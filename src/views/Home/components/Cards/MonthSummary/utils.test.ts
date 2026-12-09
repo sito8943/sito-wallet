@@ -55,8 +55,8 @@ describe("MonthSummary utils", () => {
       pickCategories: false,
       categoryIds: [],
       accountsInOwnCurrency: false,
-      showFiltersAsBadge: false,
-      showPeriodPicker: false,
+      showFiltersAsBadge: true,
+      showPeriodPicker: true,
       period: "MONTH",
       month: "CURRENT",
     });
@@ -74,8 +74,8 @@ describe("MonthSummary utils", () => {
       groupIds: [],
       pickCategories: false,
       categoryIds: [],
-      showFiltersAsBadge: false,
-      showPeriodPicker: false,
+      showFiltersAsBadge: true,
+      showPeriodPicker: true,
       period: "MONTH",
       month: "CURRENT",
     });

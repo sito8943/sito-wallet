@@ -1,6 +1,9 @@
 import { classNames } from "@sito/dashboard-app";
 
-import type { UpdateDashboardCardConfigDto } from "lib";
+import type {
+  TransactionTypeResumeDto,
+  UpdateDashboardCardConfigDto,
+} from "lib";
 import { roundCurrency } from "../CurrentBalance/utils";
 import {
   isFiniteNumber,
@@ -421,6 +424,54 @@ export const getTypeResumePrediction = (
     balance,
     minBalance: statusParams.minBalance,
   };
+};
+
+/**
+ * Prediction of a type-resume config from its batch result (primary +
+ * opposite); null while there is no comparison or the time is not ongoing.
+ */
+export const buildTypeResumePrediction = (
+  config: TypeResumeTypeFormType,
+  primary?: TransactionTypeResumeDto,
+  opposite?: TransactionTypeResumeDto,
+): TypeResumePredictionType | null => {
+  const comparison = primary?.comparison;
+  const previousRemaining = comparison?.remainingTotal;
+  if (
+    !primary ||
+    !comparison ||
+    previousRemaining === undefined ||
+    !isPredictableTime(config.time) ||
+    !primary.startDate ||
+    !primary.endDate
+  )
+    return null;
+
+  const progress = getPeriodProgress(primary.startDate, primary.endDate);
+  if (!progress) return null;
+
+  const oppositeComparison = config.showOppositeType
+    ? opposite?.comparison
+    : undefined;
+
+  return getTypeResumePrediction({
+    type: config.type,
+    progress,
+    primary: {
+      current: primary.total ?? 0,
+      previous: comparison.total,
+      previousRemaining,
+    },
+    opposite:
+      opposite && oppositeComparison?.remainingTotal !== undefined
+        ? {
+            current: opposite.total,
+            previous: oppositeComparison.total,
+            previousRemaining: oppositeComparison.remainingTotal,
+          }
+        : undefined,
+    minBalance: parseMinBalance(config.minBalance),
+  });
 };
 
 export const getPredictionAmountClassName = (

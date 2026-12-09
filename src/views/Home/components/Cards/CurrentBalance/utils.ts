@@ -9,7 +9,7 @@ import { parseCardConfig } from "../utils";
 
 export const defaultConfig: CurrentBalanceFormType = {
   accounts: [],
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
   showDebts: false,
   showLastTransactions: false,
 };

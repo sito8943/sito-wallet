@@ -9,6 +9,8 @@ export enum Tables {
   Subscriptions = "subscriptions",
   Debts = "debts",
   Goals = "goals",
+  IncomeTargets = "income-targets",
+  UserDevices = "user-devices",
   Notifications = "notifications",
   UserDashboardConfig = "user-dashboard-config",
   Profiles = "profiles",

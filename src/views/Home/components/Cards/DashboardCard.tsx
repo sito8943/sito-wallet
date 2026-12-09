@@ -291,6 +291,7 @@ export const DashboardCard = <TForm extends FieldValues>(
       {children ? children({ formConfig }) : null}
 
       <ConfigFormDialog
+        mobileFullScreen
         open={showFilters}
         handleClose={() => setShowFilters(false)}
         {...formProps}
