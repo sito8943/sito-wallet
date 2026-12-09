@@ -1,5 +1,13 @@
 @reference "../../../../../styles/variables.css";
 
+/*
+ * Desktop: fixed width and height, so changing month or scope never resizes
+ * the dialog; the content scrolls inside. Phones keep the full-screen dialog.
+ */
+.plan-targets-dialog.dialog.sito-ui-dialog {
+  @apply sm:!h-[min(46rem,calc(100dvh-4rem))] sm:!w-[36rem] sm:!max-w-[calc(100vw-2rem)] sm:!overflow-y-auto;
+}
+
 .plan-targets {
   @apply flex flex-col gap-3;
 }
