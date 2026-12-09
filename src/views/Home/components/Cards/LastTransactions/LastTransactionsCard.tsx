@@ -41,7 +41,12 @@ import type { LastTransactionsPropsType } from "./types";
 import type { CardConfigOverrideType } from "../types";
 
 // utils
-import { formToDto, getActiveFiltersCount, parseFormConfig } from "./utils";
+import {
+  formToDto,
+  CONFIG_KEYS,
+  getActiveFiltersCount,
+  parseFormConfig,
+} from "./utils";
 
 export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
   const { title, config, id, user, onDelete, dragHandleProps } = props;
@@ -145,6 +150,7 @@ export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
         loadingOverlay={isLoading}
         parseFormConfig={parseFormConfig}
         formToDto={formToDto}
+        configKeys={CONFIG_KEYS}
         onConfigSaved={(savedConfig) =>
           setConfigOverride({ baseConfig: config, savedConfig })
         }

@@ -24,6 +24,7 @@ vi.mock("@sito/dashboard-app", async (importOriginal) => ({
 const mockUseMonthSummary = vi.fn();
 vi.mock("hooks", () => ({
   useMonthSummary: (filters: unknown) => mockUseMonthSummary(filters),
+  useTransactionCategoriesCommon: () => ({ data: [] }),
 }));
 
 vi.mock("components", () => ({
@@ -42,11 +43,18 @@ vi.mock("../DashboardCard", () => ({
     children,
     parseFormConfig,
     config,
+    defaultTitle,
   }: {
+    defaultTitle?: string;
     children: (args: { formConfig: unknown }) => ReactNode;
     parseFormConfig: (config?: string | null) => unknown;
     config?: string | null;
-  }) => <div>{children({ formConfig: parseFormConfig(config) })}</div>,
+  }) => (
+    <div>
+      <h3>{defaultTitle}</h3>
+      {children({ formConfig: parseFormConfig(config) })}
+    </div>
+  ),
 }));
 
 import { MonthSummaryCard } from "./MonthSummaryCard";
@@ -177,13 +185,50 @@ describe("MonthSummaryCard", () => {
     expect(screen.getByText("Main job")).toBeTruthy();
   });
 
-  it("requests another period and shows weekly bars for a week", () => {
+  it("does not render the month navigator or the period picker", () => {
     renderCard();
 
-    expect(screen.queryByText("200")).toBeNull();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.periods.W2"),
+    ).toBeNull();
+    expect(screen.queryByRole("group")).toBeNull();
+  });
+
+  it("shows the in-card picker only when showPeriodPicker is on", () => {
+    renderCard('{"showPeriodPicker":true,"period":"W2","month":"PREVIOUS"}');
+
+    expect(
+      screen.getByLabelText("_pages:home.dashboard.monthSummary.previousMonth"),
+    ).toBeTruthy();
+    expect(
+      screen
+        .getByText("_pages:home.dashboard.monthSummary.periods.W2")
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
+    const initial = mockUseMonthSummary.mock.calls.at(-1)?.[0];
+    expect(initial).toEqual(expect.objectContaining({ period: "W2" }));
+  });
+
+  it("navigating the picker changes the request params", () => {
+    renderCard('{"showPeriodPicker":true,"month":"PREVIOUS"}');
+    const before = mockUseMonthSummary.mock.calls.at(-1)?.[0];
+
     fireEvent.click(
-      screen.getByText("_pages:home.dashboard.monthSummary.periods.W2"),
+      screen.getByLabelText("_pages:home.dashboard.monthSummary.previousMonth"),
     );
+    const afterPrev = mockUseMonthSummary.mock.calls.at(-1)?.[0];
+    expect(afterPrev).not.toEqual(before);
+
+    fireEvent.click(
+      screen.getByText("_pages:home.dashboard.monthSummary.periods.W3"),
+    );
+    expect(mockUseMonthSummary).toHaveBeenLastCalledWith(
+      expect.objectContaining({ period: "W3" }),
+    );
+  });
+
+  it("requests the configured period and shows weekly bars for a week", () => {
+    renderCard('{"period":"W2"}');
 
     expect(mockUseMonthSummary).toHaveBeenLastCalledWith(
       expect.objectContaining({ period: "W2" }),
@@ -193,18 +238,29 @@ describe("MonthSummaryCard", () => {
     ).toBeTruthy();
   });
 
-  it("disables next at the current month and goes back one month", () => {
+  it("requests the previous month (year wraps in January)", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date(2026, 0, 15));
+      renderCard('{"period":"YTD","month":"PREVIOUS"}');
+      expect(mockUseMonthSummary).toHaveBeenLastCalledWith({
+        year: 2025,
+        month: 12,
+        period: "YTD",
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("defaults to the current month and period MONTH", () => {
     renderCard();
-
-    const next = screen.getByLabelText(
-      "_pages:home.dashboard.monthSummary.nextMonth",
-    ) as HTMLButtonElement;
-    expect(next.disabled).toBe(true);
-
-    fireEvent.click(
-      screen.getByLabelText("_pages:home.dashboard.monthSummary.previousMonth"),
-    );
-    expect(next.disabled).toBe(false);
+    const now = new Date();
+    expect(mockUseMonthSummary).toHaveBeenLastCalledWith({
+      year: now.getFullYear(),
+      month: now.getMonth() + 1,
+      period: "MONTH",
+    });
   });
 
   it("warns about currencies without exchange rate", () => {
@@ -246,5 +302,59 @@ describe("MonthSummaryCard", () => {
     renderCard();
 
     expect(screen.getByText("query-error")).toBeTruthy();
+  });
+
+  it("CATEGORIES view draws all sections as one list with a default title and one total", () => {
+    renderCard('{"view":"CATEGORIES","section":"INCOME"}');
+
+    expect(
+      screen.getByText(
+        "_pages:home.dashboard.monthSummary.defaultTitles.categories",
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText("Salary")).toBeTruthy();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.sections.income"),
+    ).toBeNull();
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.total"),
+    ).toBeTruthy();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.available"),
+    ).toBeNull();
+  });
+
+  it("CATEGORIES view narrows to a line id", () => {
+    renderCard('{"view":"CATEGORIES","categoryIds":[10]}');
+
+    expect(screen.getByText("Salary")).toBeTruthy();
+    renderCard('{"view":"CATEGORIES","categoryIds":[999]}');
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.empty"),
+    ).toBeTruthy();
+  });
+
+  it("CATEGORIES view keeps the whole picked group", () => {
+    renderCard('{"view":"CATEGORIES","groupIds":[999]}');
+    expect(
+      screen.getByText("_pages:home.dashboard.monthSummary.empty"),
+    ).toBeTruthy();
+  });
+
+  it("a stored ACCOUNTS view renders as unfiltered categories", () => {
+    renderCard('{"view":"ACCOUNTS"}');
+
+    expect(
+      screen.getByText(
+        "_pages:home.dashboard.monthSummary.defaultTitles.categories",
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText("Salary")).toBeTruthy();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.available"),
+    ).toBeNull();
+    expect(
+      screen.queryByText("_pages:home.dashboard.monthSummary.accounts"),
+    ).toBeNull();
   });
 });

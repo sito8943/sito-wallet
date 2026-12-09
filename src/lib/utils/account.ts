@@ -20,6 +20,22 @@ export const supportsBankName = (type: unknown): boolean => {
   return value === AccountType.Card || value === AccountType.Saving;
 };
 
+/**
+ * Manual order first (`position`, set from the Android app), then name.
+ * Accounts without a position go after positioned ones. Returns a new array.
+ */
+export const sortAccountsByPosition = <
+  T extends { name: string; position?: number | null },
+>(
+  accounts: T[],
+): T[] =>
+  [...accounts].sort((a, b) => {
+    const aPos = a.position ?? Number.POSITIVE_INFINITY;
+    const bPos = b.position ?? Number.POSITIVE_INFINITY;
+    if (aPos !== bPos) return aPos < bPos ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
+
 /** Saving accounts only (pickers for savings-only features). */
 export const filterSavingAccounts = (
   accounts: CommonAccountDto[],

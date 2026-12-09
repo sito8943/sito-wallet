@@ -18,22 +18,47 @@ export type {
 
 export type MonthSummaryPropsType = DashboardCardItemPropsType;
 
+export type MonthSummaryMonthChoiceType = "CURRENT" | "PREVIOUS";
+
+export type MonthSummaryViewType = "FULL" | "CATEGORIES";
+
 export interface MonthSummaryFormType
   extends
     Omit<UpdateDashboardCardConfigDto, "config" | "userId" | "id">,
     FieldValues {
-  /** Accounts show their closing balance in their own currency. */
+  view: MonthSummaryViewType;
+  /** Group ids (categories without parent) kept whole; empty = all. */
+  groupIds: number[];
+  /** Show the picker of specific categories. */
+  pickCategories: boolean;
+  /** Category ids that narrow the groups; empty = whole groups. */
+  categoryIds: number[];
+  /** Legacy FULL cards only: accounts show their closing in their own currency. */
   accountsInOwnCurrency: boolean;
   showFiltersAsBadge: boolean;
+  /** Show the in-card month navigator and period chips. */
+  showPeriodPicker: boolean;
+  period: MonthSummaryPeriod;
+  /** Relative to today: this month or the one before. */
+  month: MonthSummaryMonthChoiceType;
 }
 
 export type StoredMonthSummaryConfigType = Partial<MonthSummaryFormType>;
 
 export type ActiveFiltersPropsType = {
+  /** Names of the picked groups, shown as badges. */
+  groupNames?: string[];
+  /** Names of the picked categories, shown as badges. */
+  categoryNames?: string[];
   accountsInOwnCurrency: boolean;
+  view?: MonthSummaryViewType;
+  period: MonthSummaryPeriod;
+  month: MonthSummaryMonthChoiceType;
+  /** The in-card picker already shows the period. */
+  hidePeriod?: boolean;
 };
 
-/** Month shown by the card navigator; `month` is 1-12. */
+/** Month requested by the card; `month` is 1-12. */
 export type MonthSummaryMonthType = {
   year: number;
   month: number;
@@ -53,7 +78,8 @@ export type MonthSummaryPeriodChipsPropsType = {
 };
 
 export type MonthSummarySectionPropsType = {
-  title: string;
+  /** Without a title the section is a plain list with no heading. */
+  title?: string;
   section: MonthSummarySectionDto;
   currency: MonthSummaryCurrencyDto | null;
   /** Show actual vs budget percent on groups that define a budget. */
@@ -64,6 +90,8 @@ export type MonthSummaryGroupRowPropsType = {
   group: MonthSummaryGroupDto;
   currency: MonthSummaryCurrencyDto | null;
   showBudget: boolean;
+  /** Only group in the card: shown expanded, with no toggle. */
+  alwaysOpen?: boolean;
 };
 
 export type MonthSummaryAccountsPropsType = {

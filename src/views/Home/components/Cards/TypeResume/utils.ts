@@ -226,6 +226,24 @@ export const toTypeResumeBatchRequestItem: ToTypeResumeBatchRequestItemType = (
   };
 };
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig). * Optional keys (compareToDate, minBalance, exclusions) are owned too, so
+ * clearing them in the form removes them from the stored config.
+ */
+export const CONFIG_KEYS = [
+  "account",
+  "type",
+  "time",
+  "showFiltersAsBadge",
+  "showOppositeType",
+  "showDifference",
+  "compare",
+  "compareToDate",
+  "minBalance",
+  "excludedCategoryIds",
+  "oppositeExcludedCategoryIds",
+] as const;
+
 export const formToDto = (
   data: TypeResumeTypeFormType,
 ): UpdateDashboardCardConfigDto => {

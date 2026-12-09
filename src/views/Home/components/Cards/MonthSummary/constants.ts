@@ -1,5 +1,9 @@
 import { MonthSummaryPeriod } from "lib";
-import type { MonthSummaryFormType } from "./types";
+import type {
+  MonthSummaryFormType,
+  MonthSummaryMonthChoiceType,
+  MonthSummaryViewType,
+} from "./types";
 
 export const MONTH_SUMMARY_PERIODS: MonthSummaryPeriod[] = [
   MonthSummaryPeriod.Month,
@@ -19,7 +23,30 @@ export const WEEK_PERIODS: MonthSummaryPeriod[] = [
 
 export const DEFAULT_MONTH_SUMMARY_PERIOD = MonthSummaryPeriod.Month;
 
+export const MONTH_SUMMARY_VIEWS: MonthSummaryViewType[] = [
+  "FULL",
+  "CATEGORIES",
+];
+
+/** A stored view from an older build that now means "CATEGORIES, no filter". */
+export const LEGACY_ACCOUNTS_VIEW = "ACCOUNTS";
+
+export const MONTH_SUMMARY_MONTH_CHOICES: MonthSummaryMonthChoiceType[] = [
+  "CURRENT",
+  "PREVIOUS",
+];
+
+export const DEFAULT_MONTH_SUMMARY_MONTH: MonthSummaryMonthChoiceType =
+  "CURRENT";
+
 export const defaultConfig: MonthSummaryFormType = {
+  view: "FULL",
+  groupIds: [],
+  pickCategories: false,
+  categoryIds: [],
   accountsInOwnCurrency: false,
   showFiltersAsBadge: false,
+  showPeriodPicker: false,
+  period: DEFAULT_MONTH_SUMMARY_PERIOD,
+  month: DEFAULT_MONTH_SUMMARY_MONTH,
 };

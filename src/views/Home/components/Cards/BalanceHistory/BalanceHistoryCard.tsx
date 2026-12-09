@@ -26,6 +26,7 @@ import type { CardConfigOverrideType } from "../types";
 // utils
 import {
   formToDto,
+  CONFIG_KEYS,
   getActiveFiltersCount,
   parseFormConfig,
   presetGranularity,
@@ -69,6 +70,7 @@ export const BalanceHistoryCard = (props: BalanceHistoryPropsType) => {
       id={id}
       userId={user?.id ?? 0}
       title={title}
+      defaultTitle={t("_pages:home.dashboard.defaultTitles.balanceHistory")}
       config={effectiveConfig}
       className="balance-history-card"
       onDelete={onDelete}
@@ -77,6 +79,7 @@ export const BalanceHistoryCard = (props: BalanceHistoryPropsType) => {
       loadingOverlay={isLoading}
       parseFormConfig={parseFormConfig}
       formToDto={formToDto}
+      configKeys={CONFIG_KEYS}
       onConfigSaved={(savedConfig) =>
         setConfigOverride({ baseConfig: config, savedConfig })
       }

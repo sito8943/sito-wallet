@@ -25,6 +25,8 @@ type Common = {
   id: number;
   userId?: number;
   title: string | null;
+  /** Shown (as the placeholder) while the stored title is empty. */
+  defaultTitle?: string;
   config?: string | null;
   onDelete: () => void;
   dragHandleProps?: DashboardCardDragHandlePropsType;
@@ -58,6 +60,11 @@ export type DashboardCardProps<TForm extends FieldValues> = Common & {
   formToDto: (
     data: TForm & { userId: number; id: number },
   ) => UpdateDashboardCardConfigDto;
+  /**
+   * Config keys this card owns (see `mergeCardConfig`). Stored keys outside
+   * this list are preserved on save; omit to only overwrite what formToDto emits.
+   */
+  configKeys?: readonly string[];
   onConfigSaved?: (savedConfig: string) => void;
   ConfigFormDialog: (props: ConfigFormDialogPropsType<TForm>) => ReactElement;
   renderActiveFilters?: (args: RenderFiltersArgs<TForm>) => ReactElement | null;

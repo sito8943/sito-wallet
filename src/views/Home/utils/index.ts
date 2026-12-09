@@ -2,12 +2,18 @@ import type { DashboardDto, AddDashboardDto } from "lib";
 import { DashboardCardType } from "lib";
 import type { DashboardCardFeatures, DashboardFormType } from "../types";
 
+/** Config a card of `type` starts with when the user adds it. */
+export const getInitialCardConfig = (type: DashboardCardType | string) =>
+  String(type) === String(DashboardCardType.MonthSummary)
+    ? JSON.stringify({ view: "CATEGORIES" })
+    : "";
+
 export const formToAddDto = ({
   config,
   ...rest
 }: DashboardFormType): AddDashboardDto => ({
-  config: config ?? "",
   ...rest,
+  config: config || getInitialCardConfig(rest.type),
 });
 
 export const dtoToAddForm = (dto: DashboardDto): DashboardFormType => ({

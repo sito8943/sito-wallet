@@ -40,6 +40,7 @@ import { CARD_REWARDS_MONTHS } from "./constants";
 // utils
 import {
   formToDto,
+  CONFIG_KEYS,
   getActiveFiltersCount,
   hasRewardsActivity,
   parseFormConfig,
@@ -162,6 +163,7 @@ export const CardRewardsCard = (props: CardRewardsPropsType) => {
         loadingOverlay={isLoading}
         parseFormConfig={parseFormConfig}
         formToDto={formToDto}
+        configKeys={CONFIG_KEYS}
         onConfigSaved={(savedConfig) =>
           setConfigOverride({ baseConfig: config, savedConfig })
         }

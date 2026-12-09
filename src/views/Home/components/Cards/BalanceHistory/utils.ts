@@ -16,6 +16,18 @@ import {
 import { defaultConfig } from "./constants";
 import { parseCardConfig } from "../utils";
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
+ * `account` is the legacy single-account key: it is owned but never written,
+ * so a save drops it once `accounts` (its replacement) is written.
+ */
+export const CONFIG_KEYS = [
+  "accounts",
+  "account",
+  "preset",
+  "showFiltersAsBadge",
+] as const;
+
 export const formToDto = (
   data: BalanceHistoryFormType,
 ): UpdateDashboardCardConfigDto => {

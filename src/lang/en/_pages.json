@@ -39,6 +39,10 @@
     "appName": "Sito Wallet",
     "welcome": "Welcome {{user}}",
     "dashboard": {
+      "defaultTitles": {
+        "balanceHistory": "Balance history",
+        "goals": "Goals"
+      },
       "transactionTypeResume": {
         "title": "{{transactionType}} per range",
         "configTitle": "Configure transaction summary",
@@ -171,6 +175,9 @@
         }
       },
       "currentBalance": {
+        "defaultTitle": "Accounts",
+        "noAccounts": "You have no accounts",
+        "accountsHelper": "Empty: all your accounts. With a single account you can show debts and latest transactions.",
         "configTitle": "Configure current balance",
         "placeholder": "Type the title",
         "refresh": "Refresh balance",
@@ -328,12 +335,35 @@
         "viewAll": "View all goals"
       },
       "monthSummary": {
-        "configTitle": "Configure monthly summary",
-        "ownCurrencyLabel": "Show accounts in their own currency",
-        "ownCurrencyHelper": "Off: closing balances are converted to your base currency.",
+        "defaultTitles": {
+          "full": "Month summary",
+          "categories": "Categories"
+        },
+        "groupsLabel": "Groups",
+        "groupsPlaceholder": "All groups",
+        "pickCategories": "Pick specific categories",
+        "categoriesLabel": "Categories",
+        "categoriesPlaceholder": "All categories",
+        "groupsHelper": "A group includes all its categories, new ones too. Nothing picked: all.",
+        "configTitle": "Configure categories",
         "ownCurrencyBadge": "Own currency",
         "previousMonth": "Previous month",
         "nextMonth": "Next month",
+        "showPeriodPicker": "Show period picker",
+        "monthLabel": "Month",
+        "monthOptions": {
+          "CURRENT": "Current month",
+          "PREVIOUS": "Previous month"
+        },
+        "periodOptions": {
+          "MONTH": "Month",
+          "W1": "W1",
+          "W2": "W2",
+          "W3": "W3",
+          "W4": "W4",
+          "YTD": "Year to date"
+        },
+        "ytdUntil": "Year until {{month}}",
         "periodLabel": "Period",
         "periods": {
           "MONTH": "Month",
@@ -348,6 +378,7 @@
           "allocations": "Allocations",
           "expenses": "Expenses"
         },
+        "total": "Total",
         "available": "Available",
         "profit": "Profit",
         "accounts": "Accounts",

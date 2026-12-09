@@ -26,6 +26,14 @@ export type UseFetchPropsType<TRow, TFilterDto = BaseFilterDto> = {
   query?: QueryParam<TRow>;
 };
 
+export type UseAccountsListPropsType = UseFetchPropsType<
+  AccountDto,
+  FilterAccountDto
+> & {
+  /** Set false to skip the request (default true). */
+  enabled?: boolean;
+};
+
 export type UseInfiniteAccountsListPropsType = UseFetchPropsType<
   AccountDto,
   FilterAccountDto

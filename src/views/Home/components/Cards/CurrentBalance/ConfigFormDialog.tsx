@@ -1,4 +1,4 @@
-import { Controller } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
@@ -25,6 +25,9 @@ export const ConfigFormDialog = (
   const { t } = useTranslation();
 
   const { data: accounts } = useAccountsCommon({ enabled: props.open });
+  // Debts and last transactions only exist for a single account.
+  const selectedAccounts = useWatch({ control, name: "accounts" });
+  const isSingle = (selectedAccounts?.length ?? 0) === 1;
 
   return (
     <FormDialog
@@ -33,10 +36,14 @@ export const ConfigFormDialog = (
     >
       <Controller
         control={control}
-        name="account"
+        name="accounts"
         render={({ field: { value, onChange, ...rest } }) => (
           <AutocompleteInput
-            value={value}
+            value={value ?? []}
+            multiple
+            helperText={t(
+              "_pages:home.dashboard.currentBalance.accountsHelper",
+            )}
             label={t("_entities:transaction.account.label")}
             autoComplete={`${Tables.Accounts}-${t(
               "_entities:transaction.account.label",
@@ -49,38 +56,44 @@ export const ConfigFormDialog = (
         )}
       />
       <div>
-        <Controller
-          control={control}
-          name="showDebts"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <CheckInput
-              {...rest}
-              id="current-balance-show-debts"
-              checked={!!value}
-              label={t("_pages:home.dashboard.currentBalance.showDebtsToggle")}
-              inputClassName="dashboard-card-toggle-input"
-              containerClassName="dashboard-card-toggle"
-              onChange={(event) => onChange(event.currentTarget.checked)}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="showLastTransactions"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <CheckInput
-              {...rest}
-              id="current-balance-show-last-transactions"
-              checked={!!value}
-              label={t(
-                "_pages:home.dashboard.currentBalance.showLastTransactionsToggle",
+        {isSingle && (
+          <>
+            <Controller
+              control={control}
+              name="showDebts"
+              render={({ field: { value, onChange, ...rest } }) => (
+                <CheckInput
+                  {...rest}
+                  id="current-balance-show-debts"
+                  checked={!!value}
+                  label={t(
+                    "_pages:home.dashboard.currentBalance.showDebtsToggle",
+                  )}
+                  inputClassName="dashboard-card-toggle-input"
+                  containerClassName="dashboard-card-toggle"
+                  onChange={(event) => onChange(event.currentTarget.checked)}
+                />
               )}
-              inputClassName="dashboard-card-toggle-input"
-              containerClassName="dashboard-card-toggle"
-              onChange={(event) => onChange(event.currentTarget.checked)}
             />
-          )}
-        />
+            <Controller
+              control={control}
+              name="showLastTransactions"
+              render={({ field: { value, onChange, ...rest } }) => (
+                <CheckInput
+                  {...rest}
+                  id="current-balance-show-last-transactions"
+                  checked={!!value}
+                  label={t(
+                    "_pages:home.dashboard.currentBalance.showLastTransactionsToggle",
+                  )}
+                  inputClassName="dashboard-card-toggle-input"
+                  containerClassName="dashboard-card-toggle"
+                  onChange={(event) => onChange(event.currentTarget.checked)}
+                />
+              )}
+            />
+          </>
+        )}
         <Controller
           control={control}
           name="showFiltersAsBadge"

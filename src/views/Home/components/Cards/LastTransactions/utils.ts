@@ -17,6 +17,17 @@ export const clampLimit = (value: unknown): number => {
   );
 };
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
+ */
+export const CONFIG_KEYS = [
+  "account",
+  "categories",
+  "categoryIds",
+  "limit",
+  "showFiltersAsBadge",
+] as const;
+
 export const formToDto = (
   data: LastTransactionsFormType,
 ): UpdateDashboardCardConfigDto => {

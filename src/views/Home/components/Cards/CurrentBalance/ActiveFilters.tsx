@@ -7,13 +7,15 @@ import type { ActiveFiltersPropsType } from "./types";
 import "../styles.css";
 
 export const ActiveFilters = (props: ActiveFiltersPropsType) => {
-  const { account } = props;
+  const { accounts } = props;
 
-  if (!account) return null;
+  if (accounts.length === 0) return null;
 
   return (
     <div className="dashboard-card-active-filters">
-      <Chip text={<p>{account.name}</p>} />
+      {accounts.map((account) => (
+        <Chip key={account.id} text={<p>{account.name}</p>} />
+      ))}
     </div>
   );
 };

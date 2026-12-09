@@ -8,6 +8,11 @@ export const defaultConfig: SubscriptionForecastFormType = {
   showFiltersAsBadge: false,
 };
 
+/**
+ * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
+ */
+export const CONFIG_KEYS = ["range", "showFiltersAsBadge"] as const;
+
 export const formToDto = (
   data: SubscriptionForecastFormType,
 ): UpdateDashboardCardConfigDto => {

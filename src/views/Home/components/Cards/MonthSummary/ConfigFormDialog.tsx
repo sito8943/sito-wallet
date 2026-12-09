@@ -1,8 +1,31 @@
-import { Controller } from "react-hook-form";
+import { useMemo } from "react";
+import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { CheckInput, FormDialog } from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard-app";
+import {
+  AutocompleteInput,
+  CheckInput,
+  FormDialog,
+  SelectInput,
+} from "@sito/dashboard-app";
+
+// hooks
+import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/useTransactionCategoriesCommon";
+
+// lib
+import type { CommonTransactionCategoryDto } from "lib";
+import { Tables } from "lib";
+
+// constants
+import {
+  MONTH_SUMMARY_MONTH_CHOICES,
+  MONTH_SUMMARY_PERIODS,
+} from "./constants";
+
+// utils
+import { getCategoryOptions, getGroupOptions, pruneCategoryIds } from "./utils";
 
 // types
 import type { ConfigFormDialogPropsType, MonthSummaryFormType } from "./types";
@@ -12,8 +35,50 @@ import "../styles.css";
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<MonthSummaryFormType>,
 ) => {
-  const { control } = props;
+  const { control, setValue } = props;
   const { t } = useTranslation();
+
+  const transactionCategories = useTransactionCategoriesCommon();
+
+  const periodOptions = useMemo<Option[]>(
+    () =>
+      MONTH_SUMMARY_PERIODS.map((value) => ({
+        id: value,
+        value: t(`_pages:home.dashboard.monthSummary.periodOptions.${value}`),
+      })),
+    [t],
+  );
+  const monthOptions = useMemo<Option[]>(
+    () =>
+      MONTH_SUMMARY_MONTH_CHOICES.map((value) => ({
+        id: value,
+        value: t(`_pages:home.dashboard.monthSummary.monthOptions.${value}`),
+      })),
+    [t],
+  );
+  const groupIds: number[] = useWatch({ control, name: "groupIds" }) ?? [];
+  const pickedCategoryIds: number[] =
+    useWatch({ control, name: "categoryIds" }) ?? [];
+  const pickCategories = !!useWatch({ control, name: "pickCategories" });
+
+  const namedCategories = useMemo<CommonTransactionCategoryDto[]>(
+    () =>
+      (transactionCategories.data ?? []).map((category) => ({
+        ...category,
+        name: category.auto
+          ? t("_entities:transactionCategory.name.init")
+          : category.name,
+      })),
+    [t, transactionCategories.data],
+  );
+  const groupOptions = useMemo(
+    () => getGroupOptions(namedCategories),
+    [namedCategories],
+  );
+  const categoryOptions = useMemo(
+    () => getCategoryOptions(namedCategories, groupIds),
+    [namedCategories, groupIds],
+  );
 
   return (
     <FormDialog
@@ -22,22 +87,127 @@ export const ConfigFormDialog = (
     >
       <Controller
         control={control}
-        name="accountsInOwnCurrency"
+        name="period"
+        render={({ field: { value, onChange, ...rest } }) => (
+          <SelectInput
+            options={periodOptions}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            label={t("_pages:home.dashboard.monthSummary.periodLabel")}
+            inputClassName="dashboard-card-select-input"
+            {...rest}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="month"
+        render={({ field: { value, onChange, ...rest } }) => (
+          <SelectInput
+            options={monthOptions}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            label={t("_pages:home.dashboard.monthSummary.monthLabel")}
+            inputClassName="dashboard-card-select-input"
+            {...rest}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="showPeriodPicker"
         render={({ field: { value, onChange, ...rest } }) => (
           <CheckInput
             {...rest}
-            id="month-summary-accounts-own-currency"
+            id="month-summary-show-period-picker"
             checked={!!value}
-            label={t("_pages:home.dashboard.monthSummary.ownCurrencyLabel")}
-            helperText={t(
-              "_pages:home.dashboard.monthSummary.ownCurrencyHelper",
-            )}
+            label={t("_pages:home.dashboard.monthSummary.showPeriodPicker")}
             inputClassName="dashboard-card-toggle-input"
             containerClassName="dashboard-card-toggle"
             onChange={(event) => onChange(event.currentTarget.checked)}
           />
         )}
       />
+      <Controller
+        control={control}
+        name="groupIds"
+        render={({ field: { value, onChange, ...rest } }) => (
+          <AutocompleteInput
+            value={groupOptions.filter((group) =>
+              ((value as number[] | undefined) ?? []).includes(group.id),
+            )}
+            multiple
+            label={t("_pages:home.dashboard.monthSummary.groupsLabel")}
+            placeholder={t(
+              "_pages:home.dashboard.monthSummary.groupsPlaceholder",
+            )}
+            helperText={t("_pages:home.dashboard.monthSummary.groupsHelper")}
+            autoComplete={`${Tables.Transactions}-month-summary-groups`}
+            onChange={(nextValue) => {
+              const nextGroupIds = (
+                (nextValue as CommonTransactionCategoryDto[] | null) ?? []
+              ).map((group) => group.id);
+              onChange(nextGroupIds);
+              // Drop picked categories that left with their group.
+              const current = pickedCategoryIds;
+              const pruned = pruneCategoryIds(
+                namedCategories,
+                nextGroupIds,
+                current,
+              );
+              if (pruned.length !== current.length)
+                setValue?.("categoryIds", pruned);
+            }}
+            options={groupOptions}
+            containerClassName="dashboard-card-autocomplete-full"
+            {...rest}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="pickCategories"
+        render={({ field: { value, onChange, ...rest } }) => (
+          <CheckInput
+            {...rest}
+            id="month-summary-pick-categories"
+            checked={!!value}
+            label={t("_pages:home.dashboard.monthSummary.pickCategories")}
+            inputClassName="dashboard-card-toggle-input"
+            containerClassName="dashboard-card-toggle"
+            onChange={(event) => onChange(event.currentTarget.checked)}
+          />
+        )}
+      />
+      {pickCategories && (
+        <Controller
+          control={control}
+          name="categoryIds"
+          render={({ field: { value, onChange, ...rest } }) => (
+            <AutocompleteInput
+              value={categoryOptions.filter((category) =>
+                ((value as number[] | undefined) ?? []).includes(category.id),
+              )}
+              multiple
+              label={t("_pages:home.dashboard.monthSummary.categoriesLabel")}
+              placeholder={t(
+                "_pages:home.dashboard.monthSummary.categoriesPlaceholder",
+              )}
+              autoComplete={`${Tables.Transactions}-month-summary-categories`}
+              onChange={(nextValue) =>
+                onChange(
+                  (
+                    (nextValue as CommonTransactionCategoryDto[] | null) ?? []
+                  ).map((category) => category.id),
+                )
+              }
+              options={categoryOptions}
+              containerClassName="dashboard-card-autocomplete-full"
+              {...rest}
+            />
+          )}
+        />
+      )}
       <Controller
         control={control}
         name="showFiltersAsBadge"

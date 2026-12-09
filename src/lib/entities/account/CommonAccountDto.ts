@@ -4,6 +4,8 @@ import type { AccountType } from "./AccountType";
 
 export interface CommonAccountDto extends BaseCommonEntityDto {
   name: string;
+  /** Manual order set from the Android app (lower first); may be absent. */
+  position?: number;
   currency: CommonCurrencyDto | null;
   /** Sent by the backend so pickers can filter (e.g. Saving accounts only). */
   type?: AccountType;
