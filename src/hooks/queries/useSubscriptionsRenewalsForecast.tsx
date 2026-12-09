@@ -1,5 +1,5 @@
 import type { UseQueryResult } from "@tanstack/react-query";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { useAuth } from "@sito/dashboard-app";
 
@@ -12,6 +12,7 @@ import type { UseSubscriptionsRenewalsForecastProps } from "./types";
 
 export function useSubscriptionsRenewalsForecast(
   props: UseSubscriptionsRenewalsForecastProps = {},
+  options: { enabled?: boolean; keepPrevious?: boolean } = {},
 ): UseQueryResult<SubscriptionRenewalForecastDto> {
   const manager = useManager();
   const subscriptionsClient =
@@ -20,7 +21,9 @@ export function useSubscriptionsRenewalsForecast(
 
   return useQuery({
     ...SubscriptionsQueryKeys.renewalsForecast(props),
-    enabled: !!account?.id && !!subscriptionsClient,
+    enabled:
+      (options.enabled ?? true) && !!account?.id && !!subscriptionsClient,
+    placeholderData: options.keepPrevious ? keepPreviousData : undefined,
     queryFn: () => {
       if (!subscriptionsClient) {
         throw new Error("subscriptions.featureDisabled");

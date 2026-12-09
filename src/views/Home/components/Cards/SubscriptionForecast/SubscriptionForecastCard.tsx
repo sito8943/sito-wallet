@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 // icons
 import {
+  faCoins,
   faFileInvoice,
   faList,
   faPlus,
@@ -16,7 +17,6 @@ import { IconButton, SortOrder, useDialog } from "@sito/dashboard-app";
 // hooks
 import { useSubscriptionsRenewalsForecast } from "hooks";
 import { SubscriptionsQueryKeys } from "hooks";
-import { useCurrenciesCommon } from "hooks/queries/useCurrenciesCommon";
 import { useRenewalsDialog } from "./useRenewalsDialog";
 
 // lib
@@ -28,7 +28,11 @@ import {
 } from "lib";
 
 // components
-import { AddSubscriptionBillingLogDialog } from "views/Subscriptions/components";
+import {
+  AddSubscriptionBillingLogDialog,
+  SubscriptionSpendDialog,
+  useSubscriptionSpendDialog,
+} from "views/Subscriptions/components";
 import { useAddSubscriptionBillingLogDialog } from "views/Subscriptions/hooks";
 import { toSubscriptionStatus } from "views/Subscriptions/utils";
 import { Money } from "components";
@@ -55,7 +59,6 @@ import {
   CONFIG_KEYS,
   getActiveFiltersCount,
   parseFormConfig,
-  resolveCurrency,
   resolveTimezone,
 } from "./utils";
 import { useManager } from "providers";
@@ -84,13 +87,12 @@ export const SubscriptionForecastCard = (
     timezone,
   });
 
-  const { data: currencies } = useCurrenciesCommon();
-
   const totals = data?.totals ?? [];
   const count = data?.count ?? 0;
   const renewals = data?.renewals ?? [];
 
   const renewalsDialog = useRenewalsDialog();
+  const spendDialog = useSubscriptionSpendDialog();
   const selectSubscriptionDialog = useDialog();
   const addBillingLog = useAddSubscriptionBillingLogDialog();
 
@@ -163,6 +165,16 @@ export const SubscriptionForecastCard = (
         config={effectiveConfig}
         onDelete={onDelete}
         dragHandleProps={dragHandleProps}
+        headerActions={
+          <IconButton
+            disabled={!subscriptionsClient}
+            onClick={() => spendDialog.openDialog(formConfig.range)}
+            icon={faCoins}
+            data-tooltip-id="tooltip"
+            data-tooltip-content={t("_pages:subscriptions.spend.action")}
+            aria-label={t("_pages:subscriptions.spend.action")}
+          />
+        }
         isBusy={isLoading}
         loadingOverlay={isLoading}
         parseFormConfig={parseFormConfig}
@@ -199,13 +211,10 @@ export const SubscriptionForecastCard = (
                   </p>
                 ) : (
                   totals.map((total, index) => {
-                    const currency = resolveCurrency(
-                      currencies,
-                      total.currency,
-                    );
+                    const currency = total.currency ?? { name: "", symbol: "" };
                     return (
                       <p
-                        key={`${total.currency ?? "none"}-${index}`}
+                        key={`${total.currency?.id ?? "none"}-${index}`}
                         className="subscription-forecast-total poppins"
                       >
                         <Money amount={total.amount} currency={currency} />
@@ -250,6 +259,12 @@ export const SubscriptionForecastCard = (
           </div>
         )}
       </DashboardCard>
+      <SubscriptionSpendDialog
+        open={spendDialog.open}
+        closeDialog={spendDialog.closeDialog}
+        period={spendDialog.period}
+        onPeriodChange={spendDialog.onPeriodChange}
+      />
       <RenewalsDialog
         {...renewalsDialog}
         renewals={renewals}

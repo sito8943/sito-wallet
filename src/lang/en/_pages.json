@@ -1305,6 +1305,22 @@
         "disabled": "You cannot register renewals for canceled subscriptions",
         "successMessage": "Renewal registered successfully"
       }
+    },
+    "spend": {
+      "action": "Subscription spending",
+      "title": "Subscription spending",
+      "period": "Period",
+      "charges": "{{count}} charge(s)",
+      "empty": "No charges in this period",
+      "noBaseCurrency": "Set a base currency in your profile to see the converted total.",
+      "missingRates": "No exchange rate, left out of the total: {{currencies}}.",
+      "periods": {
+        "next30Days": "Next 30 days",
+        "next3Months": "Next 3 months",
+        "next6Months": "Next 6 months",
+        "next12Months": "Next 12 months",
+        "restOfYear": "Rest of the year"
+      }
     }
   },
   "subscriptionProviders": {

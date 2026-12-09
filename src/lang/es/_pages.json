@@ -1305,6 +1305,22 @@
         "disabled": "No puedes registrar renovaciones en suscripciones canceladas",
         "successMessage": "Renovación registrada correctamente"
       }
+    },
+    "spend": {
+      "action": "Gasto en suscripciones",
+      "title": "Gasto en suscripciones",
+      "period": "Periodo",
+      "charges": "{{count}} cobro(s)",
+      "empty": "Sin cobros en este periodo",
+      "noBaseCurrency": "Define una moneda base en tu perfil para ver el total convertido.",
+      "missingRates": "Sin tasa de cambio, no se suman al total: {{currencies}}.",
+      "periods": {
+        "next30Days": "Próximos 30 días",
+        "next3Months": "Próximos 3 meses",
+        "next6Months": "Próximos 6 meses",
+        "next12Months": "Próximos 12 meses",
+        "restOfYear": "Resto del año"
+      }
     }
   },
   "subscriptionProviders": {

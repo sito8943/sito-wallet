@@ -1,0 +1,61 @@
+@reference "../../../../styles/variables.css";
+
+/*
+ * Desktop: fixed width and height, so changing the period never resizes the
+ * dialog; the content scrolls inside. Phones keep the full-screen dialog.
+ */
+.subscription-spend-dialog.dialog.sito-ui-dialog {
+  @apply sm:!h-[min(46rem,calc(100dvh-4rem))] sm:!w-[36rem] sm:!max-w-[calc(100vw-2rem)] sm:!overflow-y-auto;
+}
+
+.subscription-spend-body {
+  @apply flex flex-col gap-3;
+}
+
+.subscription-spend-total {
+  @apply flex flex-col items-center gap-1 rounded-2xl py-3;
+}
+
+.subscription-spend-total-amount {
+  @apply text-3xl font-bold;
+}
+
+.subscription-spend-total-meta {
+  @apply text-xs text-text-muted;
+}
+
+.subscription-spend-notice {
+  @apply text-xs text-text-muted;
+}
+
+.subscription-spend-list {
+  @apply flex flex-col gap-2 py-1;
+}
+
+.subscription-spend-item {
+  @apply flex items-center justify-between gap-3 rounded-2xl px-3 py-2;
+}
+
+.subscription-spend-item-copy {
+  @apply flex min-w-0 flex-col;
+}
+
+.subscription-spend-item-title {
+  @apply truncate font-semibold;
+}
+
+.subscription-spend-item-meta {
+  @apply flex min-w-0 items-center gap-2 text-xs text-text-muted;
+}
+
+.subscription-spend-item-side {
+  @apply flex shrink-0 flex-col items-end;
+}
+
+.subscription-spend-item-amount {
+  @apply font-bold;
+}
+
+.subscription-spend-item-original {
+  @apply text-xs text-text-muted;
+}
