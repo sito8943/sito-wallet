@@ -45,6 +45,8 @@ export type PlanLineType = {
   name: string | null;
   real: number;
   budgetPercent: number | null;
+  /** Share of the period's income; null without income. */
+  actualPercent: number | null;
 };
 
 export type PlanTargetRowType = {

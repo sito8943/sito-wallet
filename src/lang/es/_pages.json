@@ -41,7 +41,8 @@
     "dashboard": {
       "defaultTitles": {
         "balanceHistory": "Historial de saldo",
-        "goals": "Metas"
+        "goals": "Metas",
+        "planVsActual": "Real contra objetivo"
       },
       "transactionTypeResume": {
         "title": "{{transactionType}} por rango",
@@ -389,6 +390,18 @@
         "missingRates": "Algunas monedas no tienen tasa de cambio, por eso no se incluyen en los totales.",
         "noBaseCurrency": "Define una moneda base en tu perfil para convertir los importes.",
         "empty": "Sin movimientos en este periodo"
+      },
+      "planVsActual": {
+        "configTitle": "Configurar real contra objetivo",
+        "showMonthPicker": "Mostrar el selector de mes en la tarjeta",
+        "value": "{{actual}} % / {{target}} %",
+        "within": "dentro del objetivo",
+        "over": "{{points}} puntos por encima del objetivo",
+        "description": "{{name}}: {{actual}} % de los ingresos, objetivo {{target}} %",
+        "empty": {
+          "noIncome": "Este mes no hay ingresos, así que no hay base contra la que medir los objetivos.",
+          "noTargets": "Ningún grupo tiene un porcentaje objetivo. Ponlo en Categorías."
+        }
       }
     },
     "quickActions": {

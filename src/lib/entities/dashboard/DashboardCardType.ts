@@ -10,4 +10,6 @@ export enum DashboardCardType {
   CardRewards = 8,
   Goals = 9,
   MonthSummary = 10,
+  /** Backend INCOME_TARGETS: plan percents against the real ones. */
+  PlanVsActual = 11,
 }

@@ -41,7 +41,8 @@
     "dashboard": {
       "defaultTitles": {
         "balanceHistory": "Balance history",
-        "goals": "Goals"
+        "goals": "Goals",
+        "planVsActual": "Actual vs target"
       },
       "transactionTypeResume": {
         "title": "{{transactionType}} per range",
@@ -389,6 +390,18 @@
         "missingRates": "Some currencies have no exchange rate, so they are left out of the totals.",
         "noBaseCurrency": "Set a base currency in your profile to convert amounts.",
         "empty": "No movements in this period"
+      },
+      "planVsActual": {
+        "configTitle": "Set up actual vs target",
+        "showMonthPicker": "Show the month picker on the card",
+        "value": "{{actual}} % / {{target}} %",
+        "within": "within the target",
+        "over": "{{points}} points over the target",
+        "description": "{{name}}: {{actual}} % of income, target {{target}} %",
+        "empty": {
+          "noIncome": "There is no income this month, so there is nothing to measure the targets against.",
+          "noTargets": "No group has a target percent. Set one in Categories."
+        }
       }
     },
     "quickActions": {

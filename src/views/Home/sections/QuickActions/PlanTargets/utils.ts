@@ -22,7 +22,8 @@ import {
 /**
  * The plan's lines, as the phone's home plan: each allocation group, then one
  * "Expenses" line whose target percent is the sum of the expense groups' ones.
- * No expenses line when there are no expenses at all.
+ * No expenses line when there are no expenses at all. The expenses line's
+ * real percent is measured on the income, like the groups' ones.
  */
 export const planLinesOf = (summary: MonthSummaryDto): PlanLineType[] => {
   const allocations: PlanLineType[] = summary.allocations.groups.map(
@@ -32,6 +33,7 @@ export const planLinesOf = (summary: MonthSummaryDto): PlanLineType[] => {
       name: group.name,
       real: group.total,
       budgetPercent: group.budgetPercent,
+      actualPercent: group.actualPercent,
     }),
   );
 
@@ -51,6 +53,9 @@ export const planLinesOf = (summary: MonthSummaryDto): PlanLineType[] => {
       real: expenses.total,
       budgetPercent: percents.length
         ? percents.reduce((sum, percent) => sum + percent, 0)
+        : null,
+      actualPercent: summary.income.total
+        ? (expenses.total * 100) / summary.income.total
         : null,
     },
   ];
