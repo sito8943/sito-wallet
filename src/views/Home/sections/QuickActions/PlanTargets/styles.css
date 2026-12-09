@@ -45,21 +45,18 @@
   @apply absolute inset-y-0 right-2 flex items-center gap-1;
 }
 
-/* Icon only on phones; icon + text when there is room */
-.plan-targets-input-action {
-  @apply flex h-9 min-w-9 items-center justify-center gap-2 rounded-lg bg-base-light px-2 text-sm font-medium transition-colors duration-200 hover:bg-border disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none sm:px-3;
+/*
+ * Icon only on phones; icon + text when there is room. Colour and hover come
+ * from the Button's `color`; this adds the surface and the size.
+ */
+.plan-targets-input-actions .plan-targets-input-action {
+  --sito-ui-button-height: 2.25rem;
+  --sito-ui-button-padding-inline: 0.5rem;
+  @apply min-w-9 gap-2 rounded-lg bg-base-light text-sm sm:[--sito-ui-button-padding-inline:0.75rem];
 }
 
 .plan-targets-input-action > span {
   @apply hidden sm:inline;
-}
-
-.plan-targets-input-action--primary {
-  @apply !text-text-primary;
-}
-
-.plan-targets-input-action--danger {
-  @apply !text-text-error;
 }
 
 .plan-targets-info {

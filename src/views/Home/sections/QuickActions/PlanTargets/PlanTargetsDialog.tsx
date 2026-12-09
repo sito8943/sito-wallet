@@ -8,7 +8,13 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { classNames, Dialog, State, TextInput } from "@sito/dashboard-app";
+import {
+  Button,
+  classNames,
+  Dialog,
+  State,
+  TextInput,
+} from "@sito/dashboard-app";
 
 // components
 import { Switch } from "components";
@@ -158,28 +164,32 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
             {/* Inside the field to save height */}
             <div className="plan-targets-input-actions">
               {monthTarget && (
-                <button
+                <Button
                   type="button"
+                  variant="text"
+                  color="error"
                   disabled={saving}
                   aria-label={t(`${KEY}.clear`)}
                   data-tooltip-id="tooltip"
                   data-tooltip-content={t(`${KEY}.clear`)}
-                  className="plan-targets-input-action plan-targets-input-action--danger"
+                  className="plan-targets-input-action"
                   onClick={handleClear}
                 >
                   <FontAwesomeIcon icon={faTrash} />
                   <span>{t(`${KEY}.clear`)}</span>
-                </button>
+                </Button>
               )}
-              <button
+              <Button
                 type="submit"
+                variant="text"
+                color="primary"
                 disabled={saving}
                 aria-label={t("_accessibility:buttons.save")}
-                className="plan-targets-input-action plan-targets-input-action--primary"
+                className="plan-targets-input-action"
               >
                 <FontAwesomeIcon icon={faCheck} />
                 <span>{t("_accessibility:buttons.save")}</span>
-              </button>
+              </Button>
             </div>
           </TextInput>
           {(save.isError ||
