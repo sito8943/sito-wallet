@@ -1,10 +1,16 @@
+import { useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
 import { usePostDialog } from "@sito/dashboard-app";
 
 // hooks
-import { PurchaseProvidersQueryKeys, useMutationErrorHandler } from "hooks";
+import {
+  PurchaseProvidersQueryKeys,
+  useCounterpartOffer,
+  useMutationErrorHandler,
+} from "hooks";
+import type { CounterpartSeed } from "hooks";
 
 // providers
 import { useManager } from "providers";
@@ -31,8 +37,22 @@ export function useAddPurchaseProviderDialog(
   const { t } = useTranslation();
   const handleMutationError = useMutationErrorHandler();
   const manager = useManager();
+  const counterpart = useCounterpartOffer("subscriptionProvider");
+  const pendingSeed = useRef<CounterpartSeed | null>(null);
 
-  return usePostDialog<
+  const { onCreated } = options;
+  const { offer } = counterpart;
+  const handleCreated = useCallback(
+    async (provider: CommonPurchaseProviderDto) => {
+      await onCreated?.(provider);
+      const seed = pendingSeed.current;
+      pendingSeed.current = null;
+      if (seed) await offer(seed);
+    },
+    [offer, onCreated],
+  );
+
+  const dialog = usePostDialog<
     CreatePurchaseProviderMutationDto,
     CommonPurchaseProviderDto,
     PurchaseProviderFormType
@@ -40,6 +60,11 @@ export function useAddPurchaseProviderDialog(
     formToDto: purchaseProviderFormToAddDto,
     defaultValues: emptyPurchaseProviderForm,
     mutationFn: async ({ payload, file }) => {
+      pendingSeed.current = {
+        name: payload.name,
+        photo: payload.photo ?? null,
+        file,
+      };
       const id = await manager.PurchaseProviders.insert(payload);
       if (file) return await manager.PurchaseProviders.updatePhoto(id, file);
       return {
@@ -49,7 +74,7 @@ export function useAddPurchaseProviderDialog(
         updatedAt: new Date(),
       };
     },
-    onSuccess: options.onCreated,
+    onSuccess: handleCreated,
     onSuccessMessage: t("_pages:common.actions.add.successMessage"),
     title: t("_pages:purchaseProviders.forms.add"),
     onError: (error) =>
@@ -59,4 +84,6 @@ export function useAddPurchaseProviderDialog(
       }),
     ...PurchaseProvidersQueryKeys.all(),
   });
+
+  return { ...dialog, counterpartConfirm: counterpart.confirmDialog };
 }

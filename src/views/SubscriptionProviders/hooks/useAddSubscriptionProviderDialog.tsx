@@ -1,9 +1,14 @@
-import { useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { usePostDialog } from "@sito/dashboard-app";
 
-import { SubscriptionProvidersQueryKeys, useMutationErrorHandler } from "hooks";
+import {
+  SubscriptionProvidersQueryKeys,
+  useCounterpartOffer,
+  useMutationErrorHandler,
+} from "hooks";
+import type { CounterpartSeed } from "hooks";
 import { useManager } from "providers";
 
 import type { CommonSubscriptionProviderDto } from "lib";
@@ -25,6 +30,9 @@ export function useAddSubscriptionProviderDialog(
   const { t } = useTranslation();
   const handleMutationError = useMutationErrorHandler();
 
+  const counterpart = useCounterpartOffer("purchaseProvider");
+  const pendingSeed = useRef<CounterpartSeed | null>(null);
+
   const manager = useManager();
   const subscriptionProvidersClient =
     "SubscriptionProviders" in manager ? manager.SubscriptionProviders : null;
@@ -32,6 +40,18 @@ export function useAddSubscriptionProviderDialog(
   const queryKey = useMemo(
     () => SubscriptionProvidersQueryKeys.all().queryKey,
     [],
+  );
+
+  const { onCreated } = options;
+  const { offer } = counterpart;
+  const handleCreated = useCallback(
+    async (provider: CommonSubscriptionProviderDto) => {
+      await onCreated?.(provider);
+      const seed = pendingSeed.current;
+      pendingSeed.current = null;
+      if (seed) await offer(seed);
+    },
+    [offer, onCreated],
   );
 
   const { handleSubmit, ...rest } = usePostDialog<
@@ -46,6 +66,11 @@ export function useAddSubscriptionProviderDialog(
         throw new Error("subscriptions.featureDisabled");
       }
 
+      pendingSeed.current = {
+        name: payload.name,
+        photo: payload.photo ?? null,
+        file,
+      };
       const created = await subscriptionProvidersClient.insert(payload);
       const providerId = getProviderId(created);
       if (!providerId) {
@@ -65,7 +90,7 @@ export function useAddSubscriptionProviderDialog(
         updatedAt: createdProvider.updatedAt,
       };
     },
-    onSuccess: options.onCreated,
+    onSuccess: handleCreated,
     onSuccessMessage: t("_pages:common.actions.add.successMessage"),
     title: t("_pages:subscriptionProviders.forms.add"),
     onError: (error) =>
@@ -78,6 +103,7 @@ export function useAddSubscriptionProviderDialog(
 
   return {
     handleSubmit,
+    counterpartConfirm: counterpart.confirmDialog,
     ...rest,
   };
 }

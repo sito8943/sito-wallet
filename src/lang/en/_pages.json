@@ -1641,6 +1641,17 @@
       "description": "Loan to {{counterparty}}: {{title}}"
     }
   },
+  "counterpartOffer": {
+    "created": "Created.",
+    "seller": {
+      "title": "Create a seller too?",
+      "body": "Do you want to create a seller with the same name too?"
+    },
+    "provider": {
+      "title": "Create a provider too?",
+      "body": "Do you want to create a provider with the same name too?"
+    }
+  },
   "goals": {
     "title": "Goals",
     "add": "Add a goal",

@@ -1641,6 +1641,17 @@
       "description": "Préstamo a {{counterparty}}: {{title}}"
     }
   },
+  "counterpartOffer": {
+    "created": "Creado.",
+    "seller": {
+      "title": "¿Crear también un vendedor?",
+      "body": "¿Quieres crear también un vendedor con el mismo nombre?"
+    },
+    "provider": {
+      "title": "¿Crear también un proveedor?",
+      "body": "¿Quieres crear también un proveedor con el mismo nombre?"
+    }
+  },
   "goals": {
     "title": "Metas",
     "add": "Agregar una meta",

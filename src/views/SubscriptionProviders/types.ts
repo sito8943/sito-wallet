@@ -1,6 +1,10 @@
 import type { FieldValues } from "react-hook-form";
 
-import type { ActionType, FormDialogPropsType } from "@sito/dashboard-app";
+import type {
+  ActionType,
+  ConfirmationDialogPropsType,
+  FormDialogPropsType,
+} from "@sito/dashboard-app";
 
 import type {
   PhotoFormValues,
@@ -37,7 +41,10 @@ export type SubscriptionProviderFormPropsType =
   FormDialogPropsType<SubscriptionProviderFormType>;
 
 export type AddSubscriptionProviderDialogPropsType =
-  FormDialogPropsType<SubscriptionProviderFormType>;
+  FormDialogPropsType<SubscriptionProviderFormType> & {
+    /** Offer to create the matching seller after a create. */
+    counterpartConfirm?: ConfirmationDialogPropsType;
+  };
 
 export type EditSubscriptionProviderDialogPropsType =
   FormDialogPropsType<SubscriptionProviderFormType>;
