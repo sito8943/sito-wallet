@@ -91,8 +91,10 @@ select > option {
   @apply border-2 border-border text-text hover:bg-border;
 }
 
+/* Layout, radius, padding, gap, colour, size and transition come from the
+   lib Button (`size` prop, `--sito-ui-*` tokens). Only the weight differs. */
 .button {
-  @apply flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-text transition duration-300;
+  @apply font-medium;
 }
 
 .button.close {

@@ -7,7 +7,9 @@
 }
 
 .quick-actions-toggle {
-  @apply pointer-events-auto !h-12 !w-12 !min-w-0 !rounded-full !p-0 !shadow-lg !shadow-black/25 dark:!shadow-black/60;
+  @apply pointer-events-auto shadow-lg shadow-black/25 dark:shadow-black/60;
+  /* lib IconButton size token (48px), no `!h-12 !w-12` */
+  --sito-ui-icon-button-container-size: var(--sito-ui-size-icon-button-lg);
 }
 
 /* IconButton doesn't take an icon class, so the spinner is animated here
@@ -49,8 +51,11 @@ body:has(.quick-actions--open) .to-top {
   @apply rounded-lg bg-base-light px-2 py-1 text-sm whitespace-nowrap text-text shadow-md shadow-black/20 dark:shadow-black/60;
 }
 
-.quick-actions-button {
-  @apply mr-1 !h-10 !w-10 !min-w-0 !rounded-full !bg-base-light !p-0 !shadow-md !shadow-black/20 hover:!bg-border dark:!shadow-black/60;
+/* Size, radius and padding are the IconButton defaults. Two classes beat the
+   lib base background; its hover uses `--sito-ui-button-light`. */
+.quick-actions-button.sito-ui-button {
+  @apply mr-1 bg-base-light shadow-md shadow-black/20 dark:shadow-black/60;
+  --sito-ui-button-light: var(--color-border);
 }
 
 .home-prediction-empty {
@@ -64,6 +69,7 @@ body:has(.quick-actions--open) .to-top {
 /* A bit larger than the card's inline actions: they are the dialog's only
    buttons. The default hover matches the dialog background, so use the
    border tone. */
-.home-prediction-actions button {
-  @apply !h-10 !w-10 !bg-base-light text-lg !shadow-none hover:!bg-border;
+.home-prediction-actions .sito-ui-button {
+  @apply bg-base-light text-lg;
+  --sito-ui-button-light: var(--color-border);
 }

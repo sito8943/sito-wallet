@@ -50,7 +50,7 @@
 }
 
 .account-slider-filter {
-  @apply ml-auto !h-10 !w-10 !min-w-10;
+  @apply ml-auto;
 }
 
 .account-slider-sticky-trigger {
