@@ -56,9 +56,9 @@ const summary = (
 
 describe("planVsActualOf", () => {
   it("has no targets when no line has a percent", () => {
-    expect(planVsActualOf(summary(1000, [group(1, 100, null, 10)], []))).toEqual(
-      { state: "noTargets" },
-    );
+    expect(
+      planVsActualOf(summary(1000, [group(1, 100, null, 10)], [])),
+    ).toEqual({ state: "noTargets" });
   });
 
   it("has no base without income", () => {
