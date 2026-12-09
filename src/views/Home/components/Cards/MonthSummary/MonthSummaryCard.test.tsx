@@ -185,8 +185,14 @@ describe("MonthSummaryCard", () => {
     expect(screen.getByText("Main job")).toBeTruthy();
   });
 
-  it("does not render the month navigator or the period picker", () => {
+  it("shows the in-card picker by default", () => {
     renderCard();
+
+    expect(screen.getByRole("group")).toBeTruthy();
+  });
+
+  it("hides the month navigator and the period picker when turned off", () => {
+    renderCard('{"showPeriodPicker":false}');
 
     expect(
       screen.queryByText("_pages:home.dashboard.monthSummary.periods.W2"),

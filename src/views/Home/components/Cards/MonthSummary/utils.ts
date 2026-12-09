@@ -97,8 +97,14 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
             : normalizeIds(parsed.categoryIds).length > 0,
         categoryIds: legacyAccounts ? [] : normalizeIds(parsed.categoryIds),
         accountsInOwnCurrency: !!parsed.accountsInOwnCurrency,
-        showFiltersAsBadge: !!parsed.showFiltersAsBadge,
-        showPeriodPicker: !!parsed.showPeriodPicker,
+        showFiltersAsBadge:
+          typeof parsed.showFiltersAsBadge === "boolean"
+            ? parsed.showFiltersAsBadge
+            : defaultConfig.showFiltersAsBadge,
+        showPeriodPicker:
+          typeof parsed.showPeriodPicker === "boolean"
+            ? parsed.showPeriodPicker
+            : defaultConfig.showPeriodPicker,
         period: normalizePeriod(parsed.period),
         month: normalizeMonthChoice(parsed.month),
       };

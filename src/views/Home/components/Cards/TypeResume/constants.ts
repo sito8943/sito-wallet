@@ -23,7 +23,7 @@ export const DEFAULT_TYPE_RESUME_CONFIG: TypeResumeTypeFormType = {
   excludedCategoryIds: [],
   oppositeExcludedCategories: [],
   oppositeExcludedCategoryIds: [],
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
   showOppositeType: false,
   showDifference: false,
   compare: false,

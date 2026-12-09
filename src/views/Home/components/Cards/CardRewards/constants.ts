@@ -4,7 +4,7 @@ import type { CardRewardsFormType } from "./types";
 export const defaultConfig: CardRewardsFormType = {
   accountId: null,
   account: null,
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
 };
 
 /** Months of history charted by the card. */

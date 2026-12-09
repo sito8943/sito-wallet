@@ -37,5 +37,5 @@ export const defaultConfig: CategoryAverageFormType = {
   categories: [],
   categoryIds: [],
   preset: DEFAULT_CATEGORY_AVERAGE_PRESET,
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
 };

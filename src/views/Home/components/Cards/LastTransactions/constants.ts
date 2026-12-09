@@ -9,5 +9,5 @@ export const defaultConfig: LastTransactionsFormType = {
   categories: [],
   categoryIds: [],
   limit: DEFAULT_LAST_TRANSACTIONS_LIMIT,
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
 };

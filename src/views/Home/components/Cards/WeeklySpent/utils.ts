@@ -6,7 +6,7 @@ import { parseCardConfig } from "../utils";
 export const defaultConfig: WeeklySpentFormType = {
   type: TransactionType.In,
   accounts: [],
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
 };
 
 export const formToDto = (

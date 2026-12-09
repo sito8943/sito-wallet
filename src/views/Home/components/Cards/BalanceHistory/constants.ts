@@ -30,5 +30,5 @@ export const DEFAULT_BALANCE_HISTORY_PRESET = BalanceHistoryPreset.Month;
 export const defaultConfig: BalanceHistoryFormType = {
   accounts: [],
   preset: DEFAULT_BALANCE_HISTORY_PRESET,
-  showFiltersAsBadge: false,
+  showFiltersAsBadge: true,
 };

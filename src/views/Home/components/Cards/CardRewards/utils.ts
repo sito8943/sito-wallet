@@ -56,7 +56,10 @@ export const parseFormConfig = (cfg?: string | null): CardRewardsFormType =>
         ...defaultConfig,
         accountId: resolveConfigAccountId(parsed),
         account: parsed.account ?? null,
-        showFiltersAsBadge: !!parsed.showFiltersAsBadge,
+        showFiltersAsBadge:
+          typeof parsed.showFiltersAsBadge === "boolean"
+            ? parsed.showFiltersAsBadge
+            : defaultConfig.showFiltersAsBadge,
       };
     },
   );
