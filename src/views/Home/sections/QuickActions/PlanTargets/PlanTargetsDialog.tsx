@@ -94,6 +94,7 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
       handleClose={handleClose}
       title={t(`${KEY}.title`)}
       className="plan-targets-dialog"
+      mobileFullScreen
     >
       <div
         className={classNames(

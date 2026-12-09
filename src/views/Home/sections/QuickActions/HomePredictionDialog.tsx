@@ -111,6 +111,7 @@ export const HomePredictionDialog = (props: HomePredictionDialogPropsType) => {
         handleClose={closeDialog}
         title={title}
         className="type-resume-prediction-dialog"
+        mobileFullScreen
       >
         {prediction.prediction ? (
           <TypeResumePredictionContent
@@ -152,6 +153,7 @@ export const HomePredictionDialog = (props: HomePredictionDialogPropsType) => {
         </div>
       </Dialog>
       <ConfigFormDialog
+        mobileFullScreen
         open={filtersDialog.open}
         handleClose={filtersDialog.closeDialog}
         {...formProps}

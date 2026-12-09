@@ -65,5 +65,5 @@ body:has(.quick-actions--open) .to-top {
    buttons. The default hover matches the dialog background, so use the
    border tone. */
 .home-prediction-actions button {
-  @apply !h-10 !w-10 text-lg !shadow-md !shadow-black/20 hover:!bg-border dark:!shadow-black/60;
+  @apply !h-10 !w-10 !bg-base-light text-lg !shadow-none hover:!bg-border;
 }

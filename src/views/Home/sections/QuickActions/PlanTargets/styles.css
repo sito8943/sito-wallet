@@ -55,11 +55,11 @@
 }
 
 .plan-targets-input-action--primary {
-  @apply text-primary;
+  @apply !text-text-primary;
 }
 
 .plan-targets-input-action--danger {
-  @apply text-error;
+  @apply !text-text-error;
 }
 
 .plan-targets-info {
