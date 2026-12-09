@@ -63,8 +63,11 @@ export const SubscriptionSpendDialog = (
     [period, timezone, open],
   );
 
+  // Keep the previous period's numbers while the new one loads, so the
+  // content never collapses to a loading state.
   const { data, isLoading, error } = useSubscriptionsRenewalsForecast(query, {
     enabled: open,
+    keepPrevious: true,
   });
   const { data: currencies } = useCurrenciesCommon();
   const { data: profile } = useMyProfile();
