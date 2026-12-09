@@ -31,6 +31,8 @@ import {
   useSwipeDeleteState,
   RESTORE_NAME_IN_USE_KEY,
   useMutationErrorHandler,
+  useCounterpartAction,
+  useDeleteCounterpart,
 } from "hooks";
 import { MobileSelectionBar, QueryError } from "components";
 import { useManager, useRegisterBottomNavAction } from "providers";
@@ -92,8 +94,14 @@ export function SubscriptionProviders() {
     });
   }, [error, showErrorNotification, t]);
 
+  const deleteSeller = useDeleteCounterpart("provider");
+  const createSeller =
+    useCounterpartAction<SubscriptionProviderDto>("provider");
+
   const deleteSubscriptionProvider = useDeleteDialog({
+    onSuccess: () => void deleteSeller.afterDelete(),
     mutationFn: async (ids) => {
+      deleteSeller.remember(ids, items);
       if (!subscriptionProvidersClient) {
         throw new Error("subscriptions.featureDisabled");
       }
@@ -163,11 +171,12 @@ export function SubscriptionProviders() {
 
   const getActions = useCallback(
     (record: SubscriptionProviderDto) => [
+      createSeller.action(record),
       deleteSubscriptionProvider.action(record),
       // restore defaults to multiple:false in the lib; enable batch restore
       { ...restoreSubscriptionProvider.action(record), multiple: true },
     ],
-    [deleteSubscriptionProvider, restoreSubscriptionProvider],
+    [createSeller, deleteSubscriptionProvider, restoreSubscriptionProvider],
   );
 
   const mobileSelection = useMobileMultiSelection<SubscriptionProviderDto>({
@@ -342,6 +351,7 @@ export function SubscriptionProviders() {
             {...deleteSubscriptionProvider}
             handleClose={subscriptionProviderSwipeDelete.handleDialogClose}
           />
+          <ConfirmationDialog {...deleteSeller.confirmDialog} />
           <ConfirmationDialog {...restoreSubscriptionProvider} />
           <ImportDialog {...importSubscriptionProviders} />
           <AddPrefabSubscriptionProvidersDialog

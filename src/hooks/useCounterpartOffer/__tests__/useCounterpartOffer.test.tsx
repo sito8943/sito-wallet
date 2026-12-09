@@ -45,7 +45,12 @@ vi.mock("providers", () => ({
 import { useCounterpartOffer } from "../useCounterpartOffer";
 import { hasCounterpartWithName } from "../utils";
 
-const seed = { id: 5, name: "OpenAI", photo: "https://x.test/o.png", file: null };
+const seed = {
+  id: 5,
+  name: "OpenAI",
+  photo: "https://x.test/o.png",
+  file: null,
+};
 
 const setup = (target: "purchaseProvider" | "subscriptionProvider") => {
   const queryClient = new QueryClient({

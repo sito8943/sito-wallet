@@ -1641,6 +1641,25 @@
       "description": "Préstamo a {{counterparty}}: {{title}}"
     }
   },
+  "counterpartDelete": {
+    "deleted": "Borrado.",
+    "provider": {
+      "title": "¿Borrar también el vendedor?",
+      "single": "Este proveedor está vinculado al vendedor {{names}}. ¿Quieres borrarlo también?",
+      "multiple": "Los proveedores están vinculados a los vendedores {{names}}. ¿Quieres borrarlos también?"
+    },
+    "seller": {
+      "title": "¿Borrar también el proveedor?",
+      "single": "Este vendedor está vinculado al proveedor {{names}}. ¿Quieres borrarlo también?",
+      "multiple": "Los vendedores están vinculados a los proveedores {{names}}. ¿Quieres borrarlos también?"
+    }
+  },
+  "counterpartAction": {
+    "createSeller": "Crear vendedor",
+    "createProvider": "Crear proveedor",
+    "linkedExisting": "Ya existía «{{name}}»: se vinculó.",
+    "created": "Creado y vinculado."
+  },
   "counterpartOffer": {
     "created": "Creado.",
     "seller": {

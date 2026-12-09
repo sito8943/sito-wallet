@@ -5,7 +5,9 @@ import { hasCounterpartWithName } from "./utils";
 
 /** The slice of the seller client the link logic needs. */
 export interface SellerClientLike {
-  commonGet(filters: object): Promise<(CounterpartCandidate & { id: number })[]>;
+  commonGet(
+    filters: object,
+  ): Promise<(CounterpartCandidate & { id: number })[]>;
   softDelete(ids: number[]): Promise<unknown>;
   insert: (dto: { name: string; photo?: string | null }) => Promise<unknown>;
   updatePhoto: (id: number, file: File) => Promise<unknown>;
@@ -13,7 +15,9 @@ export interface SellerClientLike {
 
 /** The slice of the subscription provider client the link logic needs. */
 export interface ProviderClientLike {
-  commonGet(filters: object): Promise<(CounterpartCandidate & { id: number })[]>;
+  commonGet(
+    filters: object,
+  ): Promise<(CounterpartCandidate & { id: number })[]>;
   softDelete(ids: number[]): Promise<unknown>;
   insert: (dto: {
     name: string;
@@ -147,7 +151,8 @@ export async function ensureCounterpart(
       purchaseProviderId: source.id,
     }),
   );
-  if (providerId === null) throw new Error("subscriptionProvider.idNotReturned");
+  if (providerId === null)
+    throw new Error("subscriptionProvider.idNotReturned");
   if (file) await clients.provider.updatePhoto(providerId, file);
   return { counterpartId: providerId, created: true };
 }

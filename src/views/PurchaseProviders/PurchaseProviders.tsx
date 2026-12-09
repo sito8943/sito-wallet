@@ -18,6 +18,8 @@ import {
 import {
   PurchaseProvidersQueryKeys,
   RESTORE_NAME_IN_USE_KEY,
+  useCounterpartAction,
+  useDeleteCounterpart,
   useInfinitePurchaseProvidersList,
   useMobileNavbar,
   useMutationErrorHandler,
@@ -69,8 +71,14 @@ export function PurchaseProviders() {
 
   const addPurchaseProvider = useAddPurchaseProviderDialog();
   const editPurchaseProvider = useEditPurchaseProviderDialog();
+  const deleteProvider = useDeleteCounterpart("seller");
+  const createProvider = useCounterpartAction<CatalogRowDto>("seller");
   const deletePurchaseProvider = useDeleteDialog({
-    mutationFn: (ids) => manager.PurchaseProviders.softDelete(ids),
+    onSuccess: () => void deleteProvider.afterDelete(),
+    mutationFn: (ids) => {
+      deleteProvider.remember(ids, items);
+      return manager.PurchaseProviders.softDelete(ids);
+    },
     ...PurchaseProvidersQueryKeys.all(),
   });
   const swipeDelete = useSwipeDeleteState(deletePurchaseProvider.handleClose);
@@ -89,10 +97,12 @@ export function PurchaseProviders() {
   const getActions = useCallback(
     (record: CatalogRowDto) => [
       purchaseProviderTransactions.action(record),
+      createProvider.action(record),
       deletePurchaseProvider.action(record),
       restorePurchaseProvider.action(record),
     ],
     [
+      createProvider,
       deletePurchaseProvider,
       restorePurchaseProvider,
       purchaseProviderTransactions,
@@ -177,6 +187,7 @@ export function PurchaseProviders() {
             {...deletePurchaseProvider}
             handleClose={swipeDelete.handleDialogClose}
           />
+          <ConfirmationDialog {...deleteProvider.confirmDialog} />
           <ConfirmationDialog {...restorePurchaseProvider} />
         </>
       )}
