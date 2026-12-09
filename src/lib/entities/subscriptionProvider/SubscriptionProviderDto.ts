@@ -5,4 +5,6 @@ export interface SubscriptionProviderDto extends BaseEntityDto {
   description?: string | null;
   website?: string | null;
   photo?: string | null;
+  /** Linked seller (purchase provider), if any. */
+  purchaseProviderId?: number | null;
 }

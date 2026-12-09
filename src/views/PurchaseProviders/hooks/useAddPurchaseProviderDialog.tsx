@@ -47,7 +47,7 @@ export function useAddPurchaseProviderDialog(
       await onCreated?.(provider);
       const seed = pendingSeed.current;
       pendingSeed.current = null;
-      if (seed) await offer(seed);
+      if (seed) await offer({ ...seed, id: provider.id });
     },
     [offer, onCreated],
   );

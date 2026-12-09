@@ -35,6 +35,8 @@ export interface SubscriptionProviderFormType
   name: string;
   description: string;
   website: string;
+  /** Linked seller; null for none. */
+  purchaseProviderId: number | null;
 }
 
 export type SubscriptionProviderFormPropsType =

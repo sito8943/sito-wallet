@@ -12,6 +12,9 @@ const mocks = vi.hoisted(() => ({
   providerCommonGet: vi.fn(),
   providerInsert: vi.fn(),
   providerUpdatePhoto: vi.fn(),
+  providerUpdate: vi.fn(),
+  sellerSoftDelete: vi.fn(),
+  providerSoftDelete: vi.fn(),
 }));
 
 vi.mock("react-i18next", () => ({
@@ -27,11 +30,14 @@ vi.mock("providers", () => ({
       commonGet: mocks.sellerCommonGet,
       insert: mocks.sellerInsert,
       updatePhoto: mocks.sellerUpdatePhoto,
+      softDelete: mocks.sellerSoftDelete,
     },
     SubscriptionProviders: {
       commonGet: mocks.providerCommonGet,
       insert: mocks.providerInsert,
       updatePhoto: mocks.providerUpdatePhoto,
+      update: mocks.providerUpdate,
+      softDelete: mocks.providerSoftDelete,
     },
   }),
 }));
@@ -39,7 +45,7 @@ vi.mock("providers", () => ({
 import { useCounterpartOffer } from "../useCounterpartOffer";
 import { hasCounterpartWithName } from "../utils";
 
-const seed = { name: "OpenAI", photo: "https://x.test/o.png", file: null };
+const seed = { id: 5, name: "OpenAI", photo: "https://x.test/o.png", file: null };
 
 const setup = (target: "purchaseProvider" | "subscriptionProvider") => {
   const queryClient = new QueryClient({
@@ -125,8 +131,16 @@ describe("useCounterpartOffer", () => {
       photo: "https://x.test/o.png",
     });
     expect(mocks.sellerUpdatePhoto).toHaveBeenCalledWith(7, file);
+    // the provider is linked to the new seller
+    expect(mocks.providerUpdate).toHaveBeenCalledWith({
+      id: 5,
+      name: "OpenAI",
+      purchaseProviderId: 7,
+    });
     await waitFor(() =>
-      expect(invalidate).toHaveBeenCalledWith({ queryKey: ["purchase-providers"] }),
+      expect(invalidate).toHaveBeenCalledWith({
+        queryKey: ["purchase-providers"],
+      }),
     );
   });
 
@@ -148,6 +162,7 @@ describe("useCounterpartOffer", () => {
       photo: "https://x.test/o.png",
       description: null,
       website: null,
+      purchaseProviderId: 5,
     });
     expect(mocks.providerUpdatePhoto).not.toHaveBeenCalled();
   });

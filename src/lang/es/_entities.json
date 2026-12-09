@@ -531,6 +531,10 @@
       "placeholder": "Ej: Netflix",
       "unique": "Ya existe un proveedor con ese nombre"
     },
+    "purchaseProvider": {
+      "label": "Vendedor vinculado",
+      "placeholder": "Opcional"
+    },
     "website": {
       "label": "Sitio web",
       "placeholder": "Ej: https://www.netflix.com"
