@@ -3,11 +3,11 @@
 /* Bottom-right on every width; the menu stacks above the toggle (over the
    to-top button, z-10). */
 .quick-actions {
-  @apply fixed right-4 bottom-5 z-30 flex flex-col items-end gap-3;
+  @apply pointer-events-none fixed right-4 bottom-5 z-30 flex flex-col items-end gap-3;
 }
 
 .quick-actions-toggle {
-  @apply !h-12 !w-12 !min-w-0 !rounded-full !p-0 !shadow-lg !shadow-black/25 dark:!shadow-white/10;
+  @apply pointer-events-auto !h-12 !w-12 !min-w-0 !rounded-full !p-0 !shadow-lg !shadow-black/25 dark:!shadow-white/10;
 }
 
 /* IconButton doesn't take an icon class, so the spinner is animated here
@@ -18,11 +18,31 @@
 }
 
 .quick-actions-menu {
-  @apply m-0 flex list-none flex-col items-end gap-2 p-0;
+  /* Mounted while closed: it must not catch clicks meant for the page */
+  @apply pointer-events-none m-0 flex list-none flex-col items-end gap-2 p-0;
 }
 
+/* Closed: faded down towards the toggle; open: in place (delays per item) */
 .quick-actions-item {
-  @apply flex items-center gap-2;
+  @apply pointer-events-none flex translate-y-3 scale-90 items-center gap-2 opacity-0 transition duration-200 ease-out motion-reduce:transition-none;
+}
+
+.quick-actions--open .quick-actions-item {
+  @apply pointer-events-auto translate-y-0 scale-100 opacity-100;
+}
+
+/* The dots turn horizontal while open */
+.quick-actions-toggle svg {
+  @apply transition-transform duration-200 ease-out motion-reduce:transition-none;
+}
+
+.quick-actions--open .quick-actions-toggle svg {
+  @apply rotate-90;
+}
+
+/* The to-top button sits behind the open menu */
+body:has(.quick-actions--open) .to-top {
+  @apply pointer-events-none opacity-0;
 }
 
 .quick-actions-label {

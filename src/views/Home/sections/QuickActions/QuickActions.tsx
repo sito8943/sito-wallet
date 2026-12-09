@@ -5,7 +5,6 @@ import {
   faEllipsisVertical,
   faPlus,
   faReceipt,
-  faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
@@ -110,43 +109,47 @@ export function QuickActions(props: QuickActionsPropsType) {
   return (
     <>
       <BottomNavAction action={useCallback(() => openDialog(), [openDialog])} />
-      <div ref={rootRef} className="quick-actions">
-        {open && (
-          <ul
-            id={QUICK_ACTIONS_MENU_ID}
-            className="quick-actions-menu"
-            aria-label={toggleLabel}
-          >
-            {actions.map((action) => (
-              <li key={action.id} className="quick-actions-item">
-                <span className="quick-actions-label" aria-hidden="true">
-                  {action.label}
-                </span>
-                <IconButton
-                  type="button"
-                  icon={action.icon}
-                  color={action.color}
-                  disabled={action.disabled}
-                  aria-label={action.label}
-                  className="quick-actions-button"
-                  onClick={() => {
-                    setOpen(false);
-                    action.onClick();
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
+      <div
+        ref={rootRef}
+        className={classNames("quick-actions", open && "quick-actions--open")}
+      >
+        {/* Always mounted so it can animate; inert while closed */}
+        <ul
+          id={QUICK_ACTIONS_MENU_ID}
+          className="quick-actions-menu"
+          aria-label={toggleLabel}
+          inert={!open}
+        >
+          {actions.map((action, index) => (
+            <li
+              key={action.id}
+              className="quick-actions-item"
+              // Nearest to the toggle moves first when opening
+              style={{
+                transitionDelay: `${(open ? actions.length - 1 - index : index) * 30}ms`,
+              }}
+            >
+              <span className="quick-actions-label" aria-hidden="true">
+                {action.label}
+              </span>
+              <IconButton
+                type="button"
+                icon={action.icon}
+                color={action.color}
+                disabled={action.disabled}
+                aria-label={action.label}
+                className="quick-actions-button"
+                onClick={() => {
+                  setOpen(false);
+                  action.onClick();
+                }}
+              />
+            </li>
+          ))}
+        </ul>
         <IconButton
           type="button"
-          icon={
-            receiptScan.isScanning
-              ? faCircleNotch
-              : open
-                ? faXmark
-                : faEllipsisVertical
-          }
+          icon={receiptScan.isScanning ? faCircleNotch : faEllipsisVertical}
           variant="submit"
           color="primary"
           aria-label={receiptScan.isScanning ? scanLabel : toggleLabel}
