@@ -74,7 +74,7 @@
 }
 
 .plan-targets-error {
-  @apply text-sm text-error;
+  @apply text-sm text-text-error;
 }
 
 .plan-targets-banner {
@@ -86,27 +86,15 @@
 }
 
 .plan-targets-banner--ok {
-  @apply bg-bg-success;
-}
-
-.plan-targets-banner--ok > svg {
-  @apply text-success;
+  @apply bg-bg-success text-success;
 }
 
 .plan-targets-banner--warning {
-  @apply bg-bg-warning;
-}
-
-.plan-targets-banner--warning > svg {
-  @apply text-warning;
+  @apply bg-bg-warning text-warning;
 }
 
 .plan-targets-banner--exceeded {
-  @apply bg-bg-error;
-}
-
-.plan-targets-banner--exceeded > svg {
-  @apply text-error;
+  @apply bg-bg-error text-error;
 }
 
 .plan-targets-rows {
@@ -144,28 +132,28 @@
 /* Status colours: "on track" uses the brand, like the phone */
 .plan-targets-row--reached .plan-targets-row-status,
 .plan-targets-row--ok .plan-targets-row-status {
-  @apply text-success;
+  @apply text-text-success;
 }
 
 .plan-targets-row--reached .plan-targets-bar-fill,
 .plan-targets-row--ok .plan-targets-bar-fill {
-  @apply bg-success;
+  @apply bg-bg-success;
 }
 
 .plan-targets-row--warning .plan-targets-row-status {
-  @apply text-warning;
+  @apply text-text-warning;
 }
 
 .plan-targets-row--warning .plan-targets-bar-fill {
-  @apply bg-warning;
+  @apply bg-bg-warning;
 }
 
 .plan-targets-row--exceeded .plan-targets-row-status {
-  @apply text-error;
+  @apply text-text-error;
 }
 
 .plan-targets-row--exceeded .plan-targets-bar-fill {
-  @apply bg-error;
+  @apply bg-bg-error;
 }
 
 .plan-targets-row--onTrack .plan-targets-bar-fill {

@@ -30,7 +30,7 @@
 }
 
 .plan-vs-actual-bar-fill {
-  @apply h-full rounded-full bg-success transition-[width] duration-300 motion-reduce:transition-none;
+  @apply h-full rounded-full bg-bg-success transition-[width] duration-300 motion-reduce:transition-none;
 }
 
 .plan-vs-actual-bar-marker {
@@ -42,9 +42,9 @@
 }
 
 .plan-vs-actual-row--over .plan-vs-actual-bar-fill {
-  @apply bg-warning;
+  @apply bg-bg-warning;
 }
 
 .plan-vs-actual-row--over .plan-vs-actual-row-note {
-  @apply text-warning;
+  @apply text-text-warning;
 }
