@@ -1,19 +1,17 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faTrash } from "@fortawesome/free-solid-svg-icons";
+import {
+  faCheck,
+  faCircleInfo,
+  faTrash,
+} from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import {
-  CheckInput,
-  IconButton,
-  classNames,
-  Dialog,
-  State,
-  TextInput,
-} from "@sito/dashboard-app";
+import { classNames, Dialog, State, TextInput } from "@sito/dashboard-app";
 
 // components
+import { Switch } from "components";
 import { MonthNavigator } from "../../../components/Cards/MonthSummary/MonthNavigator";
 import { PlanTargetRow } from "./PlanTargetRow";
 
@@ -159,28 +157,28 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
             {/* Inside the field to save height */}
             <div className="plan-targets-input-actions">
               {monthTarget && (
-                <IconButton
+                <button
                   type="button"
-                  icon={faTrash}
-                  color="error"
                   disabled={saving}
                   aria-label={t(`${KEY}.clear`)}
                   data-tooltip-id="tooltip"
                   data-tooltip-content={t(`${KEY}.clear`)}
-                  className="plan-targets-input-action"
+                  className="plan-targets-input-action plan-targets-input-action--danger"
                   onClick={handleClear}
-                />
+                >
+                  <FontAwesomeIcon icon={faTrash} />
+                  <span>{t(`${KEY}.clear`)}</span>
+                </button>
               )}
-              <IconButton
+              <button
                 type="submit"
-                icon={faCheck}
-                color="primary"
                 disabled={saving}
                 aria-label={t("_accessibility:buttons.save")}
-                data-tooltip-id="tooltip"
-                data-tooltip-content={t("_accessibility:buttons.save")}
-                className="plan-targets-input-action"
-              />
+                className="plan-targets-input-action plan-targets-input-action--primary"
+              >
+                <FontAwesomeIcon icon={faCheck} />
+                <span>{t("_accessibility:buttons.save")}</span>
+              </button>
             </div>
           </TextInput>
           {(save.isError ||
@@ -191,18 +189,22 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
         </form>
 
         <div className="plan-targets-repeat">
-          <CheckInput
+          <Switch
             id="plan-targets-repeat"
             checked={planTargets.repeat}
             disabled={saving}
             label={t(`${KEY}.repeat`)}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) =>
-              planTargets.toggleRepeat.mutate(event.currentTarget.checked)
-            }
-          />
-          <p className="plan-targets-caption">{t(`${KEY}.repeatHint`)}</p>
+            onChange={(checked) => planTargets.toggleRepeat.mutate(checked)}
+          >
+            <FontAwesomeIcon
+              icon={faCircleInfo}
+              tabIndex={0}
+              aria-label={t(`${KEY}.repeatHint`)}
+              data-tooltip-id="tooltip"
+              data-tooltip-content={t(`${KEY}.repeatHint`)}
+              className="plan-targets-info"
+            />
+          </Switch>
         </div>
 
         <hr className="plan-targets-divider" />

@@ -36,17 +36,34 @@
   @apply mt-5 flex flex-col gap-2;
 }
 
-/* Clear of the in-field buttons */
+/* Clear of the in-field buttons; no number spinners next to them */
 .plan-targets-input {
-  @apply !pr-24;
+  @apply [appearance:textfield] !pr-24 sm:!pr-64 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none;
 }
 
 .plan-targets-input-actions {
   @apply absolute inset-y-0 right-2 flex items-center gap-1;
 }
 
+/* Icon only on phones; icon + text when there is room */
 .plan-targets-input-action {
-  @apply !h-9 !w-9 !min-w-0 !rounded-full !p-0;
+  @apply flex h-9 min-w-9 items-center justify-center gap-2 rounded-lg bg-base-light px-2 text-sm font-medium transition-colors duration-200 hover:bg-border disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none sm:px-3;
+}
+
+.plan-targets-input-action > span {
+  @apply hidden sm:inline;
+}
+
+.plan-targets-input-action--primary {
+  @apply text-primary;
+}
+
+.plan-targets-input-action--danger {
+  @apply text-error;
+}
+
+.plan-targets-info {
+  @apply cursor-help text-text-muted outline-none hover:text-text focus-visible:text-text;
 }
 
 .plan-targets-divider {
