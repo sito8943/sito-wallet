@@ -210,6 +210,7 @@ export function TransactionCategories() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:transactionCategories.title")}
       isLoading={isLoading}
       actions={pageToolbar}

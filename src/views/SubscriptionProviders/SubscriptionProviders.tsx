@@ -248,6 +248,7 @@ export function SubscriptionProviders() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:subscriptionProviders.title")}
       isLoading={isLoading}
       actions={pageToolbar}

@@ -204,6 +204,7 @@ export function DebtEditor() {
 
   return (
     <Page
+      showBackButton
       title={title}
       isLoading={isEditMode && debtQuery.isLoading}
       actions={editorActions}

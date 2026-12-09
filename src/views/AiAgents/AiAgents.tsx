@@ -71,7 +71,11 @@ export function AiAgents() {
   useMobileNavbar(title);
 
   return (
-    <Page title={title} queryKey={ApiKeysQueryKeys.all().queryKey}>
+    <Page
+      showBackButton
+      title={title}
+      queryKey={ApiKeysQueryKeys.all().queryKey}
+    >
       <div className="ai-agents-view">
         <McpIntro />
         <ApiKeysSection

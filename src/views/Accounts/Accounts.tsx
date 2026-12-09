@@ -214,6 +214,7 @@ export function Accounts() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:accounts.title")}
       isLoading={isLoading}
       actions={pageToolbar}

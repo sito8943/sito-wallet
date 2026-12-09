@@ -124,6 +124,7 @@ export function Users() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:users.title")}
       isLoading={isLoading}
       addOptions={{
