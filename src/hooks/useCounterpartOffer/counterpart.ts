@@ -26,9 +26,16 @@ export interface ProviderClientLike {
     website?: string | null;
     purchaseProviderId?: number | null;
   }) => Promise<unknown>;
+  getById(id: number): Promise<{
+    name: string;
+    description?: string | null;
+    website?: string | null;
+  }>;
   update: (dto: {
     id: number;
     name: string;
+    description?: string | null;
+    website?: string | null;
     purchaseProviderId?: number | null;
   }) => Promise<unknown>;
   updatePhoto: (id: number, file: File) => Promise<unknown>;
@@ -94,6 +101,25 @@ const findByName = (
     : undefined;
 
 /**
+ * Sets a provider's seller link. The backend update overwrites description
+ * and website with whatever is sent, so the current values go through.
+ */
+export async function setProviderLink(
+  provider: ProviderClientLike,
+  id: number,
+  purchaseProviderId: number,
+): Promise<void> {
+  const current = await provider.getById(id);
+  await provider.update({
+    id,
+    name: current.name,
+    description: current.description ?? null,
+    website: current.website ?? null,
+    purchaseProviderId,
+  });
+}
+
+/**
  * Makes sure the counterpart of `source` exists and is linked to it.
  * - `"seller"`: source is a subscription provider; creates the seller (or
  *   reuses one with the same name) and sets the provider's link.
@@ -122,11 +148,7 @@ export async function ensureCounterpart(
       if (sellerId === null) throw new Error("purchaseProvider.idNotReturned");
       if (file) await clients.seller.updatePhoto(sellerId, file);
     }
-    await clients.provider.update({
-      id: source.id,
-      name: source.name,
-      purchaseProviderId: sellerId,
-    });
+    await setProviderLink(clients.provider, source.id, sellerId);
     return { counterpartId: sellerId, created: !existing };
   }
 
@@ -135,11 +157,7 @@ export async function ensureCounterpart(
     source.name,
   );
   if (existing) {
-    await clients.provider.update({
-      id: existing.id,
-      name: existing.name,
-      purchaseProviderId: source.id,
-    });
+    await setProviderLink(clients.provider, existing.id, source.id);
     return { counterpartId: existing.id, created: false };
   }
   const providerId = getCreatedId(

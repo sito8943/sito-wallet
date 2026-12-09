@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   providerCommonGet: vi.fn(),
   providerInsert: vi.fn(),
   providerUpdate: vi.fn(),
+  providerGetById: vi.fn(),
   providerSoftDelete: vi.fn(),
 }));
 
@@ -35,6 +36,7 @@ vi.mock("providers", () => ({
       commonGet: mocks.providerCommonGet,
       insert: mocks.providerInsert,
       update: mocks.providerUpdate,
+      getById: mocks.providerGetById,
       updatePhoto: vi.fn(),
       softDelete: mocks.providerSoftDelete,
     },
@@ -56,6 +58,7 @@ const clients = () => ({
     commonGet: mocks.providerCommonGet,
     insert: mocks.providerInsert,
     update: mocks.providerUpdate,
+    getById: mocks.providerGetById,
     updatePhoto: vi.fn(),
     softDelete: mocks.providerSoftDelete,
   },
@@ -80,6 +83,12 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 
 beforeEach(() => {
   Object.values(mocks).forEach((mock) => mock.mockReset());
+  mocks.providerGetById.mockImplementation(async (id: number) => ({
+    id,
+    name: id === 3 ? "OPENAI" : "OpenAI",
+    description: "Chat",
+    website: "https://openai.com",
+  }));
 });
 
 describe("ensureCounterpart", () => {
@@ -93,6 +102,8 @@ describe("ensureCounterpart", () => {
     expect(mocks.providerUpdate).toHaveBeenCalledWith({
       id: 5,
       name: "OpenAI",
+      description: "Chat",
+      website: "https://openai.com",
       purchaseProviderId: 9,
     });
   });
@@ -107,6 +118,8 @@ describe("ensureCounterpart", () => {
     expect(mocks.providerUpdate).toHaveBeenCalledWith({
       id: 3,
       name: "OPENAI",
+      description: "Chat",
+      website: "https://openai.com",
       purchaseProviderId: 5,
     });
   });
@@ -202,6 +215,8 @@ describe("useCounterpartAction", () => {
       expect(mocks.providerUpdate).toHaveBeenCalledWith({
         id: 1,
         name: "OpenAI",
+        description: "Chat",
+        website: "https://openai.com",
         purchaseProviderId: 9,
       }),
     );

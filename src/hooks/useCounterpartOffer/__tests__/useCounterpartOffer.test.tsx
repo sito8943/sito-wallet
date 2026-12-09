@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   providerInsert: vi.fn(),
   providerUpdatePhoto: vi.fn(),
   providerUpdate: vi.fn(),
+  providerGetById: vi.fn(),
   sellerSoftDelete: vi.fn(),
   providerSoftDelete: vi.fn(),
 }));
@@ -37,6 +38,7 @@ vi.mock("providers", () => ({
       insert: mocks.providerInsert,
       updatePhoto: mocks.providerUpdatePhoto,
       update: mocks.providerUpdate,
+      getById: mocks.providerGetById,
       softDelete: mocks.providerSoftDelete,
     },
   }),
@@ -89,6 +91,11 @@ describe("hasCounterpartWithName", () => {
 describe("useCounterpartOffer", () => {
   beforeEach(() => {
     Object.values(mocks).forEach((mock) => mock.mockReset());
+    mocks.providerGetById.mockResolvedValue({
+      name: "OpenAI",
+      description: "Chat",
+      website: "https://openai.com",
+    });
   });
 
   it("asks for a seller after creating a provider when none exists", async () => {
@@ -140,6 +147,8 @@ describe("useCounterpartOffer", () => {
     expect(mocks.providerUpdate).toHaveBeenCalledWith({
       id: 5,
       name: "OpenAI",
+      description: "Chat",
+      website: "https://openai.com",
       purchaseProviderId: 7,
     });
     await waitFor(() =>
