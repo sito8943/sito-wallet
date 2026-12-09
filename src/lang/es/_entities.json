@@ -533,7 +533,8 @@
     },
     "purchaseProvider": {
       "label": "Vendedor vinculado",
-      "placeholder": "Opcional"
+      "placeholder": "Opcional",
+      "create": "Crear vendedor «{{name}}»"
     },
     "website": {
       "label": "Sitio web",

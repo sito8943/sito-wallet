@@ -95,6 +95,7 @@ export function PhotoField(props: PhotoFieldPropsType) {
             <Button
               type="button"
               variant="text"
+              color={removePhoto ? undefined : "error"}
               disabled={disabled}
               onClick={toggleRemove}
             >

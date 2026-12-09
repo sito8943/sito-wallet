@@ -9,6 +9,7 @@ import {
   useMutationErrorHandler,
 } from "hooks";
 import type { CounterpartSeed } from "hooks";
+import { useCreateLinkedSeller } from "./useCreateLinkedSeller";
 import { useManager } from "providers";
 
 import type { CommonSubscriptionProviderDto } from "lib";
@@ -30,6 +31,7 @@ export function useAddSubscriptionProviderDialog(
   const { t } = useTranslation();
   const handleMutationError = useMutationErrorHandler();
 
+  const createLinkedSeller = useCreateLinkedSeller();
   const counterpart = useCounterpartOffer("purchaseProvider");
   const pendingSeed = useRef<CounterpartSeed | null>(null);
 
@@ -61,16 +63,26 @@ export function useAddSubscriptionProviderDialog(
   >({
     formToDto: subscriptionProviderFormToCreateDto,
     defaultValues: emptyAddSubscriptionProviderForm,
-    mutationFn: async ({ payload, file }) => {
+    mutationFn: async ({ payload: basePayload, file, newSellerName }) => {
       if (!subscriptionProvidersClient) {
         throw new Error("subscriptions.featureDisabled");
       }
 
-      pendingSeed.current = {
-        name: payload.name,
-        photo: payload.photo ?? null,
-        file,
-      };
+      const payload = newSellerName
+        ? {
+            ...basePayload,
+            purchaseProviderId: await createLinkedSeller(newSellerName),
+          }
+        : basePayload;
+
+      // Already linked to a seller: no counterpart to offer.
+      pendingSeed.current = payload.purchaseProviderId
+        ? null
+        : {
+            name: payload.name,
+            photo: payload.photo ?? null,
+            file,
+          };
       const created = await subscriptionProvidersClient.insert(payload);
       const providerId = getProviderId(created);
       if (!providerId) {
