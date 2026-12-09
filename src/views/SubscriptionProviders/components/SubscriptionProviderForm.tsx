@@ -44,6 +44,7 @@ export function SubscriptionProviderForm(
     control,
     name: ["photo", "photoUrl", "file", "removePhoto"],
   });
+  const pendingSellerName = useWatch({ control, name: "purchaseProviderName" });
 
   return (
     <>
@@ -93,16 +94,34 @@ export function SubscriptionProviderForm(
         render={({ field: { value, onChange, ...rest } }) => (
           <AutocompleteInput
             options={sellerOptions}
-            value={sellerOptions.find((option) => option.id === value) ?? null}
-            onChange={(nextValue) =>
-              onChange((nextValue as Option | null)?.id ?? null)
+            value={
+              pendingSellerName
+                ? { id: 0, name: pendingSellerName }
+                : (sellerOptions.find((option) => option.id === value) ?? null)
             }
+            onChange={(nextValue) => {
+              const option = nextValue as Option | null;
+              setValue?.("purchaseProviderName", null);
+              onChange(option?.id || null);
+            }}
             label={t("_entities:subscriptionProvider.purchaseProvider.label")}
             placeholder={t(
               "_entities:subscriptionProvider.purchaseProvider.placeholder",
             )}
             autoComplete={`${Tables.SubscriptionProviders}-${t("_entities:subscriptionProvider.purchaseProvider.label")}`}
             multiple={false}
+            createOption={{
+              onCreate: (name) => {
+                setValue?.("purchaseProviderName", name.trim(), {
+                  shouldDirty: true,
+                });
+                onChange(null);
+              },
+              renderLabel: (name) =>
+                t("_entities:subscriptionProvider.purchaseProvider.create", {
+                  name,
+                }),
+            }}
             {...rest}
           />
         )}

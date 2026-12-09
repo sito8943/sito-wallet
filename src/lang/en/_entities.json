@@ -533,7 +533,8 @@
     },
     "purchaseProvider": {
       "label": "Linked seller",
-      "placeholder": "Optional"
+      "placeholder": "Optional",
+      "create": "Create seller “{{name}}”"
     },
     "website": {
       "label": "Website",

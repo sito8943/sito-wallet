@@ -40,3 +40,27 @@ describe("subscription provider seller link", () => {
     ).toBe(7);
   });
 });
+
+describe("pending new seller", () => {
+  const pending = {
+    ...form,
+    purchaseProviderId: null,
+    purchaseProviderName: " Acme ",
+  };
+
+  it("is sent as newSellerName and never as a link on create", () => {
+    const dto = subscriptionProviderFormToCreateDto(pending);
+    expect(dto.newSellerName).toBe("Acme");
+    expect(dto.payload).not.toHaveProperty("purchaseProviderId");
+  });
+
+  it("is not sent as 0 (clear) on update", () => {
+    const dto = subscriptionProviderFormToUpdateDto(pending);
+    expect(dto.newSellerName).toBe("Acme");
+    expect(dto.payload).not.toHaveProperty("purchaseProviderId");
+  });
+
+  it("has no pending seller by default", () => {
+    expect(subscriptionProviderFormToUpdateDto(form).newSellerName).toBeNull();
+  });
+});

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { usePutDialog } from "@sito/dashboard-app";
 
 import { SubscriptionProvidersQueryKeys, useMutationErrorHandler } from "hooks";
+import { useCreateLinkedSeller } from "./useCreateLinkedSeller";
 import { useManager } from "providers";
 
 import type { SubscriptionProviderDto } from "lib";
@@ -21,6 +22,7 @@ export function useEditSubscriptionProviderDialog() {
   const { t } = useTranslation();
   const handleMutationError = useMutationErrorHandler();
 
+  const createLinkedSeller = useCreateLinkedSeller();
   const manager = useManager();
   const subscriptionProvidersClient =
     "SubscriptionProviders" in manager ? manager.SubscriptionProviders : null;
@@ -41,10 +43,22 @@ export function useEditSubscriptionProviderDialog() {
 
       return await subscriptionProvidersClient.getById(id);
     },
-    mutationFn: async ({ payload, file, removePhoto }) => {
+    mutationFn: async ({
+      payload: basePayload,
+      file,
+      removePhoto,
+      newSellerName,
+    }) => {
       if (!subscriptionProvidersClient) {
         throw new Error("subscriptions.featureDisabled");
       }
+
+      const payload = newSellerName
+        ? {
+            ...basePayload,
+            purchaseProviderId: await createLinkedSeller(newSellerName),
+          }
+        : basePayload;
 
       const updated = await subscriptionProvidersClient.update(payload);
       if (file) {

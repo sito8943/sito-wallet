@@ -7,6 +7,9 @@ import type {
   UpdateSubscriptionProviderMutationDto,
 } from "./types";
 
+const toPendingSellerName = (form: SubscriptionProviderFormType) =>
+  form.purchaseProviderName?.trim() || null;
+
 const toNullableValue = (value: string): string | null => {
   const parsedValue = value.trim();
   return parsedValue.length ? parsedValue : null;
@@ -20,6 +23,7 @@ export const subscriptionProviderDtoToForm = (
   description: dto.description ?? "",
   website: dto.website ?? "",
   purchaseProviderId: dto.purchaseProviderId ?? null,
+  purchaseProviderName: null,
   ...photoToFormValues(dto.photo),
 });
 
@@ -32,25 +36,31 @@ export const subscriptionProviderFormToCreateDto = (
       description: toNullableValue(form.description),
       website: toNullableValue(form.website),
       photo: resolvePhotoPayload(form),
-      ...(form.purchaseProviderId
+      ...(form.purchaseProviderId && !toPendingSellerName(form)
         ? { purchaseProviderId: form.purchaseProviderId }
         : {}),
     },
     file: form.file ?? null,
+    newSellerName: toPendingSellerName(form),
   };
 };
 
 export const subscriptionProviderFormToUpdateDto = (
   form: SubscriptionProviderFormType,
 ): UpdateSubscriptionProviderMutationDto => {
+  const newSellerName = toPendingSellerName(form);
   return {
     payload: {
       id: form.id,
       ...subscriptionProviderFormToCreateDto(form).payload,
-      // 0 clears the link; absent would keep it.
-      purchaseProviderId: form.purchaseProviderId ?? 0,
+      // 0 clears the link; absent keeps it. A pending new seller is linked
+      // after it is created, so it must not be sent as 0.
+      ...(newSellerName
+        ? {}
+        : { purchaseProviderId: form.purchaseProviderId ?? 0 }),
     },
     file: form.file ?? null,
+    newSellerName,
     removePhoto: !!form.removePhoto,
   };
 };
@@ -63,6 +73,7 @@ export const emptyAddSubscriptionProviderForm: Omit<
   description: "",
   website: "",
   purchaseProviderId: null,
+  purchaseProviderName: null,
   ...photoToFormValues(),
   enabled: true,
 };
@@ -73,6 +84,7 @@ export const emptySubscriptionProviderForm: SubscriptionProviderFormType = {
   description: "",
   website: "",
   purchaseProviderId: null,
+  purchaseProviderName: null,
   ...photoToFormValues(),
   enabled: true,
 };

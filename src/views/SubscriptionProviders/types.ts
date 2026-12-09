@@ -37,6 +37,8 @@ export interface SubscriptionProviderFormType
   website: string;
   /** Linked seller; null for none. */
   purchaseProviderId: number | null;
+  /** Name of a seller typed in the picker that doesn't exist yet. */
+  purchaseProviderName?: string | null;
 }
 
 export type SubscriptionProviderFormPropsType =
@@ -54,11 +56,15 @@ export type EditSubscriptionProviderDialogPropsType =
 export interface CreateSubscriptionProviderMutationDto {
   payload: AddSubscriptionProviderDto;
   file: File | null;
+  /** Seller to create first and link; null when none is pending. */
+  newSellerName: string | null;
 }
 
 export interface UpdateSubscriptionProviderMutationDto {
   payload: UpdateSubscriptionProviderDto;
   file: File | null;
+  /** Seller to create first and link; null when none is pending. */
+  newSellerName: string | null;
   removePhoto: boolean;
 }
 
