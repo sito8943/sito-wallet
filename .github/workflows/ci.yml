@@ -145,13 +145,22 @@ jobs:
         id: secrets
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SITONOTAS }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
             echo "::warning::FIREBASE_SERVICE_ACCOUNT_SITONOTAS is not set; skipping live deploy."
             echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          # Several merges in a row run CI in parallel; an older commit that
+          # finishes last would overwrite the newer deploy. Only main's tip ships.
+          latest=$(gh api "repos/${{ github.repository }}/commits/main" --jq .sha)
+          if [ "$latest" != "${{ github.sha }}" ]; then
+            echo "::notice::${{ github.sha }} is not main's tip ($latest); skipping live deploy."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
         if: steps.secrets.outputs.enabled == 'true'
