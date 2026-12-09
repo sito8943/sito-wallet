@@ -14,12 +14,31 @@
   @apply flex flex-col gap-1;
 }
 
-.plan-targets-form {
-  @apply flex flex-col gap-2;
+/* Two halves, like the phone */
+.plan-targets-scope {
+  @apply grid grid-cols-2 gap-1;
 }
 
-.plan-targets-form-actions {
-  @apply flex justify-end gap-2;
+.plan-targets-scope-option {
+  @apply w-full py-1.5 text-sm;
+}
+
+/* Room for the label, which floats above the field */
+.plan-targets-form {
+  @apply mt-5 flex flex-col gap-2;
+}
+
+/* Clear of the in-field buttons */
+.plan-targets-input {
+  @apply !pr-24;
+}
+
+.plan-targets-input-actions {
+  @apply absolute inset-y-0 right-2 flex items-center gap-1;
+}
+
+.plan-targets-input-action {
+  @apply !h-9 !w-9 !min-w-0 !rounded-full !p-0;
 }
 
 .plan-targets-divider {

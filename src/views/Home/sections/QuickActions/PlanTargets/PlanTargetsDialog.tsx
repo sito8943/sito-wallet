@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCheck, faTrash } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import {
-  Button,
   CheckInput,
+  IconButton,
   classNames,
   Dialog,
   State,
@@ -112,7 +113,7 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
         />
 
         <div
-          className="month-summary-chips"
+          className="plan-targets-scope"
           role="group"
           aria-label={t(`${KEY}.scopeLabel`)}
         >
@@ -122,7 +123,7 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
               type="button"
               aria-pressed={scope === option}
               className={classNames(
-                "month-summary-chip",
+                "month-summary-chip plan-targets-scope-option",
                 scope === option && "month-summary-chip--active",
               )}
               onClick={() => planTargets.setScope(option)}
@@ -153,33 +154,40 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
               setDraft(event.currentTarget.value);
               setDraftError(null);
             }}
-          />
+            inputClassName="plan-targets-input"
+          >
+            {/* Inside the field to save height */}
+            <div className="plan-targets-input-actions">
+              {monthTarget && (
+                <IconButton
+                  type="button"
+                  icon={faTrash}
+                  color="error"
+                  disabled={saving}
+                  aria-label={t(`${KEY}.clear`)}
+                  data-tooltip-id="tooltip"
+                  data-tooltip-content={t(`${KEY}.clear`)}
+                  className="plan-targets-input-action"
+                  onClick={handleClear}
+                />
+              )}
+              <IconButton
+                type="submit"
+                icon={faCheck}
+                color="primary"
+                disabled={saving}
+                aria-label={t("_accessibility:buttons.save")}
+                data-tooltip-id="tooltip"
+                data-tooltip-content={t("_accessibility:buttons.save")}
+                className="plan-targets-input-action"
+              />
+            </div>
+          </TextInput>
           {(save.isError ||
             clear.isError ||
             planTargets.toggleRepeat.isError) && (
             <p className="plan-targets-error">{t(`${KEY}.saveFailed`)}</p>
           )}
-          <div className="plan-targets-form-actions">
-            {monthTarget && (
-              <Button
-                type="button"
-                variant="outlined"
-                color="error"
-                disabled={saving}
-                onClick={handleClear}
-              >
-                {t(`${KEY}.clear`)}
-              </Button>
-            )}
-            <Button
-              type="submit"
-              variant="submit"
-              color="primary"
-              disabled={saving}
-            >
-              {t("_accessibility:buttons.save")}
-            </Button>
-          </div>
         </form>
 
         <div className="plan-targets-repeat">
