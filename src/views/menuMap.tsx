@@ -26,7 +26,6 @@ import {
   faUsers,
   faRepeat,
   faBell,
-  faBuilding,
   faHandHoldingDollar,
   faBullseye,
   faRobot,
@@ -78,12 +77,14 @@ const getMenuMap = (): MenuItemType<MenuKeys>[] => [
     path: AppRoutes.products,
     auth: true,
     icon: <FontAwesomeIcon icon={faCubes} />,
-  },
-  {
-    page: MenuKeys.PurchaseProviders,
-    path: AppRoutes.purchaseProviders,
-    auth: true,
-    icon: <FontAwesomeIcon icon={faBuilding} />,
+    // Sellers live under Products, like providers under Subscriptions.
+    children: [
+      {
+        id: "purchaseProviders",
+        label: t("_pages:purchaseProviders.title"),
+        path: AppRoutes.purchaseProviders,
+      },
+    ],
   },
   {
     page: MenuKeys.Notifications,

@@ -1,7 +1,17 @@
+import { useMemo } from "react";
 import { Controller, useWatch } from "react-hook-form";
 
 // @sito/dashboard-app
-import { ParagraphInput, TextInput, useTranslation } from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard-app";
+import {
+  AutocompleteInput,
+  ParagraphInput,
+  TextInput,
+  useTranslation,
+} from "@sito/dashboard-app";
+
+// hooks
+import { usePurchaseProvidersCommon } from "hooks";
 
 // lib
 import type { PhotoFormValues } from "lib";
@@ -23,6 +33,12 @@ export function SubscriptionProviderForm(
 ) {
   const { control, isLoading, setValue } = props;
   const { t } = useTranslation();
+
+  const purchaseProviders = usePurchaseProvidersCommon();
+  const sellerOptions = useMemo(
+    () => (purchaseProviders.data ?? []) as Option[],
+    [purchaseProviders.data],
+  );
 
   const [photo, photoUrl, file, removePhoto] = useWatch({
     control,
@@ -68,6 +84,28 @@ export function SubscriptionProviderForm(
             }),
           )
         }
+      />
+
+      <Controller
+        control={control}
+        name="purchaseProviderId"
+        disabled={isLoading}
+        render={({ field: { value, onChange, ...rest } }) => (
+          <AutocompleteInput
+            options={sellerOptions}
+            value={sellerOptions.find((option) => option.id === value) ?? null}
+            onChange={(nextValue) =>
+              onChange((nextValue as Option | null)?.id ?? null)
+            }
+            label={t("_entities:subscriptionProvider.purchaseProvider.label")}
+            placeholder={t(
+              "_entities:subscriptionProvider.purchaseProvider.placeholder",
+            )}
+            autoComplete={`${Tables.SubscriptionProviders}-${t("_entities:subscriptionProvider.purchaseProvider.label")}`}
+            multiple={false}
+            {...rest}
+          />
+        )}
       />
 
       <Controller

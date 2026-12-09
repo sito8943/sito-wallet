@@ -19,6 +19,7 @@ export const subscriptionProviderDtoToForm = (
   name: dto.name,
   description: dto.description ?? "",
   website: dto.website ?? "",
+  purchaseProviderId: dto.purchaseProviderId ?? null,
   ...photoToFormValues(dto.photo),
 });
 
@@ -31,6 +32,9 @@ export const subscriptionProviderFormToCreateDto = (
       description: toNullableValue(form.description),
       website: toNullableValue(form.website),
       photo: resolvePhotoPayload(form),
+      ...(form.purchaseProviderId
+        ? { purchaseProviderId: form.purchaseProviderId }
+        : {}),
     },
     file: form.file ?? null,
   };
@@ -43,6 +47,8 @@ export const subscriptionProviderFormToUpdateDto = (
     payload: {
       id: form.id,
       ...subscriptionProviderFormToCreateDto(form).payload,
+      // 0 clears the link; absent would keep it.
+      purchaseProviderId: form.purchaseProviderId ?? 0,
     },
     file: form.file ?? null,
     removePhoto: !!form.removePhoto,
@@ -56,6 +62,7 @@ export const emptyAddSubscriptionProviderForm: Omit<
   name: "",
   description: "",
   website: "",
+  purchaseProviderId: null,
   ...photoToFormValues(),
   enabled: true,
 };
@@ -65,6 +72,7 @@ export const emptySubscriptionProviderForm: SubscriptionProviderFormType = {
   name: "",
   description: "",
   website: "",
+  purchaseProviderId: null,
   ...photoToFormValues(),
   enabled: true,
 };

@@ -46,6 +46,7 @@ export function SubscriptionForm(props: SubscriptionFormPropsType) {
     onCreateCurrency,
     onCreateProvider,
     onCreatePurchaseProvider,
+    setValue,
   } = props;
   const { t } = useTranslation();
 
@@ -111,6 +112,24 @@ export function SubscriptionForm(props: SubscriptionFormPropsType) {
     [t],
   );
 
+  const currentPurchaseProvider = useWatch({
+    control,
+    name: "purchaseProvider",
+  });
+
+  // Picking a provider that has a linked seller fills "Paid to" when empty.
+  const prefillLinkedSeller = (provider: unknown) => {
+    const sellerId = (provider as { purchaseProviderId?: number | null } | null)
+      ?.purchaseProviderId;
+    if (!sellerId || currentPurchaseProvider) return;
+    const seller = purchaseProvidersQuery.data?.find(
+      (option) => option.id === sellerId,
+    );
+    if (seller) {
+      setValue?.("purchaseProvider", seller, { shouldDirty: true });
+    }
+  };
+
   const autoCreateTransaction = useWatch({
     control,
     name: "autoCreateTransaction",
@@ -167,7 +186,10 @@ export function SubscriptionForm(props: SubscriptionFormPropsType) {
               required
               options={providerOptions}
               value={value}
-              onChange={(nextValue) => onChange(nextValue)}
+              onChange={(nextValue) => {
+                onChange(nextValue);
+                prefillLinkedSeller(nextValue);
+              }}
               label={t("_entities:subscription.provider.label")}
               placeholder={t("_entities:subscription.provider.placeholder")}
               autoComplete={`${Tables.Subscriptions}-${t("_entities:subscription.provider.label")}`}

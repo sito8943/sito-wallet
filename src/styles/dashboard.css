@@ -276,6 +276,13 @@ main,
   stroke: var(--color-on-brand);
 }
 
+/* Desktop dialogs 25% wider than the lib's 22.5rem minimum: forms felt cramped. */
+@media (min-width: 48rem) {
+  .dialog.sito-ui-dialog {
+    min-width: 28.125rem;
+  }
+}
+
 /* Dropdowns (z-30) sat under dashboard-app's sticky `.dialog-actions` (z-40),
    so a list opened near the bottom of a dialog got cut off. Float them above. */
 .dialog .select-input-options-container,

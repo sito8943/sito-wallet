@@ -1,6 +1,9 @@
 import type { FieldValues } from "react-hook-form";
 
-import type { FormDialogPropsType } from "@sito/dashboard-app";
+import type {
+  ConfirmationDialogPropsType,
+  FormDialogPropsType,
+} from "@sito/dashboard-app";
 
 import type {
   AddPurchaseProviderDto,
@@ -18,7 +21,10 @@ export type PurchaseProviderFormPropsType =
   FormDialogPropsType<PurchaseProviderFormType>;
 
 export type AddPurchaseProviderDialogPropsType =
-  FormDialogPropsType<PurchaseProviderFormType>;
+  FormDialogPropsType<PurchaseProviderFormType> & {
+    /** Offer to create the matching provider after a create. */
+    counterpartConfirm?: ConfirmationDialogPropsType;
+  };
 
 export type EditPurchaseProviderDialogPropsType =
   FormDialogPropsType<PurchaseProviderFormType>;

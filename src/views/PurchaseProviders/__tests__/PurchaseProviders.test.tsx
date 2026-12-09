@@ -36,6 +36,14 @@ vi.mock("hooks", () => ({
     all: () => ({ queryKey: ["purchase-providers"] }),
   },
   RESTORE_NAME_IN_USE_KEY: "_entities:base.restore.nameInUse",
+  useCounterpartAction: () => ({
+    action: () => ({ id: "create-counterpart", hidden: true }),
+  }),
+  useDeleteCounterpart: () => ({
+    remember: vi.fn(),
+    afterDelete: vi.fn(),
+    confirmDialog: { open: false },
+  }),
   useInfinitePurchaseProvidersList: () => mockUseProvidersList(),
   useMutationErrorHandler: () => mockHandleMutationError,
   useMobileNavbar: vi.fn(),

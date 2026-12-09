@@ -19,7 +19,11 @@
     "about": "Acerca de Sito Wallet",
     "terms-and-conditions": "Términos y Condiciones",
     "cookies-policy": "Política de Cookies",
-    "privacy-policy": "Política de Privacidad"
+    "privacy-policy": "Política de Privacidad",
+    "products": "Productos",
+    "purchaseProviders": "Vendedores",
+    "debtEdit": "Editar deuda",
+    "onboarding": "Bienvenida"
   },
   "search": {
     "label": "Buscar",
@@ -1695,6 +1699,27 @@
       },
       "oauthConsent": {
         "description": "Permite o deniega a una app de IA el acceso a tu Sito Wallet."
+      },
+      "notifications": {
+        "description": "Revisa los avisos de renovaciones, pagos y movimientos de tu cartera."
+      },
+      "products": {
+        "description": "Gestiona los productos que compras y consulta su precio en cada compra."
+      },
+      "purchaseProviders": {
+        "description": "Gestiona los vendedores a los que compras y los que cobran tus suscripciones."
+      },
+      "debts": {
+        "description": "Lleva el control de lo que debes y de lo que te deben."
+      },
+      "debtNew": {
+        "description": "Registra una deuda nueva, por pagar o por cobrar."
+      },
+      "debtEdit": {
+        "description": "Actualiza una deuda existente para mantener importes y fechas al día."
+      },
+      "onboarding": {
+        "description": "Descubre cómo organizar tus cuentas, movimientos, suscripciones y deudas."
       }
     }
   },
@@ -1753,6 +1778,36 @@
       "title": "¿Registrar la transacción?",
       "body": "Prestaste dinero, así que salió de una de tus cuentas. ¿Quieres crear la transacción de salida ahora? Podrás elegir la cuenta y la categoría.",
       "description": "Préstamo a {{counterparty}}: {{title}}"
+    }
+  },
+  "counterpartDelete": {
+    "deleted": "Borrado.",
+    "provider": {
+      "title": "¿Borrar también el vendedor?",
+      "single": "Este proveedor está vinculado al vendedor {{names}}. ¿Quieres borrarlo también?",
+      "multiple": "Los proveedores están vinculados a los vendedores {{names}}. ¿Quieres borrarlos también?"
+    },
+    "seller": {
+      "title": "¿Borrar también el proveedor?",
+      "single": "Este vendedor está vinculado al proveedor {{names}}. ¿Quieres borrarlo también?",
+      "multiple": "Los vendedores están vinculados a los proveedores {{names}}. ¿Quieres borrarlos también?"
+    }
+  },
+  "counterpartAction": {
+    "createSeller": "Crear vendedor",
+    "createProvider": "Crear proveedor",
+    "linkedExisting": "Ya existía «{{name}}»: se vinculó.",
+    "created": "Creado y vinculado."
+  },
+  "counterpartOffer": {
+    "created": "Creado.",
+    "seller": {
+      "title": "¿Crear también un vendedor?",
+      "body": "¿Quieres crear también un vendedor con el mismo nombre?"
+    },
+    "provider": {
+      "title": "¿Crear también un proveedor?",
+      "body": "¿Quieres crear también un proveedor con el mismo nombre?"
     }
   },
   "goals": {

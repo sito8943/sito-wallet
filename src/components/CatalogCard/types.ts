@@ -11,6 +11,8 @@ export interface CatalogRowDto extends BaseEntityDto {
   photo?: string | null;
   /** Shown as a badge on the "view transactions" action. */
   transactionCount?: number;
+  /** Seller rows: subscription provider linked to it (read-only). */
+  subscriptionProviderId?: number | null;
 }
 
 export interface CatalogCardPropsType extends CatalogRowDto {

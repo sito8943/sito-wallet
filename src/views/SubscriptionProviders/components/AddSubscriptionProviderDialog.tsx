@@ -1,5 +1,5 @@
 // @sito/dashboard-app
-import { FormDialog } from "@sito/dashboard-app";
+import { ConfirmationDialog, FormDialog } from "@sito/dashboard-app";
 
 // types
 import type { AddSubscriptionProviderDialogPropsType } from "../types";
@@ -10,9 +10,13 @@ import { SubscriptionProviderForm } from "./SubscriptionProviderForm";
 export function AddSubscriptionProviderDialog(
   props: AddSubscriptionProviderDialogPropsType,
 ) {
+  const { counterpartConfirm, ...dialogProps } = props;
   return (
-    <FormDialog {...props}>
-      <SubscriptionProviderForm {...props} />
-    </FormDialog>
+    <>
+      <FormDialog {...dialogProps}>
+        <SubscriptionProviderForm {...dialogProps} />
+      </FormDialog>
+      {counterpartConfirm && <ConfirmationDialog {...counterpartConfirm} />}
+    </>
   );
 }

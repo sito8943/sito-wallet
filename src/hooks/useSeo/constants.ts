@@ -114,6 +114,48 @@ export const seoRouteDefinitions: SeoRouteDefinition[] = [
     robots: SEO_PRIVATE_ROBOTS,
   },
   {
+    path: AppRoutes.notifications,
+    titleKey: "_pages:pages.notifications",
+    descriptionKey: "_pages:seo.routes.notifications.description",
+    robots: SEO_PRIVATE_ROBOTS,
+  },
+  {
+    path: AppRoutes.products,
+    titleKey: "_pages:pages.products",
+    descriptionKey: "_pages:seo.routes.products.description",
+    robots: SEO_PRIVATE_ROBOTS,
+  },
+  {
+    path: AppRoutes.purchaseProviders,
+    titleKey: "_pages:pages.purchaseProviders",
+    descriptionKey: "_pages:seo.routes.purchaseProviders.description",
+    robots: SEO_PRIVATE_ROBOTS,
+  },
+  {
+    path: AppRoutes.debts,
+    titleKey: "_pages:pages.debts",
+    descriptionKey: "_pages:seo.routes.debts.description",
+    robots: SEO_PRIVATE_ROBOTS,
+  },
+  {
+    path: AppRoutes.debtNew,
+    titleKey: "_pages:pages.debtNew",
+    descriptionKey: "_pages:seo.routes.debtNew.description",
+    robots: SEO_PRIVATE_ROBOTS,
+  },
+  {
+    path: AppRoutes.debtEdit,
+    titleKey: "_pages:pages.debtEdit",
+    descriptionKey: "_pages:seo.routes.debtEdit.description",
+    robots: SEO_PRIVATE_ROBOTS,
+  },
+  {
+    path: AppRoutes.onboarding,
+    titleKey: "_pages:pages.onboarding",
+    descriptionKey: "_pages:seo.routes.onboarding.description",
+    robots: SEO_PRIVATE_ROBOTS,
+  },
+  {
     path: AppRoutes.goals,
     titleKey: "_pages:pages.goals",
     descriptionKey: "_pages:seo.routes.goals.description",

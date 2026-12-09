@@ -11,4 +11,6 @@ export interface PurchaseProviderDto extends BaseEntityDto, SharedCatalogDto {
   photo?: string | null;
   /** Active transactions that use it. */
   transactionCount?: number;
+  /** Subscription provider linked to it (read-only, derived by the server). */
+  subscriptionProviderId?: number | null;
 }
