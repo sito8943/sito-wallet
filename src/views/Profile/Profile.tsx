@@ -38,6 +38,7 @@ export function Profile() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:profile.title")}
       // Page's own loader also covers the gap before the profile arrives.
       isLoading={profileQuery.isLoading || (!profileQuery.error && !profile)}

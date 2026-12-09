@@ -178,6 +178,7 @@ export function Debts() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:debts.title")}
       isLoading={isLoading}
       actions={pageToolbar}

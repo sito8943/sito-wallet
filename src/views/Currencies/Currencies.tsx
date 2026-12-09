@@ -200,6 +200,7 @@ export function Currencies() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:currencies.title")}
       isLoading={isLoading}
       actions={pageToolbar}

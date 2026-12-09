@@ -305,6 +305,7 @@ export function SubscriptionEditor() {
 
   return (
     <Page
+      showBackButton
       title={title}
       isLoading={isEditMode && subscriptionQuery.isLoading}
       actions={editorActions}

@@ -110,6 +110,7 @@ export function PurchaseProviders() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:purchaseProviders.title")}
       isLoading={isLoading}
       addOptions={{

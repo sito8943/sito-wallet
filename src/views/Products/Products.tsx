@@ -102,6 +102,7 @@ export function Products() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:products.title")}
       isLoading={isLoading}
       addOptions={{

@@ -173,6 +173,7 @@ export function Goals() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:goals.title")}
       isLoading={isLoading}
       addOptions={{

@@ -28,7 +28,11 @@ export function Feedback() {
   useMobileNavbar(title);
 
   return (
-    <Page title={title} queryKey={FeedbackQueryKeys.all().queryKey}>
+    <Page
+      showBackButton
+      title={title}
+      queryKey={FeedbackQueryKeys.all().queryKey}
+    >
       <div className="feedback-view">
         <p className="feedback-muted">{t("_pages:feedback.hint")}</p>
         <FeedbackSection

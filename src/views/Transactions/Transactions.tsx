@@ -540,6 +540,7 @@ export function Transactions() {
 
   return (
     <Page
+      showBackButton
       title={t("_pages:transactions.title")}
       className="transactions-page"
       isLoading={isAccountLoading || categories.isLoading}

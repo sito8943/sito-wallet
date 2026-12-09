@@ -93,6 +93,7 @@ export function Notifications() {
 
   return (
     <Page
+      showBackButton
       title={title}
       isLoading={notificationsQuery.isLoading}
       queryKey={NotificationsQueryKeys.all().queryKey}

@@ -16,7 +16,12 @@ import { SearchModal } from "components";
 import { type BasicProviderPropTypes } from "./types";
 
 // lib
-import { Manager, THEME_COLOR_META, THEME_STORAGE_KEY } from "lib";
+import {
+  AppRoutes,
+  Manager,
+  THEME_COLOR_META,
+  THEME_STORAGE_KEY,
+} from "lib";
 
 import { AuthAccountPersistenceProvider } from "./AuthAccountPersistenceProvider";
 import { FeatureFlagsProvider } from "./FeatureFlags/FeatureFlagsProvider";
@@ -63,7 +68,16 @@ export const SitoWalletProvider = ({ children }: BasicProviderPropTypes) => {
   const navigate = useNavigate();
   const location = useLocation();
   const navigateFn = useCallback(
-    (route: string | number) => navigate(route as To),
+    (route: string | number) => {
+      // Back with no in-app history (PWA opened on a deep link): go home
+      // instead of leaving the app.
+      const idx = (window.history.state as { idx?: number } | null)?.idx;
+      if (typeof route === "number" && route < 0 && !idx) {
+        navigate(AppRoutes.home, { replace: true });
+        return;
+      }
+      navigate(route as To);
+    },
     [navigate],
   );
 
