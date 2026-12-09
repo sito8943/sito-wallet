@@ -3,3 +3,5 @@ export type ReceiptScanFabPropsType = {
   isScanning: boolean;
   disabled?: boolean;
 };
+
+export type ReceiptScanInputPropsType = Pick<ReceiptScanFabPropsType, "onScan">;
