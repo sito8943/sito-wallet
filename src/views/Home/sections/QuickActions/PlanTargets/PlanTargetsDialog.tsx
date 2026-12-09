@@ -170,8 +170,6 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
                   color="error"
                   disabled={saving}
                   aria-label={t(`${KEY}.clear`)}
-                  data-tooltip-id="tooltip"
-                  data-tooltip-content={t(`${KEY}.clear`)}
                   className="plan-targets-input-action"
                   onClick={handleClear}
                 >
