@@ -11,4 +11,6 @@ export interface UpdateProfileDto extends DeleteDto {
   hideSharedCatalogs?: boolean;
   /** Base currency id; null/absent = keep, 0 = clear. */
   baseCurrencyId?: number | null;
+  /** Home prediction filters (JSON); absent = keep, "" = back to defaults. */
+  predictionConfig?: string;
 }

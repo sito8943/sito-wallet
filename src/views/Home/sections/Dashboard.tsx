@@ -27,9 +27,12 @@ import { resolveCardConfig } from "../components/Cards/utils";
 import type { CardConfigOverrideType } from "../components/Cards/types";
 import type { TypeResumeBatchCardResultType } from "../components/Cards/TypeResume/types";
 import {
+  buildTypeResumePrediction,
   parseFormConfig,
   toTypeResumeBatchRequestItem,
 } from "../components/Cards/TypeResume/utils";
+import { QuickActions, useHomePrediction } from "./QuickActions";
+import type { HomePredictionType } from "./QuickActions";
 
 // styles
 import "./styles.css";
@@ -58,7 +61,7 @@ export const Dashboard = () => {
   const { isFeatureEnabled } = useFeatureFlags();
   const subscriptionsEnabled = isFeatureEnabled("subscriptionsEnabled");
   const goalsEnabled = isFeatureEnabled("goalsEnabled");
-  // With transactions on, Home's bottom-nav "Add" belongs to QuickTransaction.
+  // With transactions on, Home's bottom-nav "Add" belongs to QuickActions.
   const transactionsEnabled = isFeatureEnabled("transactionsEnabled");
 
   const addDashboardCard = useAddDashboardCard();
@@ -113,7 +116,16 @@ export const Dashboard = () => {
         }),
     [typeResumeConfigOverrides, visibleItems],
   );
-  const typeResumeBatch = useTransactionTypeResumeBatch(typeResumeBatchItems);
+  const homePrediction = useHomePrediction(transactionsEnabled);
+  // The prediction rides the cards' batch: its status costs no extra request
+  const typeResumeBatchRequest = useMemo(
+    () =>
+      homePrediction.batchItem
+        ? [...typeResumeBatchItems, homePrediction.batchItem]
+        : typeResumeBatchItems,
+    [homePrediction.batchItem, typeResumeBatchItems],
+  );
+  const typeResumeBatch = useTransactionTypeResumeBatch(typeResumeBatchRequest);
   const typeResumeBatchItemsByCardId = useMemo(
     () =>
       new Map(
@@ -140,6 +152,24 @@ export const Dashboard = () => {
     typeResumeBatchItems,
     typeResumeBatchItemsByCardId,
   ]);
+
+  const prediction = useMemo<HomePredictionType | null>(() => {
+    const { config, batchItem } = homePrediction;
+    if (!config || !batchItem) return null;
+    const responseItem = typeResumeBatchItemsByCardId.get(batchItem.cardId);
+
+    return {
+      config,
+      primary: responseItem?.primary,
+      opposite: responseItem?.opposite,
+      prediction: buildTypeResumePrediction(
+        config,
+        responseItem?.primary,
+        responseItem?.opposite,
+      ),
+      isLoading: typeResumeBatch.isLoading,
+    };
+  }, [homePrediction, typeResumeBatch.isLoading, typeResumeBatchItemsByCardId]);
 
   const dashboardReorder = useDashboardReorder({
     items: visibleItems,
@@ -321,7 +351,9 @@ export const Dashboard = () => {
         </li>
       </ul>
 
-      {!transactionsEnabled && (
+      {transactionsEnabled ? (
+        <QuickActions prediction={prediction} />
+      ) : (
         <BottomNavAction action={openAddDashboardCardAction} />
       )}
 

@@ -1,0 +1,42 @@
+@reference "../../../../styles/variables.css";
+
+/* Bottom-right on every width; the menu stacks above the toggle (over the
+   to-top button, z-10). */
+.quick-actions {
+  @apply fixed right-4 bottom-5 z-30 flex flex-col items-end gap-3;
+}
+
+.quick-actions-toggle {
+  @apply !h-12 !w-12 !min-w-0 !rounded-full !p-0 shadow-lg;
+}
+
+/* IconButton doesn't take an icon class, so the spinner is animated here
+   (`rotate` keyframes live in index.css). */
+.quick-actions-toggle.scanning svg,
+.quick-actions-button svg.fa-circle-notch {
+  animation: rotate 1000ms linear infinite;
+}
+
+.quick-actions-menu {
+  @apply m-0 flex list-none flex-col items-end gap-2 p-0;
+}
+
+.quick-actions-item {
+  @apply flex items-center gap-2;
+}
+
+.quick-actions-label {
+  @apply rounded-lg bg-base-light px-2 py-1 text-sm whitespace-nowrap text-text shadow-md;
+}
+
+.quick-actions-button {
+  @apply mr-1 !h-10 !w-10 !min-w-0 !rounded-full bg-base-light !p-0 shadow-md;
+}
+
+.home-prediction-empty {
+  @apply py-4 text-text-muted;
+}
+
+.home-prediction-actions {
+  @apply mt-3 flex justify-end gap-1;
+}

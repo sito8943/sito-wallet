@@ -16,4 +16,6 @@ export interface ProfileDto extends BaseEntityDto {
   hideSharedCatalogs?: boolean;
   /** Currency the monthly summary converts into; null when unset. */
   baseCurrencyId?: number | null;
+  /** Home prediction filters: a type-resume card config (JSON). Null = defaults. */
+  predictionConfig?: string | null;
 }

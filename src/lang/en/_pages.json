@@ -390,6 +390,14 @@
         "noBaseCurrency": "Set a base currency in your profile to convert amounts.",
         "empty": "No movements in this period"
       }
+    },
+    "quickActions": {
+      "title": "Quick actions",
+      "prediction": {
+        "empty": "No prediction yet: it needs the previous month to compare against and an ongoing period.",
+        "loading": "Working out the prediction…",
+        "filters": "Prediction filters"
+      }
     }
   },
   "notifications": {

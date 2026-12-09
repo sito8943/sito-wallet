@@ -390,6 +390,14 @@
         "noBaseCurrency": "Define una moneda base en tu perfil para convertir los importes.",
         "empty": "Sin movimientos en este periodo"
       }
+    },
+    "quickActions": {
+      "title": "Acciones rápidas",
+      "prediction": {
+        "empty": "Aún no hay predicción: hace falta el mes anterior para comparar y un período en curso.",
+        "loading": "Calculando la predicción…",
+        "filters": "Filtros de la predicción"
+      }
     }
   },
   "notifications": {
