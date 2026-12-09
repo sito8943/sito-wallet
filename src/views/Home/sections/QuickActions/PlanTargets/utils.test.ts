@@ -10,6 +10,8 @@ import {
   parseTargetAmount,
   planLinesOf,
   planTargetsOf,
+  repeatForward,
+  repeatLatestInto,
   yearTargetOf,
 } from "./utils";
 import { PlanOverallStatus, PlanTargetKind, PlanTargetStatus } from "./types";
@@ -57,7 +59,13 @@ const summary = (
 });
 
 const target = (year: number, month: number, amount: number) =>
-  ({ id: month, year, month, amount, currency: null }) as IncomeTargetDto;
+  ({
+    id: year * 100 + month,
+    year,
+    month,
+    amount,
+    currency: { id: 1, name: "CUP", symbol: "$" },
+  }) as IncomeTargetDto;
 
 describe("planLinesOf", () => {
   it("adds one expenses line with the sum of the expense percents", () => {
@@ -164,5 +172,58 @@ describe("parseTargetAmount", () => {
     expect(parseTargetAmount(" 200 ")).toBe(200);
     expect(parseTargetAmount("")).toBeNull();
     expect(parseTargetAmount("abc")).toBeNull();
+  });
+});
+
+describe("repeat every month", () => {
+  const now = { year: 2026, month: 12 };
+  const until = { year: 2027, month: 3 };
+  const months = (writes: { year: number; month: number; amount: number }[]) =>
+    writes.map((w) => `${w.year}-${w.month}:${w.amount}`);
+
+  it("copies the latest earlier target into an empty month", () => {
+    const write = repeatLatestInto([target(2026, 10, 90)], now);
+    expect(write).toEqual({ ...now, amount: 90, currencyId: 1 });
+    expect(repeatLatestInto([target(2026, 12, 5)], now)).toBeNull();
+  });
+
+  it("fills forward from the current month, skipping cleared ones", () => {
+    const writes = repeatForward({
+      targets: [target(2026, 10, 100)],
+      from: { year: 2026, month: 10 },
+      until,
+      notBefore: now,
+      skip: new Set(["2027-02"]),
+    });
+    expect(months(writes)).toEqual(["2026-12:100", "2027-1:100", "2027-3:100"]);
+  });
+
+  it("replaces copies of the old amount and stops at one set by hand", () => {
+    const writes = repeatForward({
+      targets: [
+        target(2026, 12, 200),
+        target(2027, 1, 100),
+        target(2027, 2, 300),
+        target(2027, 3, 100),
+      ],
+      from: now,
+      until,
+      notBefore: now,
+      skip: new Set(),
+      replacing: 100,
+    });
+    expect(months(writes)).toEqual(["2027-1:200"]);
+  });
+
+  it("writes nothing without a source", () => {
+    expect(
+      repeatForward({
+        targets: [],
+        from: now,
+        until,
+        notBefore: now,
+        skip: new Set(),
+      }),
+    ).toEqual([]);
   });
 });

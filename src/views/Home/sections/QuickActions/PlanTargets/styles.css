@@ -4,6 +4,16 @@
   @apply flex flex-col gap-3;
 }
 
+/* Another month loads: the last one stays, dimmed, so nothing jumps */
+.plan-targets--refreshing .plan-targets-banner,
+.plan-targets--refreshing .plan-targets-rows {
+  @apply opacity-60 transition-opacity duration-200 motion-reduce:transition-none;
+}
+
+.plan-targets-repeat {
+  @apply flex flex-col gap-1;
+}
+
 .plan-targets-form {
   @apply flex flex-col gap-2;
 }

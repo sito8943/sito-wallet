@@ -1,10 +1,13 @@
-import type { IncomeTargetDto, MonthSummaryDto } from "lib";
+import type { IncomeTargetDto, MonthSummaryDto, SetIncomeTargetDto } from "lib";
 
 import {
   EXPENSES_ROW_KEY,
   EXPENSES_WARNING_PERCENT,
   INCOME_ROW_KEY,
+  CLEARED_STORAGE_KEY,
   MAX_FUTURE_TARGET_MONTHS,
+  REPEAT_STORAGE_KEY,
+  SAME_AMOUNT,
 } from "./constants";
 import {
   PlanOverallStatus,
@@ -164,7 +167,8 @@ export const yearTargetOf = (
     : null;
 };
 
-const monthIndex = (value: PlanMonthType) => value.year * 12 + value.month - 1;
+export const monthIndex = (value: PlanMonthType) =>
+  value.year * 12 + value.month - 1;
 
 /** The last month a target can be set: a year from now. */
 export const lastTargetMonth = (now: Date = new Date()): PlanMonthType => {
@@ -184,4 +188,150 @@ export const parseTargetAmount = (value: string): number | null => {
   if (!trimmed) return null;
   const amount = Number(trimmed);
   return Number.isFinite(amount) ? amount : null;
+};
+
+const fromIndex = (index: number): PlanMonthType => ({
+  year: Math.floor(index / 12),
+  month: (index % 12) + 1,
+});
+
+/** "2026-12", the phone's month key. */
+export const monthKey = (value: PlanMonthType): string =>
+  `${value.year}-${String(value.month).padStart(2, "0")}`;
+
+const toWrite = (
+  month: PlanMonthType,
+  source: IncomeTargetDto,
+): SetIncomeTargetDto | null =>
+  source.currency
+    ? { ...month, amount: source.amount, currencyId: source.currency.id }
+    : null;
+
+/** The latest target strictly before the month, or null. */
+export const latestTargetBefore = (
+  targets: IncomeTargetDto[],
+  month: PlanMonthType,
+): IncomeTargetDto | null =>
+  targets
+    .filter((target) => monthIndex(target) < monthIndex(month))
+    .reduce<IncomeTargetDto | null>(
+      (latest, target) =>
+        !latest || monthIndex(target) > monthIndex(latest) ? target : latest,
+      null,
+    );
+
+/**
+ * "Repeat every month" into one month: without a target it copies the
+ * latest earlier one. Null when there is nothing to write.
+ */
+export const repeatLatestInto = (
+  targets: IncomeTargetDto[],
+  month: PlanMonthType,
+): SetIncomeTargetDto | null => {
+  if (monthTargetOf(targets, month)) return null;
+  const latest = latestTargetBefore(targets, month);
+  return latest ? toWrite(month, latest) : null;
+};
+
+/**
+ * "Repeat every month" forward at once, like the phone: the target of
+ * `from` (or the latest before it) goes into the next months up to `until`.
+ *
+ * - Never before `notBefore` (the current month): the past stays.
+ * - Skips the months in `skip` (emptied by hand).
+ * - A month with a target only changes if it was `replacing`, the amount
+ *   `from` had before the edit: it was a copy. The first different one was
+ *   set by hand and ends the chain.
+ */
+export const repeatForward = (params: {
+  targets: IncomeTargetDto[];
+  from: PlanMonthType;
+  until: PlanMonthType;
+  notBefore: PlanMonthType;
+  skip: Set<string>;
+  replacing?: number | null;
+}): SetIncomeTargetDto[] => {
+  const { targets, from, until, notBefore, skip, replacing } = params;
+  const source =
+    monthTargetOf(targets, from) ?? latestTargetBefore(targets, from);
+  if (!source) return [];
+  const writes: SetIncomeTargetDto[] = [];
+  const start = Math.max(monthIndex(source) + 1, monthIndex(notBefore));
+  for (let index = start; index <= monthIndex(until); index++) {
+    const month = fromIndex(index);
+    if (skip.has(monthKey(month))) continue;
+    const live = monthTargetOf(targets, month);
+    const same = (amount: number) =>
+      Math.abs(amount - source.amount) < SAME_AMOUNT;
+    if (live && same(live.amount) && live.currency?.id === source.currency?.id)
+      continue;
+    if (
+      live &&
+      !(replacing != null && Math.abs(live.amount - replacing) < SAME_AMOUNT)
+    )
+      break;
+    const write = toWrite(month, source);
+    if (write) writes.push(write);
+  }
+  return writes;
+};
+
+/** Years a forward repeat may read: the one before `from` (its source) to `until`. */
+export const yearsBetween = (from: number, until: number): number[] =>
+  Array.from({ length: until - from + 1 }, (_, index) => from + index);
+
+const readStorage = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const writeStorage = (key: string, value: string) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Private mode or blocked storage: the setting just doesn't stick
+  }
+};
+
+export const readRepeatTarget = (): boolean =>
+  readStorage(REPEAT_STORAGE_KEY) === "true";
+
+export const writeRepeatTarget = (value: boolean) =>
+  writeStorage(REPEAT_STORAGE_KEY, String(value));
+
+export const readClearedMonths = (): Set<string> => {
+  try {
+    const parsed: unknown = JSON.parse(
+      readStorage(CLEARED_STORAGE_KEY) ?? "[]",
+    );
+    return new Set(
+      Array.isArray(parsed)
+        ? parsed.filter((item): item is string => typeof item === "string")
+        : [],
+    );
+  } catch {
+    return new Set();
+  }
+};
+
+export const writeClearedMonths = (months: Set<string>) =>
+  writeStorage(CLEARED_STORAGE_KEY, JSON.stringify([...months].sort()));
+
+/** Marks or unmarks a month as emptied by hand. */
+export const setMonthCleared = (month: PlanMonthType, cleared: boolean) => {
+  const months = readClearedMonths();
+  if (cleared) months.add(monthKey(month));
+  else months.delete(monthKey(month));
+  writeClearedMonths(months);
+};
+
+/** Forgets the hand-emptied marks after the month, so a repeat refills them. */
+export const releaseClearedMonthsAfter = (month: PlanMonthType) => {
+  const limit = monthKey(month);
+  writeClearedMonths(
+    new Set([...readClearedMonths()].filter((key) => key <= limit)),
+  );
 };

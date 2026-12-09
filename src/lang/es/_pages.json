@@ -433,7 +433,9 @@
           "notPositive": "Tiene que ser mayor que 0",
           "noCurrency": "Primero añade una cuenta"
         },
-        "saveFailed": "No se pudo guardar el objetivo. Inténtalo de nuevo."
+        "saveFailed": "No se pudo guardar el objetivo. Inténtalo de nuevo.",
+        "repeat": "Repetir cada mes",
+        "repeatHint": "El objetivo se copia en los próximos 12 meses que no tengan uno, y si lo cambias cambian también los que eran copia. Si quitas el objetivo de un mes, ese mes no se rellena hasta que guardes uno anterior con Repetir puesto. Este ajuste es de este dispositivo."
       }
     }
   },

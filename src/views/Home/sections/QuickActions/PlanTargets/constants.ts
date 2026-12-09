@@ -10,3 +10,10 @@ export const EXPENSES_ROW_KEY = "expenses";
 export const INCOME_ROW_KEY = "income";
 
 export const PLAN_TARGETS_KEY = "_pages:home.quickActions.planTargets";
+
+/** Two amounts this close are the same (floats, never `===`). */
+export const SAME_AMOUNT = 0.005;
+
+/** Device preferences, like the phone's: "Repeat every month" and the months emptied by hand. */
+export const REPEAT_STORAGE_KEY = "wallet:planTargets:repeat";
+export const CLEARED_STORAGE_KEY = "wallet:planTargets:clearedMonths";

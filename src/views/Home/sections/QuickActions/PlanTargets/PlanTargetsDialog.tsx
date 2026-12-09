@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // @sito/dashboard-app
 import {
   Button,
+  CheckInput,
   classNames,
   Dialog,
   State,
@@ -51,7 +52,8 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
   const [draftError, setDraftError] = useState<string | null>(null);
 
   const value = draft ?? (monthTarget ? String(monthTarget.amount) : "");
-  const saving = save.isPending || clear.isPending;
+  const saving =
+    save.isPending || clear.isPending || planTargets.toggleRepeat.isPending;
   const monthLabel = formatMonthLabel(month, i18n.language);
 
   const resetDraft = () => {
@@ -94,7 +96,13 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
       title={t(`${KEY}.title`)}
       className="plan-targets-dialog"
     >
-      <div className="plan-targets">
+      <div
+        className={classNames(
+          "plan-targets",
+          planTargets.isRefreshing && "plan-targets--refreshing",
+        )}
+        aria-busy={planTargets.isRefreshing}
+      >
         <MonthNavigator
           value={month}
           locale={i18n.language}
@@ -146,7 +154,9 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
               setDraftError(null);
             }}
           />
-          {(save.isError || clear.isError) && (
+          {(save.isError ||
+            clear.isError ||
+            planTargets.toggleRepeat.isError) && (
             <p className="plan-targets-error">{t(`${KEY}.saveFailed`)}</p>
           )}
           <div className="plan-targets-form-actions">
@@ -171,6 +181,21 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
             </Button>
           </div>
         </form>
+
+        <div className="plan-targets-repeat">
+          <CheckInput
+            id="plan-targets-repeat"
+            checked={planTargets.repeat}
+            disabled={saving}
+            label={t(`${KEY}.repeat`)}
+            inputClassName="dashboard-card-toggle-input"
+            containerClassName="dashboard-card-toggle"
+            onChange={(event) =>
+              planTargets.toggleRepeat.mutate(event.currentTarget.checked)
+            }
+          />
+          <p className="plan-targets-caption">{t(`${KEY}.repeatHint`)}</p>
+        </div>
 
         <hr className="plan-targets-divider" />
 

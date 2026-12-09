@@ -1,5 +1,5 @@
 import type { UseQueryResult } from "@tanstack/react-query";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 // @sito/dashboard-app
 import { useAuth } from "@sito/dashboard-app";
@@ -26,5 +26,7 @@ export function useIncomeTargets(
     ...IncomeTargetsQueryKeys.year(year),
     enabled: enabled && !!account?.id,
     queryFn: () => manager.IncomeTargets.getYear(year),
+    // Changing the year keeps the rows on screen until the new ones arrive
+    placeholderData: keepPreviousData,
   });
 }

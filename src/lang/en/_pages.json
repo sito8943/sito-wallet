@@ -433,7 +433,9 @@
           "notPositive": "It must be greater than 0",
           "noCurrency": "Add an account first"
         },
-        "saveFailed": "The target could not be saved. Try again."
+        "saveFailed": "The target could not be saved. Try again.",
+        "repeat": "Repeat every month",
+        "repeatHint": "The target is copied to the next 12 months that have none, and changing it updates the months that were a copy. If you remove a month's target, that month is not refilled until you save an earlier one with Repeat on. This setting is per device."
       }
     }
   },
