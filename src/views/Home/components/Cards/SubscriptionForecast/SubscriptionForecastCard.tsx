@@ -17,7 +17,6 @@ import { IconButton, SortOrder, useDialog } from "@sito/dashboard-app";
 // hooks
 import { useSubscriptionsRenewalsForecast } from "hooks";
 import { SubscriptionsQueryKeys } from "hooks";
-import { useCurrenciesCommon } from "hooks/queries/useCurrenciesCommon";
 import { useRenewalsDialog } from "./useRenewalsDialog";
 
 // lib
@@ -59,7 +58,6 @@ import {
   formToDto,
   getActiveFiltersCount,
   parseFormConfig,
-  resolveCurrency,
   resolveTimezone,
 } from "./utils";
 import { useManager } from "providers";
@@ -87,8 +85,6 @@ export const SubscriptionForecastCard = (
     range: formConfig.range,
     timezone,
   });
-
-  const { data: currencies } = useCurrenciesCommon();
 
   const totals = data?.totals ?? [];
   const count = data?.count ?? 0;
@@ -213,13 +209,10 @@ export const SubscriptionForecastCard = (
                   </p>
                 ) : (
                   totals.map((total, index) => {
-                    const currency = resolveCurrency(
-                      currencies,
-                      total.currency,
-                    );
+                    const currency = total.currency ?? { name: "", symbol: "" };
                     return (
                       <p
-                        key={`${total.currency ?? "none"}-${index}`}
+                        key={`${total.currency?.id ?? "none"}-${index}`}
                         className="subscription-forecast-total poppins"
                       >
                         <Money amount={total.amount} currency={currency} />

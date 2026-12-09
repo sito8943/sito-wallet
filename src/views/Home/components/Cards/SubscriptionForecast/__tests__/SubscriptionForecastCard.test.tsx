@@ -23,10 +23,6 @@ vi.mock("hooks", () => ({
   SubscriptionsQueryKeys: { all: () => ({ queryKey: ["subscriptions"] }) },
 }));
 
-vi.mock("hooks/queries/useCurrenciesCommon", () => ({
-  useCurrenciesCommon: () => ({ data: [] }),
-}));
-
 vi.mock("providers", () => ({
   useManager: () => ({ Subscriptions: {} }),
 }));

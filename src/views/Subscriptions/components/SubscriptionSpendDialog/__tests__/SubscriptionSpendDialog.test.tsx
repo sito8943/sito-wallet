@@ -49,15 +49,6 @@ vi.mock("hooks", () => ({
     forecastMock(...args),
 }));
 
-vi.mock("hooks/queries/useCurrenciesCommon", () => ({
-  useCurrenciesCommon: () => ({
-    data: [
-      { id: 1, name: "EUR", symbol: "€", exchangeRate: null },
-      { id: 2, name: "USD", symbol: "$", exchangeRate: 0.5 },
-    ],
-  }),
-}));
-
 // The components barrel pulls the PWA virtual module; load Money directly.
 vi.mock("components", async () => ({
   Money: (await import("../../../../../components/Money")).Money,
@@ -81,7 +72,7 @@ const data = {
       subscriptionName: "Netflix",
       providerName: null,
       amount: 10,
-      currency: "EUR",
+      currency: { id: 1, name: "EUR", symbol: "€" },
       convertedAmount: 10,
       nextRenewalAt: "2026-12-10T10:00:00",
     },
@@ -90,7 +81,7 @@ const data = {
       subscriptionName: "Spotify",
       providerName: null,
       amount: 40,
-      currency: "USD",
+      currency: { id: 2, name: "USD", symbol: "$" },
       convertedAmount: 20,
       nextRenewalAt: "2026-12-12T10:00:00",
     },
@@ -99,7 +90,7 @@ const data = {
       subscriptionName: "Spotify",
       providerName: null,
       amount: 40,
-      currency: "USD",
+      currency: { id: 2, name: "USD", symbol: "$" },
       convertedAmount: 20,
       nextRenewalAt: "2026-12-20T10:00:00",
     },

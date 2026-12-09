@@ -10,7 +10,6 @@ import { Dialog, Empty, SelectInput } from "@sito/dashboard-app";
 
 // hooks
 import { useSubscriptionsRenewalsForecast } from "hooks";
-import { useCurrenciesCommon } from "hooks/queries/useCurrenciesCommon";
 
 // components
 import { EntityAvatar, Money, QueryError } from "components";
@@ -69,12 +68,8 @@ export const SubscriptionSpendDialog = (
     enabled: open,
     keepPrevious: true,
   });
-  const { data: currencies } = useCurrenciesCommon();
 
-  const summary = useMemo(
-    () => buildSpendSummary(data, currencies),
-    [data, currencies],
-  );
+  const summary = useMemo(() => buildSpendSummary(data), [data]);
 
   const options = useMemo(
     () =>
@@ -88,12 +83,6 @@ export const SubscriptionSpendDialog = (
       })) as Option[],
     [period, t],
   );
-
-  const resolveCurrency = (name: string | null) => {
-    if (!name) return { name: "", symbol: "" };
-    const match = currencies?.find((currency) => currency.name === name);
-    return { name, symbol: match?.symbol ?? "" };
-  };
 
   const hasRenewals = summary.rows.length > 0;
   const showConverted = !!summary.baseCurrency;
@@ -154,11 +143,11 @@ export const SubscriptionSpendDialog = (
             ) : (
               <ul className="subscription-spend-list">
                 {summary.rows.map((row) => {
-                  const own = resolveCurrency(row.currency);
+                  const own = row.currency ?? { name: "", symbol: "" };
                   const converted =
                     showConverted &&
                     row.baseAmount !== null &&
-                    row.currency !== summary.baseCurrency?.name;
+                    row.currency?.id !== summary.baseCurrency?.id;
                   return (
                     <li
                       key={row.subscriptionId}

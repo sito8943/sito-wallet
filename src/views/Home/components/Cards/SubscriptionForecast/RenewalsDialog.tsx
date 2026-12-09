@@ -6,7 +6,6 @@ import { Dialog, Empty, IconButton } from "@sito/dashboard-app";
 import { faFileInvoice, faImage } from "@fortawesome/free-solid-svg-icons";
 
 // hooks
-import { useCurrenciesCommon } from "hooks/queries/useCurrenciesCommon";
 
 // lib
 import { formatDate } from "lib";
@@ -28,14 +27,6 @@ export const RenewalsDialog = (props: RenewalsDialogPropsType) => {
     registeringSubscriptionId = null,
   } = props;
   const { t, i18n } = useTranslation();
-  const { data: currencies } = useCurrenciesCommon();
-
-  const resolveCurrency = (currencyName: string | null) => {
-    if (!currencyName) return { name: "", symbol: "" };
-    const match = currencies?.find((c) => c.name === currencyName);
-    return { name: currencyName, symbol: match?.symbol ?? "" };
-  };
-
   return (
     <Dialog
       open={open}
@@ -53,7 +44,7 @@ export const RenewalsDialog = (props: RenewalsDialogPropsType) => {
       ) : (
         <ul className="renewals-dialog-list">
           {renewals.map((renewal, index) => {
-            const currency = resolveCurrency(renewal.currency);
+            const currency = renewal.currency ?? { name: "", symbol: "" };
             const dateLabel = formatDate(renewal.nextRenewalAt, i18n.language);
 
             return (

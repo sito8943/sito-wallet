@@ -1,3 +1,11 @@
+import type { CommonCurrencyDto } from "../currency";
+
+/** Currency as the backend sends it (common currency, no rate needed). */
+export type SubscriptionRenewalCurrencyDto = Pick<
+  CommonCurrencyDto,
+  "id" | "name" | "symbol"
+>;
+
 export interface SubscriptionRenewalDto {
   subscriptionId: number;
   subscriptionName: string;
@@ -5,7 +13,7 @@ export interface SubscriptionRenewalDto {
   /** Photo of the subscription provider (optional until the API sends it). */
   providerPhoto?: string | null;
   amount: number;
-  currency: string | null;
+  currency: SubscriptionRenewalCurrencyDto | null;
   billingFrequency: number | null;
   billingUnit: number | null;
   nextRenewalAt: string;

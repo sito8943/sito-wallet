@@ -1,5 +1,4 @@
 import type {
-  CommonCurrencyDto,
   GetSubscriptionRenewalsQuery,
   SubscriptionRenewalForecastDto,
 } from "lib";
@@ -88,16 +87,14 @@ export const buildPeriodQuery = (
 /**
  * Totals in the base currency, all computed by the backend (`baseCurrency`,
  * `totalInBase`, `convertedAmount`, `missingRateCurrencyIds`). The client only
- * groups the renewals by subscription. `currencies` is used just to resolve
- * the names of the currencies without rate.
+ * groups the renewals by subscription.
  */
 export const buildSpendSummary = (
   forecast: SubscriptionRenewalForecastDto | undefined,
-  currencies?: CommonCurrencyDto[],
 ): SpendSummary => {
   const base = forecast?.baseCurrency;
   const baseCurrency: SpendCurrency | null = base
-    ? { name: base.name, symbol: base.symbol }
+    ? { id: base.id, name: base.name, symbol: base.symbol }
     : null;
 
   const bySubscription = new Map<number, SpendRow>();
@@ -131,9 +128,15 @@ export const buildSpendSummary = (
       a.name.localeCompare(b.name),
   );
 
-  const missingRateCurrencies = (forecast?.missingRateCurrencyIds ?? [])
-    .map((id) => currencies?.find((currency) => currency.id === id)?.name)
-    .filter((name): name is string => !!name);
+  const missingIds = new Set(forecast?.missingRateCurrencyIds ?? []);
+  const missingRateCurrencies = [
+    ...new Set(
+      (forecast?.renewals ?? [])
+        .map((renewal) => renewal.currency)
+        .filter((currency) => !!currency && missingIds.has(currency.id))
+        .map((currency) => currency!.name),
+    ),
+  ];
 
   return {
     baseCurrency,

@@ -9,7 +9,7 @@ export type SpendCustomPeriod =
 
 export type SpendPeriod = RenewalRangePreset | SpendCustomPeriod;
 
-export type SpendCurrency = { name: string; symbol: string };
+export type SpendCurrency = { id: number; name: string; symbol: string };
 
 export type SpendRow = {
   subscriptionId: number;
@@ -20,7 +20,7 @@ export type SpendRow = {
   count: number;
   /** Sum in the subscription's own currency. */
   amount: number;
-  currency: string | null;
+  currency: SpendCurrency | null;
   /** Sum in the base currency; null when there is no rate for it. */
   baseAmount: number | null;
 };

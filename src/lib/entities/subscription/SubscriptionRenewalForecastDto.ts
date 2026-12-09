@@ -1,4 +1,7 @@
-import type { SubscriptionRenewalDto } from "./SubscriptionRenewalDto";
+import type {
+  SubscriptionRenewalCurrencyDto,
+  SubscriptionRenewalDto,
+} from "./SubscriptionRenewalDto";
 import type { SubscriptionRenewalTotalDto } from "./SubscriptionRenewalTotalDto";
 
 export interface SubscriptionRenewalForecastDto {
@@ -8,7 +11,7 @@ export interface SubscriptionRenewalForecastDto {
   totals: SubscriptionRenewalTotalDto[];
   renewals: SubscriptionRenewalDto[];
   /** Base currency of the user; null when none is set. */
-  baseCurrency?: { id: number; name: string; symbol: string } | null;
+  baseCurrency?: SubscriptionRenewalCurrencyDto | null;
   /** Sum of the converted amounts in the base currency; null without base. */
   totalInBase?: number | null;
   /** Currencies of the renewals that have no exchange rate to the base. */

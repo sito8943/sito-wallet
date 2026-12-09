@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { CommonCurrencyDto, SubscriptionRenewalForecastDto } from "lib";
+import type { SubscriptionRenewalForecastDto } from "lib";
 import { RenewalRangePreset } from "lib";
 
 import {
@@ -9,24 +9,24 @@ import {
   getPeriodOptions,
 } from "../utils";
 
-const currencies = [
-  { id: 1, name: "EUR", symbol: "EUR", exchangeRate: null },
-  { id: 2, name: "USD", symbol: "USD", exchangeRate: 0.5 },
-  { id: 3, name: "CUP", symbol: "CUP", exchangeRate: null },
-] as CommonCurrencyDto[];
+const cur = {
+  EUR: { id: 1, name: "EUR", symbol: "EUR" },
+  USD: { id: 2, name: "USD", symbol: "USD" },
+  CUP: { id: 3, name: "CUP", symbol: "CUP" },
+};
 
 const renewal = (
   subscriptionId: number,
   subscriptionName: string,
   amount: number,
-  curr: string | null,
+  curr: keyof typeof cur | null,
   convertedAmount: number | null,
 ) => ({
   subscriptionId,
   subscriptionName,
   providerName: null,
   amount,
-  currency: curr,
+  currency: curr ? cur[curr] : null,
   convertedAmount,
   billingFrequency: 1,
   billingUnit: 1,
@@ -45,7 +45,7 @@ const forecast = (
   ...extra,
 });
 
-const eur = { id: 1, name: "EUR", symbol: "EUR" };
+const eur = cur.EUR;
 
 describe("buildSpendSummary", () => {
   it("uses the backend totals, groups by subscription and sorts desc", () => {
@@ -59,10 +59,9 @@ describe("buildSpendSummary", () => {
         ],
         { baseCurrency: eur, totalInBase: 40, missingRateCurrencyIds: [] },
       ),
-      currencies,
     );
 
-    expect(summary.baseCurrency).toEqual({ name: "EUR", symbol: "EUR" });
+    expect(summary.baseCurrency).toEqual(cur.EUR);
     expect(summary.total).toBe(40);
     expect(summary.count).toBe(4);
     expect(summary.rows.map((row) => row.name)).toEqual([
@@ -88,7 +87,6 @@ describe("buildSpendSummary", () => {
         ],
         { baseCurrency: eur, totalInBase: 10, missingRateCurrencyIds: [3] },
       ),
-      currencies,
     );
 
     expect(summary.total).toBe(10);
@@ -107,7 +105,6 @@ describe("buildSpendSummary", () => {
         totalInBase: null,
         missingRateCurrencyIds: [1],
       }),
-      currencies,
     );
 
     expect(summary.baseCurrency).toBeNull();
@@ -127,7 +124,7 @@ describe("buildSpendSummary", () => {
   });
 
   it("handles an empty forecast", () => {
-    const summary = buildSpendSummary(undefined, currencies);
+    const summary = buildSpendSummary(undefined);
     expect(summary).toMatchObject({ total: 0, count: 0, rows: [] });
   });
 });

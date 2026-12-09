@@ -1,4 +1,4 @@
-import type { CommonCurrencyDto, UpdateDashboardCardConfigDto } from "lib";
+import type { UpdateDashboardCardConfigDto } from "lib";
 import { RenewalRangePreset } from "lib";
 import type { SubscriptionForecastFormType } from "./types";
 import { parseCardConfig } from "../utils";
@@ -37,15 +37,6 @@ export const parseFormConfig = (
   });
 
 export const getActiveFiltersCount = (): number => 1;
-
-export const resolveCurrency = (
-  currencies: CommonCurrencyDto[] | undefined,
-  currencyName: string | null,
-): { name: string; symbol: string } => {
-  if (!currencyName) return { name: "", symbol: "" };
-  const match = currencies?.find((currency) => currency.name === currencyName);
-  return { name: currencyName, symbol: match?.symbol ?? "" };
-};
 
 export const resolveTimezone = (): string => {
   try {
