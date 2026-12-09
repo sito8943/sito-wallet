@@ -20,3 +20,4 @@ export * from "./auth";
 export * from "./ImportDto";
 export * from "./ImportPreviewDto";
 export * from "./catalog";
+export * from "./incomeTarget";

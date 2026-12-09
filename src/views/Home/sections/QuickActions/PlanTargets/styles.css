@@ -1,0 +1,120 @@
+@reference "../../../../../styles/variables.css";
+
+.plan-targets {
+  @apply flex flex-col gap-3;
+}
+
+.plan-targets-form {
+  @apply flex flex-col gap-2;
+}
+
+.plan-targets-form-actions {
+  @apply flex justify-end gap-2;
+}
+
+.plan-targets-divider {
+  @apply border-border;
+}
+
+.plan-targets-caption {
+  @apply text-sm text-text-muted;
+}
+
+.plan-targets-error {
+  @apply text-sm text-error;
+}
+
+.plan-targets-banner {
+  @apply flex items-center gap-3 rounded-2xl p-3 font-semibold text-text;
+}
+
+.plan-targets-banner > svg {
+  @apply shrink-0 text-xl;
+}
+
+.plan-targets-banner--ok {
+  @apply bg-bg-success;
+}
+
+.plan-targets-banner--ok > svg {
+  @apply text-success;
+}
+
+.plan-targets-banner--warning {
+  @apply bg-bg-warning;
+}
+
+.plan-targets-banner--warning > svg {
+  @apply text-warning;
+}
+
+.plan-targets-banner--exceeded {
+  @apply bg-bg-error;
+}
+
+.plan-targets-banner--exceeded > svg {
+  @apply text-error;
+}
+
+.plan-targets-rows {
+  @apply m-0 flex list-none flex-col gap-3 p-0;
+}
+
+.plan-targets-row {
+  @apply flex flex-col gap-1;
+}
+
+.plan-targets-row-head {
+  @apply flex items-center gap-2;
+}
+
+.plan-targets-row-name {
+  @apply flex-1 truncate font-semibold text-text;
+}
+
+.plan-targets-row-status {
+  @apply text-xs text-text-muted;
+}
+
+.plan-targets-bar {
+  @apply h-2 overflow-hidden rounded-full bg-border;
+}
+
+.plan-targets-bar-fill {
+  @apply h-full rounded-full bg-text-muted transition-[width] duration-300 motion-reduce:transition-none;
+}
+
+.plan-targets-row-values {
+  @apply text-sm text-text-muted;
+}
+
+/* Status colours: "on track" uses the brand, like the phone */
+.plan-targets-row--reached .plan-targets-row-status,
+.plan-targets-row--ok .plan-targets-row-status {
+  @apply text-success;
+}
+
+.plan-targets-row--reached .plan-targets-bar-fill,
+.plan-targets-row--ok .plan-targets-bar-fill {
+  @apply bg-success;
+}
+
+.plan-targets-row--warning .plan-targets-row-status {
+  @apply text-warning;
+}
+
+.plan-targets-row--warning .plan-targets-bar-fill {
+  @apply bg-warning;
+}
+
+.plan-targets-row--exceeded .plan-targets-row-status {
+  @apply text-error;
+}
+
+.plan-targets-row--exceeded .plan-targets-bar-fill {
+  @apply bg-error;
+}
+
+.plan-targets-row--onTrack .plan-targets-bar-fill {
+  @apply bg-bg-primary;
+}

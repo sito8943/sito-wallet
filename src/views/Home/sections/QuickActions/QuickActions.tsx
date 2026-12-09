@@ -19,6 +19,7 @@ import {
   useQuickAddTransaction,
 } from "views/Transactions";
 import { HomePredictionDialog } from "./HomePredictionDialog";
+import { PlanTargetsDialog } from "./PlanTargets";
 
 // hooks
 import { useTypeResumeDialog } from "../../components/Cards/TypeResume/useTypeResumeDialog";
@@ -28,7 +29,7 @@ import {
   PREDICTION_STATUS_COLOR,
   PREDICTION_STATUS_ICON,
 } from "../../components/Cards/TypeResume/constants";
-import { QUICK_ACTIONS_MENU_ID } from "./constants";
+import { PLAN_TARGETS_ICON, QUICK_ACTIONS_MENU_ID } from "./constants";
 
 // types
 import type { QuickActionType, QuickActionsPropsType } from "./types";
@@ -37,7 +38,8 @@ import "./styles.css";
 
 /**
  * Home's quick actions, like the phone home's buttons: a FAB that opens
- * add transaction, scan a receipt and the period prediction. The bottom-nav
+ * add transaction, scan a receipt, the period prediction and the monthly
+ * finances. The bottom-nav
  * "Add" still opens a new transaction directly. No account is preselected:
  * Home has no account context, the form asks.
  */
@@ -47,6 +49,7 @@ export function QuickActions(props: QuickActionsPropsType) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const predictionDialog = useTypeResumeDialog();
+  const planTargetsDialog = useTypeResumeDialog();
 
   const { addTransaction, receiptScan } = useQuickAddTransaction({
     account: null,
@@ -88,6 +91,12 @@ export function QuickActions(props: QuickActionsPropsType) {
         : t("_pages:home.dashboard.transactionTypeResume.prediction.title"),
       disabled: !prediction,
       onClick: predictionDialog.openDialog,
+    },
+    {
+      id: "planTargets",
+      icon: PLAN_TARGETS_ICON,
+      label: t("_pages:home.quickActions.planTargets.title"),
+      onClick: planTargetsDialog.openDialog,
     },
     {
       id: "receipt",
@@ -171,6 +180,7 @@ export function QuickActions(props: QuickActionsPropsType) {
       {prediction && (
         <HomePredictionDialog {...predictionDialog} prediction={prediction} />
       )}
+      <PlanTargetsDialog {...planTargetsDialog} />
     </>
   );
 }

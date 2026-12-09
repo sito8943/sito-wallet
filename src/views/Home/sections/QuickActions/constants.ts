@@ -5,3 +5,6 @@
 export const PREDICTION_QUICK_ACTION_ID = 0;
 
 export const QUICK_ACTIONS_MENU_ID = "home-quick-actions-menu";
+
+/** A target, like the phone: the prediction already uses the status icons. */
+export { faBullseye as PLAN_TARGETS_ICON } from "@fortawesome/free-solid-svg-icons";

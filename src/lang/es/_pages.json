@@ -397,6 +397,43 @@
         "empty": "Aún no hay predicción: hace falta el mes anterior para comparar y un período en curso.",
         "loading": "Calculando la predicción…",
         "filters": "Filtros de la predicción"
+      },
+      "planTargets": {
+        "title": "Finanzas del mes",
+        "scopeLabel": "Periodo",
+        "scope": {
+          "MONTH": "Mes",
+          "YEAR": "Año"
+        },
+        "incomeTarget": "Objetivo de ingreso del mes",
+        "clear": "Quitar objetivo",
+        "noTarget": "Escribe el objetivo de ingreso para añadir la columna del plan (objetivo y avance de cada fila).",
+        "caption": {
+          "MONTH": "Objetivos de {{month}}, con el objetivo de ingreso y los porcentajes de Categorías.",
+          "YEAR": "De enero a {{month}}: lo real contra la suma de los objetivos de esos meses."
+        },
+        "of": "de",
+        "loading": "Cargando…",
+        "loadFailed": "No se pudieron cargar las finanzas del mes.",
+        "status": {
+          "pending": "Pendiente",
+          "onTrack": "En camino",
+          "reached": "Alcanzado",
+          "ok": "Bien",
+          "warning": "Aviso",
+          "exceeded": "Superado"
+        },
+        "overall": {
+          "ok": "Todo en camino",
+          "warning": "Gastos por encima del {{percent}} % de su objetivo",
+          "exceeded": "Gastos por encima de su objetivo"
+        },
+        "errors": {
+          "required": "Escribe un importe",
+          "notPositive": "Tiene que ser mayor que 0",
+          "noCurrency": "Primero añade una cuenta"
+        },
+        "saveFailed": "No se pudo guardar el objetivo. Inténtalo de nuevo."
       }
     }
   },

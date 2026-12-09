@@ -14,13 +14,14 @@ import { TransactionsQueryKeys } from "./queryKeys/transactionsQueryKeys";
 
 export function useMonthSummary(
   filters: FilterMonthSummaryDto,
+  enabled = true,
 ): UseQueryResult<MonthSummaryDto> {
   const manager = useManager();
   const { account } = useAuth();
 
   return useQuery({
     ...TransactionsQueryKeys.monthSummary(filters),
-    enabled: !!account?.id,
+    enabled: enabled && !!account?.id,
     queryFn: () => manager.Transactions.getMonthSummary(filters),
   });
 }

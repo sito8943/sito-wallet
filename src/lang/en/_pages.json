@@ -397,6 +397,43 @@
         "empty": "No prediction yet: it needs the previous month to compare against and an ongoing period.",
         "loading": "Working out the prediction…",
         "filters": "Prediction filters"
+      },
+      "planTargets": {
+        "title": "Monthly finances",
+        "scopeLabel": "Period",
+        "scope": {
+          "MONTH": "Month",
+          "YEAR": "Year"
+        },
+        "incomeTarget": "Income target for the month",
+        "clear": "Remove target",
+        "noTarget": "Write the income target to add the plan column (target and progress for each line).",
+        "caption": {
+          "MONTH": "Targets for {{month}}, from the income target and the percentages in Categories.",
+          "YEAR": "January to {{month}}: real against the sum of those months' targets."
+        },
+        "of": "of",
+        "loading": "Loading…",
+        "loadFailed": "Monthly finances could not be loaded.",
+        "status": {
+          "pending": "Pending",
+          "onTrack": "On track",
+          "reached": "Reached",
+          "ok": "OK",
+          "warning": "Warning",
+          "exceeded": "Exceeded"
+        },
+        "overall": {
+          "ok": "All on track",
+          "warning": "Expenses above {{percent}}% of their target",
+          "exceeded": "Expenses above their target"
+        },
+        "errors": {
+          "required": "Write an amount",
+          "notPositive": "It must be greater than 0",
+          "noCurrency": "Add an account first"
+        },
+        "saveFailed": "The target could not be saved. Try again."
       }
     }
   },
