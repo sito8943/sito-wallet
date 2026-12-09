@@ -80,6 +80,29 @@ describe("ItemCard", () => {
     expect(screen.getByTestId("actions-count")).toHaveTextContent("1");
   });
 
+  it("drops focus on a mouse click so a closing dialog can't ring it", () => {
+    render(
+      <ItemCard
+        title="Title"
+        name="Edit item"
+        deleted={false}
+        onClick={vi.fn()}
+        actions={[defaultAction]}
+      >
+        <span>Content</span>
+      </ItemCard>,
+    );
+
+    const card = screen.getByRole("button", { name: "Edit item" });
+    card.focus();
+    fireEvent.click(card, { detail: 1 });
+    expect(card).not.toHaveFocus();
+
+    card.focus();
+    fireEvent.keyDown(card, { key: "Enter" });
+    expect(card).toHaveFocus();
+  });
+
   it("toggles selection and hides actions in selection mode", () => {
     const onClick = vi.fn();
     const onToggleSelection = vi.fn();

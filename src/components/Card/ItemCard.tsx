@@ -145,7 +145,13 @@ export function ItemCard<TRow extends BaseEntityDto>(
               isInteractive && "item-card-content--clickable",
               className,
             )}
-            onClick={handleClick}
+            onClick={(event) => {
+              // Mouse/touch click (detail > 0): drop focus first, so the
+              // dialog it opens doesn't hand focus back with a ring on close.
+              // Keyboard activation keeps focus for keyboard users.
+              if (event.detail > 0) event.currentTarget.blur();
+              handleClick();
+            }}
             onTouchStart={handleTouchStart}
             onTouchEnd={clearTouchTimeout}
             onTouchCancel={clearTouchTimeout}
