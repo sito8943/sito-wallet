@@ -19,7 +19,11 @@
     "about": "About Sito Wallet",
     "terms-and-conditions": "Terms and Conditions",
     "cookies-policy": "Cookies Policy",
-    "privacy-policy": "Privacy Policy"
+    "privacy-policy": "Privacy Policy",
+    "products": "Products",
+    "purchaseProviders": "Sellers",
+    "debtEdit": "Edit debt",
+    "onboarding": "Welcome"
   },
   "search": {
     "label": "Search",
@@ -1581,6 +1585,27 @@
       },
       "oauthConsent": {
         "description": "Allow or deny an AI app access to your Sito Wallet."
+      },
+      "notifications": {
+        "description": "Review reminders about renewals, payments and wallet activity."
+      },
+      "products": {
+        "description": "Manage the products you buy and check their price on each purchase."
+      },
+      "purchaseProviders": {
+        "description": "Manage the sellers you buy from and the ones your subscriptions pay."
+      },
+      "debts": {
+        "description": "Keep track of what you owe and what you are owed."
+      },
+      "debtNew": {
+        "description": "Record a new debt, payable or receivable."
+      },
+      "debtEdit": {
+        "description": "Update an existing debt to keep amounts and dates current."
+      },
+      "onboarding": {
+        "description": "Learn how to organise your accounts, transactions, subscriptions and debts."
       }
     }
   },

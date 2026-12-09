@@ -19,7 +19,11 @@
     "about": "Acerca de Sito Wallet",
     "terms-and-conditions": "Términos y Condiciones",
     "cookies-policy": "Política de Cookies",
-    "privacy-policy": "Política de Privacidad"
+    "privacy-policy": "Política de Privacidad",
+    "products": "Productos",
+    "purchaseProviders": "Vendedores",
+    "debtEdit": "Editar deuda",
+    "onboarding": "Bienvenida"
   },
   "search": {
     "label": "Buscar",
@@ -1581,6 +1585,27 @@
       },
       "oauthConsent": {
         "description": "Permite o deniega a una app de IA el acceso a tu Sito Wallet."
+      },
+      "notifications": {
+        "description": "Revisa los avisos de renovaciones, pagos y movimientos de tu cartera."
+      },
+      "products": {
+        "description": "Gestiona los productos que compras y consulta su precio en cada compra."
+      },
+      "purchaseProviders": {
+        "description": "Gestiona los vendedores a los que compras y los que cobran tus suscripciones."
+      },
+      "debts": {
+        "description": "Lleva el control de lo que debes y de lo que te deben."
+      },
+      "debtNew": {
+        "description": "Registra una deuda nueva, por pagar o por cobrar."
+      },
+      "debtEdit": {
+        "description": "Actualiza una deuda existente para mantener importes y fechas al día."
+      },
+      "onboarding": {
+        "description": "Descubre cómo organizar tus cuentas, movimientos, suscripciones y deudas."
       }
     }
   },
