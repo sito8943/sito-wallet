@@ -10,6 +10,7 @@ import SubscriptionClient from "./SubscriptionClient";
 import DebtClient from "./DebtClient";
 import GoalClient from "./GoalClient";
 import IncomeTargetClient from "./IncomeTargetClient";
+import UserDeviceClient from "./UserDeviceClient";
 import NotificationClient from "./NotificationClient";
 import ProductClient from "./ProductClient";
 import PurchaseProviderClient from "./PurchaseProviderClient";
@@ -40,6 +41,7 @@ export class Manager extends IManager {
   debts: DebtClient = new DebtClient();
   goals: GoalClient = new GoalClient();
   incomeTargets: IncomeTargetClient = new IncomeTargetClient();
+  userDevices: UserDeviceClient = new UserDeviceClient();
   notifications: NotificationClient = new NotificationClient();
   products: ProductClient = new ProductClient();
   purchaseProviders: PurchaseProviderClient = new PurchaseProviderClient();
@@ -129,6 +131,10 @@ export class Manager extends IManager {
 
   get IncomeTargets(): IncomeTargetClient {
     return this.incomeTargets;
+  }
+
+  get UserDevices(): UserDeviceClient {
+    return this.userDevices;
   }
 
   get Notifications(): NotificationClient {
