@@ -122,7 +122,7 @@ export function SubscriptionForm(props: SubscriptionFormPropsType) {
     const sellerId = (provider as { purchaseProviderId?: number | null } | null)
       ?.purchaseProviderId;
     if (!sellerId || currentPurchaseProvider) return;
-    const seller = purchaseProviderOptions.find(
+    const seller = purchaseProvidersQuery.data?.find(
       (option) => option.id === sellerId,
     );
     if (seller) {
