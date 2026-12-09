@@ -47,12 +47,14 @@
 
 /*
  * Icon only on phones; icon + text when there is room. Colour and hover come
- * from the Button's `color`; this adds the surface and the size.
+ * from the Button's `color`; this adds the surface, hover and size.
  */
 .plan-targets-input-actions .plan-targets-input-action {
-  --sito-ui-button-height: 2.25rem;
-  --sito-ui-button-padding-inline: 0.5rem;
-  @apply min-w-9 gap-2 rounded-lg bg-base-light text-sm sm:[--sito-ui-button-padding-inline:0.75rem];
+  @apply h-9 min-w-9 gap-2 rounded-lg bg-base-light px-2 py-0 text-sm sm:px-3;
+}
+
+.plan-targets-input-actions .plan-targets-input-action:enabled:hover {
+  @apply bg-border;
 }
 
 .plan-targets-input-action > span {

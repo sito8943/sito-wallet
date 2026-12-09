@@ -111,6 +111,15 @@ select > option {
   @apply bg-base;
 }
 
+/* Text buttons keep their `color` (`.button` above sets plain text) */
+.button.text.primary {
+  @apply text-text-primary;
+}
+
+.button.text.error {
+  @apply text-text-error;
+}
+
 .table-headers-cell.table-headers-sort-preview-trigger:enabled:hover {
   @apply bg-border/40;
 }
