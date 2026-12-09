@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 // icons
 import {
+  faCoins,
   faFileInvoice,
   faList,
   faPlus,
@@ -28,7 +29,11 @@ import {
 } from "lib";
 
 // components
-import { AddSubscriptionBillingLogDialog } from "views/Subscriptions/components";
+import {
+  AddSubscriptionBillingLogDialog,
+  SubscriptionSpendDialog,
+  useSubscriptionSpendDialog,
+} from "views/Subscriptions/components";
 import { useAddSubscriptionBillingLogDialog } from "views/Subscriptions/hooks";
 import { toSubscriptionStatus } from "views/Subscriptions/utils";
 import { Money } from "components";
@@ -90,6 +95,7 @@ export const SubscriptionForecastCard = (
   const renewals = data?.renewals ?? [];
 
   const renewalsDialog = useRenewalsDialog();
+  const spendDialog = useSubscriptionSpendDialog();
   const selectSubscriptionDialog = useDialog();
   const addBillingLog = useAddSubscriptionBillingLogDialog();
 
@@ -162,6 +168,16 @@ export const SubscriptionForecastCard = (
         config={effectiveConfig}
         onDelete={onDelete}
         dragHandleProps={dragHandleProps}
+        headerActions={
+          <IconButton
+            disabled={!subscriptionsClient}
+            onClick={() => spendDialog.openDialog(formConfig.range)}
+            icon={faCoins}
+            data-tooltip-id="tooltip"
+            data-tooltip-content={t("_pages:subscriptions.spend.action")}
+            aria-label={t("_pages:subscriptions.spend.action")}
+          />
+        }
         isBusy={isLoading}
         loadingOverlay={isLoading}
         parseFormConfig={parseFormConfig}
@@ -248,6 +264,12 @@ export const SubscriptionForecastCard = (
           </div>
         )}
       </DashboardCard>
+      <SubscriptionSpendDialog
+        open={spendDialog.open}
+        closeDialog={spendDialog.closeDialog}
+        period={spendDialog.period}
+        onPeriodChange={spendDialog.onPeriodChange}
+      />
       <RenewalsDialog
         {...renewalsDialog}
         renewals={renewals}

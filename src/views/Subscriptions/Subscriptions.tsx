@@ -18,7 +18,7 @@ import {
 } from "@sito/dashboard-app";
 
 // icons
-import { faPlus, faRepeat } from "@fortawesome/free-solid-svg-icons";
+import { faCoins, faPlus, faRepeat } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // hooks
@@ -36,6 +36,8 @@ import { MobileSelectionBar, QueryError } from "components";
 import {
   AddSubscriptionBillingLogDialog,
   SubscriptionCard,
+  SubscriptionSpendDialog,
+  useSubscriptionSpendDialog,
 } from "./components";
 
 // providers
@@ -109,6 +111,7 @@ export function Subscriptions() {
   });
 
   const addBillingLog = useAddSubscriptionBillingLogDialog();
+  const spendDialog = useSubscriptionSpendDialog();
 
   const exportSubscriptions = useExportActionMutate({
     entity: Tables.Subscriptions,
@@ -158,12 +161,30 @@ export function Subscriptions() {
     onInteraction: subscriptionSwipeDelete.resetSwipe,
   });
 
+  // The page FAB (`addOptions`) holds a single action, so the spending
+  // forecast lives in the page toolbar (header on desktop, navbar menu on mobile).
   const pageToolbar = useMemo(
     () =>
       subscriptionsClient
-        ? [exportSubscriptions.action(), importSubscriptions.action()]
+        ? [
+            {
+              id: "subscription-spend",
+              tooltip: t("_pages:subscriptions.spend.action"),
+              icon: <FontAwesomeIcon icon={faCoins} />,
+              onClick: () => spendDialog.openDialog(),
+              sticky: true,
+            },
+            exportSubscriptions.action(),
+            importSubscriptions.action(),
+          ]
         : [],
-    [exportSubscriptions, importSubscriptions, subscriptionsClient],
+    [
+      exportSubscriptions,
+      importSubscriptions,
+      spendDialog,
+      subscriptionsClient,
+      t,
+    ],
   );
 
   useMobileNavbar(t("_pages:subscriptions.title"), pageToolbar);
@@ -267,6 +288,12 @@ export function Subscriptions() {
           />
           <ConfirmationDialog {...restoreSubscription} />
           <ImportDialog {...importSubscriptions} />
+          <SubscriptionSpendDialog
+            open={spendDialog.open}
+            closeDialog={spendDialog.closeDialog}
+            period={spendDialog.period}
+            onPeriodChange={spendDialog.onPeriodChange}
+          />
         </>
       ) : (
         <QueryError error={error} />

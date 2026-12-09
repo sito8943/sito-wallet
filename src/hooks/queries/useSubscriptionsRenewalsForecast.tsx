@@ -12,6 +12,7 @@ import type { UseSubscriptionsRenewalsForecastProps } from "./types";
 
 export function useSubscriptionsRenewalsForecast(
   props: UseSubscriptionsRenewalsForecastProps = {},
+  options: { enabled?: boolean } = {},
 ): UseQueryResult<SubscriptionRenewalForecastDto> {
   const manager = useManager();
   const subscriptionsClient =
@@ -20,7 +21,8 @@ export function useSubscriptionsRenewalsForecast(
 
   return useQuery({
     ...SubscriptionsQueryKeys.renewalsForecast(props),
-    enabled: !!account?.id && !!subscriptionsClient,
+    enabled:
+      (options.enabled ?? true) && !!account?.id && !!subscriptionsClient,
     queryFn: () => {
       if (!subscriptionsClient) {
         throw new Error("subscriptions.featureDisabled");
