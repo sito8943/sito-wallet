@@ -43,7 +43,8 @@
         "balanceHistory": "Historial de saldo",
         "goals": "Metas",
         "planVsActual": "Real contra objetivo",
-        "categoryShares": "Gasto por categoría"
+        "categoryShares": "Gasto por categoría",
+        "monthFlow": "Entradas y salidas por mes"
       },
       "transactionTypeResume": {
         "title": "{{transactionType}} por rango",
@@ -413,6 +414,17 @@
         "byGroup": "Grupo",
         "others": "Otros",
         "empty": "No hay gastos este mes."
+      },
+      "monthFlow": {
+        "configTitle": "Configurar entradas y salidas por mes",
+        "showMonthPicker": "Mostrar el selector de mes en la tarjeta",
+        "lastMonthLabel": "Último mes",
+        "monthsLabel": "Meses",
+        "monthsOption_one": "{{count}} mes",
+        "monthsOption_other": "{{count}} meses",
+        "monthColumn": "Mes",
+        "note": "Las entradas no incluyen el saldo inicial.",
+        "empty": "No hay movimientos en estos meses."
       }
     },
     "quickActions": {

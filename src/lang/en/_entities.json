@@ -591,7 +591,8 @@
         "Goals": "Goals",
         "MonthSummary": "Categories",
         "PlanVsActual": "Actual vs target",
-        "CategoryShares": "Spending by category"
+        "CategoryShares": "Spending by category",
+        "MonthFlow": "Money in and out by month"
       }
     }
   },

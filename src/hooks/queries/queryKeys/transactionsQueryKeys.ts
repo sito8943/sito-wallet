@@ -6,6 +6,7 @@ import type {
   TransactionTypeResumeBatchRequestItemDto,
   FilterTransactionCategoryAverageDto,
   FilterMonthSummaryDto,
+  FilterMonthFlowDto,
   FilterTransactionTypeResumeDto,
   FilterWeeklyTransactionDto,
   TransactionDto,
@@ -50,6 +51,9 @@ export const TransactionsQueryKeys = {
       "monthSummary",
       filters,
     ],
+  }),
+  monthFlow: (filters: FilterMonthFlowDto) => ({
+    queryKey: [...TransactionsQueryKeys.all().queryKey, "monthFlow", filters],
   }),
   typeResumeBatch: (items: TransactionTypeResumeBatchRequestItemDto[]) => ({
     queryKey: [

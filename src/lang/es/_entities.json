@@ -591,7 +591,8 @@
         "Goals": "Metas",
         "MonthSummary": "Categorías",
         "PlanVsActual": "Real contra objetivo",
-        "CategoryShares": "Gasto por categoría"
+        "CategoryShares": "Gasto por categoría",
+        "MonthFlow": "Entradas y salidas por mes"
       }
     }
   },

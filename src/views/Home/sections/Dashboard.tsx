@@ -23,6 +23,7 @@ import {
   MonthSummaryCard,
   PlanVsActualCard,
   CategorySharesCard,
+  MonthFlowCard,
 } from "../components/Cards";
 import { AddDashboardCardDialog } from "../components";
 import { resolveCardConfig } from "../components/Cards/utils";
@@ -322,6 +323,19 @@ export const Dashboard = () => {
           return (
             <li key={item.id} {...listItemProps}>
               <CategorySharesCard
+                onDelete={() => {
+                  void deleteDashboardCard.onClick([item.id]);
+                }}
+                dragHandleProps={dragHandleProps}
+                key={item.id}
+                {...item}
+              />
+            </li>
+          );
+        case DashboardCardType.MonthFlow:
+          return (
+            <li key={item.id} {...listItemProps}>
+              <MonthFlowCard
                 onDelete={() => {
                   void deleteDashboardCard.onClick([item.id]);
                 }}

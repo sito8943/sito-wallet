@@ -12,6 +12,8 @@ export enum DashboardCardType {
   MonthSummary = 10,
   /** Backend INCOME_TARGETS: plan percents against the real ones. */
   PlanVsActual = 11,
+  /** Backend MONTH_FLOW: money in and out of the last months. */
+  MonthFlow = 12,
   /** Backend CATEGORY_SHARES: the month's expenses per category. */
   CategoryShares = 13,
 }

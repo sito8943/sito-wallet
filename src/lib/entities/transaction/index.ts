@@ -29,3 +29,4 @@ export * from "./utils";
 export * from "./MonthSummaryPeriod";
 export * from "./MonthSummaryDto";
 export * from "./FilterMonthSummaryDto";
+export * from "./MonthFlowDto";

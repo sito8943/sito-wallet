@@ -43,7 +43,8 @@
         "balanceHistory": "Balance history",
         "goals": "Goals",
         "planVsActual": "Actual vs target",
-        "categoryShares": "Spending by category"
+        "categoryShares": "Spending by category",
+        "monthFlow": "Money in and out by month"
       },
       "transactionTypeResume": {
         "title": "{{transactionType}} per range",
@@ -413,6 +414,17 @@
         "byGroup": "Group",
         "others": "Others",
         "empty": "No expenses this month."
+      },
+      "monthFlow": {
+        "configTitle": "Configure money in and out by month",
+        "showMonthPicker": "Show the month picker on the card",
+        "lastMonthLabel": "Last month",
+        "monthsLabel": "Months",
+        "monthsOption_one": "{{count}} month",
+        "monthsOption_other": "{{count}} months",
+        "monthColumn": "Month",
+        "note": "Money in leaves out the opening balance.",
+        "empty": "No movements in these months."
       }
     },
     "quickActions": {
