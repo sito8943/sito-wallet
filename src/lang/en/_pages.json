@@ -42,7 +42,8 @@
       "defaultTitles": {
         "balanceHistory": "Balance history",
         "goals": "Goals",
-        "planVsActual": "Actual vs target"
+        "planVsActual": "Actual vs target",
+        "categoryShares": "Spending by category"
       },
       "transactionTypeResume": {
         "title": "{{transactionType}} per range",
@@ -402,6 +403,16 @@
           "noIncome": "There is no income this month, so there is nothing to measure the targets against.",
           "noTargets": "No group has a target percent. Set one in Categories."
         }
+      },
+      "categoryShares": {
+        "configTitle": "Set up spending by category",
+        "showMonthPicker": "Show the month picker on the card",
+        "byGroupDefault": "Start grouped by group",
+        "modeLabel": "Group by",
+        "byCategory": "Category",
+        "byGroup": "Group",
+        "others": "Others",
+        "empty": "No expenses this month."
       }
     },
     "quickActions": {

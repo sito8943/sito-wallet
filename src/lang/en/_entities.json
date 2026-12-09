@@ -590,7 +590,8 @@
         "CardRewards": "Card Rewards",
         "Goals": "Goals",
         "MonthSummary": "Categories",
-        "PlanVsActual": "Actual vs target"
+        "PlanVsActual": "Actual vs target",
+        "CategoryShares": "Spending by category"
       }
     }
   },

@@ -42,7 +42,8 @@
       "defaultTitles": {
         "balanceHistory": "Historial de saldo",
         "goals": "Metas",
-        "planVsActual": "Real contra objetivo"
+        "planVsActual": "Real contra objetivo",
+        "categoryShares": "Gasto por categoría"
       },
       "transactionTypeResume": {
         "title": "{{transactionType}} por rango",
@@ -402,6 +403,16 @@
           "noIncome": "Este mes no hay ingresos, así que no hay base contra la que medir los objetivos.",
           "noTargets": "Ningún grupo tiene un porcentaje objetivo. Ponlo en Categorías."
         }
+      },
+      "categoryShares": {
+        "configTitle": "Configurar gasto por categoría",
+        "showMonthPicker": "Mostrar el selector de mes en la tarjeta",
+        "byGroupDefault": "Empezar agrupado por grupo",
+        "modeLabel": "Agrupar por",
+        "byCategory": "Categoría",
+        "byGroup": "Grupo",
+        "others": "Otros",
+        "empty": "No hay gastos este mes."
       }
     },
     "quickActions": {

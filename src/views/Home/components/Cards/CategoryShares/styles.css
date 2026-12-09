@@ -1,0 +1,47 @@
+@reference "../../../../../styles/variables.css";
+
+.category-shares-content {
+  @apply flex flex-col gap-3;
+}
+
+/* Two halves, like the phone */
+.category-shares-mode {
+  @apply grid grid-cols-2 gap-1;
+}
+
+.category-shares-mode-option {
+  @apply w-full py-1.5 text-sm;
+}
+
+.category-shares-rows {
+  @apply m-0 flex list-none flex-col gap-3 p-0;
+}
+
+.category-shares-row {
+  @apply flex flex-col gap-1;
+}
+
+.category-shares-row-head {
+  @apply flex items-baseline gap-2;
+}
+
+.category-shares-row-name {
+  @apply flex-1 truncate font-semibold text-text;
+}
+
+.category-shares-row-value {
+  @apply shrink-0 text-sm text-text-muted tabular-nums;
+}
+
+.category-shares-bar {
+  @apply h-3 rounded-full bg-border;
+}
+
+.category-shares-bar-fill {
+  @apply h-full rounded-full bg-bg-error transition-[width] duration-300 motion-reduce:transition-none;
+}
+
+/* "Others" is not one category: a quiet bar */
+.category-shares-row--others .category-shares-bar-fill {
+  @apply bg-text-muted;
+}

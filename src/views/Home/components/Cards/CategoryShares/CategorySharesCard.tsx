@@ -1,0 +1,140 @@
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+// @sito/dashboard-app
+import { classNames } from "@sito/dashboard-app";
+
+// hooks
+import { useMonthSummary } from "hooks";
+
+// components
+import { QueryError } from "components";
+import { ConfigFormDialog } from "./ConfigFormDialog";
+import { CategoryShareBar } from "./CategoryShareBar";
+import { MonthNavigator } from "../MonthSummary/MonthNavigator";
+import { DashboardCard } from "../DashboardCard";
+import { resolveCardConfig } from "../utils";
+import { useCardMonth } from "../useCardMonth";
+
+// constants
+import { CATEGORY_SHARES_KEY } from "./constants";
+
+// styles
+import "../styles.css";
+import "../MonthSummary/styles.css";
+import "./styles.css";
+
+// types
+import type { CategorySharesPropsType } from "./types";
+import type { CardConfigOverrideType } from "../types";
+
+// utils
+import {
+  CONFIG_KEYS,
+  categorySharesOf,
+  formToDto,
+  getActiveFiltersCount,
+  parseFormConfig,
+} from "./utils";
+
+export const CategorySharesCard = (props: CategorySharesPropsType) => {
+  const { title, config, id, user, onDelete, dragHandleProps } = props;
+  const { t, i18n } = useTranslation();
+  const [configOverride, setConfigOverride] =
+    useState<CardConfigOverrideType | null>(null);
+  const effectiveConfig = resolveCardConfig(config, configOverride);
+
+  const {
+    month: configMonth,
+    showMonthPicker,
+    byGroup: configByGroup,
+  } = useMemo(() => parseFormConfig(effectiveConfig), [effectiveConfig]);
+  const { filters, navigator } = useCardMonth(configMonth, showMonthPicker);
+
+  // In-card chips (not persisted); back to the config when it changes.
+  const [byGroupKey, setByGroupKey] = useState(configByGroup);
+  const [byGroup, setByGroup] = useState(configByGroup);
+  if (byGroupKey !== configByGroup) {
+    setByGroupKey(configByGroup);
+    setByGroup(configByGroup);
+  }
+
+  // Same request as the month summary card and the monthly finances dialog
+  const { data, isLoading, error } = useMonthSummary(filters, {
+    keepPrevious: true,
+  });
+  const shares = useMemo(
+    () => (data ? categorySharesOf(data, byGroup) : []),
+    [data, byGroup],
+  );
+  const scale = Math.max(0, ...shares.map((share) => share.amount));
+
+  return (
+    <DashboardCard
+      id={id}
+      userId={user?.id ?? 0}
+      title={title}
+      defaultTitle={t("_pages:home.dashboard.defaultTitles.categoryShares")}
+      config={effectiveConfig}
+      className="category-shares-card"
+      onDelete={onDelete}
+      dragHandleProps={dragHandleProps}
+      isBusy={isLoading}
+      loadingOverlay={isLoading}
+      parseFormConfig={parseFormConfig}
+      formToDto={formToDto}
+      configKeys={CONFIG_KEYS}
+      onConfigSaved={(savedConfig) =>
+        setConfigOverride({ baseConfig: config, savedConfig })
+      }
+      ConfigFormDialog={ConfigFormDialog}
+      getActiveFiltersCount={getActiveFiltersCount}
+    >
+      {({ formConfig }) => (
+        <div className="category-shares-content">
+          {formConfig.showMonthPicker && (
+            <MonthNavigator {...navigator} locale={i18n.language} />
+          )}
+          <div
+            className="category-shares-mode"
+            role="group"
+            aria-label={t(`${CATEGORY_SHARES_KEY}.modeLabel`)}
+          >
+            {[false, true].map((option) => (
+              <button
+                key={String(option)}
+                type="button"
+                aria-pressed={byGroup === option}
+                className={classNames(
+                  "month-summary-chip category-shares-mode-option",
+                  byGroup === option && "month-summary-chip--active",
+                )}
+                onClick={() => setByGroup(option)}
+              >
+                {t(
+                  `${CATEGORY_SHARES_KEY}.${option ? "byGroup" : "byCategory"}`,
+                )}
+              </button>
+            ))}
+          </div>
+          {error ? (
+            <QueryError error={error} compact />
+          ) : !data ? null : shares.length ? (
+            <ul className="category-shares-rows">
+              {shares.map((share) => (
+                <CategoryShareBar
+                  key={share.key}
+                  share={share}
+                  scale={scale}
+                  currency={data.baseCurrency}
+                />
+              ))}
+            </ul>
+          ) : (
+            <p className="card-empty">{t(`${CATEGORY_SHARES_KEY}.empty`)}</p>
+          )}
+        </div>
+      )}
+    </DashboardCard>
+  );
+};

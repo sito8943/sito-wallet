@@ -590,7 +590,8 @@
         "CardRewards": "Puntos de tarjeta",
         "Goals": "Metas",
         "MonthSummary": "Categorías",
-        "PlanVsActual": "Real contra objetivo"
+        "PlanVsActual": "Real contra objetivo",
+        "CategoryShares": "Gasto por categoría"
       }
     }
   },

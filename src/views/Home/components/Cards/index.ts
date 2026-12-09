@@ -11,3 +11,4 @@ export * from "./CardRewards/CardRewardsCard";
 export * from "./Goals/GoalsCard";
 export * from "./MonthSummary/MonthSummaryCard";
 export * from "./PlanVsActual/PlanVsActualCard";
+export * from "./CategoryShares/CategorySharesCard";

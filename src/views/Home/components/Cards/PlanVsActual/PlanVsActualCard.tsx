@@ -12,9 +12,6 @@ import { MonthNavigator } from "../MonthSummary/MonthNavigator";
 import { DashboardCard } from "../DashboardCard";
 import { resolveCardConfig } from "../utils";
 
-// lib
-import { MonthSummaryPeriod } from "lib";
-
 // constants
 import { PLAN_VS_ACTUAL_KEY } from "./constants";
 
@@ -24,17 +21,11 @@ import "../MonthSummary/styles.css";
 import "./styles.css";
 
 // types
-import type { MonthSummaryMonthType } from "../MonthSummary/types";
 import type { PlanVsActualPropsType } from "./types";
 import type { CardConfigOverrideType } from "../types";
 
 // utils
-import {
-  isCurrentOrFutureMonth,
-  resolveMonth,
-  shiftMonth,
-  toFilters,
-} from "../MonthSummary/utils";
+import { useCardMonth } from "../useCardMonth";
 import {
   CONFIG_KEYS,
   formToDto,
@@ -55,24 +46,7 @@ export const PlanVsActualCard = (props: PlanVsActualPropsType) => {
     [effectiveConfig],
   );
 
-  // In-card month (not persisted); reset when the config month changes.
-  const [pickerKey, setPickerKey] = useState(configMonth);
-  const [pickerMonth, setPickerMonth] = useState<MonthSummaryMonthType>(() =>
-    resolveMonth(configMonth),
-  );
-  if (pickerKey !== configMonth) {
-    setPickerKey(configMonth);
-    setPickerMonth(resolveMonth(configMonth));
-  }
-
-  const filters = useMemo(
-    () =>
-      toFilters(
-        showMonthPicker ? pickerMonth : resolveMonth(configMonth),
-        MonthSummaryPeriod.Month,
-      ),
-    [showMonthPicker, pickerMonth, configMonth],
-  );
+  const { filters, navigator } = useCardMonth(configMonth, showMonthPicker);
   // Same request as the month summary card and the monthly finances dialog
   const { data, isLoading, error } = useMonthSummary(filters, {
     keepPrevious: true,
@@ -103,13 +77,7 @@ export const PlanVsActualCard = (props: PlanVsActualPropsType) => {
       {({ formConfig }) => (
         <div className="plan-vs-actual-content">
           {formConfig.showMonthPicker && (
-            <MonthNavigator
-              value={pickerMonth}
-              locale={i18n.language}
-              canGoNext={!isCurrentOrFutureMonth(pickerMonth)}
-              onPrevious={() => setPickerMonth((v) => shiftMonth(v, -1))}
-              onNext={() => setPickerMonth((v) => shiftMonth(v, 1))}
-            />
+            <MonthNavigator {...navigator} locale={i18n.language} />
           )}
           {error ? (
             <QueryError error={error} compact />
