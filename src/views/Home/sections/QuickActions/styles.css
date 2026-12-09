@@ -7,7 +7,7 @@
 }
 
 .quick-actions-toggle {
-  @apply !h-12 !w-12 !min-w-0 !rounded-full !p-0 shadow-lg;
+  @apply !h-12 !w-12 !min-w-0 !rounded-full !p-0 shadow-lg shadow-black/25;
 }
 
 /* IconButton doesn't take an icon class, so the spinner is animated here
@@ -26,7 +26,7 @@
 }
 
 .quick-actions-label {
-  @apply rounded-lg bg-base-light px-2 py-1 text-sm whitespace-nowrap text-text shadow-md;
+  @apply rounded-lg border border-border bg-base-light px-2 py-1 text-sm whitespace-nowrap text-text shadow-lg shadow-black/25;
 }
 
 .quick-actions-button {
@@ -38,5 +38,10 @@
 }
 
 .home-prediction-actions {
-  @apply mt-3 flex justify-end gap-1;
+  @apply mt-3 flex justify-end gap-2;
+}
+
+/* A bit larger than the card's inline actions: they are the dialog's only buttons */
+.home-prediction-actions button {
+  @apply !h-10 !w-10 text-lg;
 }
