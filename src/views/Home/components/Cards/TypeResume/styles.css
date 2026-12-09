@@ -106,7 +106,12 @@
 }
 
 .type-resume-prediction-status {
-  @apply flex items-start gap-3 rounded-2xl p-3 text-xl;
+  @apply flex items-start gap-3 rounded-2xl p-3 text-lg;
+}
+
+/* Centred on the title's first line */
+.type-resume-prediction-status > svg {
+  @apply mt-[0.15em] shrink-0;
 }
 
 .type-resume-prediction-status--success {
@@ -131,7 +136,8 @@
 }
 
 .type-resume-prediction-status-title {
-  @apply font-bold text-base;
+  /* `text-base` would be the base colour token here, not a font size */
+  @apply leading-snug font-bold;
 }
 
 .type-resume-prediction-status-description {
