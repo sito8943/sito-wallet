@@ -250,7 +250,12 @@ export const TransactionGrid = (props: TransactionContainerPropsType) => {
           return (
             <TransactionCard
               actions={actions}
-              onClick={(id: number) => editAction.openDialog(id)}
+              onClick={() =>
+                editAction.openDialog({
+                  id: transaction.id,
+                  entity: transaction,
+                })
+              }
               selectionMode={selectionMode}
               selected={selectedTransactionsSet.has(transaction.id)}
               onSelect={handleToggleSelection}

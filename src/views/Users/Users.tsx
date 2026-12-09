@@ -171,7 +171,9 @@ export function Users() {
             renderComponent={(user) => (
               <UserCard
                 actions={getActions(user)}
-                onClick={(id: number) => editUser.openDialog(id)}
+                onClick={() =>
+                  editUser.openDialog({ id: user.id, entity: user })
+                }
                 selectionMode={mobileSelection.selectionMode}
                 selected={mobileSelection.isSelected(user.id)}
                 onSelect={mobileSelection.onToggleRowSelection}

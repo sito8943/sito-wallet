@@ -306,8 +306,11 @@ export function SubscriptionProviders() {
               return (
                 <SubscriptionProviderCard
                   actions={actions}
-                  onClick={(id: number) =>
-                    editSubscriptionProvider.openDialog(id)
+                  onClick={() =>
+                    editSubscriptionProvider.openDialog({
+                      id: subscriptionProvider.id,
+                      entity: subscriptionProvider,
+                    })
                   }
                   selectionMode={mobileSelection.selectionMode}
                   selected={mobileSelection.isSelected(subscriptionProvider.id)}

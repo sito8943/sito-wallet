@@ -85,7 +85,8 @@ export enum GoalAction {
 }
 
 export interface UseGoalActionsProps {
-  onEdit: (id: number) => void;
+  /** Opens the edit dialog seeded with the card's goal (no extra fetch). */
+  onEdit: (goal: GoalDto) => void;
   onComplete: (id: number) => void;
   onCancel: (id: number) => void;
   onReopen: (id: number) => void;

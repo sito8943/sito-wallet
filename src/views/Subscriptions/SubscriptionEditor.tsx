@@ -384,7 +384,9 @@ export function SubscriptionEditor() {
               billingLogsLoading={subscriptionBillingLogsQuery.isLoading}
               billingLogsError={subscriptionBillingLogsQuery.error}
               onBillingLogClick={editTransaction.openDialog}
-              onEditBillingLog={(log) => editBillingLog.openDialog(log.id)}
+              onEditBillingLog={(log) =>
+                editBillingLog.openDialog({ id: log.id, entity: log })
+              }
               onDeleteBillingLog={(log) => {
                 void deleteBillingLog.onClick(log.id);
               }}

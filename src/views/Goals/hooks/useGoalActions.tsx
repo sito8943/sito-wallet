@@ -37,7 +37,7 @@ export function useGoalActions(props: UseGoalActionsProps) {
           hidden: deleted,
           icon: <FontAwesomeIcon icon={faPencil} />,
           tooltip: t("_pages:goals.actions.edit.text"),
-          onClick: () => onEdit(record.id),
+          onClick: () => onEdit(record),
         },
         {
           id: GoalAction.Complete,

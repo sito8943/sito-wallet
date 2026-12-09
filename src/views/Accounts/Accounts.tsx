@@ -269,7 +269,9 @@ export function Accounts() {
               return (
                 <AccountCard
                   actions={actions}
-                  onClick={(id: number) => editAccount.openDialog(id)}
+                  onClick={() =>
+                    editAccount.openDialog({ id: account.id, entity: account })
+                  }
                   selectionMode={mobileSelection.selectionMode}
                   selected={mobileSelection.isSelected(account.id)}
                   onSelect={mobileSelection.onToggleRowSelection}

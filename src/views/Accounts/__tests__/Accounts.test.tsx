@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
-const { useInfiniteAccountsList, AccountCard, action } = vi.hoisted(() => ({
-  useInfiniteAccountsList: vi.fn(),
-  AccountCard: vi.fn(),
-  action: () => ({ action: () => ({ id: "action" }) }),
-}));
+const { useInfiniteAccountsList, AccountCard, action, editOpenDialog } =
+  vi.hoisted(() => ({
+    useInfiniteAccountsList: vi.fn(),
+    AccountCard: vi.fn(),
+    editOpenDialog: vi.fn(),
+    action: () => ({ action: () => ({ id: "action" }) }),
+  }));
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -80,7 +82,7 @@ vi.mock("hooks", () => ({
 
 vi.mock("../hooks", () => ({
   useAddAccountDialog: () => ({ openDialog: vi.fn() }),
-  useEditAccountDialog: () => ({ openDialog: vi.fn() }),
+  useEditAccountDialog: () => ({ openDialog: editOpenDialog }),
   useViewTransactionsAction: action,
   useAdjustBalanceMutation: action,
   useAdjustRewardsMutation: action,
@@ -116,5 +118,23 @@ describe("Accounts page", () => {
 
     expect(useInfiniteAccountsList).toHaveBeenCalledWith({});
     expect(screen.getByTestId("account-card")).toBeInTheDocument();
+  });
+
+  it("opens the edit dialog seeded with the card's account", () => {
+    const account = { id: 1, name: "Wallet" };
+    useInfiniteAccountsList.mockReturnValue({
+      data: { pages: [{ items: [account] }] },
+      isLoading: false,
+      error: null,
+    });
+
+    render(<Accounts />);
+
+    const [props] = AccountCard.mock.lastCall as [
+      { onClick: (id: number) => void },
+    ];
+    props.onClick(account.id);
+
+    expect(editOpenDialog).toHaveBeenCalledWith({ id: 1, entity: account });
   });
 });
