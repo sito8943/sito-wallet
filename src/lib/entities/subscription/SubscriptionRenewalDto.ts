@@ -9,4 +9,6 @@ export interface SubscriptionRenewalDto {
   billingFrequency: number | null;
   billingUnit: number | null;
   nextRenewalAt: string;
+  /** Amount in the user's base currency; null without base or rate. */
+  convertedAmount?: number | null;
 }

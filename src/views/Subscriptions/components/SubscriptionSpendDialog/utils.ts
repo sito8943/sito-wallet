@@ -86,34 +86,24 @@ export const buildPeriodQuery = (
 };
 
 /**
- * Totals in the base currency. `exchangeRate` is the value of 1 unit in the
- * base currency, so converted = amount * rate; the base currency itself is 1.
+ * Totals in the base currency, all computed by the backend (`baseCurrency`,
+ * `totalInBase`, `convertedAmount`, `missingRateCurrencyIds`). The client only
+ * groups the renewals by subscription. `currencies` is used just to resolve
+ * the names of the currencies without rate.
  */
 export const buildSpendSummary = (
   forecast: SubscriptionRenewalForecastDto | undefined,
-  currencies: CommonCurrencyDto[] | undefined,
-  baseCurrencyId: number | null | undefined,
+  currencies?: CommonCurrencyDto[],
 ): SpendSummary => {
-  const base = baseCurrencyId
-    ? currencies?.find((currency) => currency.id === baseCurrencyId)
-    : undefined;
+  const base = forecast?.baseCurrency;
   const baseCurrency: SpendCurrency | null = base
     ? { name: base.name, symbol: base.symbol }
     : null;
 
-  const rateFor = (name: string | null): number | null => {
-    if (!base || !name) return null;
-    if (name === base.name) return 1;
-    const rate = currencies?.find((c) => c.name === name)?.exchangeRate;
-    return rate && rate > 0 ? rate : null;
-  };
-
   const bySubscription = new Map<number, SpendRow>();
-  const missing = new Set<string>();
 
   for (const renewal of forecast?.renewals ?? []) {
-    const rate = rateFor(renewal.currency);
-    if (rate === null) missing.add(renewal.currency ?? "");
+    const converted = renewal.convertedAmount ?? null;
 
     const row = bySubscription.get(renewal.subscriptionId) ?? {
       subscriptionId: renewal.subscriptionId,
@@ -123,13 +113,14 @@ export const buildSpendSummary = (
       count: 0,
       amount: 0,
       currency: renewal.currency,
-      baseAmount: rate === null ? null : 0,
+      baseAmount: 0,
     };
     row.count += 1;
     row.amount += renewal.amount;
-    if (rate !== null && row.baseAmount !== null) {
-      row.baseAmount += renewal.amount * rate;
-    }
+    row.baseAmount =
+      row.baseAmount !== null && converted !== null
+        ? row.baseAmount + converted
+        : null;
     bySubscription.set(renewal.subscriptionId, row);
   }
 
@@ -140,11 +131,15 @@ export const buildSpendSummary = (
       a.name.localeCompare(b.name),
   );
 
+  const missingRateCurrencies = (forecast?.missingRateCurrencyIds ?? [])
+    .map((id) => currencies?.find((currency) => currency.id === id)?.name)
+    .filter((name): name is string => !!name);
+
   return {
     baseCurrency,
-    total: rows.reduce((sum, row) => sum + (row.baseAmount ?? 0), 0),
+    total: forecast?.totalInBase ?? 0,
     count: forecast?.count ?? rows.reduce((sum, row) => sum + row.count, 0),
     rows,
-    missingRateCurrencies: [...missing].filter(Boolean),
+    missingRateCurrencies,
   };
 };

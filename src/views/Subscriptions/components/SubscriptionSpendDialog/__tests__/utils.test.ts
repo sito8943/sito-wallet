@@ -9,29 +9,25 @@ import {
   getPeriodOptions,
 } from "../utils";
 
-const currency = (
-  id: number,
-  name: string,
-  exchangeRate: number | null,
-): CommonCurrencyDto => ({ id, name, symbol: name, exchangeRate }) as never;
-
 const currencies = [
-  currency(1, "EUR", null),
-  currency(2, "USD", 0.5),
-  currency(3, "CUP", null),
-];
+  { id: 1, name: "EUR", symbol: "EUR", exchangeRate: null },
+  { id: 2, name: "USD", symbol: "USD", exchangeRate: 0.5 },
+  { id: 3, name: "CUP", symbol: "CUP", exchangeRate: null },
+] as CommonCurrencyDto[];
 
 const renewal = (
   subscriptionId: number,
   subscriptionName: string,
   amount: number,
   curr: string | null,
+  convertedAmount: number | null,
 ) => ({
   subscriptionId,
   subscriptionName,
   providerName: null,
   amount,
   currency: curr,
+  convertedAmount,
   billingFrequency: 1,
   billingUnit: 1,
   nextRenewalAt: "2026-12-10T10:00:00",
@@ -39,25 +35,31 @@ const renewal = (
 
 const forecast = (
   renewals: ReturnType<typeof renewal>[],
+  extra: Partial<SubscriptionRenewalForecastDto> = {},
 ): SubscriptionRenewalForecastDto => ({
   from: "2026-12-01T00:00:00",
   to: "2026-12-31T23:59:59",
   count: renewals.length,
   totals: [],
   renewals,
+  ...extra,
 });
 
+const eur = { id: 1, name: "EUR", symbol: "EUR" };
+
 describe("buildSpendSummary", () => {
-  it("converts to the base currency, groups by subscription and sorts desc", () => {
+  it("uses the backend totals, groups by subscription and sorts desc", () => {
     const summary = buildSpendSummary(
-      forecast([
-        renewal(1, "Netflix", 10, "EUR"),
-        renewal(1, "Netflix", 10, "EUR"),
-        renewal(2, "Spotify", 30, "USD"),
-        renewal(3, "Gym", 5, "EUR"),
-      ]),
+      forecast(
+        [
+          renewal(1, "Netflix", 10, "EUR", 10),
+          renewal(1, "Netflix", 10, "EUR", 10),
+          renewal(2, "Spotify", 30, "USD", 15),
+          renewal(3, "Gym", 5, "EUR", 5),
+        ],
+        { baseCurrency: eur, totalInBase: 40, missingRateCurrencyIds: [] },
+      ),
       currencies,
-      1,
     );
 
     expect(summary.baseCurrency).toEqual({ name: "EUR", symbol: "EUR" });
@@ -77,14 +79,16 @@ describe("buildSpendSummary", () => {
     expect(summary.missingRateCurrencies).toEqual([]);
   });
 
-  it("leaves currencies without rate out of the total and reports them", () => {
+  it("keeps the original amount for rows without conversion and names the missing currencies", () => {
     const summary = buildSpendSummary(
-      forecast([
-        renewal(1, "Netflix", 10, "EUR"),
-        renewal(2, "Local", 99, "CUP"),
-      ]),
+      forecast(
+        [
+          renewal(1, "Netflix", 10, "EUR", 10),
+          renewal(2, "Local", 99, "CUP", null),
+        ],
+        { baseCurrency: eur, totalInBase: 10, missingRateCurrencyIds: [3] },
+      ),
       currencies,
-      1,
     );
 
     expect(summary.total).toBe(10);
@@ -96,20 +100,34 @@ describe("buildSpendSummary", () => {
     });
   });
 
-  it("has no base currency when the profile has none", () => {
+  it("has no base currency when the backend sends none", () => {
     const summary = buildSpendSummary(
-      forecast([renewal(1, "Netflix", 10, "EUR")]),
+      forecast([renewal(1, "Netflix", 10, "EUR", null)], {
+        baseCurrency: null,
+        totalInBase: null,
+        missingRateCurrencyIds: [1],
+      }),
       currencies,
-      null,
     );
 
     expect(summary.baseCurrency).toBeNull();
     expect(summary.total).toBe(0);
-    expect(summary.missingRateCurrencies).toEqual(["EUR"]);
+    expect(summary.rows[0].baseAmount).toBeNull();
+  });
+
+  it("tolerates a response without the new fields", () => {
+    const summary = buildSpendSummary(
+      forecast([renewal(1, "Netflix", 10, "EUR", null)]),
+    );
+    expect(summary).toMatchObject({
+      baseCurrency: null,
+      total: 0,
+      missingRateCurrencies: [],
+    });
   });
 
   it("handles an empty forecast", () => {
-    const summary = buildSpendSummary(undefined, currencies, 1);
+    const summary = buildSpendSummary(undefined, currencies);
     expect(summary).toMatchObject({ total: 0, count: 0, rows: [] });
   });
 });

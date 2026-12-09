@@ -9,7 +9,7 @@ import type { Option } from "@sito/dashboard-app";
 import { Dialog, Empty, SelectInput } from "@sito/dashboard-app";
 
 // hooks
-import { useMyProfile, useSubscriptionsRenewalsForecast } from "hooks";
+import { useSubscriptionsRenewalsForecast } from "hooks";
 import { useCurrenciesCommon } from "hooks/queries/useCurrenciesCommon";
 
 // components
@@ -70,11 +70,10 @@ export const SubscriptionSpendDialog = (
     keepPrevious: true,
   });
   const { data: currencies } = useCurrenciesCommon();
-  const { data: profile } = useMyProfile();
 
   const summary = useMemo(
-    () => buildSpendSummary(data, currencies, profile?.baseCurrencyId),
-    [data, currencies, profile?.baseCurrencyId],
+    () => buildSpendSummary(data, currencies),
+    [data, currencies],
   );
 
   const options = useMemo(

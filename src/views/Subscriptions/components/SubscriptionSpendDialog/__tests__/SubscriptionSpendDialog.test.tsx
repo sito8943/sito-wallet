@@ -47,7 +47,6 @@ vi.mock("@sito/dashboard-app", async (importOriginal) => ({
 vi.mock("hooks", () => ({
   useSubscriptionsRenewalsForecast: (...args: unknown[]) =>
     forecastMock(...args),
-  useMyProfile: () => ({ data: { baseCurrencyId: 1 } }),
 }));
 
 vi.mock("hooks/queries/useCurrenciesCommon", () => ({
@@ -73,6 +72,9 @@ const data = {
   to: "2026-12-31T23:59:59",
   count: 3,
   totals: [],
+  baseCurrency: { id: 1, name: "EUR", symbol: "€" },
+  totalInBase: 50,
+  missingRateCurrencyIds: [],
   renewals: [
     {
       subscriptionId: 1,
@@ -80,6 +82,7 @@ const data = {
       providerName: null,
       amount: 10,
       currency: "EUR",
+      convertedAmount: 10,
       nextRenewalAt: "2026-12-10T10:00:00",
     },
     {
@@ -88,6 +91,7 @@ const data = {
       providerName: null,
       amount: 40,
       currency: "USD",
+      convertedAmount: 20,
       nextRenewalAt: "2026-12-12T10:00:00",
     },
     {
@@ -96,6 +100,7 @@ const data = {
       providerName: null,
       amount: 40,
       currency: "USD",
+      convertedAmount: 20,
       nextRenewalAt: "2026-12-20T10:00:00",
     },
   ],
@@ -118,7 +123,7 @@ describe("SubscriptionSpendDialog", () => {
     forecastMock.mockReturnValue({ data, isLoading: false, error: null });
     render(<Harness />);
 
-    // 10 EUR + 2 x (40 USD * 0.5) = 50 EUR
+    // totalInBase comes from the backend
     expect(screen.getByText(/50\.00/)).toBeTruthy();
     const titles = screen
       .getAllByRole("listitem")
