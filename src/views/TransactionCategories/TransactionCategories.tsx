@@ -256,8 +256,11 @@ export function TransactionCategories() {
               return (
                 <TransactionCategoryCard
                   actions={actions}
-                  onClick={(id: number) =>
-                    editTransactionCategory.openDialog(id)
+                  onClick={() =>
+                    editTransactionCategory.openDialog({
+                      id: transactionCategory.id,
+                      entity: transactionCategory,
+                    })
                   }
                   selectionMode={mobileSelection.selectionMode}
                   selected={mobileSelection.isSelected(transactionCategory.id)}

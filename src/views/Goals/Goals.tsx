@@ -95,8 +95,14 @@ export function Goals() {
   const { run: runStatus, pendingId } = statusMutation;
   const { onClick: openCancelGoal } = cancelGoal;
 
+  // The list row is the same GoalDto getById returns: seed, don't refetch.
+  const openEditGoalFor = useCallback(
+    (goal: GoalDto) => openEditGoal({ id: goal.id, entity: goal }),
+    [openEditGoal],
+  );
+
   const getStatusActions = useGoalActions({
-    onEdit: openEditGoal,
+    onEdit: openEditGoalFor,
     onComplete: useCallback((id) => runStatus(id, "complete"), [runStatus]),
     onReopen: useCallback((id) => runStatus(id, "reopen"), [runStatus]),
     onCancel: useCallback((id) => void openCancelGoal(id), [openCancelGoal]),
@@ -139,7 +145,7 @@ export function Goals() {
           <GoalCard
             {...goal}
             actions={actions}
-            onClick={(id) => openEditGoal(id)}
+            onClick={() => openEditGoalFor(goal)}
             swipeDeleteOpen={swipeDelete.swipedId === goal.id}
             onSwipeDelete={
               deleteAction

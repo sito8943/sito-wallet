@@ -284,7 +284,11 @@ export function DebtEditor() {
               onEditPayment={
                 debtQuery.data?.status === DebtStatus.Cancelled
                   ? undefined
-                  : (payment) => editPayment.openDialog(payment.id)
+                  : (payment) =>
+                      editPayment.openDialog({
+                        id: payment.id,
+                        entity: payment,
+                      })
               }
               onDeletePayment={(payment) => {
                 void deletePayment.onClick(payment.id);

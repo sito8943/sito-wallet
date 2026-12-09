@@ -50,17 +50,17 @@ importers:
         specifier: 0.1.0-alpha.2
         version: 0.1.0-alpha.2(@sito/feature-usage@https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.2.7))(@tanstack/react-query@5.83.0(react@19.2.7))(react@19.2.7)
       '@sito/dashboard':
-        specifier: 0.4.10
-        version: 0.4.10(@sito/ui@0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 0.4.12
+        version: 0.4.12(@sito/ui@0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@sito/dashboard-app':
-        specifier: 0.5.1
-        version: 0.5.1(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.4.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.2.7))(@sito/dashboard@0.4.10(@sito/ui@0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@sito/ui@0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@supabase/supabase-js@2.110.6)(@tanstack/react-query@5.83.0(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-hook-form@7.81.0(react@19.2.7))(react@19.2.7)
+        specifier: 0.5.3
+        version: 0.5.3(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.4.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.2.7))(@sito/dashboard@0.4.12(@sito/ui@0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@sito/ui@0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@supabase/supabase-js@2.110.6)(@tanstack/react-query@5.83.0(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-hook-form@7.81.0(react@19.2.7))(react@19.2.7)
       '@sito/feature-usage':
         specifier: github:sito8943/sito-feature-usage-js#v0.1.0-alpha.2
         version: https://codeload.github.com/sito8943/sito-feature-usage-js/tar.gz/5bd0b62a3c8087bc09bf95fa1e70552d2a9634bb(react@19.2.7)
       '@sito/ui':
-        specifier: 0.13.0
-        version: 0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 0.14.1
+        version: 0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@stomp/stompjs':
         specifier: ^7.3.0
         version: 7.3.0
@@ -1393,8 +1393,8 @@ packages:
       react:
         optional: true
 
-  '@sito/dashboard-app@0.5.1':
-    resolution: {integrity: sha512-44LA2ndEArL8A5MW5u/CQR0SeTzYKmn8EOcP9g5t/2yWe12E6Q+Je0qM7LPAnNSMHNWQxXDU4Q8j1GcOPUjGvw==}
+  '@sito/dashboard-app@0.5.3':
+    resolution: {integrity: sha512-IWTXNxf4X8ydNozjCjBT6xgO2D5KWVBc1ffuDfcBLXKLSk1uCojWPOL4hCLkBHPM1UPsn8rCGDh1/dLfQ4IhAQ==}
     engines: {node: ^22.13.0}
     peerDependencies:
       '@fortawesome/fontawesome-svg-core': '>=7.0.0 <8'
@@ -1402,7 +1402,7 @@ packages:
       '@fortawesome/free-solid-svg-icons': '>=7.0.0 <8'
       '@fortawesome/react-fontawesome': '>=3.1.1 <4'
       '@sito/dashboard': ^0.4.7
-      '@sito/ui': '>=0.11.0 <0.14.0'
+      '@sito/ui': '>=0.11.0 <0.15.0'
       '@supabase/supabase-js': '>=2.100.0 <3'
       '@tanstack/react-query': '>=5.83.0 <6'
       react: ^19.0.0
@@ -1414,11 +1414,11 @@ packages:
       '@supabase/supabase-js':
         optional: true
 
-  '@sito/dashboard@0.4.10':
-    resolution: {integrity: sha512-qXIVp7cikXPXj676QVuKmJs0EmnKTqhO5ted9EvYKQyS+g4rpsP4GYOwU1jpoW1SBuZj6IEKWJOYfBYICbdWSA==}
+  '@sito/dashboard@0.4.12':
+    resolution: {integrity: sha512-21e4/nnsxmbxQ7ZLw4PvuaCtSLt06XTPGPrbj651818nXZpfqDjTdnyqaJwI8t/1mphIyU87nlyiYQEdJtcn6w==}
     engines: {node: ^22.13.0}
     peerDependencies:
-      '@sito/ui': '>=0.3.2 <0.14.0'
+      '@sito/ui': '>=0.3.2 <0.15.0'
       react: ^19.0.0
       react-dom: ^19.0.0
 
@@ -1431,8 +1431,8 @@ packages:
       react:
         optional: true
 
-  '@sito/ui@0.13.0':
-    resolution: {integrity: sha512-PHvwZEo9PBHhEqWhuEPUTxNKZYFpdDeN5bafT/N+dtwTRDsCNIf77h9+8rbpGabj1TDL6+VCqhIj6KbA+ucPDQ==}
+  '@sito/ui@0.14.1':
+    resolution: {integrity: sha512-hQpgwTJlURFppUUK7YsrTNficWVwdicuWeGbyDQbbGwAcpFaCCRu45CUQ4IXrpCxWM0YcruUK8ERCw+B3qVDxA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       react: ^19.0.0
@@ -4696,13 +4696,13 @@ snapshots:
       '@tanstack/react-query': 5.83.0(react@19.2.7)
       react: 19.2.7
 
-  '@sito/dashboard-app@0.5.1(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.4.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.2.7))(@sito/dashboard@0.4.10(@sito/ui@0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@sito/ui@0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@supabase/supabase-js@2.110.6)(@tanstack/react-query@5.83.0(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-hook-form@7.81.0(react@19.2.7))(react@19.2.7)':
+  '@sito/dashboard-app@0.5.3(@fortawesome/fontawesome-svg-core@7.0.0)(@fortawesome/free-regular-svg-icons@7.0.0)(@fortawesome/free-solid-svg-icons@7.0.0)(@fortawesome/react-fontawesome@3.4.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.2.7))(@sito/dashboard@0.4.12(@sito/ui@0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@sito/ui@0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@supabase/supabase-js@2.110.6)(@tanstack/react-query@5.83.0(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-hook-form@7.81.0(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@fortawesome/fontawesome-svg-core': 7.0.0
       '@fortawesome/free-regular-svg-icons': 7.0.0
       '@fortawesome/free-solid-svg-icons': 7.0.0
       '@fortawesome/react-fontawesome': 3.4.0(@fortawesome/fontawesome-svg-core@7.0.0)(react@19.2.7)
-      '@sito/ui': 0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@sito/ui': 0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@tanstack/react-query': 5.83.0(react@19.2.7)
       '@use-gesture/react': 10.3.1(react@19.2.7)
       react: 19.2.7
@@ -4710,12 +4710,12 @@ snapshots:
       react-hook-form: 7.81.0(react@19.2.7)
       some-javascript-utils: 0.10.10
     optionalDependencies:
-      '@sito/dashboard': 0.4.10(@sito/ui@0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@sito/dashboard': 0.4.12(@sito/ui@0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@supabase/supabase-js': 2.110.6
 
-  '@sito/dashboard@0.4.10(@sito/ui@0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@sito/dashboard@0.4.12(@sito/ui@0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
-      '@sito/ui': 0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@sito/ui': 0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
 
@@ -4723,7 +4723,7 @@ snapshots:
     optionalDependencies:
       react: 19.2.7
 
-  '@sito/ui@0.13.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@sito/ui@0.14.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)

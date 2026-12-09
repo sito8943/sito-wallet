@@ -246,7 +246,9 @@ export function Currencies() {
               return (
                 <CurrencyCard
                   actions={actions}
-                  onClick={(id: number) => editCurrency.openDialog(id)}
+                  onClick={() =>
+                    editCurrency.openDialog({ id: account.id, entity: account })
+                  }
                   selectionMode={mobileSelection.selectionMode}
                   selected={mobileSelection.isSelected(account.id)}
                   onSelect={mobileSelection.onToggleRowSelection}

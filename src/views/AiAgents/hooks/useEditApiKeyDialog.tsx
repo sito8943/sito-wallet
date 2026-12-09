@@ -59,7 +59,8 @@ export function useEditApiKeyDialog(): UseEditApiKeyDialogReturnType {
 
   const { openDialog } = formDialog;
   const openForKey = useCallback(
-    (apiKey: ApiKeyDto) => openDialog(apiKey.id),
+    // The row is the same DTO the getFunction finds: no extra request.
+    (apiKey: ApiKeyDto) => openDialog({ id: apiKey.id, entity: apiKey }),
     [openDialog],
   );
 

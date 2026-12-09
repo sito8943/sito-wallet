@@ -57,7 +57,9 @@ export function useEditConnectedAppDialog(): UseEditConnectedAppDialogReturnType
 
   const { openDialog } = formDialog;
   const openForGrant = useCallback(
-    (grant: OAuthGrantDto) => openDialog(Number(grant.id)),
+    // The row is the same DTO the getFunction finds: no extra request.
+    (grant: OAuthGrantDto) =>
+      openDialog({ id: Number(grant.id), entity: grant }),
     [openDialog],
   );
 

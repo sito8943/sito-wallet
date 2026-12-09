@@ -8,6 +8,7 @@ import type {
   UseActionDialog,
   FormDialogPropsType,
   OpenFormDialogParamsType,
+  OpenPutDialogParamsType,
   TriggerFormDialogPropsType,
   SortOrder,
   Option,
@@ -115,6 +116,20 @@ export interface TriggerTransactionPropsType extends TransactionFormPropsType {
     params?: number | OpenFormDialogParamsType<TransactionFormType>,
   ) => void;
 }
+
+/**
+ * Edit transaction dialog: `openDialog` also takes the row's `entity` so the
+ * form is seeded from it instead of fetching the transaction again.
+ */
+export type UseEditTransactionReturnType = Omit<
+  UseActionDialog<TransactionDto, TransactionFormType>,
+  "openDialog"
+> & {
+  openDialog: (
+    params?:
+      number | OpenPutDialogParamsType<TransactionFormType, TransactionDto>,
+  ) => void;
+};
 
 export type AddTransactionDialogPropsType = TriggerTransactionPropsType;
 

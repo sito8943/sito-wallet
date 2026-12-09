@@ -1,8 +1,9 @@
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 
 // @sito/dashboard-app
-import type { UseActionDialog } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard-app";
 import {
   useEditAction,
   usePutDialog,
@@ -29,11 +30,12 @@ import type { UpdateTransactionDto, TransactionDto } from "lib";
 import type {
   TransactionFormType,
   UseEditTransactionPropsType,
+  UseEditTransactionReturnType,
 } from "../types";
 
 export function useEditTransaction(
   props: UseEditTransactionPropsType = {},
-): UseActionDialog<TransactionDto, TransactionFormType> {
+): UseEditTransactionReturnType {
   const { onSuccess } = props;
   const { t } = useTranslation();
 
@@ -86,7 +88,17 @@ export function useEditTransaction(
     ...TransactionsQueryKeys.all(),
   });
 
-  const { action } = useEditAction<TransactionDto>({ onClick });
+  const { action: baseAction } = useEditAction<TransactionDto>({ onClick });
+
+  // Table rows come from the list endpoint, which returns the same
+  // TransactionDto as getById: seed the dialog instead of refetching.
+  const action = useCallback(
+    (record: TransactionDto): ActionType<TransactionDto> => ({
+      ...baseAction(record),
+      onClick: () => onClick({ id: record.id, entity: record }),
+    }),
+    [baseAction, onClick],
+  );
 
   return {
     action,

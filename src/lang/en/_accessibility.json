@@ -151,6 +151,9 @@
       "of": "of",
       "results": "results",
       "empty": "There are not results"
+    },
+    "autocomplete": {
+      "empty": "No options available"
     }
   }
 }

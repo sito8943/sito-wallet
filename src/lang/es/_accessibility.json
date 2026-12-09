@@ -102,6 +102,9 @@
       "of": "d",
       "results": "resultados",
       "empty": "No hay resultados"
+    },
+    "autocomplete": {
+      "empty": "No hay opciones disponibles"
     }
   },
   "offline": {
