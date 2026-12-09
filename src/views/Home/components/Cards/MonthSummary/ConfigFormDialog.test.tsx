@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { AutocompleteInput } from "@sito/dashboard-app";
+import { AutocompleteInput, TranslationProvider } from "@sito/dashboard-app";
 
 import { getGroupOptions } from "./utils";
 
@@ -15,16 +15,19 @@ const categories = [
   { id: 3, name: "Cine", parentId: 2 },
 ];
 
+// AutocompleteInput reads its empty-state text from the translation context.
 const Picker = () => {
   return (
-    <AutocompleteInput
-      multiple
-      value={[]}
-      label="Grupos"
-      autoComplete="test-groups"
-      options={getGroupOptions(categories)}
-      onChange={() => {}}
-    />
+    <TranslationProvider t={(key: string) => key} language="es">
+      <AutocompleteInput
+        multiple
+        value={[]}
+        label="Grupos"
+        autoComplete="test-groups"
+        options={getGroupOptions(categories)}
+        onChange={() => {}}
+      />
+    </TranslationProvider>
   );
 };
 
