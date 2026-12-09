@@ -18,9 +18,10 @@ import type { MonthSummaryGroupRowPropsType } from "./types";
 import { formatPercent, isOverBudget } from "./utils";
 
 export const GroupRow = (props: MonthSummaryGroupRowPropsType) => {
-  const { group, currency, showBudget } = props;
+  const { group, currency, showBudget, alwaysOpen = false } = props;
   const { t, i18n } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [toggled, setToggled] = useState(false);
+  const open = alwaysOpen || toggled;
 
   const name =
     group.name ?? t("_pages:home.dashboard.monthSummary.uncategorized");
@@ -63,12 +64,12 @@ export const GroupRow = (props: MonthSummaryGroupRowPropsType) => {
 
   return (
     <li className="month-summary-group">
-      {hasCategories ? (
+      {hasCategories && !alwaysOpen ? (
         <button
           type="button"
           className="month-summary-row month-summary-row--toggle"
           aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => setToggled((value) => !value)}
         >
           <FontAwesomeIcon
             icon={faChevronDown}

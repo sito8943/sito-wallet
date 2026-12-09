@@ -90,6 +90,8 @@ export type MonthSummaryGroupRowPropsType = {
   group: MonthSummaryGroupDto;
   currency: MonthSummaryCurrencyDto | null;
   showBudget: boolean;
+  /** Only group in the card: shown expanded, with no toggle. */
+  alwaysOpen?: boolean;
 };
 
 export type MonthSummaryAccountsPropsType = {

@@ -30,6 +30,7 @@ export const SummarySection = (props: MonthSummarySectionPropsType) => {
               group={group}
               currency={currency}
               showBudget={showBudget}
+              alwaysOpen={title === undefined && section.groups.length === 1}
             />
           ))}
         </ul>
