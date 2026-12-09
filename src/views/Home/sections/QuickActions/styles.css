@@ -7,7 +7,7 @@
 }
 
 .quick-actions-toggle {
-  @apply !h-12 !w-12 !min-w-0 !rounded-full !p-0 shadow-lg shadow-black/25 dark:shadow-white/10;
+  @apply !h-12 !w-12 !min-w-0 !rounded-full !p-0 !shadow-lg !shadow-black/25 dark:!shadow-white/10;
 }
 
 /* IconButton doesn't take an icon class, so the spinner is animated here
@@ -30,7 +30,7 @@
 }
 
 .quick-actions-button {
-  @apply mr-1 !h-10 !w-10 !min-w-0 !rounded-full bg-base-light !p-0 shadow-md;
+  @apply mr-1 !h-10 !w-10 !min-w-0 !rounded-full !bg-base-light !p-0 !shadow-md !shadow-black/20 hover:!bg-border dark:!shadow-white/10;
 }
 
 .home-prediction-empty {
@@ -45,5 +45,5 @@
    buttons. The default hover matches the dialog background, so use the
    border tone. */
 .home-prediction-actions button {
-  @apply !h-10 !w-10 text-lg shadow-md shadow-black/20 hover:!bg-border dark:shadow-white/10;
+  @apply !h-10 !w-10 text-lg !shadow-md !shadow-black/20 hover:!bg-border dark:!shadow-white/10;
 }
