@@ -68,6 +68,8 @@ export type MonthSummaryNavigatorPropsType = {
   value: MonthSummaryMonthType;
   locale: string;
   canGoNext: boolean;
+  /** Defaults to true: the cards browse the past without limit */
+  canGoPrevious?: boolean;
   onPrevious: () => void;
   onNext: () => void;
 };

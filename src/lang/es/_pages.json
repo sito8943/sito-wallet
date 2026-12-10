@@ -144,7 +144,6 @@
           "title": "Calculadora de predicción",
           "startBalance": "Saldo inicial",
           "startBalanceHelper": "Saldo actual de la cuenta. Puedes cambiarlo.",
-          "noAccountHelper": "La tarjeta no tiene cuenta: escribe tu saldo.",
           "months": "Meses a proyectar",
           "monthsValue_one": "{{count}} mes",
           "monthsValue_other": "{{count}} meses",
@@ -152,7 +151,8 @@
           "monthly": {
             "title": "Cada mes",
             "add": "Añadir ingreso o gasto mensual",
-            "placeholder": "Ej. Nómina, comida"
+            "placeholder": "Ej. Nómina, comida",
+            "fromMonthHint": "Los importes que cambies valen desde este mes en adelante."
           },
           "oneOff": {
             "title": "Puntuales",
@@ -177,7 +177,6 @@
           },
           "final": "Saldo en {{month}}:",
           "negative": "En {{month}} el saldo queda en negativo",
-          "hint": "Estimación: no crea transacciones. Tus cambios se guardan como borrador en este navegador.",
           "reset": "Restablecer"
         }
       },

@@ -144,7 +144,6 @@
           "title": "Prediction calculator",
           "startBalance": "Starting balance",
           "startBalanceHelper": "Current account balance. You can change it.",
-          "noAccountHelper": "This card has no account: type your balance.",
           "months": "Months to project",
           "monthsValue_one": "{{count}} month",
           "monthsValue_other": "{{count}} months",
@@ -152,7 +151,8 @@
           "monthly": {
             "title": "Every month",
             "add": "Add monthly income or expense",
-            "placeholder": "E.g. Salary, food"
+            "placeholder": "E.g. Salary, food",
+            "fromMonthHint": "Amounts you change apply from this month onward."
           },
           "oneOff": {
             "title": "One-off",
@@ -177,7 +177,6 @@
           },
           "final": "Balance in {{month}}:",
           "negative": "In {{month}} the balance goes negative",
-          "hint": "Estimate: it creates no transactions. Your changes are kept as a draft in this browser.",
           "reset": "Reset"
         }
       },

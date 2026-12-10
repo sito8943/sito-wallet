@@ -89,11 +89,7 @@ export const TypeResumeCalculatorDialog = (
             inputMode="decimal"
             value={calculator.startBalanceInput ?? value.startBalance}
             label={t(`${KEY}.startBalance`)}
-            helperText={t(
-              hasAccount
-                ? `${KEY}.startBalanceHelper`
-                : `${KEY}.noAccountHelper`,
-            )}
+            helperText={hasAccount ? t(`${KEY}.startBalanceHelper`) : undefined}
             onChange={(event) =>
               calculator.setStartBalance(event.currentTarget.value)
             }
@@ -188,15 +184,14 @@ export const TypeResumeCalculatorDialog = (
           ))}
         </div>
 
-        <div className="type-resume-calculator-footer">
-          <p className="type-resume-prediction-hint">{t(`${KEY}.hint`)}</p>
-          {calculator.hasDraft && (
+        {calculator.hasDraft && (
+          <div className="type-resume-calculator-footer">
             <Button type="button" variant="text" onClick={calculator.reset}>
               <FontAwesomeIcon icon={faRotateLeft} />
               {t(`${KEY}.reset`)}
             </Button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </Dialog>
   );
