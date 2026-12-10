@@ -3,6 +3,7 @@
 ### 🏠 Home
 
 - [ ] Guardar los filtros de las cards en config
+- [ ] Calculadora de predicción: importe distinto cada mes por línea mensual (ver `plans/PLAN-calculator-per-month.md`; Android 0.5.1)
 - [x] Big Search en Home
 - [ ] Add calendar
 - [ ] Modo offline
