@@ -21,13 +21,14 @@ import { TransactionType } from "lib";
 
 // utils
 import { icons } from "../../Transactions/components/utils";
+import { formatPercentValue } from "../utils";
 
 import "./styles.css";
 
 export function TransactionCategoryCard(
   props: TransactionCategoryCardPropsType,
 ) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const {
     id,
@@ -43,6 +44,8 @@ export function TransactionCategoryCard(
     deletedAt,
     color,
     auto,
+    code,
+    budgetPercent,
     swipeDeleteOpen,
     onSwipeDelete,
   } = props;
@@ -79,6 +82,9 @@ export function TransactionCategoryCard(
               ) : (
                 ""
               )}
+              {code ? (
+                <span className="transaction-category-card-code">{code}</span>
+              ) : null}
               {name}
             </ItemCardTitle>
           )}
@@ -123,6 +129,13 @@ export function TransactionCategoryCard(
           )}
         >
           {parsedDescription}
+        </p>
+      ) : null}
+      {budgetPercent !== null && budgetPercent !== undefined ? (
+        <p className="transaction-category-card-target">
+          {t("_entities:transactionCategory.budgetPercent.card", {
+            value: formatPercentValue(Number(budgetPercent), i18n.language),
+          })}
         </p>
       ) : null}
       <div className="chip-container transaction-category-card-desktop-type">

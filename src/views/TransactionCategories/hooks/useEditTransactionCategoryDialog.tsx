@@ -8,11 +8,8 @@ import { usePutDialog } from "@sito/dashboard-app";
 import { useManager } from "providers";
 
 // hooks
-import {
-  TransactionCategoriesQueryKeys,
-  TransactionsQueryKeys,
-  useMutationErrorHandler,
-} from "hooks";
+import { TransactionCategoriesQueryKeys, TransactionsQueryKeys } from "hooks";
+import { useCategoryMutationError } from "./useCategoryMutationError";
 
 // utils
 import { dtoToForm, emptyTransactionCategory, formToDto } from "../utils";
@@ -25,7 +22,7 @@ import type { UpdateTransactionCategoryDto, TransactionCategoryDto } from "lib";
 
 export function useEditTransactionCategoryDialog() {
   const { t } = useTranslation();
-  const handleMutationError = useMutationErrorHandler();
+  const handleMutationError = useCategoryMutationError();
   const queryClient = useQueryClient();
 
   const manager = useManager();
@@ -43,10 +40,7 @@ export function useEditTransactionCategoryDialog() {
     mutationFn: (data) => manager.TransactionCategories.update(data),
     onSuccessMessage: t("_pages:common.actions.edit.successMessage"),
     title: t("_pages:transactionCategories.forms.edit"),
-    onError: (error) =>
-      handleMutationError(error, {
-        uniqueKey: "_entities:transactionCategory.name.unique",
-      }),
+    onError: handleMutationError,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ ...TransactionsQueryKeys.all() });
     },
