@@ -16,6 +16,9 @@ import {
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+// components
+import { FieldWithInfo } from "../../../components/FieldWithInfo";
+
 // types
 import type { TransactionCategoryFormPropsType } from "../types";
 
@@ -130,22 +133,23 @@ export function TransactionCategoryForm(
           />
         )}
       />
-      <Controller
-        control={control}
-        name="code"
-        disabled={isLoading}
-        render={({ field: { value, ...rest } }) => (
-          <TextInput
-            id="code"
-            maxLength={CATEGORY_CODE_MAX}
-            value={value ?? ""}
-            autoComplete="off"
-            label={t("_entities:transactionCategory.code.label")}
-            helperText={t("_entities:transactionCategory.code.helper")}
-            {...rest}
-          />
-        )}
-      />
+      <FieldWithInfo info={t("_entities:transactionCategory.code.helper")}>
+        <Controller
+          control={control}
+          name="code"
+          disabled={isLoading}
+          render={({ field: { value, ...rest } }) => (
+            <TextInput
+              id="code"
+              maxLength={CATEGORY_CODE_MAX}
+              value={value ?? ""}
+              autoComplete="off"
+              label={t("_entities:transactionCategory.code.label")}
+              {...rest}
+            />
+          )}
+        />
+      </FieldWithInfo>
       <Controller
         control={control}
         name="color"

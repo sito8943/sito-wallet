@@ -16,6 +16,9 @@ import {
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+// components
+import { FieldWithInfo } from "../../../components/FieldWithInfo";
+
 // types
 import type { AccountFormPropsType } from "../types";
 
@@ -231,24 +234,25 @@ export function AccountForm(props: AccountFormPropsType) {
           isLoading={isLoading}
         />
       )}
-      <Controller
-        control={control}
-        name="allocationCategoryId"
-        disabled={isLoading}
-        render={({ field: { value, onChange, ...rest } }) => (
-          <SelectInput
-            id="allocationCategoryId"
-            options={allocationOptions}
-            value={value ?? ""}
-            onChange={(e) =>
-              onChange(e.target.value ? Number(e.target.value) : null)
-            }
-            label={t("_entities:account.allocationCategory.label")}
-            helperText={t("_entities:account.allocationCategory.helper")}
-            {...rest}
-          />
-        )}
-      />
+      <FieldWithInfo info={t("_entities:account.allocationCategory.helper")}>
+        <Controller
+          control={control}
+          name="allocationCategoryId"
+          disabled={isLoading}
+          render={({ field: { value, onChange, ...rest } }) => (
+            <SelectInput
+              id="allocationCategoryId"
+              options={allocationOptions}
+              value={value ?? ""}
+              onChange={(e) =>
+                onChange(e.target.value ? Number(e.target.value) : null)
+              }
+              label={t("_entities:account.allocationCategory.label")}
+              {...rest}
+            />
+          )}
+        />
+      </FieldWithInfo>
       <Controller
         control={control}
         name="description"

@@ -26,7 +26,7 @@ import type { CommonAccountDto, PhotoFormValues } from "lib";
 import { Tables, withProductLabel } from "lib";
 
 // components
-import { PhotoField } from "components";
+import { FieldWithInfo, PhotoField } from "components";
 
 // constants
 import {
@@ -110,56 +110,58 @@ export function GoalForm(props: GoalFormPropsType) {
             />
           )}
         />
-        <Controller
-          control={control}
-          name="product"
-          disabled={isLoading}
-          render={({ field: { value, onChange, ...rest } }) => (
-            <AutocompleteInput
-              options={productOptions}
-              value={value && withProductLabel(value)}
-              onChange={(next) => {
-                const selected =
-                  (next &&
-                    !Array.isArray(next) &&
-                    products.data?.find((item) => item.id === next.id)) ||
-                  null;
-                onChange(selected);
-                patchForm(getProductPrefill(getValues(), selected));
-              }}
-              label={t("_entities:goal.product.label")}
-              helperText={t("_entities:goal.product.helper")}
-              autoComplete={`${Tables.Goals}-${t("_entities:goal.product.label")}`}
-              multiple={false}
-              {...rest}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="account"
-          disabled={isLoading}
-          render={({ field: { value, onChange, ...rest } }) => (
-            <AutocompleteInput
-              options={accountOptions}
-              value={value}
-              onChange={(next) => {
-                const selected =
-                  next && !Array.isArray(next)
-                    ? (next as CommonAccountDto)
-                    : null;
-                onChange(selected);
-                if (selected?.currency)
-                  patchForm({ currency: selected.currency });
-              }}
-              label={t("_entities:goal.account.label")}
-              helperText={t("_entities:goal.account.helper")}
-              autoComplete={`${Tables.Goals}-${t("_entities:goal.account.label")}`}
-              multiple={false}
-              {...rest}
-            />
-          )}
-        />
+        <FieldWithInfo info={t("_entities:goal.product.helper")}>
+          <Controller
+            control={control}
+            name="product"
+            disabled={isLoading}
+            render={({ field: { value, onChange, ...rest } }) => (
+              <AutocompleteInput
+                options={productOptions}
+                value={value && withProductLabel(value)}
+                onChange={(next) => {
+                  const selected =
+                    (next &&
+                      !Array.isArray(next) &&
+                      products.data?.find((item) => item.id === next.id)) ||
+                    null;
+                  onChange(selected);
+                  patchForm(getProductPrefill(getValues(), selected));
+                }}
+                label={t("_entities:goal.product.label")}
+                autoComplete={`${Tables.Goals}-${t("_entities:goal.product.label")}`}
+                multiple={false}
+                {...rest}
+              />
+            )}
+          />
+        </FieldWithInfo>
+        <FieldWithInfo info={t("_entities:goal.account.helper")}>
+          <Controller
+            control={control}
+            name="account"
+            disabled={isLoading}
+            render={({ field: { value, onChange, ...rest } }) => (
+              <AutocompleteInput
+                options={accountOptions}
+                value={value}
+                onChange={(next) => {
+                  const selected =
+                    next && !Array.isArray(next)
+                      ? (next as CommonAccountDto)
+                      : null;
+                  onChange(selected);
+                  if (selected?.currency)
+                    patchForm({ currency: selected.currency });
+                }}
+                label={t("_entities:goal.account.label")}
+                autoComplete={`${Tables.Goals}-${t("_entities:goal.account.label")}`}
+                multiple={false}
+                {...rest}
+              />
+            )}
+          />
+        </FieldWithInfo>
         <Controller
           control={control}
           name="currency"
@@ -209,30 +211,31 @@ export function GoalForm(props: GoalFormPropsType) {
           )}
         />
         {!account && (
-          <Controller
-            control={control}
-            name="savedAmount"
-            disabled={isLoading}
-            rules={{
-              validate: (value) =>
-                !value ||
-                Number(value) >= 0 ||
-                t("_entities:goal.savedAmount.min"),
-            }}
-            render={({ field: { value, ...rest } }) => (
-              <TextInput
-                type="number"
-                min={0}
-                step="any"
-                value={value ?? ""}
-                label={t("_entities:goal.savedAmount.label")}
-                placeholder={t("_entities:goal.savedAmount.placeholder")}
-                helperText={t("_entities:goal.savedAmount.helper")}
-                autoComplete="off"
-                {...rest}
-              />
-            )}
-          />
+          <FieldWithInfo info={t("_entities:goal.savedAmount.helper")}>
+            <Controller
+              control={control}
+              name="savedAmount"
+              disabled={isLoading}
+              rules={{
+                validate: (value) =>
+                  !value ||
+                  Number(value) >= 0 ||
+                  t("_entities:goal.savedAmount.min"),
+              }}
+              render={({ field: { value, ...rest } }) => (
+                <TextInput
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={value ?? ""}
+                  label={t("_entities:goal.savedAmount.label")}
+                  placeholder={t("_entities:goal.savedAmount.placeholder")}
+                  autoComplete="off"
+                  {...rest}
+                />
+              )}
+            />
+          </FieldWithInfo>
         )}
         <Controller
           control={control}
