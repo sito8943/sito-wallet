@@ -8,6 +8,7 @@ import {
   CALCULATOR_STORAGE_PREFIX,
 } from "./constants";
 import type {
+  CalculatorLinePatchType,
   CalculatorLineType,
   CalculatorMonthOptionType,
   CalculatorMonthResultType,
@@ -49,6 +50,47 @@ export const createCalculatorLine = (
   ...patch,
 });
 
+const isFilled = (value: number | string | undefined): boolean =>
+  value !== undefined && String(value).trim() !== "";
+
+/**
+ * Typed amount of a monthly line in projected month `index` (1 = next month):
+ * the last value typed at or before that month (a typed 0 counts), else the
+ * base `amount`.
+ */
+export const typedAmountAt = (
+  line: CalculatorLineType,
+  index: number,
+): number | string => {
+  for (let month = index; month > 1; month--) {
+    const typed = line.byMonth?.[month];
+    if (isFilled(typed)) return typed as number | string;
+  }
+  return line.amount;
+};
+
+export const amountFor = (line: CalculatorLineType, index: number): number =>
+  Math.abs(toAmount(typedAmountAt(line, index)));
+
+/** Value the amount input shows while the picker is on month `index` */
+export const inputAmountAt = (
+  line: CalculatorLineType,
+  index: number,
+): number | string =>
+  index > 1 && line.byMonth?.[index] !== undefined
+    ? line.byMonth[index]
+    : typedAmountAt(line, index);
+
+/** Edit made on month `index`: month 1 is the base, later months carry on */
+export const amountPatchAt = (
+  line: CalculatorLineType,
+  index: number,
+  value: string,
+): CalculatorLinePatchType =>
+  index > 1
+    ? { byMonth: { ...line.byMonth, [index]: value } }
+    : { amount: value };
+
 /**
  * Month by month balance: month 0 is the current month (one-offs only, the
  * recurring lines of this month are assumed to be in the balance already);
@@ -63,20 +105,26 @@ export const projectCalculator = (
   let balance = toAmount(state.startBalance);
 
   for (let index = 0; index <= months; index++) {
-    const lines = [
-      ...(index > 0 ? state.monthly : []),
-      ...state.oneOff.filter((line) => line.month === index),
+    const amounts = [
+      ...(index > 0 ? state.monthly : []).map((line) => ({
+        type: line.type,
+        amount: amountFor(line, index),
+      })),
+      ...state.oneOff
+        .filter((line) => line.month === index)
+        .map((line) => ({
+          type: line.type,
+          amount: Math.abs(toAmount(line.amount)),
+        })),
     ];
-    const income = round(
-      lines
-        .filter((line) => line.type === TransactionType.In)
-        .reduce((sum, line) => sum + Math.abs(toAmount(line.amount)), 0),
-    );
-    const expense = round(
-      lines
-        .filter((line) => line.type !== TransactionType.In)
-        .reduce((sum, line) => sum + Math.abs(toAmount(line.amount)), 0),
-    );
+    const total = (income: boolean) =>
+      round(
+        amounts
+          .filter((item) => (item.type === TransactionType.In) === income)
+          .reduce((sum, item) => sum + item.amount, 0),
+      );
+    const income = total(true);
+    const expense = total(false);
     balance = round(balance + income - expense);
     results.push({
       index,
@@ -161,10 +209,22 @@ export const resolveCalculatorState = (
 export const getCalculatorStorageKey = (cardId: number): string =>
   `${CALCULATOR_STORAGE_PREFIX}${cardId}`;
 
+const isByMonth = (value: unknown): boolean =>
+  value === undefined ||
+  (!!value &&
+    typeof value === "object" &&
+    !Array.isArray(value) &&
+    Object.entries(value).every(
+      ([key, amount]) =>
+        Number.isInteger(Number(key)) &&
+        (typeof amount === "number" || typeof amount === "string"),
+    ));
+
 const isLine = (value: unknown): value is CalculatorLineType => {
   if (!value || typeof value !== "object") return false;
   const line = value as Record<string, unknown>;
   return (
+    isByMonth(line.byMonth) &&
     typeof line.id === "string" &&
     typeof line.name === "string" &&
     (line.type === TransactionType.In || line.type === TransactionType.Out) &&
