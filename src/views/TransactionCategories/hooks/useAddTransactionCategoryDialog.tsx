@@ -7,7 +7,8 @@ import { usePostDialog } from "@sito/dashboard-app";
 import { useManager } from "providers";
 
 // hooks
-import { TransactionCategoriesQueryKeys, useMutationErrorHandler } from "hooks";
+import { TransactionCategoriesQueryKeys } from "hooks";
+import { useCategoryMutationError } from "./useCategoryMutationError";
 
 // utils
 import { addEmptyTransactionCategory, formToDto } from "../utils";
@@ -20,7 +21,7 @@ import type { AddTransactionCategoryDto, TransactionCategoryDto } from "lib";
 
 export function useAddTransactionCategoryDialog() {
   const { t } = useTranslation();
-  const handleMutationError = useMutationErrorHandler();
+  const handleMutationError = useCategoryMutationError();
 
   const manager = useManager();
 
@@ -34,10 +35,7 @@ export function useAddTransactionCategoryDialog() {
     mutationFn: (data) => manager.TransactionCategories.insert(data),
     onSuccessMessage: t("_pages:common.actions.add.successMessage"),
     title: t("_pages:transactionCategories.forms.add"),
-    onError: (error) =>
-      handleMutationError(error, {
-        uniqueKey: "_entities:transactionCategory.name.unique",
-      }),
+    onError: handleMutationError,
     ...TransactionCategoriesQueryKeys.all(),
   });
 

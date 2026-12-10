@@ -419,6 +419,28 @@
         "Out": "Salida"
       },
       "required": "El tipo es requerido"
+    },
+    "code": {
+      "label": "Código",
+      "helper": "Una o dos letras, o un número. Se puede dejar vacío.",
+      "unique": "Ya hay otra categoría del mismo tipo con ese código"
+    },
+    "parent": {
+      "label": "Grupo",
+      "none": "Ninguno (es un grupo)",
+      "locked": "Tiene categorías dentro, así que no puede ir en otro grupo."
+    },
+    "allocation": {
+      "label": "Es una asignación",
+      "helper": "Sale de la cuenta pero no cuenta como gasto: diezmo, ahorro, inversión."
+    },
+    "budgetPercent": {
+      "label": "Objetivo (% de los ingresos)",
+      "range": "Debe estar entre 0 y 100",
+      "card": "Objetivo {{value}}"
+    },
+    "grouping": {
+      "invalid": "El grupo, el código o el objetivo no son válidos"
     }
   },
   "currency": {

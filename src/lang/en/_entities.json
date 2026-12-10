@@ -419,6 +419,28 @@
         "In": "Income",
         "Out": "Expense"
       }
+    },
+    "code": {
+      "label": "Code",
+      "helper": "One or two letters, or a number. Can be left empty.",
+      "unique": "Another category of the same type already uses that code"
+    },
+    "parent": {
+      "label": "Group",
+      "none": "None (it is a group)",
+      "locked": "It has categories inside, so it cannot go in another group."
+    },
+    "allocation": {
+      "label": "It is an allocation",
+      "helper": "Leaves the account but does not count as spending: tithe, savings, investment."
+    },
+    "budgetPercent": {
+      "label": "Target (% of income)",
+      "range": "Must be between 0 and 100",
+      "card": "Target {{value}}"
+    },
+    "grouping": {
+      "invalid": "The group, code or target is not valid"
     }
   },
   "currency": {

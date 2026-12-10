@@ -23,10 +23,24 @@ export interface TransactionCategoryFormType
   extends
     Omit<
       TransactionCategoryDto,
-      "deletedAt" | "createdAt" | "updatedAt" | "user"
+      | "deletedAt"
+      | "createdAt"
+      | "updatedAt"
+      | "user"
+      | "code"
+      | "parentId"
+      | "kind"
+      | "budgetPercent"
     >,
     FieldValues {
   userId: number;
+  code: string;
+  /** null = the category is a group. */
+  parentId: number | null;
+  /** Groups of type Out only: maps to kind 1 (allocation). */
+  isAllocation: boolean;
+  /** Raw input; "" = no target. Groups only. */
+  budgetPercent: string;
 }
 
 export type TransactionCategoryFormPropsType =
