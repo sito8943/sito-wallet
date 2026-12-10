@@ -3,7 +3,8 @@
 ### 🏠 Home
 
 - [ ] Guardar los filtros de las cards en config
-- [ ] Calculadora de predicción: importe distinto cada mes por línea mensual (ver `plans/PLAN-calculator-per-month.md`; Android 0.5.1)
+- [x] Calculadora de predicción: importe distinto cada mes por línea mensual (selector de mes, #128)
+- [ ] Calculadora en Android: sigue con el interruptor "Distinto cada mes" y un campo por mes; decidir si pasa al selector de mes de la web (ver `plans/PLAN-calculator-per-month.md`)
 - [x] Big Search en Home
 - [ ] Add calendar
 - [ ] Modo offline
@@ -66,6 +67,7 @@
 - [ ] Agregar sticky tabs y columns en Transactions
 - [ ] Fix Responsive tabs scrollable
 - [ ] Fixed Footer se mueve al expandir filtros
+- [ ] Quitar el override `.tab { !pb-2 }` de `src/styles/dashboard.css` cuando `@sito/dashboard-app` arregle el padding inferior de las tabs (sito8943/-sito-dashboard-app#133)
 
 ## 🐞 BUGS
 
