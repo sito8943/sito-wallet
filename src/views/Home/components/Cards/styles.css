@@ -38,8 +38,9 @@
   @apply flex items-center justify-between gap-1;
 }
 
+/* Poppins is taller than text-3xl's line height: the input scrolled vertically */
 .dashboard-card-title {
-  @apply w-full text-3xl max-sm:text-lg;
+  @apply w-full text-3xl leading-[normal] max-sm:text-lg;
 }
 
 /* An untitled card with a default title reads as titled, not as an empty field. */
