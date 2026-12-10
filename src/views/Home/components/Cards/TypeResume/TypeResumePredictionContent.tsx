@@ -12,6 +12,9 @@ import { PREDICTION_STATUS_ICON } from "./constants";
 // utils
 import { getPredictionDescriptionKey } from "./utils";
 
+// components
+import { InfoTooltip } from "components";
+
 // types
 import type { TypeResumePredictionContentPropsType } from "./types";
 
@@ -26,6 +29,7 @@ export const TypeResumePredictionContent = (
   const { status, progress, margin, expense, income, balance, minBalance } =
     prediction;
   const currencyProps = { currencyName, currencySymbol };
+  const hint = t("_pages:home.dashboard.transactionTypeResume.prediction.hint");
 
   return (
     <div className="type-resume-prediction">
@@ -55,17 +59,23 @@ export const TypeResumePredictionContent = (
           </p>
         </div>
       </div>
-      <p className="type-resume-prediction-progress">
-        {t("_pages:home.dashboard.transactionTypeResume.prediction.progress", {
-          elapsed: progress.elapsedDays,
-          total: progress.totalDays,
-        })}
-        {minBalance !== undefined &&
-          ` · ${t(
-            "_pages:home.dashboard.transactionTypeResume.prediction.minBalance",
-            { value: minBalance },
-          )}`}
-      </p>
+      <div className="type-resume-prediction-progress-row">
+        <p className="type-resume-prediction-progress">
+          {t(
+            "_pages:home.dashboard.transactionTypeResume.prediction.progress",
+            {
+              elapsed: progress.elapsedDays,
+              total: progress.totalDays,
+            },
+          )}
+          {minBalance !== undefined &&
+            ` · ${t(
+              "_pages:home.dashboard.transactionTypeResume.prediction.minBalance",
+              { value: minBalance },
+            )}`}
+        </p>
+        <InfoTooltip text={hint} />
+      </div>
       <div className="type-resume-prediction-table">
         <span aria-hidden="true" />
         <span className="type-resume-compare-header">
@@ -115,9 +125,6 @@ export const TypeResumePredictionContent = (
           />
         )}
       </div>
-      <p className="type-resume-prediction-hint">
-        {t("_pages:home.dashboard.transactionTypeResume.prediction.hint")}
-      </p>
     </div>
   );
 };

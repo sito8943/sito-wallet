@@ -4,9 +4,12 @@ import { TransactionType, TransactionTypeResumeTime } from "lib";
 import type { TransactionTypeResumeDto } from "lib";
 
 import {
+  amountFor,
+  amountPatchAt,
   clampMonths,
   getCalculatorPrefill,
   getFirstNegativeMonth,
+  inputAmountAt,
   parseCalculatorDraft,
   projectCalculator,
   resolveCalculatorState,
@@ -176,5 +179,69 @@ describe("calculator draft", () => {
         }),
       ),
     ).toMatchObject({ months: 36 });
+  });
+});
+
+describe("calculator per-month amounts", () => {
+  // Base 800; from month 3, 1000; from month 5, 500
+  const salary = {
+    ...line(TransactionType.In, 800),
+    byMonth: { 3: 1000, 5: "500" },
+  };
+  const months = [1, 2, 3, 4, 5, 6];
+
+  it("carries each typed amount forward until a later month changes it", () => {
+    expect(months.map((index) => amountFor(salary, index))).toEqual([
+      800, 800, 1000, 1000, 500, 500,
+    ]);
+    expect(
+      projectCalculator(
+        { startBalance: 0, months: 4, monthly: [salary], oneOff: [] },
+        now,
+      ).map((result) => result.income),
+    ).toEqual([0, 800, 800, 1000, 1000]);
+  });
+
+  it("a cleared month carries the previous one; a typed 0 counts 0", () => {
+    expect(amountFor({ ...salary, byMonth: { 3: "", 5: "500" } }, 4)).toBe(800);
+    expect(amountFor({ ...salary, byMonth: { 3: "0" } }, 6)).toBe(0);
+  });
+
+  it("the input shows what is typed on that month, or what it carries", () => {
+    expect(inputAmountAt(salary, 1)).toBe(800);
+    expect(inputAmountAt(salary, 4)).toBe(1000);
+    expect(inputAmountAt({ ...salary, byMonth: { 3: "" } }, 3)).toBe("");
+  });
+
+  it("editing month 1 changes the base; later months go to byMonth", () => {
+    expect(amountPatchAt(salary, 1, "900")).toEqual({ amount: "900" });
+    expect(amountPatchAt(salary, 4, "700")).toEqual({
+      byMonth: { 3: 1000, 4: "700", 5: "500" },
+    });
+  });
+
+  it("applies to expenses too", () => {
+    const rent = { ...line(TransactionType.Out, 300), byMonth: { 2: 450 } };
+    expect(
+      projectCalculator(
+        { startBalance: 1000, months: 3, monthly: [rent], oneOff: [] },
+        now,
+      ).map((result) => result.balance),
+    ).toEqual([1000, 700, 250, -200]);
+  });
+
+  it("keeps byMonth through a draft round trip", () => {
+    const draft = {
+      startBalance: null,
+      months: 3,
+      monthly: [salary],
+      oneOff: [],
+    };
+    expect(parseCalculatorDraft(JSON.stringify(draft))).toEqual(draft);
+    expect(
+      parseCalculatorDraft(
+        JSON.stringify({ ...draft, monthly: [{ ...salary, byMonth: [1] }] }),
+      ),
+    ).toBeNull();
   });
 });

@@ -14,6 +14,11 @@ export type CalculatorLineType = {
   amount: number | string;
   /** One-off lines only: 0 = this month, 1 = next month, … */
   month: number;
+  /**
+   * Monthly lines only: amount typed from a projected month (2+) onward; it
+   * carries forward until a later month changes it. `amount` is month 1.
+   */
+  byMonth?: Record<number, number | string>;
 };
 
 export type CalculatorStateType = {
@@ -71,6 +76,8 @@ export type TypeResumeCalculatorDialogPropsType =
 export type CalculatorLineRowPropsType = {
   kind: CalculatorLineKindType;
   line: CalculatorLineType;
+  /** Monthly lines: projected month whose amount the input shows and edits */
+  month: number;
   monthOptions: CalculatorMonthOptionType[];
   onChange: (patch: CalculatorLinePatchType) => void;
   onRemove: () => void;
@@ -78,7 +85,7 @@ export type CalculatorLineRowPropsType = {
 
 export type CalculatorLinesSectionPropsType = Omit<
   CalculatorLineRowPropsType,
-  "line" | "onChange" | "onRemove"
+  "line" | "month" | "onChange" | "onRemove"
 > & {
   lines: CalculatorLineType[];
   onAdd: () => void;

@@ -1,0 +1,5 @@
+@reference "../../styles/variables.css";
+
+.info-tooltip {
+  @apply shrink-0 cursor-help text-text-muted outline-none hover:text-text focus-visible:text-text;
+}

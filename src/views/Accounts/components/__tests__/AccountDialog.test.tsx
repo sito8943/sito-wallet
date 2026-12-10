@@ -154,6 +154,7 @@ vi.mock("@fortawesome/free-solid-svg-icons", () => ({
   faWallet: "wallet",
   faCreditCard: "credit-card",
   faPiggyBank: "piggy-bank",
+  faCircleInfo: "circle-info",
 }));
 
 const mockCurrenciesCommon = vi.fn(() => ({

@@ -28,3 +28,5 @@ export * from "./Money";
 export * from "./EntityAvatar";
 export * from "./ActivityItem";
 export * from "./Switch";
+export * from "./InfoTooltip";
+export * from "./FieldWithInfo";

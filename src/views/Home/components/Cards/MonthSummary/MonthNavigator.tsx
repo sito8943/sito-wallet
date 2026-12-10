@@ -14,7 +14,14 @@ import type { MonthSummaryNavigatorPropsType } from "./types";
 import { formatMonthLabel } from "./utils";
 
 export const MonthNavigator = (props: MonthSummaryNavigatorPropsType) => {
-  const { value, locale, canGoNext, onPrevious, onNext } = props;
+  const {
+    value,
+    locale,
+    canGoNext,
+    canGoPrevious = true,
+    onPrevious,
+    onNext,
+  } = props;
   const { t } = useTranslation();
 
   return (
@@ -23,6 +30,7 @@ export const MonthNavigator = (props: MonthSummaryNavigatorPropsType) => {
         type="button"
         className="month-summary-nav-button"
         onClick={onPrevious}
+        disabled={!canGoPrevious}
         aria-label={t("_pages:home.dashboard.monthSummary.previousMonth")}
       >
         <FontAwesomeIcon icon={faChevronLeft} />

@@ -177,6 +177,6 @@
   @apply italic opacity-80;
 }
 
-.type-resume-prediction-hint {
-  @apply text-xs text-text-muted;
+.type-resume-prediction-progress-row {
+  @apply flex items-center justify-between gap-3;
 }

@@ -5,6 +5,9 @@ import { Controller } from "react-hook-form";
 // @sito/dashboard-app
 import { TextInput, ParagraphInput } from "@sito/dashboard-app";
 
+// components
+import { FieldWithInfo } from "../../../components/FieldWithInfo";
+
 // types
 import type { CurrencyFormPropsType } from "../types";
 
@@ -77,32 +80,33 @@ export function CurrencyForm(props: CurrencyFormPropsType) {
           />
         )}
       />
-      <Controller
-        control={control}
-        name="exchangeRate"
-        disabled={isLoading}
-        rules={{
-          validate: (value) =>
-            value === null ||
-            value === undefined ||
-            String(value).trim() === "" ||
-            Number(value) > 0 ||
-            t("_entities:currency.exchangeRate.greaterThanZero"),
-        }}
-        render={({ field: { value, ...rest } }) => (
-          <TextInput
-            type="number"
-            min={0}
-            step="any"
-            value={value ?? ""}
-            autoComplete="off"
-            label={t("_entities:currency.exchangeRate.label")}
-            placeholder={t("_entities:currency.exchangeRate.placeholder")}
-            helperText={t("_entities:currency.exchangeRate.helper")}
-            {...rest}
-          />
-        )}
-      />
+      <FieldWithInfo info={t("_entities:currency.exchangeRate.helper")}>
+        <Controller
+          control={control}
+          name="exchangeRate"
+          disabled={isLoading}
+          rules={{
+            validate: (value) =>
+              value === null ||
+              value === undefined ||
+              String(value).trim() === "" ||
+              Number(value) > 0 ||
+              t("_entities:currency.exchangeRate.greaterThanZero"),
+          }}
+          render={({ field: { value, ...rest } }) => (
+            <TextInput
+              type="number"
+              min={0}
+              step="any"
+              value={value ?? ""}
+              autoComplete="off"
+              label={t("_entities:currency.exchangeRate.label")}
+              placeholder={t("_entities:currency.exchangeRate.placeholder")}
+              {...rest}
+            />
+          )}
+        />
+      </FieldWithInfo>
       <Controller
         control={control}
         name="description"

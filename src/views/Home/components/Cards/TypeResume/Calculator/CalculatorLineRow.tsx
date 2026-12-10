@@ -8,11 +8,15 @@ import { IconButton, SelectInput, TextInput } from "@sito/dashboard-app";
 // lib
 import { TransactionType } from "lib";
 
+// utils
+import { amountPatchAt, inputAmountAt, typedAmountAt } from "./utils";
+
 // types
 import type { CalculatorLineRowPropsType } from "./types";
 
 export const CalculatorLineRow = (props: CalculatorLineRowPropsType) => {
-  const { kind, line, monthOptions, onChange, onRemove } = props;
+  const { kind, line, month, monthOptions, onChange, onRemove } = props;
+  const monthly = kind === "monthly";
   const { t } = useTranslation();
 
   const typeOptions = useMemo(
@@ -50,11 +54,23 @@ export const CalculatorLineRow = (props: CalculatorLineRowPropsType) => {
         step="any"
         min={0}
         inputMode="decimal"
-        value={line.amount}
+        value={monthly ? inputAmountAt(line, month) : line.amount}
+        // A cleared month carries the previous one: show it as a hint
+        placeholder={
+          monthly && month > 1
+            ? String(typedAmountAt(line, month - 1))
+            : undefined
+        }
         label={t(
           "_pages:home.dashboard.transactionTypeResume.calculator.line.amount",
         )}
-        onChange={(event) => onChange({ amount: event.currentTarget.value })}
+        onChange={(event) =>
+          onChange(
+            monthly
+              ? amountPatchAt(line, month, event.currentTarget.value)
+              : { amount: event.currentTarget.value },
+          )
+        }
       />
       <SelectInput
         name={`calculator-${line.id}-type`}

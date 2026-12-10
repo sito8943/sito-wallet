@@ -8,7 +8,7 @@ import { TextInput } from "@sito/dashboard-app";
 import type { PhotoFormValues } from "lib";
 
 // components
-import { PhotoField } from "components";
+import { FieldWithInfo, PhotoField } from "components";
 
 // types
 import type { ProductFormPropsType } from "../types";
@@ -48,22 +48,23 @@ export function ProductForm(props: ProductFormPropsType) {
           />
         )}
       />
-      <Controller
-        control={control}
-        name="alias"
-        disabled={isLoading}
-        render={({ field: { value, ...rest } }) => (
-          <TextInput
-            maxLength={255}
-            autoComplete="off"
-            value={value ?? ""}
-            label={t("_entities:product.alias.label")}
-            placeholder={t("_entities:product.alias.placeholder")}
-            helperText={t("_entities:product.alias.helper")}
-            {...rest}
-          />
-        )}
-      />
+      <FieldWithInfo info={t("_entities:product.alias.helper")}>
+        <Controller
+          control={control}
+          name="alias"
+          disabled={isLoading}
+          render={({ field: { value, ...rest } }) => (
+            <TextInput
+              maxLength={255}
+              autoComplete="off"
+              value={value ?? ""}
+              label={t("_entities:product.alias.label")}
+              placeholder={t("_entities:product.alias.placeholder")}
+              {...rest}
+            />
+          )}
+        />
+      </FieldWithInfo>
       <PhotoField
         inputId={PRODUCT_PHOTO_INPUT_ID}
         disabled={isLoading}

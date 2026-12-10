@@ -23,8 +23,12 @@
 }
 
 /* Two halves, like the phone */
+.plan-targets-scope-row {
+  @apply flex items-center gap-3;
+}
+
 .plan-targets-scope {
-  @apply grid grid-cols-2 gap-1;
+  @apply grid flex-1 grid-cols-2 gap-1;
 }
 
 .plan-targets-scope-option {
@@ -59,10 +63,6 @@
 
 .plan-targets-input-action > span {
   @apply hidden sm:inline;
-}
-
-.plan-targets-info {
-  @apply cursor-help text-text-muted outline-none hover:text-text focus-visible:text-text;
 }
 
 .plan-targets-divider {

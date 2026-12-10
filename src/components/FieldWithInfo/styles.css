@@ -1,0 +1,10 @@
+@reference "../../styles/variables.css";
+
+.field-with-info {
+  @apply flex items-center gap-3;
+}
+
+/* The field takes the row; lib containers carry their own width rules */
+.field-with-info > :first-child {
+  @apply !w-auto min-w-0 flex-1;
+}

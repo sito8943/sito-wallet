@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faCheck,
-  faCircleInfo,
-  faTrash,
-} from "@fortawesome/free-solid-svg-icons";
+import { faCheck, faTrash } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import {
@@ -17,7 +13,7 @@ import {
 } from "@sito/dashboard-app";
 
 // components
-import { Switch } from "components";
+import { InfoTooltip, Switch } from "components";
 import { MonthNavigator } from "../../../components/Cards/MonthSummary/MonthNavigator";
 import { PlanTargetRow } from "./PlanTargetRow";
 
@@ -60,6 +56,7 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
   const saving =
     save.isPending || clear.isPending || planTargets.toggleRepeat.isPending;
   const monthLabel = formatMonthLabel(month, i18n.language);
+  const caption = t(`${KEY}.caption.${scope}`, { month: monthLabel });
 
   const resetDraft = () => {
     setDraft(null);
@@ -117,25 +114,28 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
           onNext={() => changeMonth(planTargets.nextMonth)}
         />
 
-        <div
-          className="plan-targets-scope"
-          role="group"
-          aria-label={t(`${KEY}.scopeLabel`)}
-        >
-          {Object.values(PlanTargetsScope).map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={scope === option}
-              className={classNames(
-                "month-summary-chip plan-targets-scope-option",
-                scope === option && "month-summary-chip--active",
-              )}
-              onClick={() => planTargets.setScope(option)}
-            >
-              {t(`${KEY}.scope.${option}`)}
-            </button>
-          ))}
+        <div className="plan-targets-scope-row">
+          <div
+            className="plan-targets-scope"
+            role="group"
+            aria-label={t(`${KEY}.scopeLabel`)}
+          >
+            {Object.values(PlanTargetsScope).map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={scope === option}
+                className={classNames(
+                  "month-summary-chip plan-targets-scope-option",
+                  scope === option && "month-summary-chip--active",
+                )}
+                onClick={() => planTargets.setScope(option)}
+              >
+                {t(`${KEY}.scope.${option}`)}
+              </button>
+            ))}
+          </div>
+          <InfoTooltip text={caption} />
         </div>
 
         <form
@@ -205,22 +205,11 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
             label={t(`${KEY}.repeat`)}
             onChange={(checked) => planTargets.toggleRepeat.mutate(checked)}
           >
-            <FontAwesomeIcon
-              icon={faCircleInfo}
-              tabIndex={0}
-              aria-label={t(`${KEY}.repeatHint`)}
-              data-tooltip-id="tooltip"
-              data-tooltip-content={t(`${KEY}.repeatHint`)}
-              className="plan-targets-info"
-            />
+            <InfoTooltip text={t(`${KEY}.repeatHint`)} />
           </Switch>
         </div>
 
         <hr className="plan-targets-divider" />
-
-        <p className="plan-targets-caption">
-          {t(`${KEY}.caption.${scope}`, { month: monthLabel })}
-        </p>
 
         {planTargets.isError && (
           <p className="plan-targets-error">{t(`${KEY}.loadFailed`)}</p>

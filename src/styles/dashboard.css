@@ -289,3 +289,14 @@ main,
 .dialog .autocomplete-suggestions-container {
   z-index: 50;
 }
+
+/* Forms space fields 1.75rem apart for the floating labels; stacked
+   checkboxes have none, so they sit closer together. */
+.form-container > .input-check-container + .input-check-container {
+  @apply -mt-4;
+}
+
+/* The lib tab only pads the top (pt-2), so the label sat on the bottom edge. */
+.tab {
+  @apply !pb-2;
+}
