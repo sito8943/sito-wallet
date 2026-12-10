@@ -60,6 +60,7 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
   const saving =
     save.isPending || clear.isPending || planTargets.toggleRepeat.isPending;
   const monthLabel = formatMonthLabel(month, i18n.language);
+  const caption = t(`${KEY}.caption.${scope}`, { month: monthLabel });
 
   const resetDraft = () => {
     setDraft(null);
@@ -117,25 +118,35 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
           onNext={() => changeMonth(planTargets.nextMonth)}
         />
 
-        <div
-          className="plan-targets-scope"
-          role="group"
-          aria-label={t(`${KEY}.scopeLabel`)}
-        >
-          {Object.values(PlanTargetsScope).map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={scope === option}
-              className={classNames(
-                "month-summary-chip plan-targets-scope-option",
-                scope === option && "month-summary-chip--active",
-              )}
-              onClick={() => planTargets.setScope(option)}
-            >
-              {t(`${KEY}.scope.${option}`)}
-            </button>
-          ))}
+        <div className="plan-targets-scope-row">
+          <div
+            className="plan-targets-scope"
+            role="group"
+            aria-label={t(`${KEY}.scopeLabel`)}
+          >
+            {Object.values(PlanTargetsScope).map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={scope === option}
+                className={classNames(
+                  "month-summary-chip plan-targets-scope-option",
+                  scope === option && "month-summary-chip--active",
+                )}
+                onClick={() => planTargets.setScope(option)}
+              >
+                {t(`${KEY}.scope.${option}`)}
+              </button>
+            ))}
+          </div>
+          <FontAwesomeIcon
+            icon={faCircleInfo}
+            tabIndex={0}
+            aria-label={caption}
+            data-tooltip-id="tooltip"
+            data-tooltip-content={caption}
+            className="plan-targets-info"
+          />
         </div>
 
         <form
@@ -217,10 +228,6 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
         </div>
 
         <hr className="plan-targets-divider" />
-
-        <p className="plan-targets-caption">
-          {t(`${KEY}.caption.${scope}`, { month: monthLabel })}
-        </p>
 
         {planTargets.isError && (
           <p className="plan-targets-error">{t(`${KEY}.loadFailed`)}</p>

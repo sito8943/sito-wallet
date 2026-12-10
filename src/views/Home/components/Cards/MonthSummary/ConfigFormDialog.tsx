@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import type { Option } from "@sito/dashboard-app";
@@ -37,6 +39,7 @@ export const ConfigFormDialog = (
 ) => {
   const { control, setValue } = props;
   const { t } = useTranslation();
+  const groupsHelper = t("_pages:home.dashboard.monthSummary.groupsHelper");
 
   const transactionCategories = useTransactionCategoriesCommon();
 
@@ -128,42 +131,51 @@ export const ConfigFormDialog = (
           />
         )}
       />
-      <Controller
-        control={control}
-        name="groupIds"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <AutocompleteInput
-            value={groupOptions.filter((group) =>
-              ((value as number[] | undefined) ?? []).includes(group.id),
-            )}
-            multiple
-            label={t("_pages:home.dashboard.monthSummary.groupsLabel")}
-            placeholder={t(
-              "_pages:home.dashboard.monthSummary.groupsPlaceholder",
-            )}
-            helperText={t("_pages:home.dashboard.monthSummary.groupsHelper")}
-            autoComplete={`${Tables.Transactions}-month-summary-groups`}
-            onChange={(nextValue) => {
-              const nextGroupIds = (
-                (nextValue as CommonTransactionCategoryDto[] | null) ?? []
-              ).map((group) => group.id);
-              onChange(nextGroupIds);
-              // Drop picked categories that left with their group.
-              const current = pickedCategoryIds;
-              const pruned = pruneCategoryIds(
-                namedCategories,
-                nextGroupIds,
-                current,
-              );
-              if (pruned.length !== current.length)
-                setValue?.("categoryIds", pruned);
-            }}
-            options={groupOptions}
-            containerClassName="dashboard-card-autocomplete-full"
-            {...rest}
-          />
-        )}
-      />
+      <div className="dashboard-card-field-row">
+        <Controller
+          control={control}
+          name="groupIds"
+          render={({ field: { value, onChange, ...rest } }) => (
+            <AutocompleteInput
+              value={groupOptions.filter((group) =>
+                ((value as number[] | undefined) ?? []).includes(group.id),
+              )}
+              multiple
+              label={t("_pages:home.dashboard.monthSummary.groupsLabel")}
+              placeholder={t(
+                "_pages:home.dashboard.monthSummary.groupsPlaceholder",
+              )}
+              autoComplete={`${Tables.Transactions}-month-summary-groups`}
+              onChange={(nextValue) => {
+                const nextGroupIds = (
+                  (nextValue as CommonTransactionCategoryDto[] | null) ?? []
+                ).map((group) => group.id);
+                onChange(nextGroupIds);
+                // Drop picked categories that left with their group.
+                const current = pickedCategoryIds;
+                const pruned = pruneCategoryIds(
+                  namedCategories,
+                  nextGroupIds,
+                  current,
+                );
+                if (pruned.length !== current.length)
+                  setValue?.("categoryIds", pruned);
+              }}
+              options={groupOptions}
+              containerClassName="dashboard-card-autocomplete-grow"
+              {...rest}
+            />
+          )}
+        />
+        <FontAwesomeIcon
+          icon={faCircleInfo}
+          tabIndex={0}
+          aria-label={groupsHelper}
+          data-tooltip-id="tooltip"
+          data-tooltip-content={groupsHelper}
+          className="dashboard-card-info"
+        />
+      </div>
       <Controller
         control={control}
         name="pickCategories"

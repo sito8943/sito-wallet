@@ -89,6 +89,14 @@
   @apply !w-[unset] flex-1;
 }
 
+.dashboard-card-field-row {
+  @apply flex items-center gap-3;
+}
+
+.dashboard-card-info {
+  @apply shrink-0 cursor-help text-text-muted outline-none hover:text-text focus-visible:text-text;
+}
+
 .dashboard-card-range-row {
   @apply flex items-center justify-start gap-2 max-xs:flex-col;
 }
