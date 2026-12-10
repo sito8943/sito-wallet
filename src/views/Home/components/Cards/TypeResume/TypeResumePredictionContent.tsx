@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import { classNames } from "@sito/dashboard-app";
@@ -12,6 +11,9 @@ import { PREDICTION_STATUS_ICON } from "./constants";
 
 // utils
 import { getPredictionDescriptionKey } from "./utils";
+
+// components
+import { InfoTooltip } from "components";
 
 // types
 import type { TypeResumePredictionContentPropsType } from "./types";
@@ -72,14 +74,7 @@ export const TypeResumePredictionContent = (
               { value: minBalance },
             )}`}
         </p>
-        <FontAwesomeIcon
-          icon={faCircleInfo}
-          tabIndex={0}
-          aria-label={hint}
-          data-tooltip-id="tooltip"
-          data-tooltip-content={hint}
-          className="type-resume-prediction-info"
-        />
+        <InfoTooltip text={hint} />
       </div>
       <div className="type-resume-prediction-table">
         <span aria-hidden="true" />

@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleInfo, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import { Button } from "@sito/dashboard-app";
 
 import { MonthNavigator } from "../../MonthSummary/MonthNavigator";
 import { CalculatorLineRow } from "./CalculatorLineRow";
+
+// components
+import { InfoTooltip } from "components";
 
 // types
 import type { CalculatorLinesSectionPropsType } from "./types";
@@ -49,14 +52,7 @@ export const CalculatorLinesSection = (
             onPrevious={() => setPicked(month - 1)}
             onNext={() => setPicked(month + 1)}
           />
-          <FontAwesomeIcon
-            icon={faCircleInfo}
-            tabIndex={0}
-            aria-label={fromMonthHint}
-            data-tooltip-id="tooltip"
-            data-tooltip-content={fromMonthHint}
-            className="type-resume-calculator-month-info"
-          />
+          <InfoTooltip text={fromMonthHint} />
         </div>
       )}
       {lines.map((line) => (

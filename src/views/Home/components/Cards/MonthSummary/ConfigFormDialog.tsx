@@ -1,8 +1,6 @@
 import { useMemo } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import type { Option } from "@sito/dashboard-app";
@@ -28,6 +26,9 @@ import {
 
 // utils
 import { getCategoryOptions, getGroupOptions, pruneCategoryIds } from "./utils";
+
+// components
+import { FieldWithInfo } from "components";
 
 // types
 import type { ConfigFormDialogPropsType, MonthSummaryFormType } from "./types";
@@ -131,7 +132,7 @@ export const ConfigFormDialog = (
           />
         )}
       />
-      <div className="dashboard-card-field-row">
+      <FieldWithInfo info={groupsHelper}>
         <Controller
           control={control}
           name="groupIds"
@@ -167,15 +168,7 @@ export const ConfigFormDialog = (
             />
           )}
         />
-        <FontAwesomeIcon
-          icon={faCircleInfo}
-          tabIndex={0}
-          aria-label={groupsHelper}
-          data-tooltip-id="tooltip"
-          data-tooltip-content={groupsHelper}
-          className="dashboard-card-info"
-        />
-      </div>
+      </FieldWithInfo>
       <Controller
         control={control}
         name="pickCategories"

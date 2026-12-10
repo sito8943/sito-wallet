@@ -65,10 +65,6 @@
   @apply hidden sm:inline;
 }
 
-.plan-targets-info {
-  @apply cursor-help text-text-muted outline-none hover:text-text focus-visible:text-text;
-}
-
 .plan-targets-divider {
   @apply border-border;
 }

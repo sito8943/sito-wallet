@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faCheck,
-  faCircleInfo,
-  faTrash,
-} from "@fortawesome/free-solid-svg-icons";
+import { faCheck, faTrash } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import {
@@ -17,7 +13,7 @@ import {
 } from "@sito/dashboard-app";
 
 // components
-import { Switch } from "components";
+import { InfoTooltip, Switch } from "components";
 import { MonthNavigator } from "../../../components/Cards/MonthSummary/MonthNavigator";
 import { PlanTargetRow } from "./PlanTargetRow";
 
@@ -139,14 +135,7 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
               </button>
             ))}
           </div>
-          <FontAwesomeIcon
-            icon={faCircleInfo}
-            tabIndex={0}
-            aria-label={caption}
-            data-tooltip-id="tooltip"
-            data-tooltip-content={caption}
-            className="plan-targets-info"
-          />
+          <InfoTooltip text={caption} />
         </div>
 
         <form
@@ -216,14 +205,7 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
             label={t(`${KEY}.repeat`)}
             onChange={(checked) => planTargets.toggleRepeat.mutate(checked)}
           >
-            <FontAwesomeIcon
-              icon={faCircleInfo}
-              tabIndex={0}
-              aria-label={t(`${KEY}.repeatHint`)}
-              data-tooltip-id="tooltip"
-              data-tooltip-content={t(`${KEY}.repeatHint`)}
-              className="plan-targets-info"
-            />
+            <InfoTooltip text={t(`${KEY}.repeatHint`)} />
           </Switch>
         </div>
 

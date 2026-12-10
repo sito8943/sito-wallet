@@ -180,7 +180,3 @@
 .type-resume-prediction-progress-row {
   @apply flex items-center justify-between gap-3;
 }
-
-.type-resume-prediction-info {
-  @apply shrink-0 cursor-help text-text-muted outline-none hover:text-text focus-visible:text-text;
-}
