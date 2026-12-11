@@ -22,6 +22,8 @@ export function ProviderPhoto(props: ProviderPhotoPropsType) {
         className={className}
         src={photo}
         alt={alt}
+        loading="lazy"
+        decoding="async"
         onError={() => onError?.()}
       />
     );
@@ -31,7 +33,6 @@ export function ProviderPhoto(props: ProviderPhotoPropsType) {
       className={className}
       endpoint={photo}
       alt={alt}
-      onError={() => onError?.()}
       onLoadError={onError}
     />
   );
