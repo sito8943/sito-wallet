@@ -214,17 +214,17 @@ export default defineConfig(({ command, mode, isPreview }) => {
           lang: "es",
           icons: [
             {
-              src: "pwa-192x192.png?v=2",
+              src: "pwa-192x192.png?v=3",
               sizes: "192x192",
               type: "image/png",
             },
             {
-              src: "pwa-512x512.png?v=2",
+              src: "pwa-512x512.png?v=3",
               sizes: "512x512",
               type: "image/png",
             },
             {
-              src: "maskable-icon-512x512.png?v=2",
+              src: "maskable-icon-512x512.png?v=3",
               sizes: "512x512",
               type: "image/png",
               purpose: "maskable",
