@@ -1,99 +1,49 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-
-// @sito/dashboard-app
-import { useAuth } from "@sito/dashboard-app";
+import { useState } from "react";
 
 // config
 import { config } from "../../config";
+
+// utils
+import { resolveImageUrl } from "./utils";
+
+// types
 import type { ImagePropsType } from "./types";
 
-const resolveUrl = (endpoint: string, baseUrl: string) => {
-  if (/^https?:\/\//i.test(endpoint)) return endpoint;
-  return `${baseUrl}${endpoint}`;
-};
-
+/**
+ * API photos come as signed URLs, so a plain `<img>` is enough: no token, the
+ * browser caches them and only loads the ones near the viewport.
+ */
 export const Image = (props: ImagePropsType) => {
   const {
     endpoint,
     fallback = null,
-    token,
     baseUrl,
     onLoadError,
+    onError,
+    loading = "lazy",
+    decoding = "async",
     ...rest
   } = props;
-  const { account } = useAuth();
 
-  const [src, setSrc] = useState<string | null>(null);
+  const src = endpoint.length
+    ? resolveImageUrl(endpoint, baseUrl ?? config.apiUrl)
+    : null;
+  // Keyed by URL so a new (re-signed) URL gets a fresh attempt.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  // Kept in a ref so a new callback identity doesn't refetch the image.
-  const onLoadErrorRef = useRef(onLoadError);
-  useEffect(() => {
-    onLoadErrorRef.current = onLoadError;
-  }, [onLoadError]);
+  if (!src || failedSrc === src) return <>{fallback}</>;
 
-  const parsedUrl = useMemo(
-    () => resolveUrl(endpoint, baseUrl ?? config.apiUrl),
-    [baseUrl, endpoint],
+  return (
+    <img
+      {...rest}
+      src={src}
+      loading={loading}
+      decoding={decoding}
+      onError={(event) => {
+        setFailedSrc(src);
+        onError?.(event);
+        onLoadError?.();
+      }}
+    />
   );
-
-  const parsedToken = token ?? account?.token;
-
-  useEffect(() => {
-    let currentUrl: string | null = null;
-    let disposed = false;
-    const controller = new AbortController();
-
-    const clearSource = () => {
-      if (disposed) return;
-      setSrc((prev) => {
-        if (prev) URL.revokeObjectURL(prev);
-        return null;
-      });
-    };
-
-    if (!endpoint.length) {
-      clearSource();
-      return;
-    }
-
-    clearSource();
-
-    void (async () => {
-      try {
-        const headers: HeadersInit = {};
-        if (parsedToken) headers.Authorization = `Bearer ${parsedToken}`;
-
-        const response = await fetch(parsedUrl, {
-          headers,
-          signal: controller.signal,
-        });
-
-        if (!response.ok) throw new Error(String(response.status));
-
-        const blob = await response.blob();
-        currentUrl = URL.createObjectURL(blob);
-
-        if (disposed) return;
-
-        setSrc((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return currentUrl;
-        });
-      } catch {
-        if (controller.signal.aborted) return;
-        clearSource();
-        onLoadErrorRef.current?.();
-      }
-    })();
-
-    return () => {
-      disposed = true;
-      controller.abort();
-      if (currentUrl) URL.revokeObjectURL(currentUrl);
-    };
-  }, [endpoint, parsedToken, parsedUrl]);
-
-  if (!src) return <>{fallback}</>;
-
-  return <img src={src} {...rest} />;
 };

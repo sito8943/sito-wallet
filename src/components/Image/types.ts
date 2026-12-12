@@ -6,8 +6,7 @@ export type ImagePropsType = Omit<
 > & {
   endpoint: string;
   fallback?: ReactNode;
-  token?: string;
   baseUrl?: string;
-  /** Called when the authenticated fetch fails (not on abort). */
+  /** Called when the image fails to load (expired signature, 404…). */
   onLoadError?: () => void;
 };

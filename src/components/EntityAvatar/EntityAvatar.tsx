@@ -63,6 +63,7 @@ export function EntityAvatar(props: EntityAvatarPropsType) {
             className={classNames("entity-avatar-image", imageClassName)}
             photo={parsedPhoto}
             alt={alt}
+            thumbnail
             onError={() => setFailedPhoto(parsedPhoto)}
           />
           {badge}
