@@ -5,6 +5,7 @@ import {
   getPhotoFileErrorKey,
   photoToFormValues,
   resolvePhotoPayload,
+  toThumbnailPhoto,
 } from "../photo";
 
 const signedLocal = "files/profile-photos/a.jpg?sig=x&exp=1";
@@ -64,5 +65,18 @@ describe("getPhotoFileErrorKey", () => {
     expect(
       getPhotoFileErrorKey(makeFile("image/jpeg", PHOTO_MAX_SIZE_BYTES + 1)),
     ).toBe("_entities:base.photo.tooLarge");
+  });
+});
+
+describe("toThumbnailPhoto", () => {
+  it("asks the API for the small copy of an uploaded photo", () => {
+    expect(toThumbnailPhoto(signedLocal)).toBe(`${signedLocal}&size=thumb`);
+    expect(toThumbnailPhoto("files/profile-photos/a.jpg")).toBe(
+      "files/profile-photos/a.jpg?size=thumb",
+    );
+  });
+
+  it("leaves external URLs alone", () => {
+    expect(toThumbnailPhoto(external)).toBe(external);
   });
 });

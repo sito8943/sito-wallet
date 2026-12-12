@@ -1,8 +1,21 @@
-import { PHOTO_ALLOWED_TYPES, PHOTO_MAX_SIZE_BYTES } from "./constants";
+import {
+  PHOTO_ALLOWED_TYPES,
+  PHOTO_MAX_SIZE_BYTES,
+  PHOTO_THUMB_QUERY,
+} from "./constants";
 import type { PhotoFormValues } from "./types";
 
 export const isExternalPhoto = (value?: string | null): boolean =>
   /^https?:\/\//i.test(value?.trim() ?? "");
+
+/**
+ * Small version of an uploaded photo for avatars. External URLs are third-party
+ * images, so they are returned unchanged.
+ */
+export const toThumbnailPhoto = (photo: string): string => {
+  if (isExternalPhoto(photo)) return photo;
+  return `${photo}${photo.includes("?") ? "&" : "?"}${PHOTO_THUMB_QUERY}`;
+};
 
 export const photoToFormValues = (photo?: string | null): PhotoFormValues => ({
   photo: photo ?? "",
