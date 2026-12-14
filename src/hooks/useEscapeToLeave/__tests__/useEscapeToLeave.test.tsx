@@ -52,6 +52,23 @@ describe("useEscapeToLeave", () => {
     expect(onLeave).not.toHaveBeenCalled();
   });
 
+  it("skips an Escape an overlay already handled (e.g. the open side menu)", () => {
+    const onLeave = vi.fn();
+    renderHook(() => useEscapeToLeave(onLeave));
+    const handled = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+    handled.preventDefault();
+
+    document.body.dispatchEvent(handled);
+    expect(onLeave).not.toHaveBeenCalled();
+
+    pressEscape();
+    expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+
   it("does nothing when disabled or unmounted", () => {
     const onLeave = vi.fn();
     const { unmount } = renderHook(() => useEscapeToLeave(onLeave, false));
