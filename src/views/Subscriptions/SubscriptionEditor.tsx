@@ -17,6 +17,7 @@ import { QueryError } from "components";
 
 import {
   SubscriptionsQueryKeys,
+  useEscapeToLeave,
   useInvalidateCatalogs,
   useMobileNavbar,
   useMutationErrorHandler,
@@ -75,6 +76,7 @@ const parseSubscriptionId = (value?: string): number | null => {
 export function SubscriptionEditor() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  useEscapeToLeave(() => navigate(AppRoutes.subscriptions));
   const { showSuccessNotification } = useNotification();
   const handleMutationError = useMutationErrorHandler();
   const invalidateCatalogs = useInvalidateCatalogs();
