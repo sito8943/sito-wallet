@@ -34,7 +34,7 @@ export const CalculatorLineRow = (props: CalculatorLineRowPropsType) => {
   );
 
   return (
-    <div className="type-resume-calculator-line">
+    <div className="type-resume-calculator-line" data-kind={kind}>
       <TextInput
         name={`calculator-${line.id}-name`}
         autoComplete="off"
