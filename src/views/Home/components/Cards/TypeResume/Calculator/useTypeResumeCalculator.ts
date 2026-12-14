@@ -3,6 +3,8 @@ import { useCallback, useMemo, useState } from "react";
 import type {
   CalculatorLineKindType,
   CalculatorLinePatchType,
+  CalculatorModeType,
+  CalculatorPeriodType,
   CalculatorStateType,
   UseTypeResumeCalculatorPropsType,
 } from "./types";
@@ -62,6 +64,17 @@ export function useTypeResumeCalculator(
     [update],
   );
 
+  const setMode = useCallback(
+    (mode: CalculatorModeType) => update((current) => ({ ...current, mode })),
+    [update],
+  );
+
+  const setPeriod = useCallback(
+    (period: CalculatorPeriodType) =>
+      update((current) => ({ ...current, period })),
+    [update],
+  );
+
   const addLine = useCallback(
     (kind: CalculatorLineKindType) =>
       update((current) => ({
@@ -107,6 +120,8 @@ export function useTypeResumeCalculator(
     hasDraft: draft !== null,
     setStartBalance,
     setMonths,
+    setMode,
+    setPeriod,
     addLine,
     updateLine,
     removeLine,

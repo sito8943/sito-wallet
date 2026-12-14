@@ -1,10 +1,16 @@
+import type { MoneyCurrencyType } from "components";
 import type {
   TransactionType,
   TransactionTypeResumeDto,
   TransactionTypeResumeTime,
 } from "lib";
 
-export type CalculatorLineKindType = "monthly" | "oneOff";
+export type CalculatorLineKindType = "monthly" | "oneOff" | "pending";
+
+/** projection: month by month ahead; period: until the current period ends */
+export type CalculatorModeType = "projection" | "period";
+
+export type CalculatorPeriodType = "day" | "week" | "month";
 
 export type CalculatorLineType = {
   id: string;
@@ -27,6 +33,10 @@ export type CalculatorStateType = {
   months: number;
   monthly: CalculatorLineType[];
   oneOff: CalculatorLineType[];
+  mode: CalculatorModeType;
+  period: CalculatorPeriodType;
+  /** Period mode: income/expenses still to come before the period ends */
+  pending: CalculatorLineType[];
 };
 
 export type CalculatorPrefillType = Omit<
@@ -40,6 +50,16 @@ export type CalculatorMonthResultType = {
   index: number;
   /** First day of the projected month */
   date: Date;
+  income: number;
+  expense: number;
+  balance: number;
+};
+
+export type CalculatorPeriodResultType = {
+  /** Last day of the period */
+  end: Date;
+  /** Days left counting today (today = 1) */
+  daysLeft: number;
   income: number;
   expense: number;
   balance: number;
@@ -91,4 +111,10 @@ export type CalculatorLinesSectionPropsType = Omit<
   onAdd: () => void;
   onChange: (id: string, patch: CalculatorLinePatchType) => void;
   onRemove: (id: string) => void;
+};
+
+export type CalculatorPeriodSummaryPropsType = {
+  period: CalculatorPeriodType;
+  result: CalculatorPeriodResultType;
+  currency: MoneyCurrencyType;
 };
