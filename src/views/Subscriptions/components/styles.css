@@ -55,3 +55,7 @@
 .subscription-billing-log-toggle {
   @apply mb-5;
 }
+
+.subscription-billing-log-edit-transaction {
+  @apply flex w-fit items-center gap-2;
+}

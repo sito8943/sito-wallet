@@ -30,6 +30,7 @@ import { useTransactionCategoriesCommon } from "../../../hooks/queries/useTransa
 import { usePurchaseProvidersCommon } from "../../../hooks/queries/usePurchaseProvidersCommon";
 
 // components
+import { FieldWithInfo } from "../../../components/FieldWithInfo";
 import { TransactionProductsField } from "./TransactionProductsField";
 import { getRewardsPointsLabel } from "./TransactionRewardsPoints";
 
@@ -45,6 +46,7 @@ export function TransactionForm(props: TransactionFormPropsType) {
     setValue,
     lockCategory = false,
     lockAccount = false,
+    dateLockedInfo,
   } = props;
   const { t, i18n } = useTranslation();
 
@@ -104,6 +106,33 @@ export function TransactionForm(props: TransactionFormPropsType) {
   // Points of the saved transaction (edit only); add forms have none.
   const rewardsPoints = useWatch({ control, name: "rewardsPoints" });
   const formAccount = useWatch({ control, name: "account" });
+
+  // readOnly, not disabled: react-hook-form drops disabled fields on submit.
+  const dateField = (
+    <Controller
+      control={control}
+      rules={{
+        required: t("_entities:transaction.date.required"),
+      }}
+      name="date"
+      disabled={isLoading}
+      render={({ field: { value, ...rest } }) => (
+        <TextInput
+          required
+          maxLength={20}
+          value={value ?? ""}
+          type="datetime-local"
+          readOnly={!!dateLockedInfo}
+          autoComplete={`${Tables.Transactions}-${t(
+            "_entities:transaction.date.label",
+          )}`}
+          label={t("_entities:transaction.date.label")}
+          placeholder={t("_entities:transaction.date.placeholder")}
+          {...rest}
+        />
+      )}
+    />
+  );
 
   return (
     <>
@@ -204,28 +233,11 @@ export function TransactionForm(props: TransactionFormPropsType) {
         )}
       />
 
-      <Controller
-        control={control}
-        rules={{
-          required: t("_entities:transaction.date.required"),
-        }}
-        name="date"
-        disabled={isLoading}
-        render={({ field: { value, ...rest } }) => (
-          <TextInput
-            required
-            maxLength={20}
-            value={value ?? ""}
-            type="datetime-local"
-            autoComplete={`${Tables.Transactions}-${t(
-              "_entities:transaction.date.label",
-            )}`}
-            label={t("_entities:transaction.date.label")}
-            placeholder={t("_entities:transaction.date.placeholder")}
-            {...rest}
-          />
-        )}
-      />
+      {dateLockedInfo ? (
+        <FieldWithInfo info={dateLockedInfo}>{dateField}</FieldWithInfo>
+      ) : (
+        dateField
+      )}
       <Controller
         control={control}
         name="purchaseProvider"

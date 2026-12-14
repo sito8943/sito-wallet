@@ -5,10 +5,14 @@ import { useTranslation } from "react-i18next";
 import type { Option } from "@sito/dashboard-app";
 import {
   AutocompleteInput,
+  Button,
   CheckInput,
   ParagraphInput,
   TextInput,
 } from "@sito/dashboard-app";
+
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faReceipt } from "@fortawesome/free-solid-svg-icons";
 
 import { useCurrenciesCommon } from "hooks/queries/useCurrenciesCommon";
 import { Tables } from "lib";
@@ -24,6 +28,7 @@ export function SubscriptionBillingLogForm(
     control,
     editingBillingLog = false,
     isLoading,
+    onEditTransaction,
     open,
     setValue,
     selectedSubscription,
@@ -181,6 +186,19 @@ export function SubscriptionBillingLogForm(
             />
           )}
         />
+      ) : null}
+
+      {editingBillingLog && onEditTransaction ? (
+        <Button
+          type="button"
+          variant="outlined"
+          className="subscription-billing-log-edit-transaction"
+          disabled={formDisabled}
+          onClick={onEditTransaction}
+        >
+          <FontAwesomeIcon icon={faReceipt} />
+          {t("_pages:subscriptions.actions.editBillingLog.editTransaction")}
+        </Button>
       ) : null}
     </>
   );

@@ -57,6 +57,8 @@ export interface AddSubscriptionBillingLogDialogPropsType extends TriggerFormDia
   selectedSubscription: SubscriptionDto | null;
   /** Editing keeps the loaded values and hides create-only fields. */
   editingBillingLog?: boolean;
+  /** Opens the linked transaction above the payment dialog. */
+  onEditTransaction?: () => void;
 }
 
 export type EditSubscriptionBillingLogDialogPropsType =
@@ -69,14 +71,13 @@ export interface SubscriptionActivitySidebarPropsType {
   billingLogs: SubscriptionBillingLogDto[];
   billingLogsLoading?: boolean;
   billingLogsError?: unknown;
-  onBillingLogClick?: (transactionId: number) => void;
   onEditBillingLog?: (log: SubscriptionBillingLogDto) => void;
   onDeleteBillingLog?: (log: SubscriptionBillingLogDto) => void;
 }
 
 export interface SubscriptionBillingLogItemPropsType {
   log: SubscriptionBillingLogDto;
-  onClick?: (transactionId: number) => void;
+  /** Clicking the item edits the payment. */
   onEdit?: (log: SubscriptionBillingLogDto) => void;
   onDelete?: (log: SubscriptionBillingLogDto) => void;
 }

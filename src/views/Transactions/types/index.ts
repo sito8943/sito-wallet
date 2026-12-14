@@ -108,6 +108,8 @@ export type TransactionFormPropsType =
   FormDialogPropsType<TransactionFormType> & {
     lockCategory?: boolean;
     lockAccount?: boolean;
+    /** When set, the date is read-only and this explains where to change it. */
+    dateLockedInfo?: string;
     account?: CommonAccountDto | null;
   };
 

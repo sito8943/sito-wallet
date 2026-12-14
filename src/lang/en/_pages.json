@@ -1312,12 +1312,14 @@
         "title": "Register payment",
         "for": "Subscription",
         "successMessage": "Payment registered successfully",
-        "openTransaction": "Edit the transaction for the {{amount}} payment on {{paidAt}}"
+        "openBillingLog": "Edit the {{amount}} payment on {{paidAt}}"
       },
       "editBillingLog": {
         "text": "Edit payment",
         "title": "Edit payment",
-        "successMessage": "Payment updated successfully"
+        "successMessage": "Payment updated successfully",
+        "editTransaction": "Edit transaction",
+        "dateLocked": "Change the date from the subscription payment"
       },
       "deleteBillingLog": {
         "text": "Delete payment",
