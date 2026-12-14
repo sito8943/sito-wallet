@@ -182,10 +182,6 @@ export function TransactionProductsDialog(
                 disabled={isLoading}
                 onClick={() => remove(index)}
                 aria-label={t("_entities:transaction.products.remove")}
-                data-tooltip-id="tooltip"
-                data-tooltip-content={t(
-                  "_entities:transaction.products.remove",
-                )}
               />
             </div>
             <div className="transaction-products-dialog-row-details">

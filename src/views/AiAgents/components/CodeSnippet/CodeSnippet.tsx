@@ -32,8 +32,6 @@ export function CodeSnippet(props: CodeSnippetPropsType) {
           color="primary"
           className="ai-agents-snippet-copy"
           aria-label={copyLabel}
-          data-tooltip-id="tooltip"
-          data-tooltip-content={copyLabel}
           onClick={() => void copy(code)}
         />
       </div>

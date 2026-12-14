@@ -108,8 +108,7 @@ export function ProfilePhoto({
             onClick={onDelete}
             disabled={isUploading}
             color="error"
-            data-tooltip-id="tooltip"
-            data-tooltip-content={t("_pages:profile.photo.delete")}
+            aria-label={t("_pages:profile.photo.delete")}
             className="profile-photo-action"
           />
         )}

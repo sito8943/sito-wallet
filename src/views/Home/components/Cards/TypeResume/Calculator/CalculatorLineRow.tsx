@@ -95,10 +95,6 @@ export const CalculatorLineRow = (props: CalculatorLineRowPropsType) => {
         color="error"
         className="type-resume-calculator-line-remove"
         onClick={onRemove}
-        data-tooltip-id="tooltip"
-        data-tooltip-content={t(
-          "_pages:home.dashboard.transactionTypeResume.calculator.line.remove",
-        )}
         aria-label={t(
           "_pages:home.dashboard.transactionTypeResume.calculator.line.remove",
         )}

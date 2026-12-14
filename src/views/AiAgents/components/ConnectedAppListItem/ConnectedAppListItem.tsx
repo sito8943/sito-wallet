@@ -79,8 +79,6 @@ export function ConnectedAppListItem(props: ConnectedAppListItemPropsType) {
         type="button"
         disabled={disabled}
         aria-label={`${editLabel}: ${grant.clientName}`}
-        data-tooltip-id="tooltip"
-        data-tooltip-content={editLabel}
         onClick={() => onEdit(grant)}
       />
       <IconButton

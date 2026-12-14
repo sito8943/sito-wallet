@@ -72,8 +72,6 @@ export function ApiKeyListItem(props: ApiKeyListItemPropsType) {
         type="button"
         disabled={disabled}
         aria-label={`${editLabel}: ${apiKey.name}`}
-        data-tooltip-id="tooltip"
-        data-tooltip-content={editLabel}
         onClick={() => onEdit(apiKey)}
       />
       <IconButton

@@ -245,10 +245,6 @@ export const DashboardCard = <TForm extends FieldValues>(
               restDragHandleProps["aria-label"] ??
               t("_pages:home.dashboard.reorder.handle")
             }
-            title={
-              restDragHandleProps.title ??
-              t("_pages:home.dashboard.reorder.handle")
-            }
           />
         ) : null}
         <div className="dashboard-card-filter-button">
@@ -256,8 +252,6 @@ export const DashboardCard = <TForm extends FieldValues>(
             disabled={headerDisabled}
             onClick={() => setShowFilters((v) => !v)}
             icon={faFilter}
-            data-tooltip-id="tooltip"
-            data-tooltip-content={t("_accessibility:buttons.filters")}
             aria-label={t("_accessibility:buttons.filters")}
           />
           {showActiveFiltersBadge && activeFiltersCount > 0 ? (
@@ -272,8 +266,6 @@ export const DashboardCard = <TForm extends FieldValues>(
           onClick={onDelete}
           color="error"
           icon={faTrash}
-          data-tooltip-id="tooltip"
-          data-tooltip-content={t("_pages:common.actions.delete.text")}
           aria-label={t("_pages:common.actions.delete.text")}
         />
       </div>

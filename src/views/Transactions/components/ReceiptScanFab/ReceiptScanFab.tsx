@@ -60,8 +60,6 @@ export function ReceiptScanFab(props: ReceiptScanFabPropsType) {
         color="primary"
         disabled={disabled || isScanning}
         onClick={() => document.getElementById(RECEIPT_SCAN_INPUT_ID)?.click()}
-        data-tooltip-id="tooltip"
-        data-tooltip-content={label}
         aria-label={label}
         className={classNames(
           "receipt-scan-fab fixed right-4 bottom-5 z-30 !h-12 !w-12 !min-w-0 !rounded-full !p-0 shadow-lg sm:hidden",
