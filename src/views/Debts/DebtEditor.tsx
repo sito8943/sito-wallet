@@ -18,6 +18,7 @@ import { QueryError } from "components";
 import {
   AccountsQueryKeys,
   DebtsQueryKeys,
+  useEscapeToLeave,
   useInvalidateCatalogs,
   useMobileNavbar,
   useMutationErrorHandler,
@@ -87,6 +88,7 @@ export function DebtEditor() {
   const addPayment = useAddDebtPaymentDialog();
 
   const goToDebts = useCallback(() => navigate(AppRoutes.debts), [navigate]);
+  useEscapeToLeave(goToDebts);
   const loanTransaction = useDebtLoanTransaction(goToDebts);
   // Values of the debt being created, to prefill the loan transaction.
   const createdDebtForm = useRef<DebtFormType | null>(null);

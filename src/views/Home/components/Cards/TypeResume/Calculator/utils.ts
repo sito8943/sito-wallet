@@ -5,6 +5,8 @@ import {
   CALCULATOR_DEFAULT_MONTHS,
   CALCULATOR_MAX_MONTHS,
   CALCULATOR_MIN_MONTHS,
+  CALCULATOR_MODES,
+  CALCULATOR_PERIODS,
   CALCULATOR_STORAGE_PREFIX,
 } from "./constants";
 import type {
@@ -12,6 +14,8 @@ import type {
   CalculatorLineType,
   CalculatorMonthOptionType,
   CalculatorMonthResultType,
+  CalculatorPeriodResultType,
+  CalculatorPeriodType,
   CalculatorPrefillType,
   CalculatorStateType,
   GetCalculatorPrefillParamsType,
@@ -143,6 +147,64 @@ export const getFirstNegativeMonth = (
 ): CalculatorMonthResultType | undefined =>
   results.find((result) => result.balance < 0);
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Last day of the current day/week/month (weeks run Sunday to Saturday) */
+export const getPeriodEnd = (period: CalculatorPeriodType, now: Date): Date => {
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const day = now.getDate();
+  if (period === "day") return new Date(year, month, day);
+  if (period === "week") return new Date(year, month, day + 6 - now.getDay());
+  return new Date(year, month + 1, 0);
+};
+
+/**
+ * Balance when the current period ends: start balance plus the pending
+ * income minus the pending expenses typed for what is left of it.
+ */
+export const projectPeriod = (
+  state: CalculatorPrefillType,
+  now: Date,
+): CalculatorPeriodResultType => {
+  const end = getPeriodEnd(state.period, now);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const total = (type: TransactionType) =>
+    round(
+      state.pending
+        .filter((line) => line.type === type)
+        .reduce((sum, line) => sum + Math.abs(toAmount(line.amount)), 0),
+    );
+  const income = total(TransactionType.In);
+  const expense = total(TransactionType.Out);
+  return {
+    end,
+    daysLeft: Math.round((end.getTime() - today.getTime()) / DAY_MS) + 1,
+    income,
+    expense,
+    balance: round(toAmount(state.startBalance) + income - expense),
+  };
+};
+
+/** Period the "until end of period" mode starts on, from the card time */
+export const getDefaultPeriod = (
+  time: TransactionTypeResumeTime,
+): CalculatorPeriodType => {
+  if (
+    time === TransactionTypeResumeTime.CurrentDay ||
+    time === TransactionTypeResumeTime.PreviousDay
+  ) {
+    return "day";
+  }
+  if (
+    time === TransactionTypeResumeTime.CurrentWeek ||
+    time === TransactionTypeResumeTime.PreviousWeek
+  ) {
+    return "week";
+  }
+  return "month";
+};
+
 /** Last month's total of a resume, when the card time allows to know it */
 const getPreviousMonthTotal = (
   time: TransactionTypeResumeTime,
@@ -189,6 +251,9 @@ export const getCalculatorPrefill = (
       month: 1,
     })),
     oneOff: [],
+    mode: "projection",
+    period: getDefaultPeriod(time),
+    pending: [],
   };
 };
 
@@ -241,6 +306,10 @@ export const parseCalculatorDraft = (
   try {
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const { startBalance, months, monthly, oneOff } = parsed;
+    // Drafts saved before the period mode lack these: fall back to defaults
+    const mode = parsed.mode ?? "projection";
+    const period = parsed.period ?? "month";
+    const pending = parsed.pending ?? [];
     if (
       !(
         startBalance === null ||
@@ -251,11 +320,23 @@ export const parseCalculatorDraft = (
       !Array.isArray(monthly) ||
       !Array.isArray(oneOff) ||
       !monthly.every(isLine) ||
-      !oneOff.every(isLine)
+      !oneOff.every(isLine) ||
+      !(CALCULATOR_MODES as readonly unknown[]).includes(mode) ||
+      !(CALCULATOR_PERIODS as readonly unknown[]).includes(period) ||
+      !Array.isArray(pending) ||
+      !pending.every(isLine)
     ) {
       return null;
     }
-    return { startBalance, months: clampMonths(months), monthly, oneOff };
+    return {
+      startBalance,
+      months: clampMonths(months),
+      monthly,
+      oneOff,
+      mode: mode as CalculatorStateType["mode"],
+      period: period as CalculatorPeriodType,
+      pending,
+    };
   } catch {
     return null;
   }
@@ -287,6 +368,14 @@ export const formatCalculatorMonth = (date: Date, locale: string): string =>
   new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }).format(
     date,
   );
+
+/** "sáb, 20 dic": last day of the period */
+export const formatCalculatorPeriodEnd = (date: Date, locale: string): string =>
+  new Intl.DateTimeFormat(locale, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }).format(date);
 
 /** Month 0 reads "now"; the rest, "dic 2026" */
 export const getCalculatorMonthLabel = (

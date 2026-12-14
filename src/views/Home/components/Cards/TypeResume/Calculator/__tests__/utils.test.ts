@@ -9,9 +9,11 @@ import {
   clampMonths,
   getCalculatorPrefill,
   getFirstNegativeMonth,
+  getPeriodEnd,
   inputAmountAt,
   parseCalculatorDraft,
   projectCalculator,
+  projectPeriod,
   resolveCalculatorState,
   toAmount,
 } from "../utils";
@@ -237,11 +239,120 @@ describe("calculator per-month amounts", () => {
       monthly: [salary],
       oneOff: [],
     };
-    expect(parseCalculatorDraft(JSON.stringify(draft))).toEqual(draft);
+    expect(parseCalculatorDraft(JSON.stringify(draft))).toEqual({
+      ...draft,
+      mode: "projection",
+      period: "month",
+      pending: [],
+    });
     expect(
       parseCalculatorDraft(
         JSON.stringify({ ...draft, monthly: [{ ...salary, byMonth: [1] }] }),
       ),
     ).toBeNull();
+  });
+});
+
+describe("calculator period mode", () => {
+  // Wednesday 2026-12-16
+  const wednesday = new Date(2026, 11, 16, 18, 30);
+  const pendingLine = (type: TransactionType, amount: number | string) => ({
+    id: `${type}-${amount}`,
+    name: "",
+    type,
+    amount,
+    month: 1,
+  });
+  const state = (
+    patch: Partial<CalculatorPrefillType>,
+  ): CalculatorPrefillType => ({
+    startBalance: 300,
+    months: 6,
+    monthly: [],
+    oneOff: [],
+    mode: "period",
+    period: "week",
+    pending: [],
+    ...patch,
+  });
+
+  it("ends today, on Saturday or on the last day of the month", () => {
+    expect(getPeriodEnd("day", wednesday)).toEqual(new Date(2026, 11, 16));
+    expect(getPeriodEnd("week", wednesday)).toEqual(new Date(2026, 11, 19));
+    expect(getPeriodEnd("month", wednesday)).toEqual(new Date(2026, 11, 31));
+    // Saturday is already the last day of its week
+    expect(getPeriodEnd("week", new Date(2026, 11, 19))).toEqual(
+      new Date(2026, 11, 19),
+    );
+  });
+
+  it("adds pending income and subtracts pending expenses", () => {
+    const result = projectPeriod(
+      state({
+        pending: [
+          pendingLine(TransactionType.Out, "120.5"),
+          pendingLine(TransactionType.Out, 200),
+          pendingLine(TransactionType.In, 50),
+        ],
+      }),
+      wednesday,
+    );
+
+    expect(result).toMatchObject({
+      income: 50,
+      expense: 320.5,
+      balance: 29.5,
+      daysLeft: 4,
+    });
+  });
+
+  it("counts today as a day left", () => {
+    expect(projectPeriod(state({ period: "day" }), wednesday)).toMatchObject({
+      daysLeft: 1,
+      balance: 300,
+    });
+    expect(projectPeriod(state({ period: "month" }), wednesday).daysLeft).toBe(
+      16,
+    );
+  });
+
+  it("starts on the card period", () => {
+    const prefill = (time: TransactionTypeResumeTime) =>
+      getCalculatorPrefill({
+        time,
+        primaryType: TransactionType.Out,
+        incomeName: "In",
+        expenseName: "Out",
+      });
+
+    expect(prefill(TransactionTypeResumeTime.CurrentDay).period).toBe("day");
+    expect(prefill(TransactionTypeResumeTime.CurrentWeek).period).toBe("week");
+    expect(prefill(TransactionTypeResumeTime.CurrentYear).period).toBe("month");
+    expect(prefill(TransactionTypeResumeTime.CurrentMonth).mode).toBe(
+      "projection",
+    );
+  });
+
+  it("rejects drafts with an unknown mode or period", () => {
+    const draft = {
+      startBalance: null,
+      months: 3,
+      monthly: [],
+      oneOff: [],
+      pending: [],
+    };
+    expect(
+      parseCalculatorDraft(JSON.stringify({ ...draft, mode: "other" })),
+    ).toBeNull();
+    expect(
+      parseCalculatorDraft(
+        JSON.stringify({ ...draft, mode: "period", period: "year" }),
+      ),
+    ).toBeNull();
+    expect(
+      parseCalculatorDraft(
+        JSON.stringify({ ...draft, mode: "period", period: "day" }),
+      ),
+    ).toMatchObject({ mode: "period", period: "day" });
   });
 });

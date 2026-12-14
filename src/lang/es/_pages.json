@@ -177,7 +177,32 @@
           },
           "final": "Saldo en {{month}}:",
           "negative": "En {{month}} el saldo queda en negativo",
-          "reset": "Restablecer"
+          "reset": "Restablecer",
+          "mode": "Modo",
+          "modes": {
+            "projection": "Próximos meses",
+            "period": "Hasta fin de periodo"
+          },
+          "period": "Periodo",
+          "periods": {
+            "day": "Hoy",
+            "week": "Esta semana",
+            "month": "Este mes"
+          },
+          "periodEnd": {
+            "day": "hoy",
+            "week": "esta semana",
+            "month": "este mes"
+          },
+          "pending": {
+            "title": "Pendiente hasta el final",
+            "add": "Añadir ingreso o gasto pendiente",
+            "placeholder": "Ej. Compra, alquiler"
+          },
+          "periodFinal": "Saldo al final de {{period}} ({{date}}):",
+          "periodNegative": "Al final de {{period}} el saldo queda en negativo",
+          "daysLeft_one": "Queda {{count}} día",
+          "daysLeft_other": "Quedan {{count}} días"
         }
       },
       "currentBalance": {

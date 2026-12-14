@@ -177,7 +177,32 @@
           },
           "final": "Balance in {{month}}:",
           "negative": "In {{month}} the balance goes negative",
-          "reset": "Reset"
+          "reset": "Reset",
+          "mode": "Mode",
+          "modes": {
+            "projection": "Next months",
+            "period": "Until end of period"
+          },
+          "period": "Period",
+          "periods": {
+            "day": "Today",
+            "week": "This week",
+            "month": "This month"
+          },
+          "periodEnd": {
+            "day": "today",
+            "week": "this week",
+            "month": "this month"
+          },
+          "pending": {
+            "title": "Still to come",
+            "add": "Add pending income or expense",
+            "placeholder": "E.g. Groceries, rent"
+          },
+          "periodFinal": "Balance at the end of {{period}} ({{date}}):",
+          "periodNegative": "By the end of {{period}} the balance goes negative",
+          "daysLeft_one": "{{count}} day left",
+          "daysLeft_other": "{{count}} days left"
         }
       },
       "currentBalance": {
