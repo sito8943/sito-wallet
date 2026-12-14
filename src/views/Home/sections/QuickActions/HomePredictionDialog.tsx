@@ -132,10 +132,6 @@ export const HomePredictionDialog = (props: HomePredictionDialogPropsType) => {
           <IconButton
             onClick={filtersDialog.openDialog}
             icon={faFilter}
-            data-tooltip-id="tooltip"
-            data-tooltip-content={t(
-              "_pages:home.quickActions.prediction.filters",
-            )}
             aria-label={t("_pages:home.quickActions.prediction.filters")}
           />
           <IconButton

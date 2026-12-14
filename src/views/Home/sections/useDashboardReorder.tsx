@@ -233,7 +233,6 @@ export function useDashboardReorder(
       "data-tooltip-id": "tooltip",
       "data-tooltip-content": t("_pages:home.dashboard.reorder.handle"),
       "aria-label": t("_pages:home.dashboard.reorder.handle"),
-      title: t("_pages:home.dashboard.reorder.handle"),
     }),
     [bindHandleDrag, enabled, reorderMutation.isPending, sourceItems.length, t],
   );
