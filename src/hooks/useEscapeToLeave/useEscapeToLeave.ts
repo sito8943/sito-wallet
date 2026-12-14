@@ -5,6 +5,8 @@ import { isEditableTarget, isModalOpen } from "./utils";
 /**
  * Escape leaves a detail page (same as its Cancel). Inside a field the first
  * Escape only blurs it; while a dialog is open the dialog handles Escape.
+ * Escapes already handled (defaultPrevented), e.g. by the open side menu of
+ * @sito/dashboard-app >= 0.5.5, are skipped.
  */
 export function useEscapeToLeave(onLeave: () => void, enabled = true) {
   const onLeaveRef = useRef(onLeave);
