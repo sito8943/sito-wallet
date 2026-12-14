@@ -1,3 +1,4 @@
+import { useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
@@ -30,6 +31,7 @@ import {
  */
 export function useEditSubscriptionBillingLogDialog(
   selectedSubscription: SubscriptionDto | null,
+  openTransaction?: (transactionId: number) => void,
 ) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -86,8 +88,27 @@ export function useEditSubscriptionBillingLogDialog(
     ...SubscriptionsQueryKeys.all(),
   });
 
+  const [transactionId, setTransactionId] = useState<number | null>(null);
+  const { openDialog: baseOpenDialog } = formDialog;
+
+  /** Opens the dialog seeded with the log (no fetch) and keeps its transaction. */
+  const openBillingLog = useCallback(
+    (log: SubscriptionBillingLogDto) => {
+      setTransactionId(log.transactionId ?? null);
+      baseOpenDialog({ id: log.id, entity: log });
+    },
+    [baseOpenDialog],
+  );
+
+  const onEditTransaction =
+    openTransaction && transactionId !== null
+      ? () => openTransaction(transactionId)
+      : undefined;
+
   return {
     ...formDialog,
+    openBillingLog,
+    onEditTransaction,
     editingBillingLog: true,
     selectedSubscription,
   };

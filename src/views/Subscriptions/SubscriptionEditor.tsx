@@ -176,6 +176,7 @@ export function SubscriptionEditor() {
   });
   const editBillingLog = useEditSubscriptionBillingLogDialog(
     subscriptionQuery.data ?? null,
+    editTransaction.openDialog,
   );
 
   const subscriptionBillingLogsQuery = useQuery({
@@ -385,18 +386,21 @@ export function SubscriptionEditor() {
               billingLogs={subscriptionBillingLogsQuery.data?.items ?? []}
               billingLogsLoading={subscriptionBillingLogsQuery.isLoading}
               billingLogsError={subscriptionBillingLogsQuery.error}
-              onBillingLogClick={editTransaction.openDialog}
-              onEditBillingLog={(log) =>
-                editBillingLog.openDialog({ id: log.id, entity: log })
-              }
+              onEditBillingLog={editBillingLog.openBillingLog}
               onDeleteBillingLog={(log) => {
                 void deleteBillingLog.onClick(log.id);
               }}
             />
           ) : null}
           <AddSubscriptionBillingLogDialog {...addBillingLog} />
-          <EditTransactionDialog {...editTransaction} />
           <EditSubscriptionBillingLogDialog {...editBillingLog} />
+          {/* After the payment dialog so it stacks above it. */}
+          <EditTransactionDialog
+            {...editTransaction}
+            dateLockedInfo={t(
+              "_pages:subscriptions.actions.editBillingLog.dateLocked",
+            )}
+          />
           <ConfirmationDialog {...deleteBillingLog} />
           <AddCurrencyDialog {...addCurrency} />
           <AddSubscriptionProviderDialog {...addSubscriptionProvider} />

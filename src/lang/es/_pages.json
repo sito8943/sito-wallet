@@ -1312,12 +1312,14 @@
         "title": "Registrar pago",
         "for": "Suscripción",
         "successMessage": "Pago registrado correctamente",
-        "openTransaction": "Editar la transacción del pago de {{amount}} del {{paidAt}}"
+        "openBillingLog": "Editar el pago de {{amount}} del {{paidAt}}"
       },
       "editBillingLog": {
         "text": "Editar pago",
         "title": "Editar pago",
-        "successMessage": "Pago actualizado correctamente"
+        "successMessage": "Pago actualizado correctamente",
+        "editTransaction": "Editar transacción",
+        "dateLocked": "La fecha se cambia desde el pago de la suscripción"
       },
       "deleteBillingLog": {
         "text": "Eliminar pago",

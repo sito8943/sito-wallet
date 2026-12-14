@@ -21,7 +21,6 @@ export function SubscriptionActivitySidebar(
     billingLogs,
     billingLogsLoading,
     billingLogsError,
-    onBillingLogClick,
     onEditBillingLog,
     onDeleteBillingLog,
   } = props;
@@ -64,7 +63,6 @@ export function SubscriptionActivitySidebar(
               <SubscriptionBillingLogItem
                 key={log.id}
                 log={log}
-                onClick={onBillingLogClick}
                 onEdit={onEditBillingLog}
                 onDelete={onDeleteBillingLog}
               />

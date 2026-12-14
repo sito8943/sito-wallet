@@ -184,12 +184,14 @@ function TransactionFormWrapper({
   account,
   lockCategory = false,
   lockAccount = false,
+  dateLockedInfo,
   setValue: externalSetValue,
 }: {
   open: boolean;
   account?: typeof defaultAccount | null;
   lockCategory?: boolean;
   lockAccount?: boolean;
+  dateLockedInfo?: string;
   setValue?: ReturnType<typeof useForm>["setValue"];
 }) {
   const form = useForm({
@@ -212,6 +214,7 @@ function TransactionFormWrapper({
       isLoading={false}
       lockCategory={lockCategory}
       lockAccount={lockAccount}
+      dateLockedInfo={dateLockedInfo}
     />
   );
 }
@@ -313,6 +316,27 @@ describe("TransactionForm", () => {
 
     const accountCall = setValue.mock.calls.find(([key]) => key === "account");
     expect(accountCall).toBeUndefined();
+  });
+
+  it("makes the date read-only with an info tooltip when dateLockedInfo is set", () => {
+    render(
+      <TransactionFormWrapper
+        open={true}
+        account={defaultAccount}
+        dateLockedInfo="change it from the payment"
+      />,
+      { wrapper: makeWrapper() },
+    );
+
+    const dateEl = screen.getByTestId(
+      "text-input-_entities:transaction.date.label",
+    );
+    expect(dateEl).toHaveAttribute("readonly");
+    expect(dateEl).not.toBeDisabled();
+    expect(screen.getByLabelText("change it from the payment")).toHaveAttribute(
+      "data-tooltip-content",
+      "change it from the payment",
+    );
   });
 
   it("disables category autocomplete when lockCategory=true", () => {

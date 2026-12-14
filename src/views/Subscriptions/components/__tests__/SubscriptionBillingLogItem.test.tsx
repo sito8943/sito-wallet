@@ -50,19 +50,17 @@ const baseLog: SubscriptionBillingLogDto = {
 };
 
 describe("SubscriptionBillingLogItem", () => {
-  it("opens the linked transaction when the log has a transactionId", () => {
-    const onClick = vi.fn();
+  it("edits the payment on click, with or without a transaction", () => {
+    const onEdit = vi.fn();
+    const log = { ...baseLog, transactionId: null };
     render(
       <ul>
-        <SubscriptionBillingLogItem
-          log={{ ...baseLog, transactionId: 42 }}
-          onClick={onClick}
-        />
+        <SubscriptionBillingLogItem log={log} onEdit={onEdit} />
       </ul>,
     );
 
     const button = screen.getByRole("button", {
-      name: "_pages:subscriptions.actions.billingLog.openTransaction 1,234.50 €",
+      name: "_pages:subscriptions.actions.billingLog.openBillingLog 1,234.50 €",
     });
     expect(button).toHaveClass("activity-item-main");
     expect(screen.getByRole("listitem")).toHaveClass(
@@ -71,36 +69,28 @@ describe("SubscriptionBillingLogItem", () => {
     );
 
     fireEvent.click(button);
-    expect(onClick).toHaveBeenCalledWith(42);
+    expect(onEdit).toHaveBeenCalledWith(log);
   });
 
-  it("stays non-interactive without a transactionId", () => {
-    const onClick = vi.fn();
+  it("has no separate edit button", () => {
     render(
       <ul>
         <SubscriptionBillingLogItem
-          log={{ ...baseLog, transactionId: null }}
-          onClick={onClick}
+          log={{ ...baseLog, transactionId: 42 }}
+          onEdit={vi.fn()}
+          onDelete={vi.fn()}
         />
       </ul>,
     );
 
-    expect(screen.queryByRole("button")).toBeNull();
-    const item = screen.getByRole("listitem");
-    expect(item).toHaveClass("activity-item");
-    expect(item).not.toHaveClass("activity-item--clickable");
-    const amount = item.querySelector(".activity-item-amount");
-    expect(amount).toHaveTextContent("1,234.50 €");
-    expect(screen.getByText("€")).toHaveAttribute(
-      "data-tooltip-content",
-      "Euro",
-    );
-
-    fireEvent.click(item);
-    expect(onClick).not.toHaveBeenCalled();
+    expect(
+      screen.queryByRole("button", {
+        name: "_pages:subscriptions.actions.editBillingLog.text",
+      }),
+    ).toBeNull();
   });
 
-  it("stays non-interactive when no click handler is given", () => {
+  it("stays non-interactive without an edit handler", () => {
     render(
       <ul>
         <SubscriptionBillingLogItem log={{ ...baseLog, transactionId: 42 }} />
@@ -108,17 +98,26 @@ describe("SubscriptionBillingLogItem", () => {
     );
 
     expect(screen.queryByRole("button")).toBeNull();
+    const item = screen.getByRole("listitem");
+    expect(item).not.toHaveClass("activity-item--clickable");
+    expect(item.querySelector(".activity-item-amount")).toHaveTextContent(
+      "1,234.50 €",
+    );
+    expect(screen.getByText("€")).toHaveAttribute(
+      "data-tooltip-content",
+      "Euro",
+    );
   });
 
   it("offers delete beside the clickable log without nesting buttons", () => {
-    const onClick = vi.fn();
+    const onEdit = vi.fn();
     const onDelete = vi.fn();
     const log = { ...baseLog, transactionId: 42 };
     render(
       <ul>
         <SubscriptionBillingLogItem
           log={log}
-          onClick={onClick}
+          onEdit={onEdit}
           onDelete={onDelete}
         />
       </ul>,
@@ -131,6 +130,6 @@ describe("SubscriptionBillingLogItem", () => {
 
     fireEvent.click(deleteButton);
     expect(onDelete).toHaveBeenCalledWith(log);
-    expect(onClick).not.toHaveBeenCalled();
+    expect(onEdit).not.toHaveBeenCalled();
   });
 });
