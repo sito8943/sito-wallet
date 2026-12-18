@@ -41,7 +41,7 @@
 }
 
 .item-card-content {
-  @apply flex h-full w-full flex-col items-start justify-start;
+  @apply flex h-full w-full min-w-0 flex-col items-start justify-start;
 }
 
 .item-card-content--clickable {
@@ -60,8 +60,9 @@
   @apply text-text-muted;
 }
 
+/* Long names wrap inside the card instead of pushing it wider. */
 .item-card-title {
-  @apply flex items-center gap-2 text-start max-sm:text-sm;
+  @apply flex max-w-full min-w-0 items-center gap-2 text-start [overflow-wrap:anywhere] max-sm:text-sm;
 }
 
 .item-card-title--deleted {
