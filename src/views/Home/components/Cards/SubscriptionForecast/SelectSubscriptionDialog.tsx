@@ -3,13 +3,13 @@ import { useTranslation } from "react-i18next";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-import { Dialog, Empty, GlobalActions, Loading } from "@sito/dashboard-app";
+import { Dialog, Empty, GlobalActions } from "@sito/dashboard-app";
 
 import { Money } from "components";
-
 import type { SelectSubscriptionDialogPropsType } from "./types";
 
 import "../styles.css";
+import { DelayedLoading } from "components/DelayedLoading";
 
 export const SelectSubscriptionDialog = (
   props: SelectSubscriptionDialogPropsType,
@@ -34,7 +34,7 @@ export const SelectSubscriptionDialog = (
     >
       {isLoading ? (
         <div className="select-subscription-dialog-loading">
-          <Loading />
+          <DelayedLoading />
         </div>
       ) : errorMessage ? (
         <p className="select-subscription-dialog-empty">{errorMessage}</p>

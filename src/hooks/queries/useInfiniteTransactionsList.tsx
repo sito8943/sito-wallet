@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 
 // @sito/dashboard-app
 import type { QueryParam } from "@sito/dashboard-app";
@@ -63,6 +63,7 @@ export function useInfiniteTransactionsList(props: {
   );
 
   return useInfiniteQuery({
+    placeholderData: keepPreviousData,
     ...TransactionsQueryKeys.infiniteList(parsedQueries, parsedFilters),
     enabled: !!account?.id,
     initialPageParam: 0,

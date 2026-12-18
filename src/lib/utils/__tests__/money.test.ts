@@ -32,4 +32,29 @@ describe("formatAmount", () => {
       "1.56",
     );
   });
+
+  describe("compact", () => {
+    it("keeps amounts below 1000 exact, with cents", () => {
+      expect(formatAmount(999, "en", { compact: true })).toBe("999.00");
+      expect(formatAmount(999.99, "en", { compact: true })).toBe("999.99");
+      expect(formatAmount(-12.5, "es", { compact: true })).toBe("-12,50");
+    });
+
+    it("shortens amounts from 1000 up", () => {
+      expect(formatAmount(1000, "en", { compact: true })).toBe("1K");
+      expect(formatAmount(12345, "en", { compact: true })).toBe("12.3K");
+      expect(formatAmount(1234567, "en", { compact: true })).toBe("1.2M");
+      expect(formatAmount(-12345, "en", { compact: true })).toBe("-12.3K");
+    });
+
+    it("follows the language", () => {
+      expect(formatAmount(1500000, "es", { compact: true })).toMatch(
+        /^1,5\s?M$/,
+      );
+    });
+
+    it("is off by default", () => {
+      expect(formatAmount(12345, "en")).toBe("12,345.00");
+    });
+  });
 });

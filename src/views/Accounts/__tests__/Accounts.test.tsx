@@ -63,6 +63,7 @@ vi.mock("../../Transactions/components/AddTransactionDialog", () => ({
 }));
 
 vi.mock("components", () => ({
+  EmptyList: () => null,
   MobileSelectionBar: () => null,
   QueryError: () => null,
 }));

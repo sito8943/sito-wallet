@@ -2,11 +2,10 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Button, Loading } from "@sito/dashboard-app";
+import { Button } from "@sito/dashboard-app";
 
 // components
 import { QueryError } from "components";
-
 // components
 import { FeedbackListItem } from "../FeedbackListItem";
 
@@ -15,6 +14,7 @@ import { splitFeedbackByStatus } from "../../utils";
 
 // types
 import type { FeedbackSectionPropsType } from "../../types";
+import { DelayedLoading } from "components/DelayedLoading";
 
 /** Open entries first; resolved ones behind a toggle. */
 export function FeedbackSection(props: FeedbackSectionPropsType) {
@@ -54,7 +54,7 @@ export function FeedbackSection(props: FeedbackSectionPropsType) {
         />
       ) : isLoading ? (
         <div className="feedback-loading">
-          <Loading />
+          <DelayedLoading />
         </div>
       ) : entries.length === 0 ? (
         <p className="card-empty">{t("_pages:feedback.empty")}</p>

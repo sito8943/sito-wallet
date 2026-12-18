@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
@@ -6,11 +7,17 @@ import { Error } from "@sito/dashboard-app";
 // hooks
 import { useOnlineStatus } from "hooks";
 
+// providers
+import { useTrackFeature } from "providers";
+
+// components
+import { ErrorId } from "./ErrorId";
+
 // types
 import type { QueryErrorPropsType } from "./types";
 
 // utils
-import { getErrorMessageKey, toError } from "./utils";
+import { errorIdOf, getErrorMessageKey, toError } from "./utils";
 
 // styles
 import "./styles.css";
@@ -28,17 +35,33 @@ export const QueryError = (props: QueryErrorPropsType) => {
     compact = false,
     className,
     resetErrorBoundary,
+    onRetry,
     ...rest
   } = props;
   const { t } = useTranslation();
   const isOnline = useOnlineStatus();
+  const track = useTrackFeature();
+  const [retried, setRetried] = useState(false);
 
   const normalizedError = toError(error);
   const messageKey = getErrorMessageKey(normalizedError, isOnline);
 
-  return (
+  // Support asks for the id once asking again did not help; with nothing to
+  // retry there is nobody to ask again, so it shows at once.
+  const errorId = errorIdOf(error);
+  const canRetry = Boolean(onRetry || resetErrorBoundary);
+  const showErrorId = Boolean(errorId) && (retried || !canRetry);
+
+  const handleRetry = (retry: () => void) => () => {
+    track("error.retry");
+    setRetried(true);
+    retry();
+  };
+
+  const panel = (
     <Error
       {...rest}
+      onRetry={onRetry ? handleRetry(onRetry) : undefined}
       error={normalizedError}
       message={messageKey ? t(messageKey) : message}
       iconProps={compact ? null : undefined}
@@ -46,8 +69,17 @@ export const QueryError = (props: QueryErrorPropsType) => {
         compact ? ["query-error-compact", className].join(" ") : className
       }
       resetErrorBoundary={
-        resetErrorBoundary ? () => resetErrorBoundary() : undefined
+        resetErrorBoundary ? handleRetry(() => resetErrorBoundary()) : undefined
       }
     />
+  );
+
+  if (!showErrorId || !errorId) return panel;
+
+  return (
+    <>
+      {panel}
+      <ErrorId errorId={errorId} />
+    </>
   );
 };

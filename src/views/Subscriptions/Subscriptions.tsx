@@ -4,8 +4,6 @@ import { useNavigate } from "react-router-dom";
 // @sito/dashboard-app
 import {
   ConfirmationDialog,
-  Empty,
-  GlobalActions,
   ImportDialog,
   Page,
   PrettyGrid,
@@ -18,7 +16,7 @@ import {
 } from "@sito/dashboard-app";
 
 // icons
-import { faCoins, faPlus, faRepeat } from "@fortawesome/free-solid-svg-icons";
+import { faCoins } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // hooks
@@ -32,7 +30,7 @@ import {
 import { useAddSubscriptionBillingLogDialog } from "./hooks";
 
 // components
-import { MobileSelectionBar, QueryError } from "components";
+import { EmptyList, MobileSelectionBar, QueryError } from "components";
 import {
   AddSubscriptionBillingLogDialog,
   SubscriptionCard,
@@ -235,19 +233,12 @@ export function Subscriptions() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <Empty
-                message={t("_pages:subscriptions.empty")}
-                iconProps={{
-                  icon: faRepeat,
-                  className: "subscriptions-empty-icon",
-                }}
-                action={{
-                  icon: <FontAwesomeIcon icon={faPlus} />,
-                  id: GlobalActions.Add,
-                  disabled: isLoading || !subscriptionsClient,
-                  onClick: () => navigate(AppRoutes.subscriptionNew),
-                  tooltip: t("_pages:subscriptions.add"),
-                }}
+              <EmptyList
+                title={t("_pages:subscriptions.emptyTitle")}
+                text={t("_pages:subscriptions.empty")}
+                actionLabel={t("_pages:subscriptions.add")}
+                disabled={isLoading || !subscriptionsClient}
+                onAction={() => navigate(AppRoutes.subscriptionNew)}
               />
             }
             renderComponent={(subscription) => {

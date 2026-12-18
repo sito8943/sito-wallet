@@ -82,6 +82,7 @@ vi.mock("../../../hooks/queries/useHideDeletedEntitiesPreference", () => ({
 
 // providers
 vi.mock("providers", () => ({
+  useTrackFeature: () => vi.fn(),
   useManager: () => ({
     Transactions: {
       softDelete: vi.fn(),
@@ -92,6 +93,12 @@ vi.mock("providers", () => ({
     },
   }),
   useRegisterBottomNavAction: vi.fn(),
+}));
+
+vi.mock("components/EmptyList", () => ({
+  EmptyList: ({ text }: { text: string }) => (
+    <div data-testid="empty-state">{text}</div>
+  ),
 }));
 
 // Local hooks

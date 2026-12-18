@@ -69,6 +69,7 @@ vi.mock("providers", () => ({
 }));
 
 vi.mock("components", () => ({
+  EmptyList: () => null,
   MobileSelectionBar: () => null,
   QueryError: () => null,
 }));

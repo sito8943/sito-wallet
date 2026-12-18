@@ -146,11 +146,15 @@ export const Dashboard = () => {
         primary: responseItem?.primary,
         opposite: responseItem?.opposite,
         isLoading: typeResumeBatch.isLoading,
+        error: typeResumeBatch.error,
+        onRetry: () => void typeResumeBatch.refetch(),
       });
     });
 
     return batchResults;
   }, [
+    typeResumeBatch.error,
+    typeResumeBatch.refetch,
     typeResumeBatch.isLoading,
     typeResumeBatchItems,
     typeResumeBatchItemsByCardId,

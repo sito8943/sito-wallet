@@ -1,16 +1,15 @@
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Loading } from "@sito/dashboard-app";
 
 // components
 import { QueryError } from "components";
-
 // components
 import { ConnectedAppListItem } from "../ConnectedAppListItem";
 
 // types
 import type { ConnectedAppsSectionPropsType } from "../../types";
+import { DelayedLoading } from "components/DelayedLoading";
 
 /** Apps connected over OAuth (ChatGPT, claude.ai…) with a disconnect action. */
 export function ConnectedAppsSection(props: ConnectedAppsSectionPropsType) {
@@ -36,7 +35,7 @@ export function ConnectedAppsSection(props: ConnectedAppsSectionPropsType) {
         />
       ) : isLoading ? (
         <div className="ai-agents-loading">
-          <Loading />
+          <DelayedLoading />
         </div>
       ) : grants.length === 0 ? (
         <p className="card-empty">{t("_pages:aiAgents.apps.empty")}</p>

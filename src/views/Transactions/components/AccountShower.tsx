@@ -2,7 +2,6 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Loading } from "@sito/dashboard-app";
 import type { ActionType } from "@sito/dashboard-app";
 
 // icons
@@ -36,6 +35,7 @@ import {
 import { AccountSlider } from "./AccountSlider";
 
 import "./styles.css";
+import { DelayedLoading } from "components/DelayedLoading";
 
 const AccountShower = (props: AccountCarouselPropsType) => {
   const {
@@ -95,7 +95,7 @@ const AccountShower = (props: AccountCarouselPropsType) => {
       <div className={className}>
         {isLoading && (
           <div className="transaction-account-shower-loading">
-            <Loading
+            <DelayedLoading
               className="transaction-account-shower-loader"
               loaderClass="transaction-account-shower-loader-icon"
             />

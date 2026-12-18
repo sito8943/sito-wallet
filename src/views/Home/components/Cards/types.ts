@@ -33,6 +33,8 @@ type Common = {
   className?: string;
   isBusy?: boolean;
   loadingOverlay?: boolean;
+  /** Showing the previous answer while a new one loads: fades the card. */
+  isRefreshing?: boolean;
   headerActions?: ReactNode;
 };
 

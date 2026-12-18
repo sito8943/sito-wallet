@@ -1,0 +1,5 @@
+@reference "../../styles/variables.css";
+
+.empty-list {
+  @apply mx-auto max-w-md py-10;
+}

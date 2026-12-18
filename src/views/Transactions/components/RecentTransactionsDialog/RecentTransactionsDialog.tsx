@@ -1,10 +1,9 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Dialog, Empty, Loading } from "@sito/dashboard-app";
+import { Dialog, Empty } from "@sito/dashboard-app";
 
 import { QueryError } from "components";
-
 import type { TransactionDto } from "lib";
 
 import { useEditTransaction } from "../../hooks";
@@ -17,6 +16,7 @@ import type { RecentTransactionsDialogPropsType } from "./types";
 import { useRecentTransactions } from "./useRecentTransactions";
 
 import "./styles.css";
+import { DelayedLoading } from "components/DelayedLoading";
 
 export const RecentTransactionsDialog = (
   props: RecentTransactionsDialogPropsType,
@@ -40,7 +40,7 @@ export const RecentTransactionsDialog = (
     >
       <div className="recent-transactions-dialog-content">
         {isLoading ? (
-          <Loading className="recent-transactions-dialog-loading" />
+          <DelayedLoading className="recent-transactions-dialog-loading" />
         ) : error ? (
           <QueryError error={error} />
         ) : !transactions.length ? (

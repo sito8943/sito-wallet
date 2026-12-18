@@ -36,7 +36,9 @@
     "error": "An error occurred while searching",
     "types": {
       "page": "Page"
-    }
+    },
+    "noResultFor": "No results for “{{query}}”",
+    "clear": "Clear search"
   },
   "home": {
     "title": "Home",
@@ -246,7 +248,8 @@
       "subscriptionForecast": {
         "configTitle": "Configure subscription forecast",
         "placeholder": "Type the title",
-        "count": "{{count}} renewal(s)",
+        "count_one": "{{count}} renewal",
+        "count_other": "{{count}} renewals",
         "details": {
           "title": "Upcoming renewals",
           "empty": "No renewals in this range"
@@ -276,7 +279,8 @@
         "categoriesPlaceholder": "All categories",
         "empty": "No transactions for these filters",
         "total": "Total {{total}} {{symbol}}",
-        "periods": "{{count}} periods",
+        "periods_one": "{{count}} period",
+        "periods_other": "{{count}} periods",
         "perTransaction": "{{amount}} {{symbol}} per transaction ({{count}})",
         "period": {
           "week": "week",
@@ -856,7 +860,8 @@
           "title": "Import {{entity}}"
         },
         "previewExisting": "Already exists",
-        "previewCount": "Preview: {{count}} items"
+        "previewCount_one": "Preview: {{count}} item",
+        "previewCount_other": "Preview: {{count}} items"
       }
     }
   },
@@ -1190,7 +1195,8 @@
       "add": "New account",
       "edit": "Edit account",
       "editAria": "Click to edit account"
-    }
+    },
+    "emptyTitle": "No accounts yet"
   },
   "transactions": {
     "title": "Transactions",
@@ -1336,7 +1342,8 @@
       "action": "Subscription spending",
       "title": "Subscription spending",
       "period": "Period",
-      "charges": "{{count}} charge(s)",
+      "charges_one": "{{count}} charge",
+      "charges_other": "{{count}} charges",
       "empty": "No charges in this period",
       "noBaseCurrency": "Set a base currency in your profile to see the converted total.",
       "missingRates": "No exchange rate, left out of the total: {{currencies}}.",
@@ -1347,7 +1354,8 @@
         "next12Months": "Next 12 months",
         "restOfYear": "Rest of the year"
       }
-    }
+    },
+    "emptyTitle": "No subscriptions yet"
   },
   "subscriptionProviders": {
     "title": "Subscription providers",
@@ -1820,7 +1828,8 @@
       "title": "Record the transaction?",
       "body": "You lent money, so it left one of your accounts. Do you want to create the outgoing transaction now? You can pick the account and category.",
       "description": "Loan to {{counterparty}}: {{title}}"
-    }
+    },
+    "emptyTitle": "No debts yet"
   },
   "counterpartDelete": {
     "deleted": "Deleted.",

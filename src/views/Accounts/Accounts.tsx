@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus, faWallet } from "@fortawesome/free-solid-svg-icons";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import {
@@ -9,8 +9,6 @@ import {
   useRestoreDialog,
   useExportActionMutate,
   Page,
-  Empty,
-  GlobalActions,
   ConfirmationDialog,
   useImportDialog,
   ImportDialog,
@@ -35,7 +33,7 @@ import {
   TransferDialog,
 } from "./components";
 import { AddTransactionDialog } from "../Transactions/components/AddTransactionDialog";
-import { MobileSelectionBar, QueryError } from "components";
+import { EmptyList, MobileSelectionBar, QueryError } from "components";
 
 // hooks
 import {
@@ -245,21 +243,12 @@ export function Accounts() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <Empty
-                message={t("_pages:accounts.empty")}
-                iconProps={{
-                  icon: faWallet,
-                  className: "accounts-empty-icon",
-                }}
-                action={[
-                  {
-                    icon: <FontAwesomeIcon icon={faPlus} />,
-                    id: GlobalActions.Add,
-                    disabled: isLoading,
-                    onClick: () => addAccount.openDialog(),
-                    tooltip: t("_pages:accounts.add"),
-                  },
-                ]}
+              <EmptyList
+                title={t("_pages:accounts.emptyTitle")}
+                text={t("_pages:accounts.empty")}
+                actionLabel={t("_pages:accounts.add")}
+                disabled={isLoading}
+                onAction={() => addAccount.openDialog()}
               />
             }
             renderComponent={(account) => {

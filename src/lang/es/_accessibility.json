@@ -147,7 +147,9 @@
       "409": "La nueva contraseña entra en conflicto con la actual.",
       "503": "El servicio de contraseñas no está disponible temporalmente. Inténtalo más tarde."
     },
-    "404": "No se encontró el recurso solicitado."
+    "404": "No se encontró el recurso solicitado.",
+    "id": "ID del error",
+    "copyId": "Copiar ID del error"
   },
   "messages": {
     "saved": "Guardado correctamente",
@@ -155,5 +157,11 @@
     "message": "Nada que mostrar",
     "copied": "Copiado al portapapeles",
     "copyFailed": "No se pudo copiar al portapapeles"
+  },
+  "loading": {
+    "search": "Buscando…",
+    "balances": "Cargando saldos…",
+    "transactions": "Cargando transacciones…",
+    "page": "Cargando la página…"
   }
 }

@@ -4,14 +4,12 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 
 // @sito/dashboard-app
-import { Loading } from "@sito/dashboard-app";
 
 // providers
 import { useManager } from "providers";
 
 // components
 import { PrefabSubscriptionProvidersGrid } from "components";
-
 // hooks
 import { SubscriptionProvidersQueryKeys } from "hooks";
 
@@ -21,6 +19,7 @@ import type { PrefabSubscriptionProviderDto } from "lib";
 
 // types
 import type { AddPrefabSubscriptionProvidersDialogPropsType } from "../types";
+import { DelayedLoading } from "components/DelayedLoading";
 
 export function PrefabSubscriptionProvidersForm(
   props: AddPrefabSubscriptionProvidersDialogPropsType,
@@ -61,7 +60,7 @@ export function PrefabSubscriptionProvidersForm(
   if (loadingProviders) {
     return (
       <div className="prefab-suggestions-empty">
-        <Loading />
+        <DelayedLoading />
       </div>
     );
   }

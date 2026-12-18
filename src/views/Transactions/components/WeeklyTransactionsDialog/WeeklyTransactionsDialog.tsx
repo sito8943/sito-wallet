@@ -2,15 +2,9 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { SortOrder } from "@sito/dashboard-app";
-import {
-  Dialog,
-  Empty,
-  Loading,
-  TableOptionsProvider,
-} from "@sito/dashboard-app";
+import { Dialog, Empty, TableOptionsProvider } from "@sito/dashboard-app";
 
 import { QueryError, WalletTable } from "components";
-
 import { useWeeklyTransactionsList } from "../../hooks";
 import { TransactionCard } from "../TransactionCard";
 
@@ -26,6 +20,7 @@ import { sortWeeklyTransactions } from "./sort";
 import { getWeeklyTransactionsRangeLabel } from "./utils";
 
 import "./styles.css";
+import { DelayedLoading } from "components/DelayedLoading";
 
 export const WeeklyTransactionsDialog = (
   props: WeeklyTransactionsDialogPropsType,
@@ -90,7 +85,7 @@ export const WeeklyTransactionsDialog = (
         <p className="weekly-transactions-dialog-period">{dateRangeLabel}</p>
 
         {isLoading ? (
-          <Loading className="weekly-transactions-dialog-loading" />
+          <DelayedLoading className="weekly-transactions-dialog-loading" />
         ) : error ? (
           <QueryError error={error} />
         ) : !items.length ? (

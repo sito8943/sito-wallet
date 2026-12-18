@@ -5,11 +5,10 @@ import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // @sito/dashboard-app
-import { Button, Loading } from "@sito/dashboard-app";
+import { Button } from "@sito/dashboard-app";
 
 // components
 import { QueryError } from "components";
-
 // lib
 import { API_KEYS_MAX_ACTIVE } from "lib";
 
@@ -21,6 +20,7 @@ import { isApiKeyLimitReached } from "../../utils";
 
 // types
 import type { ApiKeysSectionPropsType } from "../../types";
+import { DelayedLoading } from "components/DelayedLoading";
 
 /** Active keys with create/revoke actions, or the empty state. */
 export function ApiKeysSection(props: ApiKeysSectionPropsType) {
@@ -81,7 +81,7 @@ export function ApiKeysSection(props: ApiKeysSectionPropsType) {
         />
       ) : isLoading ? (
         <div className="ai-agents-loading">
-          <Loading />
+          <DelayedLoading />
         </div>
       ) : apiKeys.length === 0 ? (
         <p className="card-empty">{t("_pages:aiAgents.keys.empty")}</p>

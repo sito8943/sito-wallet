@@ -18,12 +18,18 @@ import {
 } from "@sito/dashboard-app";
 import type { BottomNavigationItemType } from "@sito/dashboard-app";
 
+// @sito/ui
+import { Skeleton } from "@sito/ui";
+
 // providers
 import { useFeatureFlags } from "providers";
 import { useAppPreload } from "hooks";
 
 // components
 import { OfflineBanner, QueryError, SplashScreen } from "components";
+
+// styles
+import "./styles.css";
 
 // config
 import { config } from "../../config";
@@ -91,11 +97,14 @@ export function View() {
     [isFeatureEnabled, t],
   );
 
-  const showSplash = preloadLoading || shouldRedirect;
+  // The splash covers only what really blocks the app (a redirect to sign-in).
+  // The preload (feature flags) runs behind the shell: nav, title and footer
+  // are there at once, and only the page waits (flags decide what it queries).
+  const showSplash = shouldRedirect;
 
-  // The banner has to ride along with the splash screen too: an offline cold
-  // start sits here first, and without it that wait carries no explanation.
-  // The splash stays mounted so it fades out over the shell.
+  // The banner has to ride along with the splash screen too: a redirect sits
+  // here first, and without it that wait carries no explanation. The splash
+  // stays mounted so it fades out over the shell.
   return (
     <>
       {showSplash && <OfflineBanner className="offline-banner--splash" />}
@@ -130,7 +139,16 @@ export function View() {
             >
               <ErrorBoundary FallbackComponent={QueryError}>
                 <TableOptionsProvider>
-                  <Outlet />
+                  {preloadLoading ? (
+                    <Skeleton
+                      className="view-preload"
+                      variant="rows"
+                      count={4}
+                      label={t("_accessibility:loading.page")}
+                    />
+                  ) : (
+                    <Outlet />
+                  )}
                 </TableOptionsProvider>
               </ErrorBoundary>
             </AppShell>

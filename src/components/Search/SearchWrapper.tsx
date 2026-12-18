@@ -253,6 +253,12 @@ export const SearchWrapper = (props: SearchWrapperPropsType) => {
         items={[...searchResults, ...transactionResults]}
         recent={recent}
         show={showResults}
+        onClearSearch={() => {
+          setSearching("");
+          setSearchResults([]);
+          setLoading(false);
+          inputRef.current?.focus();
+        }}
         onClearRecent={() => {
           setRecent([]);
           toLocal(config.recentSearches, "");

@@ -47,6 +47,7 @@ import {
   getActiveFiltersCount,
   parseFormConfig,
 } from "./utils";
+import { QueryError } from "components";
 
 export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
   const { title, config, id, user, onDelete, dragHandleProps } = props;
@@ -92,7 +93,7 @@ export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
     [filters],
   );
 
-  const { data, isLoading } = useQuery<TransactionDto[]>({
+  const { data, isLoading, error, refetch } = useQuery<TransactionDto[]>({
     queryKey: [
       ...TransactionsQueryKeys.all().queryKey,
       "lastTransactions",
@@ -167,13 +168,17 @@ export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
           />
         )}
       >
-        {() => (
-          <LastTransactionsList
-            transactions={transactions}
-            isLoading={isLoading}
-            onClick={recentTransactionsDialog.handleOpen}
-          />
-        )}
+        {() =>
+          error && !data ? (
+            <QueryError error={error} compact onRetry={() => void refetch()} />
+          ) : (
+            <LastTransactionsList
+              transactions={transactions}
+              isLoading={isLoading}
+              onClick={recentTransactionsDialog.handleOpen}
+            />
+          )
+        }
       </DashboardCard>
       <AddTransactionDialog {...addTransaction} />
       <RecentTransactionsDialog

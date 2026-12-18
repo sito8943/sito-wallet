@@ -120,7 +120,9 @@
       "409": "The new password conflicts with the current one.",
       "503": "Password service is temporarily unavailable. Try again later."
     },
-    "404": "The requested resource was not found."
+    "404": "The requested resource was not found.",
+    "id": "Error ID",
+    "copyId": "Copy error ID"
   },
   "offline": {
     "banner": " Offline mode is active. Your data is saved locally."
@@ -155,5 +157,11 @@
     "autocomplete": {
       "empty": "No options available"
     }
+  },
+  "loading": {
+    "search": "Searching…",
+    "balances": "Loading balances…",
+    "transactions": "Loading transactions…",
+    "page": "Loading the page…"
   }
 }

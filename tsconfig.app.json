@@ -26,6 +26,7 @@
     "paths": {
       "assets": ["./src/assets"],
       "components": ["./src/components"],
+      "components/*": ["./src/components/*"],
       "lib": ["./src/lib"],
       "hooks": ["./src/hooks"],
       "hooks/*": ["./src/hooks/*"],

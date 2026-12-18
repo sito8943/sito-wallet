@@ -1,11 +1,10 @@
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Dialog, Empty, Loading, classNames } from "@sito/dashboard-app";
+import { Dialog, Empty, classNames } from "@sito/dashboard-app";
 
 // components
 import { QueryError } from "components";
-
 // lib
 import { formatAmount } from "lib";
 
@@ -23,6 +22,7 @@ import { ACCRUED_MAX_DECIMALS } from "../constants";
 import { formatDayLabel, formatMonthLabel, hasDailyDeposits } from "../utils";
 
 import "./styles.css";
+import { DelayedLoading } from "components/DelayedLoading";
 
 export const DailyBreakdownDialog = (props: DailyBreakdownDialogPropsType) => {
   const {
@@ -61,7 +61,7 @@ export const DailyBreakdownDialog = (props: DailyBreakdownDialogPropsType) => {
     >
       <div className="savings-projection-daily-content">
         {isLoading ? (
-          <Loading className="savings-projection-daily-loading" />
+          <DelayedLoading className="savings-projection-daily-loading" />
         ) : error ? (
           <QueryError error={error} />
         ) : !days.length ? (

@@ -5,8 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 
 import { Accordion } from "components";
-
-import { classNames, Loading } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard-app";
 
 import { Money } from "components";
 import { useTypeResumeCategoryTransactions } from "./useTypeResumeCategoryTransactions";
@@ -15,6 +14,7 @@ import { TransactionCard } from "views/Transactions/components/TransactionCard";
 import type { TypeResumeCategoryItemPropsType } from "./types";
 
 import "../styles.css";
+import { DelayedLoading } from "components/DelayedLoading";
 
 export const TypeResumeCategoryItem = (
   props: TypeResumeCategoryItemPropsType,
@@ -96,7 +96,7 @@ export const TypeResumeCategoryItem = (
       <Accordion open={open} contentClassName="type-resume-dialog-accordion">
         {isLoading ? (
           <div className="type-resume-dialog-transactions-loading">
-            <Loading />
+            <DelayedLoading />
           </div>
         ) : transactions.length === 0 ? (
           <p className="type-resume-dialog-transactions-empty">

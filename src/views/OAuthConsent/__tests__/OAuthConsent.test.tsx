@@ -160,11 +160,12 @@ describe("OAuthConsent", () => {
     vi.unstubAllGlobals();
   });
 
-  it("shows the loading state while the request loads", () => {
+  it("shows the loading state only after the loading delay", async () => {
     mockGetRequest.mockReturnValue(new Promise(() => {}));
     renderConsent();
 
-    expect(screen.getByText("loading")).toBeInTheDocument();
+    expect(screen.queryByText("loading")).not.toBeInTheDocument();
+    expect(await screen.findByText("loading")).toBeInTheDocument();
     expect(mockGetRequest).toHaveBeenCalledWith("req_1");
   });
 

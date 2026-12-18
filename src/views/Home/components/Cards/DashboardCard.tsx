@@ -17,6 +17,9 @@ import { useMutation } from "@tanstack/react-query";
 // debounce
 import { useDebouncedCallback } from "use-debounce";
 
+// @sito/ui
+import { useDelayedFlag } from "@sito/ui";
+
 // @sito/dashboard-app
 import {
   Badge,
@@ -81,6 +84,7 @@ export const DashboardCard = <TForm extends FieldValues>(
     className = "",
     isBusy = false,
     loadingOverlay = false,
+    isRefreshing = false,
     parseFormConfig,
     formToDto,
     configKeys,
@@ -185,6 +189,8 @@ export const DashboardCard = <TForm extends FieldValues>(
   };
 
   const [showFilters, setShowFilters] = useState(false);
+  // A quick answer shows no spinner; a slow one never blinks.
+  const showOverlay = useDelayedFlag(loadingOverlay);
 
   const headerDisabled = isBusy || updateTitle.isPending || formProps.isLoading;
   const dragHandleDisabled =
@@ -193,8 +199,14 @@ export const DashboardCard = <TForm extends FieldValues>(
     dragHandleProps ?? {};
 
   return (
-    <BaseCard className={classNames("dashboard-card", className)}>
-      {loadingOverlay ? <Loading className="dashboard-card-loading" /> : null}
+    <BaseCard
+      className={classNames(
+        "dashboard-card",
+        isRefreshing && "is-refreshing",
+        className,
+      )}
+    >
+      {showOverlay ? <Loading className="dashboard-card-loading" /> : null}
       <div className="dashboard-card-header">
         <input
           className={classNames(

@@ -36,7 +36,9 @@
     "error": "Ha ocurrido un error al buscar",
     "types": {
       "page": "Página"
-    }
+    },
+    "noResultFor": "Sin resultados para “{{query}}”",
+    "clear": "Limpiar búsqueda"
   },
   "home": {
     "title": "Inicio",
@@ -246,7 +248,8 @@
       "subscriptionForecast": {
         "configTitle": "Configurar previsión de suscripciones",
         "placeholder": "Escribe un título",
-        "count": "{{count}} renovación(es)",
+        "count_one": "{{count}} renovación",
+        "count_other": "{{count}} renovaciones",
         "details": {
           "title": "Próximas renovaciones",
           "empty": "Sin renovaciones en este rango"
@@ -276,7 +279,8 @@
         "categoriesPlaceholder": "Todas las categorías",
         "empty": "Sin transacciones para estos filtros",
         "total": "Total {{total}} {{symbol}}",
-        "periods": "{{count}} periodos",
+        "periods_one": "{{count}} periodo",
+        "periods_other": "{{count}} periodos",
         "perTransaction": "{{amount}} {{symbol}} por transacción ({{count}})",
         "period": {
           "week": "semana",
@@ -856,7 +860,8 @@
           "title": "Importar {{entity}}"
         },
         "previewExisting": "Ya existe",
-        "previewCount": "Vista previa: {{count}} elementos"
+        "previewCount_one": "Vista previa: {{count}} elemento",
+        "previewCount_other": "Vista previa: {{count}} elementos"
       }
     }
   },
@@ -1190,7 +1195,8 @@
       "add": "Nueva cuenta",
       "edit": "Editar cuenta",
       "editAria": "Haz clic para editar la cuenta"
-    }
+    },
+    "emptyTitle": "Aún no tienes cuentas"
   },
   "transactions": {
     "title": "Transacciones",
@@ -1336,7 +1342,8 @@
       "action": "Gasto en suscripciones",
       "title": "Gasto en suscripciones",
       "period": "Periodo",
-      "charges": "{{count}} cobro(s)",
+      "charges_one": "{{count}} cobro",
+      "charges_other": "{{count}} cobros",
       "empty": "Sin cobros en este periodo",
       "noBaseCurrency": "Define una moneda base en tu perfil para ver el total convertido.",
       "missingRates": "Sin tasa de cambio, no se suman al total: {{currencies}}.",
@@ -1347,7 +1354,8 @@
         "next12Months": "Próximos 12 meses",
         "restOfYear": "Resto del año"
       }
-    }
+    },
+    "emptyTitle": "Aún no tienes suscripciones"
   },
   "subscriptionProviders": {
     "title": "Proveedores de suscripción",
@@ -1820,7 +1828,8 @@
       "title": "¿Registrar la transacción?",
       "body": "Prestaste dinero, así que salió de una de tus cuentas. ¿Quieres crear la transacción de salida ahora? Podrás elegir la cuenta y la categoría.",
       "description": "Préstamo a {{counterparty}}: {{title}}"
-    }
+    },
+    "emptyTitle": "Aún no tienes deudas"
   },
   "counterpartDelete": {
     "deleted": "Borrado.",

@@ -12,9 +12,7 @@ import {
   useRestoreDialog,
   ConfirmationDialog,
   useTableOptions,
-  Empty,
   ExportDialog,
-  GlobalActions,
   ImportDialog,
   useImportDialog,
   useNotification,
@@ -22,7 +20,7 @@ import {
 } from "@sito/dashboard-app";
 
 // icons
-import { faPlus, faReceipt, faWallet } from "@fortawesome/free-solid-svg-icons";
+import { faReceipt } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // hooks
@@ -60,6 +58,7 @@ import {
   WeeklyTransactionsDialog,
 } from "./components";
 import { AddAccountDialog } from "../Accounts";
+import { EmptyList } from "components/EmptyList";
 import { EditTransactionCategoryDialog } from "../TransactionCategories/components";
 
 // lib
@@ -576,19 +575,12 @@ export function Transactions() {
       />
 
       {noAccounts ? (
-        <Empty
-          message={t("_pages:accounts.empty")}
-          iconProps={{
-            icon: faWallet,
-            className: "transactions-empty-icon",
-          }}
-          action={{
-            icon: <FontAwesomeIcon icon={faPlus} />,
-            id: GlobalActions.Add,
-            disabled: isAccountLoading,
-            onClick: () => addAccount.openDialog(),
-            tooltip: t("_pages:accounts.add"),
-          }}
+        <EmptyList
+          title={t("_pages:accounts.emptyTitle")}
+          text={t("_pages:accounts.empty")}
+          actionLabel={t("_pages:accounts.add")}
+          disabled={isAccountLoading}
+          onAction={() => addAccount.openDialog()}
         />
       ) : (
         <>

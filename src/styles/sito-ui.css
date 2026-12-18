@@ -1,0 +1,20 @@
+/* @sito/ui 0.15 tokens (skeleton, load error, empty state) mapped to the
+   wallet theme, so they follow light/dark like the rest of the app. The lib
+   sheet itself is imported in index.css, layered under the app's own rules. */
+@reference "./variables.css";
+
+:root {
+  --sito-ui-color-surface: var(--color-base-light);
+  --sito-ui-color-border: var(--color-border);
+  --sito-ui-skeleton-color: var(--color-base-dark);
+  --sito-ui-skeleton-radius: var(--radius-sm);
+  --sito-ui-skeleton-block-radius: var(--radius-xl);
+  --sito-ui-load-error-radius: var(--radius-xl);
+}
+
+/* Previous answer kept while the next one loads (list/filter hooks use
+   keepPreviousData): dimmed and inert, so nothing acts on stale rows. It eases
+   back in when the new data lands; reduced motion swaps without the fade. */
+.is-refreshing {
+  @apply pointer-events-none opacity-60 transition-opacity duration-300 ease-in-out motion-reduce:transition-none;
+}

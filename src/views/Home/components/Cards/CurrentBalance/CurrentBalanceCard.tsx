@@ -21,7 +21,7 @@ import {
 import { useAddTransaction } from "../../../../Transactions/hooks";
 
 // components
-import { Money } from "components";
+import { Money, QueryError } from "components";
 import { AdjustBalanceDialog } from "../../../../Accounts/components/AdjustBalanceDialog";
 import { TransferDialog } from "../../../../Accounts/components/TransferDialog";
 import { AddTransactionDialog } from "../../../../Transactions/components";
@@ -77,16 +77,35 @@ export const CurrentBalanceCard = (props: CurrentBalancePropsType) => {
   const isSingle = pickedAccounts.length === 1;
   const accountId = isSingle ? pickedAccounts[0].id : undefined;
 
-  const { data: accountData, isLoading: isLoadingAccount } = useAccountById({
+  const {
+    data: accountData,
+    isLoading: isLoadingAccount,
+    error: accountError,
+    refetch: refetchAccount,
+  } = useAccountById({
     id: accountId,
     includePendingDebts: showDebts,
     includeLastTransactions: showLastTransactions,
   });
-  const { data: accountsData, isLoading: isLoadingList } = useAccountsList({
+  const {
+    data: accountsData,
+    isLoading: isLoadingList,
+    error: listError,
+    refetch: refetchList,
+  } = useAccountsList({
     query: ACCOUNTS_LIST_QUERY,
     enabled: !isSingle,
   });
   const isLoading = isSingle ? isLoadingAccount : isLoadingList;
+  // A failed load is not an empty account: only a missing answer is an error.
+  const loadError = isSingle
+    ? !accountData
+      ? accountError
+      : null
+    : !accountsData
+      ? listError
+      : null;
+  const retryLoad = () => void (isSingle ? refetchAccount() : refetchList());
   const account = isSingle ? (accountData ?? null) : null;
   const listAccounts = useMemo(
     () =>
@@ -151,7 +170,9 @@ export const CurrentBalanceCard = (props: CurrentBalancePropsType) => {
       >
         {() => (
           <div className="current-balance-content">
-            {!isSingle ? (
+            {loadError ? (
+              <QueryError error={loadError} compact onRetry={retryLoad} />
+            ) : !isSingle ? (
               <AccountsBalanceList
                 accounts={listAccounts}
                 isLoading={isLoading}

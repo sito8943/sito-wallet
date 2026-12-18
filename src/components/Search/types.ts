@@ -28,6 +28,8 @@ export type SearchResultPropsType = {
   recent?: SearchResultType[];
   searching: string;
   onClearRecent?: () => void;
+  /** Empties the query (the "no results" Clear button). */
+  onClearSearch?: () => void;
   onRecentClick?: (item: SearchResultType) => void;
   onClose: () => void;
   isLoading: boolean;

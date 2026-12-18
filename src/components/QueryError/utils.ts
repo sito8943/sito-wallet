@@ -24,6 +24,22 @@ export const toError = (value: unknown): Error | null => {
   return null;
 };
 
+/**
+ * The server's request id for a failure, when the API client carries one.
+ * `@sito/dashboard-app` rejects with `{ status, message }` (plus an optional
+ * `requestId` from 0.5.6 on), so anything else yields no id.
+ */
+export const errorIdOf = (error: unknown): string | undefined => {
+  if (typeof error !== "object" || error === null) return undefined;
+  if (!("requestId" in error)) return undefined;
+
+  const { requestId } = error;
+
+  return typeof requestId === "string" && requestId.length > 0
+    ? requestId
+    : undefined;
+};
+
 const matches = (error: Error | null, fragments: string[]): boolean => {
   if (!error) return false;
 

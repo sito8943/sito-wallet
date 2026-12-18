@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useWeekly } from "../../../../../hooks/queries/useWeekly";
 
 // components
-import { Money } from "components";
+import { Money, QueryError } from "components";
 import { ConfigFormDialog } from "./ConfigFormDialog";
 import { ActiveFilters } from "./ActiveFilters";
 import { DashboardCard } from "../DashboardCard";
@@ -39,7 +39,9 @@ export const WeeklySpentCard = (props: WeeklySpentPropsType) => {
 
   const range = useMemo(() => getCurrentWeekRange(), []);
 
-  const { data, isLoading } = useWeekly({ ...filterConfig });
+  const { data, isLoading, isPlaceholderData, error, refetch } = useWeekly({
+    ...filterConfig,
+  });
 
   const amount = data?.currentWeek ?? 0;
   const symbol = data?.account?.currency?.symbol ?? "";
@@ -55,6 +57,7 @@ export const WeeklySpentCard = (props: WeeklySpentPropsType) => {
       dragHandleProps={dragHandleProps}
       isBusy={isLoading}
       loadingOverlay={isLoading}
+      isRefreshing={isPlaceholderData}
       parseFormConfig={parseFormConfig}
       formToDto={formToDto}
       onConfigSaved={(savedConfig) =>
@@ -74,15 +77,19 @@ export const WeeklySpentCard = (props: WeeklySpentPropsType) => {
         />
       )}
     >
-      {() => (
-        <p className="weekly-spent-amount poppins">
-          <Money
-            amount={amount}
-            currency={{ name, symbol }}
-            loading={isLoading}
-          />
-        </p>
-      )}
+      {() =>
+        error && !data ? (
+          <QueryError error={error} compact onRetry={() => void refetch()} />
+        ) : (
+          <p className="weekly-spent-amount poppins">
+            <Money
+              amount={amount}
+              currency={{ name, symbol }}
+              loading={isLoading}
+            />
+          </p>
+        )
+      }
     </DashboardCard>
   );
 };
