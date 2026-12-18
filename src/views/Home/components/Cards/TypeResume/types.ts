@@ -23,6 +23,9 @@ export type TypeResumeBatchCardResultType = {
   primary?: TransactionTypeResumeDto;
   opposite?: TransactionTypeResumeDto;
   isLoading: boolean;
+  /** The batch failed: a missing answer, not an empty card. */
+  error?: unknown;
+  onRetry?: () => void;
 };
 
 export interface TransactionTypePropsType extends DashboardCardItemPropsType {

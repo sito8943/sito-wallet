@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useTransactionCategoryAverage } from "../../../../../hooks/queries/useTransactionCategoryAverage";
 
 // components
-import { Money } from "components";
+import { Money, QueryError } from "components";
 import { ConfigFormDialog } from "./ConfigFormDialog";
 import { ActiveFilters } from "./ActiveFilters";
 import { CategoryAverageBreakdown } from "./CategoryAverageBreakdown";
@@ -58,7 +58,7 @@ export const CategoryAverageCard = (props: CategoryAveragePropsType) => {
   const range = useMemo(() => presetToRange(preset), [preset]);
   const granularity = presetGranularity(preset);
 
-  const { data, isLoading } = useTransactionCategoryAverage({
+  const { data, isLoading, error, refetch } = useTransactionCategoryAverage({
     accountId,
     categoryIds,
     type,
@@ -107,6 +107,11 @@ export const CategoryAverageCard = (props: CategoryAveragePropsType) => {
       )}
     >
       {() => {
+        if (error && !data)
+          return (
+            <QueryError error={error} compact onRetry={() => void refetch()} />
+          );
+
         if (!isLoading && !data?.transactionCount)
           return (
             <p className="card-empty">

@@ -33,6 +33,7 @@ import {
   presetToRange,
   resolvePreset,
 } from "./utils";
+import { QueryError } from "components";
 
 export const BalanceHistoryCard = (props: BalanceHistoryPropsType) => {
   const { title, config, id, user, onDelete, dragHandleProps } = props;
@@ -52,7 +53,7 @@ export const BalanceHistoryCard = (props: BalanceHistoryPropsType) => {
 
   const range = useMemo(() => presetToRange(preset), [preset]);
 
-  const { data, isLoading } = useBalanceHistory({
+  const { data, isLoading, error, refetch } = useBalanceHistory({
     accountIds,
     from: range.from,
     to: range.to,
@@ -101,6 +102,11 @@ export const BalanceHistoryCard = (props: BalanceHistoryPropsType) => {
             <p className="card-empty">
               {t("_pages:home.dashboard.balanceHistory.noAccount")}
             </p>
+          );
+
+        if (error && !data)
+          return (
+            <QueryError error={error} compact onRetry={() => void refetch()} />
           );
 
         if (!isLoading && points.length === 0)

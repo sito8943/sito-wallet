@@ -34,6 +34,7 @@ import {
 // components
 import { ActiveFilters } from "./ActiveFilters";
 import { AddTransactionDialog } from "../../../../Transactions/components";
+import { QueryError } from "components";
 import { ConfigFormDialog } from "./ConfigFormDialog";
 import { DashboardCard } from "../DashboardCard";
 import { RecentTransactionsDialog } from "views/Transactions";
@@ -119,6 +120,8 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
 
   const data = batchResult?.primary ?? typeResume.data;
   const isLoading = batchResult?.isLoading ?? typeResume.isLoading;
+  const loadError = batchResult ? batchResult.error : typeResume.error;
+  const retryLoad = batchResult?.onRetry ?? (() => void typeResume.refetch());
   const categories = data?.categories ?? [];
   const comparison = resolvedFormConfig.compare ? data?.comparison : undefined;
   const previousPeriod = useMemo(
@@ -300,29 +303,46 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
           />
         )}
       >
-        {({ formConfig }) => (
-          <div className="type-resume-content">
-            <div className="type-resume-summary">
-              {formConfig.compare ? (
-                <div className="type-resume-compare">
-                  <span className="type-resume-compare-header">
-                    {t(
-                      getPreviousPeriodLabelKey(
-                        formConfig.time,
-                        isCompareToDate(formConfig),
-                      ),
+        {({ formConfig }) =>
+          loadError && !data ? (
+            <QueryError error={loadError} compact onRetry={retryLoad} />
+          ) : (
+            <div className="type-resume-content">
+              <div className="type-resume-summary">
+                {formConfig.compare ? (
+                  <div className="type-resume-compare">
+                    <span className="type-resume-compare-header">
+                      {t(
+                        getPreviousPeriodLabelKey(
+                          formConfig.time,
+                          isCompareToDate(formConfig),
+                        ),
+                      )}
+                    </span>
+                    <span className="type-resume-compare-header">
+                      {t(getCurrentPeriodLabelKey(formConfig.time))}
+                    </span>
+                    <span aria-hidden="true" />
+                    {formConfig.showOppositeType && (
+                      <TypeResumeRow
+                        type={oppositeType}
+                        amount={oppositeTotal}
+                        previousAmount={oppositePreviousTotal}
+                        isLoading={isOppositeLoading}
+                        currencyName={
+                          currencyName ?? formConfig.account?.currency?.name
+                        }
+                        currencySymbol={
+                          currencySymbol ?? formConfig.account?.currency?.symbol
+                        }
+                        compare
+                      />
                     )}
-                  </span>
-                  <span className="type-resume-compare-header">
-                    {t(getCurrentPeriodLabelKey(formConfig.time))}
-                  </span>
-                  <span aria-hidden="true" />
-                  {formConfig.showOppositeType && (
                     <TypeResumeRow
-                      type={oppositeType}
-                      amount={oppositeTotal}
-                      previousAmount={oppositePreviousTotal}
-                      isLoading={isOppositeLoading}
+                      type={formConfig.type}
+                      amount={data?.total ?? 0}
+                      previousAmount={primaryPreviousTotal}
+                      isLoading={isLoading}
                       currencyName={
                         currencyName ?? formConfig.account?.currency?.name
                       }
@@ -331,159 +351,150 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
                       }
                       compare
                     />
-                  )}
-                  <TypeResumeRow
-                    type={formConfig.type}
-                    amount={data?.total ?? 0}
-                    previousAmount={primaryPreviousTotal}
-                    isLoading={isLoading}
-                    currencyName={
-                      currencyName ?? formConfig.account?.currency?.name
-                    }
-                    currencySymbol={
-                      currencySymbol ?? formConfig.account?.currency?.symbol
-                    }
-                    compare
-                  />
-                  {formConfig.showOppositeType && formConfig.showDifference && (
+                    {formConfig.showOppositeType &&
+                      formConfig.showDifference && (
+                        <TypeResumeRow
+                          type={formConfig.type}
+                          amount={getTypeResumeDifference(
+                            formConfig.type,
+                            data?.total ?? 0,
+                            oppositeTotal,
+                          )}
+                          previousAmount={getTypeResumeDifference(
+                            formConfig.type,
+                            primaryPreviousTotal,
+                            oppositePreviousTotal,
+                          )}
+                          isLoading={isLoading || isOppositeLoading}
+                          currencyName={
+                            currencyName ?? formConfig.account?.currency?.name
+                          }
+                          currencySymbol={
+                            currencySymbol ??
+                            formConfig.account?.currency?.symbol
+                          }
+                          compare
+                          difference
+                        />
+                      )}
+                  </div>
+                ) : (
+                  <div className="type-resume-totals">
+                    {formConfig.showOppositeType && (
+                      <TypeResumeRow
+                        type={oppositeType}
+                        amount={oppositeTotal}
+                        isLoading={isOppositeLoading}
+                        currencyName={
+                          currencyName ?? formConfig.account?.currency?.name
+                        }
+                        currencySymbol={
+                          currencySymbol ?? formConfig.account?.currency?.symbol
+                        }
+                        compact
+                      />
+                    )}
                     <TypeResumeRow
                       type={formConfig.type}
-                      amount={getTypeResumeDifference(
-                        formConfig.type,
-                        data?.total ?? 0,
-                        oppositeTotal,
-                      )}
-                      previousAmount={getTypeResumeDifference(
-                        formConfig.type,
-                        primaryPreviousTotal,
-                        oppositePreviousTotal,
-                      )}
-                      isLoading={isLoading || isOppositeLoading}
+                      amount={data?.total ?? 0}
+                      isLoading={isLoading}
                       currencyName={
                         currencyName ?? formConfig.account?.currency?.name
                       }
                       currencySymbol={
                         currencySymbol ?? formConfig.account?.currency?.symbol
                       }
-                      compare
-                      difference
                     />
-                  )}
-                </div>
-              ) : (
-                <div className="type-resume-totals">
-                  {formConfig.showOppositeType && (
-                    <TypeResumeRow
-                      type={oppositeType}
-                      amount={oppositeTotal}
-                      isLoading={isOppositeLoading}
-                      currencyName={
-                        currencyName ?? formConfig.account?.currency?.name
-                      }
-                      currencySymbol={
-                        currencySymbol ?? formConfig.account?.currency?.symbol
-                      }
-                      compact
-                    />
-                  )}
-                  <TypeResumeRow
-                    type={formConfig.type}
-                    amount={data?.total ?? 0}
-                    isLoading={isLoading}
-                    currencyName={
-                      currencyName ?? formConfig.account?.currency?.name
-                    }
-                    currencySymbol={
-                      currencySymbol ?? formConfig.account?.currency?.symbol
-                    }
-                  />
-                  {formConfig.showOppositeType && formConfig.showDifference && (
-                    <TypeResumeRow
-                      type={formConfig.type}
-                      amount={getTypeResumeDifference(
-                        formConfig.type,
-                        data?.total ?? 0,
-                        oppositeTotal,
+                    {formConfig.showOppositeType &&
+                      formConfig.showDifference && (
+                        <TypeResumeRow
+                          type={formConfig.type}
+                          amount={getTypeResumeDifference(
+                            formConfig.type,
+                            data?.total ?? 0,
+                            oppositeTotal,
+                          )}
+                          isLoading={isLoading || isOppositeLoading}
+                          currencyName={
+                            currencyName ?? formConfig.account?.currency?.name
+                          }
+                          currencySymbol={
+                            currencySymbol ??
+                            formConfig.account?.currency?.symbol
+                          }
+                          difference
+                        />
                       )}
-                      isLoading={isLoading || isOppositeLoading}
-                      currencyName={
-                        currencyName ?? formConfig.account?.currency?.name
-                      }
-                      currencySymbol={
-                        currencySymbol ?? formConfig.account?.currency?.symbol
-                      }
-                      difference
+                  </div>
+                )}
+                <div className="type-resume-actions">
+                  {prediction && (
+                    <IconButton
+                      disabled={isLoading || isOppositeLoading}
+                      onClick={predictionDialog.openDialog}
+                      icon={PREDICTION_STATUS_ICON[prediction.status]}
+                      color={PREDICTION_STATUS_COLOR[prediction.status]}
+                      data-tooltip-id="tooltip"
+                      data-tooltip-content={t(
+                        `_pages:home.dashboard.transactionTypeResume.prediction.status.${prediction.status}.title`,
+                      )}
+                      aria-label={t(
+                        "_pages:home.dashboard.transactionTypeResume.prediction.title",
+                      )}
                     />
                   )}
-                </div>
-              )}
-              <div className="type-resume-actions">
-                {prediction && (
                   <IconButton
                     disabled={isLoading || isOppositeLoading}
-                    onClick={predictionDialog.openDialog}
-                    icon={PREDICTION_STATUS_ICON[prediction.status]}
-                    color={PREDICTION_STATUS_COLOR[prediction.status]}
+                    onClick={calculatorDialog.openDialog}
+                    icon={faCalculator}
                     data-tooltip-id="tooltip"
                     data-tooltip-content={t(
-                      `_pages:home.dashboard.transactionTypeResume.prediction.status.${prediction.status}.title`,
+                      "_pages:home.dashboard.transactionTypeResume.calculator.title",
                     )}
                     aria-label={t(
-                      "_pages:home.dashboard.transactionTypeResume.prediction.title",
+                      "_pages:home.dashboard.transactionTypeResume.calculator.title",
                     )}
                   />
-                )}
-                <IconButton
-                  disabled={isLoading || isOppositeLoading}
-                  onClick={calculatorDialog.openDialog}
-                  icon={faCalculator}
-                  data-tooltip-id="tooltip"
-                  data-tooltip-content={t(
-                    "_pages:home.dashboard.transactionTypeResume.calculator.title",
-                  )}
-                  aria-label={t(
-                    "_pages:home.dashboard.transactionTypeResume.calculator.title",
-                  )}
-                />
-                <IconButton
-                  onClick={() => addTransaction.openDialog()}
-                  icon={faPlus}
-                  data-tooltip-id="tooltip"
-                  data-tooltip-content={t("_pages:transactions.add")}
-                  aria-label={t("_pages:transactions.add")}
-                />
-                <IconButton
-                  disabled={isLoading || !hasRecentTransactionsRange}
-                  onClick={recentTransactionsDialog.handleOpen}
-                  icon={faListUl}
-                  data-tooltip-id="tooltip"
-                  data-tooltip-content={t(
-                    "_pages:home.dashboard.recentTransactions.action",
-                  )}
-                  aria-label={t(
-                    "_pages:home.dashboard.recentTransactions.action",
-                  )}
-                />
-                <IconButton
-                  disabled={
-                    isLoading ||
-                    (categories.length === 0 &&
-                      (previousPeriod?.categories.length ?? 0) === 0)
-                  }
-                  onClick={() => typeResumeDialog.openDialog()}
-                  icon={faChartPie}
-                  data-tooltip-id="tooltip"
-                  data-tooltip-content={t(
-                    "_pages:home.dashboard.transactionTypeResume.details.title",
-                  )}
-                  aria-label={t(
-                    "_pages:home.dashboard.transactionTypeResume.details.title",
-                  )}
-                />
+                  <IconButton
+                    onClick={() => addTransaction.openDialog()}
+                    icon={faPlus}
+                    data-tooltip-id="tooltip"
+                    data-tooltip-content={t("_pages:transactions.add")}
+                    aria-label={t("_pages:transactions.add")}
+                  />
+                  <IconButton
+                    disabled={isLoading || !hasRecentTransactionsRange}
+                    onClick={recentTransactionsDialog.handleOpen}
+                    icon={faListUl}
+                    data-tooltip-id="tooltip"
+                    data-tooltip-content={t(
+                      "_pages:home.dashboard.recentTransactions.action",
+                    )}
+                    aria-label={t(
+                      "_pages:home.dashboard.recentTransactions.action",
+                    )}
+                  />
+                  <IconButton
+                    disabled={
+                      isLoading ||
+                      (categories.length === 0 &&
+                        (previousPeriod?.categories.length ?? 0) === 0)
+                    }
+                    onClick={() => typeResumeDialog.openDialog()}
+                    icon={faChartPie}
+                    data-tooltip-id="tooltip"
+                    data-tooltip-content={t(
+                      "_pages:home.dashboard.transactionTypeResume.details.title",
+                    )}
+                    aria-label={t(
+                      "_pages:home.dashboard.transactionTypeResume.details.title",
+                    )}
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )
+        }
       </DashboardCard>
       <TypeResumeCategoriesDialog
         {...typeResumeDialog}
