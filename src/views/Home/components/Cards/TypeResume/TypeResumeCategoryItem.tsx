@@ -88,7 +88,7 @@ export const TypeResumeCategoryItem = (
             icon={faChevronDown}
             className={classNames(
               "type-resume-dialog-item-chevron",
-              open ? "type-resume-dialog-item-chevron-open" : "",
+              open && "type-resume-dialog-item-chevron--open",
             )}
           />
         </div>

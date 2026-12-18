@@ -26,7 +26,7 @@
   @apply focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base focus-visible:outline-none;
 }
 
-.prefab-suggestions-card-selected {
+.prefab-suggestions-card--selected {
   @apply border-primary bg-base text-text-primary;
 }
 

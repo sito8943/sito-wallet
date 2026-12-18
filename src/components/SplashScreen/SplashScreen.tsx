@@ -58,7 +58,10 @@ export function SplashScreen(props: SplashScreenPropsType) {
   return (
     <div
       aria-hidden={exiting}
-      className={classNames("splash-screen", exiting ? "exiting" : "")}
+      className={classNames(
+        "splash-screen",
+        exiting && "splash-screen--exiting",
+      )}
     >
       <h1 className="splash-screen-title appear">{appName}</h1>
       <Loading

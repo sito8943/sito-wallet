@@ -50,6 +50,7 @@ vi.mock("@sito/dashboard-app", () => ({
 }));
 
 vi.mock("@sito/dashboard", () => ({
+  classNames: (...parts: unknown[]) => parts.filter(Boolean).join(" "),
   Button: ({
     children,
     ...rest

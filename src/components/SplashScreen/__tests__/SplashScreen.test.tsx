@@ -31,10 +31,10 @@ describe("SplashScreen", () => {
     rerender(<SplashScreen visible={false} />);
 
     act(() => vi.advanceTimersByTime(SPLASH_MIN_VISIBLE_MS - 1));
-    expect(container.firstChild).not.toHaveClass("exiting");
+    expect(container.firstChild).not.toHaveClass("splash-screen--exiting");
 
     act(() => vi.advanceTimersByTime(1));
-    expect(container.firstChild).toHaveClass("exiting");
+    expect(container.firstChild).toHaveClass("splash-screen--exiting");
 
     act(() => vi.advanceTimersByTime(SPLASH_EXIT_MS));
     expect(getSplash()).toBeNull();

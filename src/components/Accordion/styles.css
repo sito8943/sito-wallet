@@ -5,11 +5,11 @@
   @apply grid;
 }
 
-.accordion-main.open {
+.accordion-main--open {
   grid-template-rows: 1fr;
 }
 
-.accordion-main.closed {
+.accordion-main--closed {
   grid-template-rows: 0fr;
 }
 

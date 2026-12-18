@@ -6,7 +6,7 @@
 }
 
 /* Fading out before unmount */
-.splash-screen.exiting {
+.splash-screen--exiting {
   @apply pointer-events-none opacity-0;
 }
 

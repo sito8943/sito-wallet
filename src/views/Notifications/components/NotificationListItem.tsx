@@ -36,7 +36,7 @@ export function NotificationListItem(props: NotificationListItemPropsType) {
     <li
       className={classNames(
         "notifications-item",
-        unread && "notifications-item-unread",
+        unread && "notifications-item--unread",
       )}
     >
       <div className="notifications-item-icon">
@@ -58,8 +58,8 @@ export function NotificationListItem(props: NotificationListItemPropsType) {
               className={classNames(
                 "notifications-item-status",
                 unread
-                  ? "notifications-item-status-unread"
-                  : "notifications-item-status-read",
+                  ? "notifications-item-status--unread"
+                  : "notifications-item-status--read",
               )}
             >
               {unread

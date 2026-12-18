@@ -113,7 +113,10 @@ export const DailyBreakdownDialog = (props: DailyBreakdownDialogPropsType) => {
                 {days.map((day) => (
                   <tr
                     key={day.date}
-                    className={classNames(day.credited > 0 && "credited")}
+                    className={classNames(
+                      day.credited > 0 &&
+                        "savings-projection-daily-row--credited",
+                    )}
                   >
                     <td>{formatDayLabel(day.date, locale)}</td>
                     <td>{formatAmount(day.openingBalance, locale)}</td>

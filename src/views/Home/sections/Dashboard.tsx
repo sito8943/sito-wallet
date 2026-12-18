@@ -382,7 +382,7 @@ export const Dashboard = () => {
       <ul
         className={classNames(
           "dashboard",
-          !hasCards && "empty",
+          !hasCards && "dashboard--empty",
           dashboardReorder.isDragging && "dashboard--reordering",
         )}
       >

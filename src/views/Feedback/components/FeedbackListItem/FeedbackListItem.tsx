@@ -1,3 +1,4 @@
+import { classNames } from "@sito/dashboard";
 import { useTranslation } from "react-i18next";
 
 // icons
@@ -36,11 +37,17 @@ export function FeedbackListItem(props: FeedbackListItemPropsType) {
 
   return (
     <li
-      className={`feedback-entry${resolved ? "feedback-entry--resolved" : ""}`}
+      className={classNames(
+        "feedback-entry",
+        resolved && "feedback-entry--resolved",
+      )}
     >
       <div className="feedback-entry-content">
         <span
-          className={`feedback-kind ${getFeedbackKindClassName(entry.kind)}`}
+          className={classNames(
+            "feedback-kind",
+            getFeedbackKindClassName(entry.kind),
+          )}
         >
           {kindLabel}
         </span>

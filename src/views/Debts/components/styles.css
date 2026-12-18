@@ -28,6 +28,14 @@
   @apply inline-flex w-fit rounded-md px-2 py-0.5 text-xs;
 }
 
+.debt-card-status--open {
+  @apply bg-bg-info text-info;
+}
+
+.debt-card-status--partially-paid {
+  @apply bg-bg-warning text-warning;
+}
+
 .debt-card-title-row {
   @apply flex w-full items-center justify-between gap-2;
 }

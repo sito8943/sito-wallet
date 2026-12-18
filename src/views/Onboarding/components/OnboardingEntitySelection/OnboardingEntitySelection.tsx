@@ -31,7 +31,7 @@ export function OnboardingEntitySelection(
             type="button"
             className={classNames(
               "onboarding-entity-card",
-              selected && "onboarding-entity-card-selected",
+              selected && "onboarding-entity-card--selected",
             )}
             style={style}
             aria-pressed={selected}

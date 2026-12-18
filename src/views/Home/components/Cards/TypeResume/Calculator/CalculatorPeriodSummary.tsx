@@ -34,7 +34,7 @@ export const CalculatorPeriodSummary = (
         <strong
           className={classNames(
             "poppins",
-            result.balance < 0 && "text-text-error",
+            result.balance < 0 && "type-resume-calculator-balance--negative",
           )}
         >
           <Money amount={result.balance} currency={currency} />
@@ -43,13 +43,13 @@ export const CalculatorPeriodSummary = (
       <p className="type-resume-calculator-period-totals">
         <span>
           {t(`${KEY}.columns.income`)}{" "}
-          <span className="text-text-success">
+          <span className="type-resume-calculator-income">
             <Money amount={result.income} currency={currency} />
           </span>
         </span>
         <span>
           {t(`${KEY}.columns.expense`)}{" "}
-          <span className="text-text-error">
+          <span className="type-resume-calculator-expense">
             <Money amount={result.expense} currency={currency} />
           </span>
         </span>

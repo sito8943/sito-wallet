@@ -219,7 +219,10 @@ export const PlanTargetsDialog = (props: PlanTargetsDialogPropsType) => {
               <p className="plan-targets-caption">{t(`${KEY}.noTarget`)}</p>
             ) : (
               <div
-                className={`plan-targets-banner plan-targets-banner--${plan.overall}`}
+                className={classNames(
+                  "plan-targets-banner",
+                  `plan-targets-banner--${plan.overall}`,
+                )}
               >
                 <FontAwesomeIcon icon={PLAN_TARGETS_ICON} />
                 <span>

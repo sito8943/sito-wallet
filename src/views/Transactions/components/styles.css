@@ -99,7 +99,8 @@
   @apply shrink-0 whitespace-nowrap;
 }
 
-.transaction-card-meta-category--auto {
+.transaction-card-meta-category--auto,
+.transaction-card-meta-separator--auto {
   @apply max-sm:hidden;
 }
 

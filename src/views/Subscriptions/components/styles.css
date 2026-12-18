@@ -24,6 +24,18 @@
   @apply inline-flex w-fit rounded-md px-2 py-0.5 text-xs;
 }
 
+.subscription-card-status--active {
+  @apply bg-bg-success text-success;
+}
+
+.subscription-card-status--paused {
+  @apply bg-bg-warning text-warning;
+}
+
+.subscription-card-status--canceled {
+  @apply bg-bg-error text-error;
+}
+
 .subscription-form-grid {
   @apply grid gap-5 md:grid-cols-2;
 }

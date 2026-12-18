@@ -33,6 +33,6 @@
   @apply border-t border-border px-2 py-1.5 text-end whitespace-nowrap tabular-nums;
 }
 
-.savings-projection-daily-table tr.credited td {
+.savings-projection-daily-row--credited td {
   @apply font-semibold text-text-primary;
 }
