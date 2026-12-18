@@ -199,7 +199,8 @@ export const TypeResumeCalculatorDialog = (
                 <strong
                   className={classNames(
                     "poppins",
-                    last.balance < 0 && "text-text-error",
+                    last.balance < 0 &&
+                      "type-resume-calculator-balance--negative",
                   )}
                 >
                   <Money amount={last.balance} currency={currency} />
@@ -238,17 +239,18 @@ export const TypeResumeCalculatorDialog = (
                   <span role="cell" className="type-resume-calculator-month">
                     {monthLabel(result.index, result.date)}
                   </span>
-                  <span role="cell" className="text-text-success">
+                  <span role="cell" className="type-resume-calculator-income">
                     <Money amount={result.income} currency={currency} />
                   </span>
-                  <span role="cell" className="text-text-error">
+                  <span role="cell" className="type-resume-calculator-expense">
                     <Money amount={result.expense} currency={currency} />
                   </span>
                   <span
                     role="cell"
                     className={classNames(
-                      "poppins font-semibold",
-                      result.balance < 0 && "text-text-error",
+                      "poppins type-resume-calculator-balance",
+                      result.balance < 0 &&
+                        "type-resume-calculator-balance--negative",
                     )}
                   >
                     <Money amount={result.balance} currency={currency} />

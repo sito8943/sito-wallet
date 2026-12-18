@@ -36,7 +36,7 @@ export const ProjectionSummary = (props: ProjectionSummaryPropsType) => {
       <dl
         className={classNames(
           "savings-projection-stats",
-          showDeposits && "with-deposits",
+          showDeposits && "savings-projection-stats--with-deposits",
         )}
       >
         <div className="savings-projection-stat">

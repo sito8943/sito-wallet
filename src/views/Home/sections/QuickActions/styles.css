@@ -14,7 +14,7 @@
 
 /* IconButton doesn't take an icon class, so the spinner is animated here
    (`rotate` keyframes live in index.css). */
-.quick-actions-toggle.scanning svg,
+.quick-actions-toggle--scanning svg,
 .quick-actions-button svg.fa-circle-notch {
   animation: rotate 1000ms linear infinite;
 }

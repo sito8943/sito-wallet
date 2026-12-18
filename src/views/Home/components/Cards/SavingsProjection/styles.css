@@ -27,7 +27,7 @@
 }
 
 /* 4 stats: 2×2 in narrow cards, one row when the card is wide enough. */
-.savings-projection-stats.with-deposits {
+.savings-projection-stats--with-deposits {
   @apply grid-cols-2 max-xs:grid-cols-1 @xl:grid-cols-4;
 }
 

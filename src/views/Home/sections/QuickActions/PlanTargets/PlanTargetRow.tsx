@@ -1,3 +1,4 @@
+import { classNames } from "@sito/dashboard";
 import { useTranslation } from "react-i18next";
 
 // components
@@ -28,7 +29,12 @@ export const PlanTargetRow = (props: PlanTargetRowPropsType) => {
   const fill = Math.min(Math.max(row.percentOfTarget ?? 0, 0), 100);
 
   return (
-    <li className={`plan-targets-row plan-targets-row--${row.status}`}>
+    <li
+      className={classNames(
+        "plan-targets-row",
+        `plan-targets-row--${row.status}`,
+      )}
+    >
       <div className="plan-targets-row-head">
         <span className="plan-targets-row-name">{name}</span>
         {hasTarget && (

@@ -172,7 +172,7 @@ export function QuickActions(props: QuickActionsPropsType) {
           }
           className={classNames(
             "quick-actions-toggle",
-            receiptScan.isScanning && "scanning",
+            receiptScan.isScanning && "quick-actions-toggle--scanning",
           )}
           onClick={() => setOpen((value) => !value)}
         />
