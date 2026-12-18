@@ -31,7 +31,7 @@
     "@loadable/component": "5.16.7",
     "@sito/app-core": "0.1.0-alpha.2",
     "@sito/dashboard": "0.4.12",
-    "@sito/dashboard-app": "0.5.5",
+    "@sito/dashboard-app": "0.5.6",
     "@sito/feature-usage": "github:sito8943/sito-feature-usage-js#v0.1.0-alpha.2",
     "@sito/ui": "0.15.0",
     "@stomp/stompjs": "^7.3.0",
