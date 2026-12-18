@@ -1,0 +1,6 @@
+@reference "../../styles/variables.css";
+
+/* Page placeholder while the preload runs behind the shell. */
+.view-preload {
+  @apply w-full px-4 py-6;
+}

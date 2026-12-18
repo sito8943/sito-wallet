@@ -159,6 +159,7 @@
   "loading": {
     "search": "Searching…",
     "balances": "Loading balances…",
-    "transactions": "Loading transactions…"
+    "transactions": "Loading transactions…",
+    "page": "Loading the page…"
   }
 }

@@ -295,7 +295,7 @@ describe("View layout", () => {
   });
 
   describe("layout structure", () => {
-    it("shows SplashScreen while preload is running", () => {
+    it("keeps the shell and holds the page while preload is running", () => {
       mockUseAppPreload.mockReturnValue({
         loading: true,
         completedTaskKeys: [],
@@ -303,19 +303,17 @@ describe("View layout", () => {
       });
 
       renderView({ email: "user@example.com" });
-      expect(screen.getByTestId("splash-screen")).toBeInTheDocument();
+      expect(screen.queryByTestId("splash-screen")).toBeNull();
+      expect(screen.getByTestId("bottom-navigation")).toBeInTheDocument();
+      expect(screen.getByTestId("offline-banner")).toBeInTheDocument();
+      expect(screen.getByRole("status")).toBeInTheDocument();
       expect(screen.queryByTestId("home-page")).toBeNull();
     });
 
-    it("keeps the offline banner visible while preload is running", () => {
-      mockUseAppPreload.mockReturnValue({
-        loading: true,
-        completedTaskKeys: [],
-        failedTaskKeys: [],
-      });
-
-      renderView({ email: "user@example.com" });
-      expect(screen.getByTestId("offline-banner")).toBeInTheDocument();
+    it("shows the SplashScreen only while redirecting to sign-in", () => {
+      renderView({ email: null, onboardingDone: true, initialPath: "/" });
+      expect(screen.getByTestId("splash-screen")).toBeInTheDocument();
+      expect(screen.queryByTestId("home-page")).toBeNull();
     });
 
     it("renders the Outlet (child routes)", () => {
