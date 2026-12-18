@@ -28,7 +28,10 @@ vi.mock("../useTransactionSearch", () => ({
 }));
 
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ i18n: { language: "es" } }),
+  useTranslation: () => ({
+    t: (key: string) => key,
+    i18n: { language: "es" },
+  }),
 }));
 
 vi.mock("react-router-dom", async () => {
@@ -39,7 +42,8 @@ vi.mock("react-router-dom", async () => {
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
-vi.mock("@sito/dashboard-app", () => ({
+vi.mock("@sito/dashboard-app", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@sito/dashboard-app")>()),
   useAuth: () => mockUseAuth(),
   useTimeAge: () => ({ timeAge: mockTimeAge }),
   fromLocal: mockFromLocal,

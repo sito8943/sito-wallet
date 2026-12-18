@@ -36,6 +36,7 @@ import type { SearchResultType, SearchWrapperPropsType } from "./types";
 
 import { SEARCH_FOCUSABLE_SELECTOR } from "./constants";
 import { matchesSearch } from "./utils";
+import { getTransferRouteLabel } from "../../views/Transactions/utils/transferRoute";
 
 // config
 import { config } from "../../config";
@@ -51,7 +52,7 @@ export const SearchWrapper = (props: SearchWrapperPropsType) => {
   const [showResults, setShowResults] = useState(false);
   const [searching, setSearching] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const transactionSearch = useTransactionSearch(
     debouncedSearch,
     searching.trim() === debouncedSearch && (isModal || showResults),
@@ -152,7 +153,10 @@ export const SearchWrapper = (props: SearchWrapperPropsType) => {
       const item: SearchResultType = {
         type: "entity",
         path,
-        name: transaction.description ?? "",
+        name:
+          getTransferRouteLabel(transaction, t) ??
+          transaction.description ??
+          "",
         detail,
       };
       return {

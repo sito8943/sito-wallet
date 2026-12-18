@@ -13,4 +13,6 @@ export interface CommonTransactionCategoryDto
   budgetPercent?: number | null;
   auto: boolean;
   type: TransactionType;
+  /** System category key (e.g. "TRANSFER_OUT" / "TRANSFER_IN"); absent on user categories. */
+  systemKey?: string | null;
 }
