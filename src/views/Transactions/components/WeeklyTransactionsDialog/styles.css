@@ -35,3 +35,11 @@
 .weekly-transactions-type-cell {
   @apply w-fit;
 }
+
+.weekly-transactions-dialog-amount--expense {
+  @apply text-text-error;
+}
+
+.weekly-transactions-dialog-amount--income {
+  @apply text-text-success;
+}

@@ -60,5 +60,5 @@ export const getWeeklyTransactionAmountClassName = (
   transaction: TransactionDto,
 ): string =>
   getWeeklyTransactionType(transaction) === TransactionType.Out
-    ? "text-text-error"
-    : "text-text-success";
+    ? "weekly-transactions-dialog-amount--expense"
+    : "weekly-transactions-dialog-amount--income";
