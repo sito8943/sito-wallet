@@ -26,9 +26,9 @@ export const SUBSCRIPTION_STATUS_BADGE_CLASSNAME: Record<
   SubscriptionStatus,
   string
 > = {
-  ACTIVE: "bg-bg-success text-success",
-  PAUSED: "bg-bg-warning text-warning",
-  CANCELED: "bg-bg-error text-error",
+  ACTIVE: "subscription-card-status--active",
+  PAUSED: "subscription-card-status--paused",
+  CANCELED: "subscription-card-status--canceled",
 };
 
 /** Attribute values are not HTML, so skip i18next escaping. */
