@@ -36,7 +36,9 @@
     "error": "An error occurred while searching",
     "types": {
       "page": "Page"
-    }
+    },
+    "noResultFor": "No results for “{{query}}”",
+    "clear": "Clear search"
   },
   "home": {
     "title": "Home",
@@ -1190,7 +1192,8 @@
       "add": "New account",
       "edit": "Edit account",
       "editAria": "Click to edit account"
-    }
+    },
+    "emptyTitle": "No accounts yet"
   },
   "transactions": {
     "title": "Transactions",
@@ -1347,7 +1350,8 @@
         "next12Months": "Next 12 months",
         "restOfYear": "Rest of the year"
       }
-    }
+    },
+    "emptyTitle": "No subscriptions yet"
   },
   "subscriptionProviders": {
     "title": "Subscription providers",
@@ -1820,7 +1824,8 @@
       "title": "Record the transaction?",
       "body": "You lent money, so it left one of your accounts. Do you want to create the outgoing transaction now? You can pick the account and category.",
       "description": "Loan to {{counterparty}}: {{title}}"
-    }
+    },
+    "emptyTitle": "No debts yet"
   },
   "counterpartDelete": {
     "deleted": "Deleted.",

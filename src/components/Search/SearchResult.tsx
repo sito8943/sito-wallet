@@ -3,9 +3,13 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
 import { IconButton, classNames } from "@sito/dashboard-app";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // @sito/ui
-import { Skeleton } from "@sito/ui";
+import { NoResults, Skeleton } from "@sito/ui";
+
+// providers
+import { useTrackFeature } from "providers";
 
 // icons
 import { faBroom } from "@fortawesome/free-solid-svg-icons";
@@ -29,10 +33,12 @@ export const SearchResult = (props: SearchResultPropsType) => {
     onClose,
     onClearRecent,
     onRecentClick,
+    onClearSearch,
     isModal = false,
   } = props;
 
   const { t } = useTranslation();
+  const track = useTrackFeature();
 
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -89,7 +95,16 @@ export const SearchResult = (props: SearchResultPropsType) => {
         </p>
       )}
       {!items.length && !!searching.length && !isLoading && !isError && (
-        <p className="search-results-empty">{t("_pages:search.noResult")}</p>
+        <NoResults
+          className="search-results-no-results"
+          message={t("_pages:search.noResultFor", { query: searching.trim() })}
+          clearLabel={t("_pages:search.clear")}
+          clearIcon={<FontAwesomeIcon icon={faBroom} />}
+          onClear={() => {
+            track("search.clear");
+            onClearSearch?.();
+          }}
+        />
       )}
       {isLoading && (
         <Skeleton

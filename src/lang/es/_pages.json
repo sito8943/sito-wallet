@@ -36,7 +36,9 @@
     "error": "Ha ocurrido un error al buscar",
     "types": {
       "page": "Página"
-    }
+    },
+    "noResultFor": "Sin resultados para “{{query}}”",
+    "clear": "Limpiar búsqueda"
   },
   "home": {
     "title": "Inicio",
@@ -1190,7 +1192,8 @@
       "add": "Nueva cuenta",
       "edit": "Editar cuenta",
       "editAria": "Haz clic para editar la cuenta"
-    }
+    },
+    "emptyTitle": "Aún no tienes cuentas"
   },
   "transactions": {
     "title": "Transacciones",
@@ -1347,7 +1350,8 @@
         "next12Months": "Próximos 12 meses",
         "restOfYear": "Resto del año"
       }
-    }
+    },
+    "emptyTitle": "Aún no tienes suscripciones"
   },
   "subscriptionProviders": {
     "title": "Proveedores de suscripción",
@@ -1820,7 +1824,8 @@
       "title": "¿Registrar la transacción?",
       "body": "Prestaste dinero, así que salió de una de tus cuentas. ¿Quieres crear la transacción de salida ahora? Podrás elegir la cuenta y la categoría.",
       "description": "Préstamo a {{counterparty}}: {{title}}"
-    }
+    },
+    "emptyTitle": "Aún no tienes deudas"
   },
   "counterpartDelete": {
     "deleted": "Borrado.",

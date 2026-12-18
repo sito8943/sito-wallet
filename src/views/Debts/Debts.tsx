@@ -5,8 +5,6 @@ import { useQueryClient } from "@tanstack/react-query";
 // @sito/dashboard-app
 import {
   ConfirmationDialog,
-  Empty,
-  GlobalActions,
   Page,
   PrettyGrid,
   useDeleteDialog,
@@ -18,8 +16,6 @@ import {
 } from "@sito/dashboard-app";
 
 // icons
-import { faPlus, faHandHoldingDollar } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // hooks
 import {
@@ -39,7 +35,7 @@ import {
 } from "./hooks";
 
 // components
-import { MobileSelectionBar, QueryError } from "components";
+import { EmptyList, MobileSelectionBar, QueryError } from "components";
 import {
   AddDebtPaymentDialog,
   DebtCard,
@@ -214,19 +210,12 @@ export function Debts() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <Empty
-                message={t("_pages:debts.empty")}
-                iconProps={{
-                  icon: faHandHoldingDollar,
-                  className: "debts-empty-icon",
-                }}
-                action={{
-                  icon: <FontAwesomeIcon icon={faPlus} />,
-                  id: GlobalActions.Add,
-                  disabled: isLoading || !debtsClient,
-                  onClick: () => navigate(AppRoutes.debtNew),
-                  tooltip: t("_pages:debts.add"),
-                }}
+              <EmptyList
+                title={t("_pages:debts.emptyTitle")}
+                text={t("_pages:debts.empty")}
+                actionLabel={t("_pages:debts.add")}
+                disabled={isLoading || !debtsClient}
+                onAction={() => navigate(AppRoutes.debtNew)}
               />
             }
             renderComponent={(debt) => {
