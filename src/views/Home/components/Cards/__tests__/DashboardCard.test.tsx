@@ -450,6 +450,18 @@ describe("DashboardCard", () => {
     });
   });
 
+  describe("refreshing", () => {
+    it("fades the card while the previous answer is kept", () => {
+      const { container } = renderCard({ isRefreshing: true });
+      expect(container.querySelector(".is-refreshing")).not.toBeNull();
+    });
+
+    it("does not fade the card otherwise", () => {
+      const { container } = renderCard();
+      expect(container.querySelector(".is-refreshing")).toBeNull();
+    });
+  });
+
   describe("active filters", () => {
     it("calls renderActiveFilters with formConfig", () => {
       const renderActiveFilters = vi.fn(() => (

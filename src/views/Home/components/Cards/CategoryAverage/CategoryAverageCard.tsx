@@ -58,14 +58,15 @@ export const CategoryAverageCard = (props: CategoryAveragePropsType) => {
   const range = useMemo(() => presetToRange(preset), [preset]);
   const granularity = presetGranularity(preset);
 
-  const { data, isLoading, error, refetch } = useTransactionCategoryAverage({
-    accountId,
-    categoryIds,
-    type,
-    from: range.from,
-    to: range.to,
-    granularity,
-  });
+  const { data, isLoading, isPlaceholderData, error, refetch } =
+    useTransactionCategoryAverage({
+      accountId,
+      categoryIds,
+      type,
+      from: range.from,
+      to: range.to,
+      granularity,
+    });
 
   const periodLabel = t(
     `_pages:home.dashboard.categoryAverage.period.${
@@ -86,6 +87,7 @@ export const CategoryAverageCard = (props: CategoryAveragePropsType) => {
       dragHandleProps={dragHandleProps}
       isBusy={isLoading}
       loadingOverlay={isLoading}
+      isRefreshing={isPlaceholderData}
       parseFormConfig={parseFormConfig}
       formToDto={formToDto}
       configKeys={CONFIG_KEYS}

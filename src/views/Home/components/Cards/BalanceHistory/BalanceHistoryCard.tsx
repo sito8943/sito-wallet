@@ -53,12 +53,13 @@ export const BalanceHistoryCard = (props: BalanceHistoryPropsType) => {
 
   const range = useMemo(() => presetToRange(preset), [preset]);
 
-  const { data, isLoading, error, refetch } = useBalanceHistory({
-    accountIds,
-    from: range.from,
-    to: range.to,
-    granularity: presetGranularity(preset),
-  });
+  const { data, isLoading, isPlaceholderData, error, refetch } =
+    useBalanceHistory({
+      accountIds,
+      from: range.from,
+      to: range.to,
+      granularity: presetGranularity(preset),
+    });
 
   const points = useMemo(() => data?.points ?? [], [data?.points]);
   const hasAdjustments = useMemo(
@@ -78,6 +79,7 @@ export const BalanceHistoryCard = (props: BalanceHistoryPropsType) => {
       dragHandleProps={dragHandleProps}
       isBusy={isLoading}
       loadingOverlay={isLoading}
+      isRefreshing={isPlaceholderData}
       parseFormConfig={parseFormConfig}
       formToDto={formToDto}
       configKeys={CONFIG_KEYS}

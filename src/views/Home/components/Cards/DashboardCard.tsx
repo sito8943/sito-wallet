@@ -84,6 +84,7 @@ export const DashboardCard = <TForm extends FieldValues>(
     className = "",
     isBusy = false,
     loadingOverlay = false,
+    isRefreshing = false,
     parseFormConfig,
     formToDto,
     configKeys,
@@ -198,7 +199,13 @@ export const DashboardCard = <TForm extends FieldValues>(
     dragHandleProps ?? {};
 
   return (
-    <BaseCard className={classNames("dashboard-card", className)}>
+    <BaseCard
+      className={classNames(
+        "dashboard-card",
+        isRefreshing && "is-refreshing",
+        className,
+      )}
+    >
       {showOverlay ? <Loading className="dashboard-card-loading" /> : null}
       <div className="dashboard-card-header">
         <input

@@ -6,6 +6,7 @@ import type { ActionType } from "@sito/dashboard-app";
 import {
   Empty,
   GlobalActions,
+  classNames,
   SortOrder,
   Loading,
   PrettyGrid,
@@ -57,6 +58,7 @@ export const TransactionGrid = (props: TransactionContainerPropsType) => {
   const {
     data,
     isLoading,
+    isPlaceholderData,
     error,
     hasNextPage,
     isFetchingNextPage,
@@ -214,7 +216,10 @@ export const TransactionGrid = (props: TransactionContainerPropsType) => {
       )}
       <PrettyGrid
         data={items}
-        className="transaction-grid"
+        className={classNames(
+          "transaction-grid",
+          isPlaceholderData && "is-refreshing",
+        )}
         itemClassName="transaction-grid-item"
         emptyComponent={
           <Empty

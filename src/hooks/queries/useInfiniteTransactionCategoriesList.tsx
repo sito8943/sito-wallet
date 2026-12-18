@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 
 // providers
 import { useManager } from "providers";
@@ -51,6 +51,7 @@ export function useInfiniteTransactionCategoriesList(
   );
 
   return useInfiniteQuery({
+    placeholderData: keepPreviousData,
     ...TransactionCategoriesQueryKeys.infiniteList(
       parsedQueries,
       parsedFilters,

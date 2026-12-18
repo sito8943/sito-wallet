@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 
 import { useAuth } from "@sito/dashboard-app";
 
@@ -46,6 +46,7 @@ export function useInfiniteSubscriptionsList(
   );
 
   return useInfiniteQuery({
+    placeholderData: keepPreviousData,
     ...SubscriptionsQueryKeys.infiniteList(parsedQueries, parsedFilters),
     enabled: !!account?.id && !!subscriptionsClient,
     initialPageParam: 0,

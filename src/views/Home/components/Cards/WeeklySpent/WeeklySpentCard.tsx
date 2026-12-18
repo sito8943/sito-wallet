@@ -39,7 +39,9 @@ export const WeeklySpentCard = (props: WeeklySpentPropsType) => {
 
   const range = useMemo(() => getCurrentWeekRange(), []);
 
-  const { data, isLoading, error, refetch } = useWeekly({ ...filterConfig });
+  const { data, isLoading, isPlaceholderData, error, refetch } = useWeekly({
+    ...filterConfig,
+  });
 
   const amount = data?.currentWeek ?? 0;
   const symbol = data?.account?.currency?.symbol ?? "";
@@ -55,6 +57,7 @@ export const WeeklySpentCard = (props: WeeklySpentPropsType) => {
       dragHandleProps={dragHandleProps}
       isBusy={isLoading}
       loadingOverlay={isLoading}
+      isRefreshing={isPlaceholderData}
       parseFormConfig={parseFormConfig}
       formToDto={formToDto}
       onConfigSaved={(savedConfig) =>

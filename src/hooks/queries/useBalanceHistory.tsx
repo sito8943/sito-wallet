@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 // @sito/dashboard-app
 import { useAuth } from "@sito/dashboard-app";
@@ -36,6 +36,7 @@ export function useBalanceHistory(
   const { enabled, ...queryKey } = AccountsQueryKeys.balanceHistory(filters);
 
   return useQuery({
+    placeholderData: keepPreviousData,
     ...queryKey,
     enabled: !!account?.id && enabled,
     queryFn: () => manager.Accounts.balanceHistory(filters),

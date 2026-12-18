@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 
 import { useAuth, useTableOptions } from "@sito/dashboard-app";
 
@@ -52,6 +52,7 @@ export function useInfiniteDebtsList(
   );
 
   return useInfiniteQuery({
+    placeholderData: keepPreviousData,
     ...DebtsQueryKeys.infiniteList(parsedQueries, parsedFilters),
     enabled: !!account?.id && !!debtsClient,
     initialPageParam: 0,

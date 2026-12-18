@@ -12,8 +12,9 @@
   --sito-ui-load-error-radius: var(--radius-xl);
 }
 
-/* Content fading back in after a refresh (list/filter hooks keep the previous
-   page while the next one loads). */
+/* Previous answer kept while the next one loads (list/filter hooks use
+   keepPreviousData): dimmed and inert, so nothing acts on stale rows. It eases
+   back in when the new data lands; reduced motion swaps without the fade. */
 .is-refreshing {
-  @apply opacity-60 transition-opacity duration-300 ease-in-out motion-reduce:transition-none;
+  @apply pointer-events-none opacity-60 transition-opacity duration-300 ease-in-out motion-reduce:transition-none;
 }
