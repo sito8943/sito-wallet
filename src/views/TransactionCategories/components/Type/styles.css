@@ -3,3 +3,11 @@
 .transaction-category-type-text {
   @apply flex items-center justify-center gap-2;
 }
+
+.transaction-category-type-chip--plain-income {
+  @apply bg-transparent! p-0! text-text-success!;
+}
+
+.transaction-category-type-chip--plain-expense {
+  @apply bg-transparent! p-0! text-text-error!;
+}

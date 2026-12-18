@@ -134,7 +134,7 @@ export function SavingsInterestFields(props: SavingsInterestFieldsPropsType) {
             icon={faChevronDown}
             className={classNames(
               "savings-interest-advanced-chevron",
-              advancedOpen && "open",
+              advancedOpen && "savings-interest-advanced-chevron--open",
             )}
           />
         </button>

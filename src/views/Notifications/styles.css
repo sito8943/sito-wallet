@@ -20,7 +20,7 @@
   @apply flex items-start gap-3 rounded-2xl border border-border bg-base-light p-4;
 }
 
-.notifications-item-unread {
+.notifications-item--unread {
   @apply border-bg-warning bg-base;
 }
 
@@ -53,11 +53,11 @@
   @apply rounded-md px-2 py-0.5 text-xs font-semibold;
 }
 
-.notifications-item-status-unread {
+.notifications-item-status--unread {
   @apply bg-bg-warning text-warning;
 }
 
-.notifications-item-status-read {
+.notifications-item-status--read {
   @apply bg-bg-success text-success;
 }
 

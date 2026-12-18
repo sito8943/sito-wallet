@@ -32,9 +32,9 @@ export const Type = (props: TypePropsType) => {
   const chipClassName = useMemo(() => {
     if (filled)
       return type === TransactionType.In ? "chip-success" : "chip-danger";
-    return `${
-      type === TransactionType.In ? "!text-text-success" : "!text-text-error"
-    } !p-0 !bg-transparent`;
+    return type === TransactionType.In
+      ? "transaction-category-type-chip--plain-income"
+      : "transaction-category-type-chip--plain-expense";
   }, [filled, type]);
 
   return (
