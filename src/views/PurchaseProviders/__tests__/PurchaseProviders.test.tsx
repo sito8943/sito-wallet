@@ -56,6 +56,7 @@ vi.mock("hooks", () => ({
 }));
 
 vi.mock("providers", () => ({
+  useTrackFeature: () => vi.fn(),
   useManager: () => ({
     PurchaseProviders: { softDelete: vi.fn(), restore: mockRestore },
   }),

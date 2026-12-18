@@ -52,6 +52,7 @@ vi.mock("lib", () => ({
 }));
 
 vi.mock("providers", () => ({
+  useTrackFeature: () => vi.fn(),
   useManager: () => ({
     Products: { softDelete: vi.fn(), restore: mockRestore },
   }),
