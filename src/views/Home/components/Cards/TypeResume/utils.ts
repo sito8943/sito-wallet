@@ -1,6 +1,7 @@
 import { classNames } from "@sito/dashboard";
 
 import type {
+  CommonAccountDto,
   TransactionTypeResumeDto,
   UpdateDashboardCardConfigDto,
 } from "lib";
@@ -50,6 +51,56 @@ export const normalizeExcludedCategoryIds = (value: unknown): number[] => {
   );
 };
 
+/** Unique finite ids keeping the selection order (the first one fixes the currency). */
+export const normalizeAccountIds = (value: unknown): number[] => {
+  if (!Array.isArray(value)) return [];
+
+  return [...new Set(value.map(Number).filter(isFiniteNumber))];
+};
+
+/** Ids of the selected accounts; falls back to the legacy single `account`. */
+export const getSelectedAccountIds = (
+  config: Pick<TypeResumeTypeFormType, "account" | "accountIds">,
+): number[] => {
+  const ids = normalizeAccountIds(config.accountIds);
+  if (ids.length) return ids;
+  return config.account ? [config.account.id] : [];
+};
+
+/**
+ * Account options a user may still pick: once one account is selected only
+ * accounts in the same currency stay available (the server rejects mixes).
+ */
+export const filterAccountsBySameCurrency = <
+  T extends Pick<CommonAccountDto, "id" | "currency">,
+>(
+  options: T[],
+  selected: Pick<CommonAccountDto, "id" | "currency">[],
+): T[] => {
+  const reference = selected[0]?.currency?.id;
+  if (reference === undefined) return options;
+
+  return options.filter(
+    (option) =>
+      selected.some((item) => item.id === option.id) ||
+      option.currency?.id === reference,
+  );
+};
+
+/** Selected accounts as full DTOs: fresh from the account list, else the stored ones. */
+export const resolveSelectedAccounts = (
+  config: Pick<TypeResumeTypeFormType, "account" | "accounts" | "accountIds">,
+  available: CommonAccountDto[] = [],
+): CommonAccountDto[] =>
+  getSelectedAccountIds(config)
+    .map(
+      (id) =>
+        available.find((item) => item.id === id) ??
+        config.accounts?.find((item) => item.id === id) ??
+        (config.account?.id === id ? config.account : undefined),
+    )
+    .filter((item): item is CommonAccountDto => !!item);
+
 export const parseFormConfig = (cfg?: string | null): TypeResumeTypeFormType =>
   parseCardConfig<Record<string, unknown>, TypeResumeTypeFormType>(
     cfg,
@@ -59,10 +110,20 @@ export const parseFormConfig = (cfg?: string | null): TypeResumeTypeFormType =>
         ? (parsed.accounts as NonNullable<TypeResumeTypeFormType["account"]>[])
         : [];
 
+      const account =
+        (parsed.account as TypeResumeTypeFormType["account"]) ??
+        legacyAccounts[0];
+      const storedAccountIds = normalizeAccountIds(parsed.accountIds);
+      const accountIds = storedAccountIds.length
+        ? storedAccountIds
+        : normalizeAccountIds(
+            account ? [account.id, ...legacyAccounts.map((a) => a.id)] : [],
+          );
+
       return {
-        account:
-          (parsed.account as TypeResumeTypeFormType["account"]) ??
-          legacyAccounts[0],
+        account,
+        accounts: account ? [account] : [],
+        accountIds,
         type: Number(parsed.type ?? DEFAULT_TYPE_RESUME_CONFIG.type),
         time:
           (parsed.time as TypeResumeTypeFormType["time"]) ??
@@ -103,7 +164,7 @@ export const getActiveFiltersCount = (
 
   return (
     2 +
-    (formConfig.account ? 1 : 0) +
+    (getSelectedAccountIds(formConfig).length ? 1 : 0) +
     (hasExcludedCategories ? 1 : 0) +
     (hasOppositeExcludedCategories ? 1 : 0)
   );
@@ -200,8 +261,11 @@ export const toTypeResumeFilterConfig = (
     data.excludedCategoryIds,
   );
 
+  const accountIds = getSelectedAccountIds(data);
+
   return {
-    accountId: data.account?.id,
+    accountId: accountIds[0],
+    ...(accountIds.length ? { accountIds } : {}),
     type: data.type ?? TransactionType.In,
     time: data.time ?? TransactionTypeResumeTime.CurrentMonth,
     ...(excludedCategoryIds.length ? { excludedCategoryIds } : {}),
@@ -235,6 +299,7 @@ export const toTypeResumeBatchRequestItem: ToTypeResumeBatchRequestItemType = (
  */
 export const CONFIG_KEYS = [
   "account",
+  "accountIds",
   "type",
   "time",
   "showFiltersAsBadge",
@@ -257,8 +322,15 @@ export const formToDto = (
     data.oppositeExcludedCategoryIds,
   );
   const minBalance = parseMinBalance(data.minBalance);
+  const accountIds = getSelectedAccountIds(data);
+  // The first account stays in the legacy `account` field for older clients
+  // (the Android app reads it); the full selection lives in `accountIds`.
+  const firstAccount =
+    data.accounts?.find((item) => item.id === accountIds[0]) ??
+    (data.account?.id === accountIds[0] ? data.account : undefined);
   const stringified = JSON.stringify({
-    account: data.account,
+    account: firstAccount,
+    ...(accountIds.length ? { accountIds } : {}),
     type: data.type,
     time: data.time,
     showFiltersAsBadge: !!data.showFiltersAsBadge,

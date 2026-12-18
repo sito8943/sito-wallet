@@ -55,6 +55,7 @@
       "transactionTypeResume": {
         "title": "{{transactionType}} por rango",
         "configTitle": "Configurar resumen de transacciones",
+        "accountsSameCurrency": "Solo se pueden combinar cuentas de la misma moneda.",
         "placeholder": "Escribe un título",
         "showOppositeTypeToggle": "Mostrar también el tipo contrario",
         "showDifferenceToggle": "Mostrar diferencia (ingresos menos gastos)",

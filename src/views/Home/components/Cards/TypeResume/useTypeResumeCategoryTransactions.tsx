@@ -17,6 +17,7 @@ export const useTypeResumeCategoryTransactions = (
 ) => {
   const {
     accountId,
+    accountIds,
     categoryId,
     type,
     startDate = "",
@@ -33,7 +34,9 @@ export const useTypeResumeCategoryTransactions = (
 
   const filters = useMemo<FilterTransactionDto>(
     () => ({
-      accountId: accountId ?? undefined,
+      ...(accountIds && accountIds.length > 1
+        ? { account: accountIds }
+        : { accountId: accountId ?? undefined }),
       type,
       category: [categoryId],
       date: {
@@ -42,7 +45,7 @@ export const useTypeResumeCategoryTransactions = (
       },
       softDeleteScope: "ACTIVE",
     }),
-    [accountId, categoryId, endDate, startDate, type],
+    [accountId, accountIds, categoryId, endDate, startDate, type],
   );
 
   const result = useQuery({

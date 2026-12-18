@@ -17,6 +17,7 @@ export const TypeResumeCategoriesList = (
     categories,
     total,
     accountId,
+    accountIds,
     currencyName,
     currencySymbol,
     startDate,
@@ -46,6 +47,7 @@ export const TypeResumeCategoriesList = (
           onToggle={() => onToggle(category.id)}
           total={total}
           accountId={accountId}
+          accountIds={accountIds}
           currencyName={currencyName}
           currencySymbol={currencySymbol}
           startDate={startDate}

@@ -6,6 +6,8 @@ import type { TransactionType } from "lib";
 
 export interface FilterTransactionDto extends BaseFilterDto {
   accountId?: number;
+  /** Several accounts: serialized as repeated `account==` filters. */
+  account?: number[];
   amount?: number;
   auto?: boolean | string;
   category?: number[];

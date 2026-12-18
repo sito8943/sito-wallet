@@ -21,7 +21,7 @@ import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommo
 import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/useTransactionCategoriesCommon";
 
 // lib
-import type { CommonTransactionCategoryDto } from "lib";
+import type { CommonAccountDto, CommonTransactionCategoryDto } from "lib";
 import { Tables, TransactionType, TransactionTypeResumeTime } from "lib";
 
 // types
@@ -34,7 +34,9 @@ import type {
 import { icons } from "../../../../Transactions/components/utils";
 import {
   getOppositeTransactionType,
+  filterAccountsBySameCurrency,
   getPreviousTimeKey,
+  getSelectedAccountIds,
   haveSameIds,
   isPredictableTime,
 } from "./utils";
@@ -72,6 +74,8 @@ export const ConfigFormDialog = (
     control,
     name: "showOppositeType",
   }) as boolean | undefined;
+  const selectedAccountIds = useWatch({ control, name: "accountIds" });
+  const selectedAccounts = useWatch({ control, name: "accounts" });
   const excludedCategoryIds = useWatch({
     control,
     name: "excludedCategoryIds",
@@ -103,6 +107,50 @@ export const ConfigFormDialog = (
 
   const { data: accounts } = useAccountsCommon();
   const transactionCategories = useTransactionCategoriesCommon();
+  const accountOptions = useMemo(
+    () => filterAccountsBySameCurrency(accounts ?? [], selectedAccounts ?? []),
+    [accounts, selectedAccounts],
+  );
+  const accountsHint =
+    (selectedAccounts?.length ?? 0) > 0
+      ? t("_pages:home.dashboard.transactionTypeResume.accountsSameCurrency")
+      : undefined;
+
+  // Resolve the stored ids against the account list (names/currencies fresh,
+  // deleted accounts dropped) and keep the legacy single `account` in step.
+  useEffect(() => {
+    if (!setValue || !accounts) return;
+
+    const ids = getSelectedAccountIds({
+      account: selectedAccounts?.[0],
+      accountIds: selectedAccountIds,
+    });
+    const resolved = ids
+      .map((id) => accounts.find((item) => item.id === id))
+      .filter((item): item is CommonAccountDto => !!item);
+
+    if (
+      !haveSameIds(
+        resolved.map((item) => item.id),
+        (selectedAccounts ?? []).map((item) => item.id),
+      )
+    ) {
+      setValue("accounts", resolved);
+      setValue("account", resolved[0]);
+    }
+    if (
+      !haveSameIds(
+        resolved.map((item) => item.id),
+        selectedAccountIds ?? [],
+      )
+    ) {
+      setValue(
+        "accountIds",
+        resolved.map((item) => item.id),
+      );
+    }
+  }, [accounts, selectedAccountIds, selectedAccounts, setValue]);
+
   const compareLabel = useMemo(
     () =>
       t("_pages:home.dashboard.transactionTypeResume.compareToggle", {
@@ -263,21 +311,28 @@ export const ConfigFormDialog = (
     >
       <Controller
         control={control}
-        name="account"
+        name="accounts"
         render={({ field: { value, onChange, ...rest } }) => (
           <AutocompleteInput
-            value={value ?? null}
-            multiple={false}
+            value={value ?? []}
+            multiple
             label={t("_entities:transaction.account.label")}
+            placeholder={t("_entities:transaction.account.placeholder")}
+            helperText={accountsHint}
             autoComplete={`${Tables.Transactions}-${t("_entities:transaction.account.label")}`}
-            onChange={(nextValue) => onChange(nextValue)}
-            options={[
-              {
-                id: "",
-                value: t("_entities:transaction.account.placeholder"),
-              },
-              ...(accounts ?? []),
-            ]}
+            onChange={(nextValue) => {
+              const nextAccounts = filterAccountsBySameCurrency(
+                (nextValue as CommonAccountDto[] | null) ?? [],
+                (nextValue as CommonAccountDto[] | null) ?? [],
+              );
+              onChange(nextAccounts);
+              setValue?.(
+                "accountIds",
+                nextAccounts.map((item) => item.id),
+              );
+              setValue?.("account", nextAccounts[0]);
+            }}
+            options={accountOptions}
             containerClassName="dashboard-card-autocomplete-full"
             {...rest}
           />

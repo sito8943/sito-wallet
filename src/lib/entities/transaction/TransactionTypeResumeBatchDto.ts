@@ -5,6 +5,8 @@ import type { TransactionTypeResumeTime } from "./TransactionTypeResumeTime";
 export type TransactionTypeResumeBatchRequestItemDto = {
   cardId: number;
   accountId?: number;
+  /** Several accounts (same currency); wins over accountId when non-empty. */
+  accountIds?: number[];
   type: TransactionType;
   time: TransactionTypeResumeTime;
   excludedCategoryIds?: number[];

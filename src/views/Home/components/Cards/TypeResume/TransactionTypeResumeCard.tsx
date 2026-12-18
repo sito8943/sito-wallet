@@ -11,6 +11,7 @@ import { IconButton, useDialog } from "@sito/dashboard-app";
 
 // hooks
 import { useAccountById, useTransactionTypeResume } from "hooks";
+import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
 import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/useTransactionCategoriesCommon";
 import { useAddTransaction } from "../../../../Transactions/hooks";
 
@@ -24,11 +25,13 @@ import {
   getOppositeTransactionType,
   getPreviousPeriodLabelKey,
   getComparisonTotal,
+  getSelectedAccountIds,
   getTypeResumeDifference,
   isCompareToDate,
   normalizeExcludedCategoryIds,
   parseFormConfig,
   toTypeResumeFilterConfig,
+  resolveSelectedAccounts,
 } from "./utils";
 
 // components
@@ -117,6 +120,7 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
     enabled: !isBatchResultEnabled && resolvedFormConfig.showOppositeType,
   });
   const transactionCategories = useTransactionCategoriesCommon();
+  const accountsCommon = useAccountsCommon();
 
   const data = batchResult?.primary ?? typeResume.data;
   const isLoading = batchResult?.isLoading ?? typeResume.isLoading;
@@ -139,9 +143,18 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
   const startDate = data?.startDate;
   const endDate = data?.endDate;
   const hasRecentTransactionsRange = !!startDate && !!endDate;
+  // One account keeps the plain accountId filter; several use repeated account==
+  const multipleAccountIds =
+    (filterConfig.accountIds?.length ?? 0) > 1
+      ? filterConfig.accountIds
+      : undefined;
   const recentTransactionsFilters = useMemo<FilterTransactionDto>(
     () => ({
-      ...(filterConfig.accountId ? { accountId: filterConfig.accountId } : {}),
+      ...(multipleAccountIds
+        ? { account: multipleAccountIds }
+        : filterConfig.accountId
+          ? { accountId: filterConfig.accountId }
+          : {}),
       type: filterConfig.type,
       ...(startDate && endDate
         ? {
@@ -153,9 +166,19 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
         : {}),
       softDeleteScope: "ACTIVE",
     }),
-    [endDate, filterConfig.accountId, filterConfig.type, startDate],
+    [
+      endDate,
+      filterConfig.accountId,
+      filterConfig.type,
+      multipleAccountIds,
+      startDate,
+    ],
   );
-  const selectedAccount = data?.account ?? resolvedFormConfig.account ?? null;
+  const selectedAccount =
+    (multipleAccountIds ? undefined : data?.account) ??
+    resolveSelectedAccounts(resolvedFormConfig, accountsCommon.data)[0] ??
+    data?.account ??
+    null;
   const currencyName = selectedAccount?.currency?.name;
   const currencySymbol = selectedAccount?.currency?.symbol;
   const excludedCategories = useMemo(() => {
@@ -224,7 +247,10 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
     () => buildTypeResumePrediction(resolvedFormConfig, data, oppositeResume),
     [data, oppositeResume, resolvedFormConfig],
   );
-  const calculatorAccountId = resolvedFormConfig.account?.id;
+  // Start balance follows one account; with several selected it starts empty
+  const selectedAccountIds = getSelectedAccountIds(resolvedFormConfig);
+  const calculatorAccountId =
+    selectedAccountIds.length === 1 ? selectedAccountIds[0] : undefined;
   // Only fetched while the calculator is open (start balance)
   const calculatorAccount = useAccountById({
     id: calculatorDialog.open ? calculatorAccountId : undefined,
@@ -279,13 +305,20 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
         getActiveFiltersCount={getActiveFiltersCount}
         renderActiveFilters={({ formConfig, onSubmit }) => (
           <ActiveFilters
-            account={formConfig.account}
+            accounts={resolveSelectedAccounts(formConfig, accountsCommon.data)}
             type={formConfig.type}
             time={formConfig.time}
             excludedCategories={excludedCategories}
             oppositeExcludedCategories={oppositeExcludedCategories}
             showOppositeType={!!formConfig.showOppositeType}
-            clearAccount={() => onSubmit({ ...formConfig, account: undefined })}
+            clearAccount={() =>
+              onSubmit({
+                ...formConfig,
+                account: undefined,
+                accounts: [],
+                accountIds: [],
+              })
+            }
             clearExcludedCategories={() =>
               onSubmit({
                 ...formConfig,
@@ -500,7 +533,12 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
         {...typeResumeDialog}
         categories={categories}
         total={data?.total}
-        accountId={data?.account?.id ?? resolvedFormConfig.account?.id}
+        accountId={
+          multipleAccountIds
+            ? undefined
+            : (data?.account?.id ?? resolvedFormConfig.account?.id)
+        }
+        accountIds={multipleAccountIds}
         currencyName={currencyName}
         currencySymbol={currencySymbol}
         startDate={data?.startDate}

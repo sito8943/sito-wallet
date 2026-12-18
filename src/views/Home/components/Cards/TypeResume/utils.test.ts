@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { TransactionType, TransactionTypeResumeTime } from "lib";
 
 import {
+  filterAccountsBySameCurrency,
   formToDto,
   getComparisonTotal,
   getOppositeTransactionType,
@@ -71,6 +72,7 @@ describe("TypeResume utils", () => {
       }),
     ).toEqual({
       accountId: 4,
+      accountIds: [4],
       type: TransactionType.In,
       time: TransactionTypeResumeTime.CurrentMonth,
       excludedCategoryIds: [3, 9],
@@ -106,6 +108,7 @@ describe("TypeResume utils", () => {
       userId: 22,
       config: JSON.stringify({
         account: { id: 4, name: "Wallet", currency: null },
+        accountIds: [4],
         type: TransactionType.In,
         time: TransactionTypeResumeTime.CurrentMonth,
         showFiltersAsBadge: false,
@@ -135,6 +138,7 @@ describe("TypeResume utils", () => {
     ).toEqual({
       cardId: 44,
       accountId: 4,
+      accountIds: [4],
       type: TransactionType.In,
       time: TransactionTypeResumeTime.CurrentMonth,
       excludedCategoryIds: [3, 9],
@@ -306,5 +310,83 @@ describe("TypeResume prediction", () => {
         primary: { current: 10, previous: 20, previousRemaining: 5 },
       }),
     ).toBeNull();
+  });
+});
+
+describe("TypeResume multi-account", () => {
+  const usd = { id: 1, name: "USD", symbol: "$" };
+  const eur = { id: 2, name: "EUR", symbol: "E" };
+  const main = { id: 12, name: "Main", currency: usd };
+  const second = { id: 13, name: "Second", currency: usd };
+
+  it("reads an old single-account config as one selected account", () => {
+    const parsed = parseFormConfig(
+      JSON.stringify({
+        account: main,
+        type: TransactionType.Out,
+        time: TransactionTypeResumeTime.CurrentMonth,
+      }),
+    );
+
+    expect(parsed.accountIds).toEqual([12]);
+    expect(parsed.accounts).toEqual([main]);
+    expect(parsed.account).toEqual(main);
+  });
+
+  it("reads a new config with several account ids", () => {
+    const parsed = parseFormConfig(
+      JSON.stringify({ account: main, accountIds: [12, "13", 12] }),
+    );
+
+    expect(parsed.accountIds).toEqual([12, 13]);
+  });
+
+  it("round-trips: writes accountIds and the first account as legacy", () => {
+    const dto = formToDto({
+      ...parseFormConfig(null),
+      account: main,
+      accounts: [main, second],
+      accountIds: [12, 13],
+    } as never);
+    const stored = JSON.parse(dto.config);
+
+    expect(stored.accountIds).toEqual([12, 13]);
+    expect(stored.account).toEqual(main);
+
+    const back = parseFormConfig(dto.config);
+    expect(back.accountIds).toEqual([12, 13]);
+    expect(back.account).toEqual(main);
+  });
+
+  it("writes no account keys when none is selected", () => {
+    const stored = JSON.parse(formToDto(parseFormConfig(null) as never).config);
+
+    expect(stored.accountIds).toBeUndefined();
+    expect(stored.account).toBeUndefined();
+  });
+
+  it("only offers accounts in the currency of the first selected one", () => {
+    const other = { id: 14, name: "Euro", currency: eur };
+    const options = [main, second, other];
+
+    expect(filterAccountsBySameCurrency(options, [])).toEqual(options);
+    expect(filterAccountsBySameCurrency(options, [main])).toEqual([
+      main,
+      second,
+    ]);
+  });
+
+  it("puts accountIds in the batch request item", () => {
+    const item = toTypeResumeBatchRequestItem(5, {
+      ...parseFormConfig(null),
+      accounts: [main, second],
+      accountIds: [12, 13],
+    } as never);
+
+    expect(item).toMatchObject({
+      cardId: 5,
+      accountId: 12,
+      accountIds: [12, 13],
+    });
   });
 });

@@ -41,7 +41,12 @@ export interface TypeResumeTypeFormType
   extends
     Omit<UpdateDashboardCardConfigDto, "config" | "userId" | "id">,
     FieldValues {
+  /** First selected account (legacy single-account field, still stored). */
   account?: CommonAccountDto;
+  /** Selected accounts; only the ids are persisted. May lag behind accountIds until resolved. */
+  accounts?: CommonAccountDto[];
+  /** Selected account ids (all share one currency); empty = all accounts. */
+  accountIds?: number[];
   type: TransactionType;
   time: TransactionTypeResumeTime;
   excludedCategories: CommonTransactionCategoryDto[];
@@ -70,13 +75,14 @@ export type TypeResumeComparisonTotalsType = Pick<
 
 export type FilterTypeResumeConfigType = {
   accountId?: number;
+  accountIds?: number[];
   type: TransactionType;
   time: TransactionTypeResumeTime;
   excludedCategoryIds?: number[];
 };
 
 export type ActiveFiltersPropsType = {
-  account?: CommonAccountDto;
+  accounts?: CommonAccountDto[];
   clearAccount: () => void;
   type: TransactionType;
   time: TransactionTypeResumeTime;
@@ -100,6 +106,7 @@ export type TypeResumeCategoriesDialogPropsType = {
   categories: TransactionTypeResumeCategoryDto[];
   total?: number;
   accountId?: number;
+  accountIds?: number[];
   currencyName?: string;
   currencySymbol?: string;
   startDate?: string;
@@ -114,6 +121,7 @@ export type TypeResumeCategoriesListPropsType = {
   categories: TransactionTypeResumeCategoryDto[];
   total?: number;
   accountId?: number;
+  accountIds?: number[];
   currencyName?: string;
   currencySymbol?: string;
   startDate?: string;
@@ -131,6 +139,7 @@ export type TypeResumeCategoryItemPropsType = {
   onToggle: () => void;
   total?: number;
   accountId?: number;
+  accountIds?: number[];
   currencyName?: string;
   currencySymbol?: string;
   startDate?: string;
@@ -142,6 +151,7 @@ export type TypeResumeCategoryItemPropsType = {
 
 export type UseTypeResumeCategoryTransactionsPropsType = {
   accountId?: number;
+  accountIds?: number[];
   categoryId: number;
   type: TransactionType;
   startDate?: string;

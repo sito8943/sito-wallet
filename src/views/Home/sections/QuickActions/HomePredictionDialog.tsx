@@ -26,7 +26,10 @@ import {
 import { useTypeResumeDialog } from "../../components/Cards/TypeResume/useTypeResumeDialog";
 
 // utils
-import { formToDto } from "../../components/Cards/TypeResume/utils";
+import {
+  formToDto,
+  getSelectedAccountIds,
+} from "../../components/Cards/TypeResume/utils";
 
 // constants
 import { PREDICTION_QUICK_ACTION_ID } from "./constants";
@@ -56,9 +59,13 @@ export const HomePredictionDialog = (props: HomePredictionDialogPropsType) => {
   const currencySymbol =
     primary?.account?.currency?.symbol ?? account?.currency?.symbol;
 
+  // Start balance follows one account; with several selected it starts empty
+  const selectedAccountIds = getSelectedAccountIds(config);
+  const calculatorAccountId =
+    selectedAccountIds.length === 1 ? selectedAccountIds[0] : undefined;
   // Only fetched while the calculator is open (start balance)
   const calculatorAccount = useAccountById({
-    id: calculatorDialog.open ? account?.id : undefined,
+    id: calculatorDialog.open ? calculatorAccountId : undefined,
   });
   const calculatorPrefill = useMemo(
     () =>
@@ -159,7 +166,7 @@ export const HomePredictionDialog = (props: HomePredictionDialogPropsType) => {
           {...calculatorDialog}
           cardId={PREDICTION_QUICK_ACTION_ID}
           prefill={calculatorPrefill}
-          hasAccount={!!account?.id}
+          hasAccount={!!calculatorAccountId}
           currencyName={currencyName}
           currencySymbol={currencySymbol}
         />

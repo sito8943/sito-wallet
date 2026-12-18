@@ -19,6 +19,8 @@ import type {
 export const DEFAULT_TYPE_RESUME_CONFIG: TypeResumeTypeFormType = {
   type: TransactionType.In,
   time: TransactionTypeResumeTime.CurrentMonth,
+  accounts: [],
+  accountIds: [],
   excludedCategories: [],
   excludedCategoryIds: [],
   oppositeExcludedCategories: [],

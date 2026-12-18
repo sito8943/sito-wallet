@@ -200,8 +200,13 @@ export default class TransactionClient extends BaseClient<
   async getTypeResume(
     filters: FilterTransactionTypeResumeDto,
   ): Promise<TransactionTypeResumeDto> {
+    const accountIds = filters.accountIds?.length
+      ? [...new Set(filters.accountIds)]
+      : filters.accountId
+        ? [filters.accountId]
+        : [];
     const searchParams = new URLSearchParams({
-      filters: filters.accountId ? `account==${filters.accountId}` : "",
+      filters: accountIds.map((id) => `account==${id}`).join(","),
       type: this.parseTransactionTypeResumeType(filters.type),
     });
 

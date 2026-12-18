@@ -25,6 +25,7 @@ export const TypeResumeCategoriesDialog = (
     categories,
     total,
     accountId,
+    accountIds,
     currencyName,
     currencySymbol,
     startDate,
@@ -57,6 +58,7 @@ export const TypeResumeCategoriesDialog = (
 
   const sharedListProps = {
     accountId,
+    accountIds,
     currencyName,
     currencySymbol,
     transactionType,
