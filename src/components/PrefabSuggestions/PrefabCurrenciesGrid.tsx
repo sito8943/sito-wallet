@@ -20,7 +20,7 @@ export function PrefabCurrenciesGrid(props: PrefabCurrenciesGridPropsType) {
             disabled={disabled}
             className={classNames(
               "prefab-suggestions-card",
-              isSelected && "prefab-suggestions-card-selected",
+              isSelected && "prefab-suggestions-card--selected",
             )}
             aria-pressed={isSelected}
             onClick={() => onChange(toggleInArray(value, currency.code))}

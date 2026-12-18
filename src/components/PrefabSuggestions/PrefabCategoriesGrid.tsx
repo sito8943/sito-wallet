@@ -62,7 +62,7 @@ function PrefabCategoriesSection(props: SectionProps) {
               disabled={disabled}
               className={classNames(
                 "prefab-suggestions-card",
-                isSelected && "prefab-suggestions-card-selected",
+                isSelected && "prefab-suggestions-card--selected",
               )}
               aria-pressed={isSelected}
               onClick={() => onToggle(item.key)}

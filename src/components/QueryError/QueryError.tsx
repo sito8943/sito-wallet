@@ -1,3 +1,4 @@
+import { classNames } from "@sito/dashboard";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -65,9 +66,7 @@ export const QueryError = (props: QueryErrorPropsType) => {
       error={normalizedError}
       message={messageKey ? t(messageKey) : message}
       iconProps={compact ? null : undefined}
-      className={
-        compact ? ["query-error-compact", className].join(" ") : className
-      }
+      className={classNames(compact && "query-error-compact", className)}
       resetErrorBoundary={
         resetErrorBoundary ? handleRetry(() => resetErrorBoundary()) : undefined
       }

@@ -14,7 +14,7 @@ export const Accordion = (props: AccordionPropsType) => {
       className={classNames(
         "accordion-main",
         className,
-        open ? "open" : "closed",
+        open ? "accordion-main--open" : "accordion-main--closed",
       )}
     >
       <div className={classNames("accordion-content", contentClassName)}>

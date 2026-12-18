@@ -1,3 +1,4 @@
+import { classNames } from "@sito/dashboard";
 import { useTranslation } from "react-i18next";
 
 // @sito/ui
@@ -26,7 +27,7 @@ export const ErrorId = (props: ErrorIdPropsType) => {
         : t("_accessibility:errors.copyId");
 
   return (
-    <p className={["error-id", className].filter(Boolean).join(" ")}>
+    <p className={classNames("error-id", className)}>
       <span>
         {t("_accessibility:errors.id")}: <code>{errorId}</code>
       </span>
