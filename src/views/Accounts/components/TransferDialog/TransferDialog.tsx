@@ -3,12 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Controller } from "react-hook-form";
 
 import {
-  AutocompleteInput,
   FormDialog,
   ParagraphInput,
-  TextInput,
   formatForDatetimeLocal,
 } from "@sito/dashboard-app";
+import { AutocompleteInput, TextInput } from "@sito/dashboard";
 
 import { Money } from "components";
 import { useFeatureFlags } from "providers";

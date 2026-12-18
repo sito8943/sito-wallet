@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import { Loading, classNames } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Loading, classNames } from "@sito/dashboard";
 
 // constants
 import { SPLASH_EXIT_MS } from "./constants";

@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-// @sito/dashboard-app
-import { Button } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 // components
 import { QueryError } from "components";

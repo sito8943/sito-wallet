@@ -3,7 +3,8 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 
-import { NotificationProvider, TranslationProvider } from "@sito/dashboard-app";
+import { NotificationProvider } from "@sito/dashboard-app";
+import { TranslationProvider } from "@sito/dashboard";
 
 const { mockDeletePayment } = vi.hoisted(() => ({
   mockDeletePayment: vi.fn(),

@@ -2,8 +2,10 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import type { ActionType, BaseEntityDto } from "@sito/dashboard-app";
-import { TableSelectionBar } from "@sito/dashboard-app";
+import type { BaseEntityDto } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
+import { TableSelectionBar } from "@sito/dashboard";
 
 // icons
 import { faXmark } from "@fortawesome/free-solid-svg-icons";

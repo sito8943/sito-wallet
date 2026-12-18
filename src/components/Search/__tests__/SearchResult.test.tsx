@@ -15,6 +15,9 @@ vi.mock("react-i18next", () => ({
 
 vi.mock("@sito/dashboard-app", () => ({
   IconButton: () => null,
+}));
+
+vi.mock("@sito/dashboard", () => ({
   classNames: (...classes: Array<string | false | null | undefined>) =>
     classes.filter(Boolean).join(" "),
 }));

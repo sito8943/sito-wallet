@@ -5,13 +5,12 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import {
-  Button,
   PasswordInput,
-  State,
   isHttpError,
   useAuth,
   useNotification,
 } from "@sito/dashboard-app";
+import { Button, State } from "@sito/dashboard";
 
 import { useFeatureFlags, useManager } from "providers";
 

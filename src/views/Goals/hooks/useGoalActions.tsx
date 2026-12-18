@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import type { ActionType } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
 
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

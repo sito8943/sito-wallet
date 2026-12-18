@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { SortOrder, useAuth } from "@sito/dashboard-app";
+import { useAuth } from "@sito/dashboard-app";
+import { SortOrder } from "@sito/dashboard";
 import { useFeatureFlags, useManager } from "providers";
 import { applyHideDeletedEntitiesPreference } from "lib";
 import { TransactionsQueryKeys } from "../../hooks/queries/queryKeys/transactionsQueryKeys";

@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import { Button } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 import { MonthNavigator } from "../../MonthSummary/MonthNavigator";
 import { CalculatorLineRow } from "./CalculatorLineRow";

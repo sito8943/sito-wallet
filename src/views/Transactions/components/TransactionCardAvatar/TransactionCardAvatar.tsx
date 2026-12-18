@@ -1,5 +1,5 @@
-// @sito/dashboard-app
-import { classNames } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // components
 import { EntityAvatar } from "components";

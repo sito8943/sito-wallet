@@ -3,11 +3,12 @@ import type { FieldValues } from "react-hook-form";
 
 // @sito/dashboard-app
 import type {
-  ActionType,
   ConfirmationDialogPropsType,
   FormDialogPropsType,
   TriggerFormDialogPropsType,
 } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
 
 // lib
 import type {

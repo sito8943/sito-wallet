@@ -27,6 +27,49 @@
     "typescript/no-unnecessary-type-parameters": "off",
     "typescript/no-useless-default-assignment": "off",
     "unicorn/no-array-sort": "off",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@sito/dashboard-app",
+            "importNames": [
+              "classNames",
+              "Actions",
+              "ActionType",
+              "Button",
+              "Loading",
+              "TableSelectionBar",
+              "TextInput",
+              "SortOrder",
+              "Table",
+              "useTableOptions",
+              "TablePropsType",
+              "BaseDto",
+              "ActionPropsType",
+              "TranslationProvider",
+              "ActionsDropdown",
+              "TableOptionsProvider",
+              "ColumnType",
+              "FilterTypes",
+              "Chip",
+              "Option",
+              "SelectInput",
+              "AutocompleteInput",
+              "State",
+              "useTranslation",
+              "CheckInput",
+              "FiltersValue",
+              "Badge",
+              "ArrayChip",
+              "RangeChip",
+              "FileInput"
+            ],
+            "message": "Import @sito/dashboard symbols from \"@sito/dashboard\" directly (dashboard-app 1.0.0 drops the re-export)."
+          }
+        ]
+      }
+    ],
     "no-underscore-dangle": [
       "error",
       {

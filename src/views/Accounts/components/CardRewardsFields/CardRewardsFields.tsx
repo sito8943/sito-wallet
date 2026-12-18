@@ -2,13 +2,13 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Controller, useWatch } from "react-hook-form";
 
-// @sito/dashboard-app
+// @sito/dashboard
 import {
   AutocompleteInput,
   Button,
   SelectInput,
   TextInput,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

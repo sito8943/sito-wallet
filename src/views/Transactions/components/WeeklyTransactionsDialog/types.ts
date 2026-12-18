@@ -1,4 +1,4 @@
-import type { ActionType } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
 
 import type { TransactionDto, TransactionType } from "lib";
 

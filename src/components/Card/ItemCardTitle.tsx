@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { ItemCardDeletedContext } from "./ItemCardContext";
 import type { ItemCardTitlePropsType } from "./types";

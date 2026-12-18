@@ -4,9 +4,10 @@ import { useTranslation } from "react-i18next";
 // icons
 import { faImage } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
-import { Dialog, Empty, SelectInput } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { Dialog, Empty } from "@sito/dashboard-app";
+import { SelectInput } from "@sito/dashboard";
 
 // hooks
 import { useSubscriptionsRenewalsForecast } from "hooks";

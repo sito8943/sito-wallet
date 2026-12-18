@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { PREFAB_CATEGORIES } from "./constants";
 import { toggleInArray } from "./utils";

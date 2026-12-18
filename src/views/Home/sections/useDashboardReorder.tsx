@@ -4,7 +4,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDrag } from "@use-gesture/react";
 
 // @sito/dashboard-app
-import { classNames, useNotification } from "@sito/dashboard-app";
+import { useNotification } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // hooks
 import { DashboardsQueryKeys } from "hooks";

@@ -1,4 +1,5 @@
-import type { ActionType, BaseEntityDto } from "@sito/dashboard-app";
+import type { BaseEntityDto } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
 
 export function getSharedMultiActions<TRow extends BaseEntityDto>(
   selectedRows: TRow[],

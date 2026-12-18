@@ -2,13 +2,10 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Controller, useWatch } from "react-hook-form";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
-import {
-  ParagraphInput,
-  TextInput,
-  AutocompleteInput,
-} from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { ParagraphInput } from "@sito/dashboard-app";
+import { TextInput, AutocompleteInput } from "@sito/dashboard";
 
 // types
 import type { TransactionFormPropsType } from "../types";

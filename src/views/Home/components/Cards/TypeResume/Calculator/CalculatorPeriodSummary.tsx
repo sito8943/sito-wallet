@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWarning } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import { classNames } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // components
 import { Money } from "components";

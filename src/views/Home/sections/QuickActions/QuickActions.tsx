@@ -8,7 +8,9 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { IconButton, classNames } from "@sito/dashboard-app";
+import { IconButton } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // components
 import { BottomNavAction } from "components";

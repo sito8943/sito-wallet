@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { faImage } from "@fortawesome/free-solid-svg-icons";
 

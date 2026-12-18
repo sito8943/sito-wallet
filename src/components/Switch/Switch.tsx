@@ -1,5 +1,5 @@
-// @sito/dashboard-app
-import { classNames } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // types
 import type { SwitchPropsType } from "./types";

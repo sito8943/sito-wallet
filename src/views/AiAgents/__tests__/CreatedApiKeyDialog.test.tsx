@@ -19,6 +19,19 @@ vi.mock("hooks", () => ({
 vi.mock("@sito/dashboard-app", () => ({
   Dialog: ({ open, children }: { open: boolean; children: ReactNode }) =>
     open ? <div role="dialog">{children}</div> : null,
+  IconButton: ({ "aria-label": ariaLabel }: { "aria-label"?: string }) => (
+    <button type="button" aria-label={ariaLabel} />
+  ),
+  TabsLayout: ({ tabs }: { tabs: { id: string; content: ReactNode }[] }) => (
+    <div>
+      {tabs.map((tab) => (
+        <div key={tab.id}>{tab.content}</div>
+      ))}
+    </div>
+  ),
+}));
+
+vi.mock("@sito/dashboard", () => ({
   Button: ({
     children,
     onClick,
@@ -30,17 +43,7 @@ vi.mock("@sito/dashboard-app", () => ({
       {children}
     </button>
   ),
-  IconButton: ({ "aria-label": ariaLabel }: { "aria-label"?: string }) => (
-    <button type="button" aria-label={ariaLabel} />
-  ),
   classNames: (...values: unknown[]) => values.filter(Boolean).join(" "),
-  TabsLayout: ({ tabs }: { tabs: { id: string; content: ReactNode }[] }) => (
-    <div>
-      {tabs.map((tab) => (
-        <div key={tab.id}>{tab.content}</div>
-      ))}
-    </div>
-  ),
 }));
 
 import { CreatedApiKeyDialog } from "../components/CreatedApiKeyDialog";

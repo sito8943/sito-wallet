@@ -4,8 +4,8 @@ import { useFieldArray, useFormState, useWatch } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import { Button } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 // components
 import { TransactionProductsDialog } from "../TransactionProductsDialog";

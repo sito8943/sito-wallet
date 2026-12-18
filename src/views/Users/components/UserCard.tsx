@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { faShieldHalved } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

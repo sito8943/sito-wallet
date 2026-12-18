@@ -11,7 +11,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock("@sito/dashboard-app", () => ({
+vi.mock("@sito/dashboard", () => ({
   Button: ({
     children,
     onClick,

@@ -11,13 +11,12 @@ import {
   useExportDialog,
   useRestoreDialog,
   ConfirmationDialog,
-  useTableOptions,
   ExportDialog,
   ImportDialog,
   useImportDialog,
   useNotification,
-  SortOrder,
 } from "@sito/dashboard-app";
+import { useTableOptions, SortOrder } from "@sito/dashboard";
 
 // icons
 import { faReceipt } from "@fortawesome/free-solid-svg-icons";

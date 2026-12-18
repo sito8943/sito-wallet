@@ -1,12 +1,12 @@
 import { useTranslation, Trans } from "react-i18next";
 
 import {
-  Button,
   LegalPage,
   LegalSection,
   richTextComponents,
   type LegalContentSectionType,
 } from "@sito/dashboard-app";
+import { Button } from "@sito/dashboard";
 
 // providers
 import { useConsent } from "providers";

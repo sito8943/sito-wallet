@@ -14,8 +14,6 @@ vi.mock("hooks", () => ({
 }));
 
 vi.mock("@sito/dashboard-app", () => ({
-  classNames: (...values: (string | undefined)[]) =>
-    values.filter(Boolean).join(" "),
   OfflineBanner: ({
     isOnline,
     message,
@@ -30,6 +28,11 @@ vi.mock("@sito/dashboard-app", () => ({
         {message}
       </div>
     ),
+}));
+
+vi.mock("@sito/dashboard", () => ({
+  classNames: (...values: (string | undefined)[]) =>
+    values.filter(Boolean).join(" "),
 }));
 
 import { OfflineBanner } from "../OfflineBanner";

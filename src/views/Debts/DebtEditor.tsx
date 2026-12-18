@@ -4,13 +4,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
-  Button,
   ConfirmationDialog,
   FormContainer,
   Page,
   useMutationForm,
   useNotification,
 } from "@sito/dashboard-app";
+import { Button } from "@sito/dashboard";
 
 // components
 import { QueryError } from "components";

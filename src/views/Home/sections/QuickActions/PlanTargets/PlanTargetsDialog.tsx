@@ -4,13 +4,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faTrash } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import {
-  Button,
-  classNames,
-  Dialog,
-  State,
-  TextInput,
-} from "@sito/dashboard-app";
+import { Dialog } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button, classNames, State, TextInput } from "@sito/dashboard";
 
 // components
 import { InfoTooltip, Switch } from "components";

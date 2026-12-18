@@ -2,8 +2,10 @@ import { useMemo } from "react";
 import i18next, { t } from "i18next";
 
 // @sito/dashboard-app
-import type { BaseEntityDto, ColumnType } from "@sito/dashboard-app";
-import { FilterTypes } from "@sito/dashboard-app";
+import type { BaseEntityDto } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ColumnType } from "@sito/dashboard";
+import { FilterTypes } from "@sito/dashboard";
 
 // lib
 import type { EntityName } from "lib";

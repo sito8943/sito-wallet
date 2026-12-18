@@ -8,8 +8,8 @@ import {
   faUserCircle,
 } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import { Button } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 // components
 import { McpCapabilityList, McpPermissionTabs } from "components";

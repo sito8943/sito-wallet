@@ -6,9 +6,10 @@ import { Controller } from "react-hook-form";
 import {
   ConfirmationDialog,
   FormDialog,
-  TextInput,
   ParagraphInput,
 } from "@sito/dashboard-app";
+// @sito/dashboard
+import { TextInput } from "@sito/dashboard";
 
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

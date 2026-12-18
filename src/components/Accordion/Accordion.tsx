@@ -1,7 +1,7 @@
 // types
 import type { AccordionPropsType } from "./types";
 
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 // styles
 import "./styles.css";

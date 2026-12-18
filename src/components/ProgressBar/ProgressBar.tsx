@@ -1,5 +1,5 @@
-// @sito/dashboard-app
-import { classNames } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // constants
 import { PROGRESS_BAR_MAX, PROGRESS_BAR_MIN } from "./constants";

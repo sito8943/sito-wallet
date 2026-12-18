@@ -4,7 +4,8 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 // @sito/dashboard-app
 import type { QueryParam, QueryResult } from "@sito/dashboard-app";
-import { useAuth, useTableOptions } from "@sito/dashboard-app";
+import { useAuth } from "@sito/dashboard-app";
+import { useTableOptions } from "@sito/dashboard";
 
 // providers
 import { useManager } from "providers";

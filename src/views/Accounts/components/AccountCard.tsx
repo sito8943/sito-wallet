@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
-// @sito/dashboard-app
-import { Chip } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Chip } from "@sito/dashboard";
 
 // components
 import TypeResume from "./TypeResume";

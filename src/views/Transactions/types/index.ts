@@ -3,17 +3,15 @@ import type { FieldValues } from "react-hook-form";
 
 // @sito/dashboard
 import type {
-  ActionType,
   BaseEntityDto,
   UseActionDialog,
   FormDialogPropsType,
   OpenFormDialogParamsType,
   OpenPutDialogParamsType,
   TriggerFormDialogPropsType,
-  SortOrder,
-  Option,
   SoftDeleteScope,
 } from "@sito/dashboard-app";
+import type { ActionType, SortOrder, Option } from "@sito/dashboard";
 
 // types
 import type {

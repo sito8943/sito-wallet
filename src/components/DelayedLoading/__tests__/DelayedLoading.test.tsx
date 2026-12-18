@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 
-vi.mock("@sito/dashboard-app", () => ({
+vi.mock("@sito/dashboard", () => ({
   Loading: () => <div data-testid="loading" />,
 }));
 

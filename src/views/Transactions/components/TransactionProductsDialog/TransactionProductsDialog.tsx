@@ -4,15 +4,10 @@ import { Controller, useWatch } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
-import {
-  AutocompleteInput,
-  Button,
-  Dialog,
-  IconButton,
-  TextInput,
-} from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { Dialog, IconButton } from "@sito/dashboard-app";
+import { AutocompleteInput, Button, TextInput } from "@sito/dashboard";
 
 // lib
 import type { CommonProductDto } from "lib";

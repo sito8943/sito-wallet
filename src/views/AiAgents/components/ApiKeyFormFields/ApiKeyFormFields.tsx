@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Controller, useController, useFormState } from "react-hook-form";
 
-// @sito/dashboard-app
-import { State, TextInput } from "@sito/dashboard-app";
+// @sito/dashboard
+import { State, TextInput } from "@sito/dashboard";
 
 // lib
 import { API_KEY_NAME_MAX_LENGTH } from "lib";

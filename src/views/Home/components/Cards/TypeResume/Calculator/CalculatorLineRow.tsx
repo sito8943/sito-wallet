@@ -3,7 +3,9 @@ import { useTranslation } from "react-i18next";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { IconButton, SelectInput, TextInput } from "@sito/dashboard-app";
+import { IconButton } from "@sito/dashboard-app";
+// @sito/dashboard
+import { SelectInput, TextInput } from "@sito/dashboard";
 
 // lib
 import { TransactionType } from "lib";

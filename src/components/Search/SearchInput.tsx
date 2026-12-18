@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-// @sito/dashboard-app
-import { TextInput } from "@sito/dashboard-app";
+// @sito/dashboard
+import { TextInput } from "@sito/dashboard";
 
 // types
 import type { SearchInputPropsType } from "./types";

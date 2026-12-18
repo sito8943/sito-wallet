@@ -2,7 +2,9 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { IconButton, classNames } from "@sito/dashboard-app";
+import { IconButton } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // icons
 import { faFilter } from "@fortawesome/free-solid-svg-icons";

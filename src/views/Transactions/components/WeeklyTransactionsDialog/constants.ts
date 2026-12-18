@@ -1,4 +1,4 @@
-import { SortOrder } from "@sito/dashboard-app";
+import { SortOrder } from "@sito/dashboard";
 
 export const WEEKLY_TRANSACTIONS_DIALOG_CLASS_NAME =
   "w-11/12 md:w-4/5 max-w-[1100px]";

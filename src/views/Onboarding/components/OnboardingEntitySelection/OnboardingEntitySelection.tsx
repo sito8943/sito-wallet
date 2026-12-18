@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { ONBOARDING_ENTITY_OPTIONS } from "./constants";
 import type {

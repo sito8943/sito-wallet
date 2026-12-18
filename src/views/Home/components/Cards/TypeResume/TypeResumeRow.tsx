@@ -1,4 +1,4 @@
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 import { useTranslation } from "react-i18next";
 
 import { TransactionType } from "lib";

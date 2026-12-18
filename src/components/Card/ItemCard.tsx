@@ -6,7 +6,7 @@ import { faCircle, faCircleCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import type { BaseEntityDto } from "@sito/dashboard-app";
-import { Actions, classNames } from "@sito/dashboard-app";
+import { Actions, classNames } from "@sito/dashboard";
 
 import { ItemCardDeletedContext } from "./ItemCardContext";
 import { ItemCardTitle } from "./ItemCardTitle";

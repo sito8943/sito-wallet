@@ -1,15 +1,15 @@
 import { useMemo } from "react";
 import { Controller } from "react-hook-form";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { ParagraphInput } from "@sito/dashboard-app";
 import {
   AutocompleteInput,
-  ParagraphInput,
   SelectInput,
   TextInput,
   useTranslation,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 // hooks
 import { useCurrenciesCommon } from "../../../hooks/queries/useCurrenciesCommon";

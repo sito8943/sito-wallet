@@ -1,4 +1,4 @@
-import type { BaseDto } from "@sito/dashboard-app";
+import type { BaseDto } from "@sito/dashboard";
 
 import type { ActionsDropdownActions } from "./types";
 

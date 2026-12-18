@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 
-import type { ColumnType } from "@sito/dashboard-app";
+import type { ColumnType } from "@sito/dashboard";
 
 import type { TransactionTableRowType } from "../../types";
 

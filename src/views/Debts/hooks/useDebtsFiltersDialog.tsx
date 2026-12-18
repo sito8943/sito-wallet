@@ -1,11 +1,8 @@
 import { useMemo } from "react";
 
-import type { FiltersValue, Option } from "@sito/dashboard-app";
-import {
-  useFormDialog,
-  useTableOptions,
-  useTranslation,
-} from "@sito/dashboard-app";
+import type { FiltersValue, Option } from "@sito/dashboard";
+import { useFormDialog } from "@sito/dashboard-app";
+import { useTableOptions, useTranslation } from "@sito/dashboard";
 
 import { useCurrenciesCommon } from "hooks";
 

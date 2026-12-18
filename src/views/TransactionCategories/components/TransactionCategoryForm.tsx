@@ -4,14 +4,17 @@ import { Controller, useWatch } from "react-hook-form";
 
 // @sito/dashboard-app
 import {
-  CheckInput,
-  classNames,
   enumToKeyValueArray,
   useAuth,
   ParagraphInput,
+} from "@sito/dashboard-app";
+// @sito/dashboard
+import {
+  CheckInput,
+  classNames,
   SelectInput,
   TextInput,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

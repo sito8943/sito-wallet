@@ -13,6 +13,9 @@ vi.mock("providers", () => ({
 }));
 vi.mock("@sito/dashboard-app", () => ({
   useAuth: () => ({ account: { id: 7 } }),
+}));
+
+vi.mock("@sito/dashboard", () => ({
   SortOrder: { DESC: "DESC" },
 }));
 vi.mock("../../../hooks/queries/useHideDeletedEntitiesPreference", () => ({

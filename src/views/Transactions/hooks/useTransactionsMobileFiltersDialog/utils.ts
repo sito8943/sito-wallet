@@ -1,4 +1,4 @@
-import { SortOrder } from "@sito/dashboard-app";
+import { SortOrder } from "@sito/dashboard";
 
 export const stringifyFilterValue = (value: unknown): string => {
   if (typeof value === "string") return value;

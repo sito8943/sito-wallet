@@ -4,10 +4,10 @@ import { useNavigate } from "react-router-dom";
 import type { RegisterDto } from "@sito/dashboard-app";
 import {
   AuthSignUpView,
-  classNames,
   isHttpError,
   useNotification,
 } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { AppRoutes, randomBackgroundColor } from "lib";
 import { useManager } from "providers";

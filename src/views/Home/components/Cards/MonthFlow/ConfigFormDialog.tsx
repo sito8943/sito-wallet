@@ -2,9 +2,10 @@ import { useMemo } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
-import { CheckInput, FormDialog, SelectInput } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { FormDialog } from "@sito/dashboard-app";
+import { CheckInput, SelectInput } from "@sito/dashboard";
 
 // constants
 import { MONTH_SUMMARY_MONTH_CHOICES } from "../MonthSummary/constants";

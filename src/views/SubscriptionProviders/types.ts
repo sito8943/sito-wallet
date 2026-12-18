@@ -1,10 +1,10 @@
 import type { FieldValues } from "react-hook-form";
 
 import type {
-  ActionType,
   ConfirmationDialogPropsType,
   FormDialogPropsType,
 } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
 
 import type {
   PhotoFormValues,

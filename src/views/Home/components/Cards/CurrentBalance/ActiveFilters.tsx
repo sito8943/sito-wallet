@@ -1,5 +1,5 @@
-// @sito/dashboard-app
-import { Chip } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Chip } from "@sito/dashboard";
 
 // types
 import type { ActiveFiltersPropsType } from "./types";

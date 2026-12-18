@@ -11,7 +11,7 @@ vi.mock("react-i18next", () => ({
   }),
 }));
 
-vi.mock("@sito/dashboard-app", async (importOriginal) => ({
+vi.mock("@sito/dashboard", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@sito/dashboard-app")>()),
   Chip: ({ text }: { text: React.ReactNode }) => <span>{text}</span>,
 }));

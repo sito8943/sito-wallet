@@ -5,17 +5,16 @@ import { useEffect, useMemo } from "react";
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { enumToKeyValueArray, FormDialog } from "@sito/dashboard-app";
 import {
   classNames,
-  enumToKeyValueArray,
-  FormDialog,
   AutocompleteInput,
   CheckInput,
   SelectInput,
   TextInput,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";

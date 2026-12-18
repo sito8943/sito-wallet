@@ -22,13 +22,12 @@ import { useDelayedFlag } from "@sito/ui";
 
 // @sito/dashboard-app
 import {
-  Badge,
   IconButton,
-  Loading,
-  classNames,
   useNotification,
   useMutationForm,
 } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Badge, Loading, classNames } from "@sito/dashboard";
 
 // lib
 import type {

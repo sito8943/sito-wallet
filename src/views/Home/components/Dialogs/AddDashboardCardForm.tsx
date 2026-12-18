@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Controller } from "react-hook-form";
 
 // @sito/dashboard
-import { enumToKeyValueArray, useAuth, SelectInput } from "@sito/dashboard-app";
+import { enumToKeyValueArray, useAuth } from "@sito/dashboard-app";
+import { SelectInput } from "@sito/dashboard";
 
 // types
 import type { DashboardFormPropsType } from "../../types";

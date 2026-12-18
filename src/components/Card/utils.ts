@@ -1,4 +1,5 @@
-import type { ActionType, BaseEntityDto } from "@sito/dashboard-app";
+import type { BaseEntityDto } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
 
 const MOBILE_CONTEXT_MENU_MEDIA_QUERY = "(pointer: coarse)";
 const MOBILE_VIEWPORT_MEDIA_QUERY = "(max-width: 640px)";

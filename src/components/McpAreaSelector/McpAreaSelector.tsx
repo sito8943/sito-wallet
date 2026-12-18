@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheckDouble, faRightLeft } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import { Button } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 // lib
 import { MCP_AREA_KEYS, MCP_AREAS } from "lib";

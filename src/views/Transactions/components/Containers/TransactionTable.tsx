@@ -2,7 +2,8 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
-import { Empty, GlobalActions, useTableOptions } from "@sito/dashboard-app";
+import { Empty, GlobalActions } from "@sito/dashboard-app";
+import { useTableOptions } from "@sito/dashboard";
 
 // icons
 import { faPlus, faReceipt } from "@fortawesome/free-solid-svg-icons";

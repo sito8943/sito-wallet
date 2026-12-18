@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import { Chip, classNames } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Chip, classNames } from "@sito/dashboard";
 
 // lib
 import { TransactionType } from "lib";

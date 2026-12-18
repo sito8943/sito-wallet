@@ -1,9 +1,7 @@
 import type { FieldValues } from "react-hook-form";
 
-import type {
-  ActionType,
-  TriggerFormDialogPropsType,
-} from "@sito/dashboard-app";
+import type { TriggerFormDialogPropsType } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
 
 import type {
   AddGoalDto,

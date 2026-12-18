@@ -1,7 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
 // @sito/dashboard-app
-import type { BaseEntityDto, ActionType } from "@sito/dashboard-app";
+import type { BaseEntityDto } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
 
 export type ItemCardPropsType<TEntity extends BaseEntityDto> = {
   children: ReactNode;

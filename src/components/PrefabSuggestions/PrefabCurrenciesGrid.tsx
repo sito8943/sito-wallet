@@ -1,4 +1,4 @@
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { PREFAB_CURRENCIES } from "./constants";
 import { toggleInArray } from "./utils";

@@ -9,7 +9,9 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { Button, TextInput, useNotification } from "@sito/dashboard-app";
+import { useNotification } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button, TextInput } from "@sito/dashboard";
 
 // lib
 import { getPhotoFileErrorKey, isExternalPhoto } from "lib";
