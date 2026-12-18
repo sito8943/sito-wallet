@@ -147,7 +147,9 @@
       "409": "La nueva contraseña entra en conflicto con la actual.",
       "503": "El servicio de contraseñas no está disponible temporalmente. Inténtalo más tarde."
     },
-    "404": "No se encontró el recurso solicitado."
+    "404": "No se encontró el recurso solicitado.",
+    "id": "ID del error",
+    "copyId": "Copiar ID del error"
   },
   "messages": {
     "saved": "Guardado correctamente",

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { CHUNK_LOAD_ERROR_KEY, OFFLINE_ERROR_KEY } from "../constants";
 import {
+  errorIdOf,
   getErrorMessageKey,
   isChunkLoadError,
   isNetworkError,
@@ -81,5 +82,25 @@ describe("getErrorMessageKey", () => {
 
   it("keeps the raw message for a real server error", () => {
     expect(getErrorMessageKey(SERVER_ERROR, true)).toBeNull();
+  });
+});
+
+describe("errorIdOf", () => {
+  it("reads the request id the API client carries", () => {
+    expect(errorIdOf({ status: 500, message: "x", requestId: "req-1" })).toBe(
+      "req-1",
+    );
+  });
+
+  it.each([
+    [{ status: 500, message: "x" }],
+    [{ requestId: 42 }],
+    [{ requestId: "" }],
+    [new Error("x")],
+    ["x"],
+    [null],
+    [undefined],
+  ])("returns nothing for %j", (value) => {
+    expect(errorIdOf(value)).toBeUndefined();
   });
 });

@@ -1,0 +1,13 @@
+@reference "../../../styles/variables.css";
+
+.error-id {
+  @apply flex flex-wrap items-center justify-center gap-2 text-sm text-text-muted;
+}
+
+.error-id code {
+  @apply rounded bg-base-dark px-1 py-0.5 break-all text-text;
+}
+
+.error-id__copy {
+  @apply rounded-lg px-2 py-1 text-text-primary underline underline-offset-2 transition hover:bg-hover-primary/10 motion-reduce:transition-none;
+}
