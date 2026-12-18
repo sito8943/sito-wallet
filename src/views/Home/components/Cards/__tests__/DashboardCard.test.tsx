@@ -148,12 +148,15 @@ function renderCard(overrides = {}) {
   const qc = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
+  const ui = (props = overrides) => (
+    <QueryClientProvider client={qc}>
+      <DashboardCard {...buildProps(props)} />
+    </QueryClientProvider>
+  );
+  const view = render(ui());
   return {
-    ...render(
-      <QueryClientProvider client={qc}>
-        <DashboardCard {...buildProps(overrides)} />
-      </QueryClientProvider>,
-    ),
+    ...view,
+    rerenderCard: (props = {}) => view.rerender(ui(props)),
     qc,
   };
 }
@@ -404,9 +407,41 @@ describe("DashboardCard", () => {
   });
 
   describe("loading overlay", () => {
-    it("renders loading overlay when loadingOverlay=true", () => {
-      renderCard({ loadingOverlay: true });
-      expect(screen.getByTestId("loading")).toBeInTheDocument();
+    it("shows the overlay only after the loading delay", () => {
+      vi.useFakeTimers();
+      try {
+        renderCard({ loadingOverlay: true });
+        expect(screen.queryByTestId("loading")).toBeNull();
+
+        act(() => {
+          vi.advanceTimersByTime(499);
+        });
+        expect(screen.queryByTestId("loading")).toBeNull();
+
+        act(() => {
+          vi.advanceTimersByTime(1);
+        });
+        expect(screen.getByTestId("loading")).toBeInTheDocument();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("never shows the overlay when loading ends before the delay", () => {
+      vi.useFakeTimers();
+      try {
+        const { rerenderCard } = renderCard({ loadingOverlay: true });
+        act(() => {
+          vi.advanceTimersByTime(100);
+        });
+        rerenderCard({ loadingOverlay: false });
+        act(() => {
+          vi.advanceTimersByTime(1000);
+        });
+        expect(screen.queryByTestId("loading")).toBeNull();
+      } finally {
+        vi.useRealTimers();
+      }
     });
 
     it("does not render loading overlay by default", () => {

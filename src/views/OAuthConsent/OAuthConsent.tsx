@@ -3,11 +3,10 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 // @sito/dashboard-app
-import { Loading, useAuth } from "@sito/dashboard-app";
+import { useAuth } from "@sito/dashboard-app";
 
 // components
 import { QueryError } from "components";
-
 // hooks
 import { useOAuthRequest } from "hooks";
 
@@ -27,6 +26,7 @@ import { getConsentStatus } from "./utils";
 import { ConsentStatus } from "./types";
 
 import "./styles.css";
+import { DelayedLoading } from "components/DelayedLoading";
 
 /**
  * OAuth consent (`/oauth/consent?request=<id>`): an AI app such as ChatGPT or
@@ -78,7 +78,7 @@ export function OAuthConsent() {
   if (status !== ConsentStatus.Ready || !requestQuery.data)
     return (
       <ConsentCard className="oauth-consent-card--centered">
-        <Loading />
+        <DelayedLoading />
         <p className="oauth-consent-muted">
           {t("_pages:oauthConsent.loading")}
         </p>

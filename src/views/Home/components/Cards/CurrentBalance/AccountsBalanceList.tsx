@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next";
 
+// @sito/ui
+import { Skeleton } from "@sito/ui";
+
 // components
 import { Money } from "components";
 
@@ -12,7 +15,16 @@ export const AccountsBalanceList = (props: AccountsBalanceListPropsType) => {
   const { accounts, isLoading } = props;
   const { t } = useTranslation();
 
-  if (!isLoading && accounts.length === 0)
+  if (isLoading && accounts.length === 0)
+    return (
+      <Skeleton
+        variant="rows"
+        count={3}
+        label={t("_accessibility:loading.balances")}
+      />
+    );
+
+  if (accounts.length === 0)
     return (
       <p className="card-empty">
         {t("_pages:home.dashboard.currentBalance.noAccounts")}

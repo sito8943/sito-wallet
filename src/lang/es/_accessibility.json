@@ -155,5 +155,10 @@
     "message": "Nada que mostrar",
     "copied": "Copiado al portapapeles",
     "copyFailed": "No se pudo copiar al portapapeles"
+  },
+  "loading": {
+    "search": "Buscando…",
+    "balances": "Cargando saldos…",
+    "transactions": "Cargando transacciones…"
   }
 }

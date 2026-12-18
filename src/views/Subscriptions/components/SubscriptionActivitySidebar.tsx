@@ -1,13 +1,12 @@
-import { Loading } from "@sito/dashboard-app";
 import { useTranslation } from "react-i18next";
 
 import { QueryError } from "components";
-
 import { formatDate, formatDateTime } from "lib";
 
 import type { SubscriptionActivitySidebarPropsType } from "../types";
 
 import { SubscriptionBillingLogItem } from "./SubscriptionBillingLogItem";
+import { DelayedLoading } from "components/DelayedLoading";
 
 export function SubscriptionActivitySidebar(
   props: SubscriptionActivitySidebarPropsType,
@@ -54,7 +53,7 @@ export function SubscriptionActivitySidebar(
         </h3>
 
         {billingLogsLoading ? (
-          <Loading className="subscription-activity-loading" />
+          <DelayedLoading className="subscription-activity-loading" />
         ) : billingLogsError ? (
           <QueryError compact error={billingLogsError} />
         ) : billingLogs.length ? (

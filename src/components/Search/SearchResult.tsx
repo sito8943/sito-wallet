@@ -2,7 +2,10 @@ import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Loading, IconButton, classNames } from "@sito/dashboard-app";
+import { IconButton, classNames } from "@sito/dashboard-app";
+
+// @sito/ui
+import { Skeleton } from "@sito/ui";
 
 // icons
 import { faBroom } from "@fortawesome/free-solid-svg-icons";
@@ -89,12 +92,12 @@ export const SearchResult = (props: SearchResultPropsType) => {
         <p className="search-results-empty">{t("_pages:search.noResult")}</p>
       )}
       {isLoading && (
-        <div className="search-results-loading">
-          <Loading
-            className="search-results-loader"
-            loaderClass="search-results-loader-icon"
-          />
-        </div>
+        <Skeleton
+          className="search-results-skeleton"
+          variant="rows"
+          count={3}
+          label={t("_accessibility:loading.search")}
+        />
       )}
       {!!items.length && !!searching.length && (
         <ul className="search-results-list">

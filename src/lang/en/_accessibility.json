@@ -155,5 +155,10 @@
     "autocomplete": {
       "empty": "No options available"
     }
+  },
+  "loading": {
+    "search": "Searching…",
+    "balances": "Loading balances…",
+    "transactions": "Loading transactions…"
   }
 }

@@ -1,15 +1,15 @@
 import { useTranslation } from "react-i18next";
 
-import { IconButton, Loading } from "@sito/dashboard-app";
+import { IconButton } from "@sito/dashboard-app";
 import { faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
 
 import { ActivityItem, Money, QueryError } from "components";
-
 import { formatDate, formatDateTime } from "lib";
 
 import { RAW_INTERPOLATION } from "../constants";
 import type { DebtActivitySidebarPropsType } from "../types";
 import { getDebtPaymentAmountLabel } from "../utils";
+import { DelayedLoading } from "components/DelayedLoading";
 
 export function DebtActivitySidebar(props: DebtActivitySidebarPropsType) {
   const { t, i18n } = useTranslation();
@@ -59,7 +59,7 @@ export function DebtActivitySidebar(props: DebtActivitySidebarPropsType) {
         </h3>
 
         {paymentsLoading ? (
-          <Loading className="debt-activity-loading" />
+          <DelayedLoading className="debt-activity-loading" />
         ) : paymentsError ? (
           <QueryError compact error={paymentsError} />
         ) : payments.length ? (

@@ -131,10 +131,11 @@ describe("ConnectedAppsSection", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows the loader while loading", () => {
+  it("shows the loader only after the loading delay", async () => {
     renderSection([], { isLoading: true });
 
-    expect(screen.getByText("loading")).toBeInTheDocument();
+    expect(screen.queryByText("loading")).not.toBeInTheDocument();
+    expect(await screen.findByText("loading")).toBeInTheDocument();
     expect(
       screen.queryByText("_pages:aiAgents.apps.empty"),
     ).not.toBeInTheDocument();

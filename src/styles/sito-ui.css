@@ -1,0 +1,19 @@
+/* @sito/ui 0.15 tokens (skeleton, load error, empty state) mapped to the
+   wallet theme, so they follow light/dark like the rest of the app. The lib
+   sheet itself is imported in index.css, layered under the app's own rules. */
+@reference "./variables.css";
+
+:root {
+  --sito-ui-color-surface: var(--color-base-light);
+  --sito-ui-color-border: var(--color-border);
+  --sito-ui-skeleton-color: var(--color-base-dark);
+  --sito-ui-skeleton-radius: var(--radius-sm);
+  --sito-ui-skeleton-block-radius: var(--radius-xl);
+  --sito-ui-load-error-radius: var(--radius-xl);
+}
+
+/* Content fading back in after a refresh (list/filter hooks keep the previous
+   page while the next one loads). */
+.is-refreshing {
+  @apply opacity-60 transition-opacity duration-300 ease-in-out motion-reduce:transition-none;
+}

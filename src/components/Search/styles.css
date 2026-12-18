@@ -85,16 +85,8 @@
   @apply text-sm;
 }
 
-.search-results-loading {
-  @apply flex items-center justify-start gap-2 pl-1;
-}
-
-.search-results-loader {
-  @apply mt-0.5;
-}
-
-.search-results-loader-icon {
-  @apply h-10 w-10;
+.search-results-skeleton {
+  @apply px-0;
 }
 
 .search-results-list {
