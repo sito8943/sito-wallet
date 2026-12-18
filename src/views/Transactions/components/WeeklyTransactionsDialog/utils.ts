@@ -10,6 +10,7 @@ import {
 } from "lib";
 
 import type { WeeklyTransactionsDateRangeType } from "../../utils";
+import { getTransferRouteLabel } from "../../utils/transferRoute";
 
 export const getWeeklyTransactionsRangeLabel = (
   dateRange: WeeklyTransactionsDateRangeType,
@@ -23,6 +24,9 @@ export const getWeeklyTransactionDescriptionLabel = (
   transaction: TransactionDto,
   t: TFunction,
 ): string => {
+  const route = getTransferRouteLabel(transaction, t);
+  if (route) return route;
+
   if (!transaction.description?.length) {
     return t("_entities:base.description.empty");
   }

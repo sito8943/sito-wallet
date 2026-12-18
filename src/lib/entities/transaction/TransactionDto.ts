@@ -22,4 +22,8 @@ export interface TransactionDto extends BaseEntityDto {
    * category or before the rewards start date.
    */
   rewardsPoints?: number | null;
+  /** The other leg when this is a transfer between own accounts. */
+  transferPeerId?: number | null;
+  /** Account name of the other leg of a transfer; see transferRoute. */
+  transferPeerAccountName?: string | null;
 }

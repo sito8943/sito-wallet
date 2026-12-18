@@ -25,6 +25,7 @@ export const TypeResumeCategoryItem = (
     onToggle,
     total,
     accountId,
+    accountIds,
     currencyName,
     currencySymbol,
     startDate,
@@ -37,6 +38,7 @@ export const TypeResumeCategoryItem = (
 
   const { data, isLoading } = useTypeResumeCategoryTransactions({
     accountId,
+    accountIds,
     categoryId: category.id,
     type: transactionType,
     startDate,

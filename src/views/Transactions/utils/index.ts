@@ -357,3 +357,5 @@ export const getReceiptScanErrorKey = (error: unknown): string => {
   const code = /^receipt\.([a-zA-Z]+)$/.exec(message)?.[1];
   return `_pages:transactions.receipt.errors.${code ?? "generic"}`;
 };
+
+export * from "./transferRoute";

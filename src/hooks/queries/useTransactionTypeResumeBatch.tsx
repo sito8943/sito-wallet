@@ -19,6 +19,7 @@ const normalizeIds = (ids?: number[]): number[] =>
 const normalizeBatchItem = (
   item: TransactionTypeResumeBatchRequestItemDto,
 ): TransactionTypeResumeBatchRequestItemDto => {
+  const accountIds = normalizeIds(item.accountIds);
   const excludedCategoryIds = normalizeIds(item.excludedCategoryIds);
   const oppositeExcludedCategoryIds = normalizeIds(
     item.oppositeExcludedCategoryIds,
@@ -27,6 +28,7 @@ const normalizeBatchItem = (
   return {
     cardId: item.cardId,
     ...(item.accountId ? { accountId: item.accountId } : {}),
+    ...(accountIds.length ? { accountIds } : {}),
     type: item.type,
     time: item.time,
     ...(excludedCategoryIds.length ? { excludedCategoryIds } : {}),

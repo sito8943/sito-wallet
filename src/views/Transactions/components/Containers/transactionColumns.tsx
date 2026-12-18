@@ -16,6 +16,7 @@ import type { TransactionTableRowType } from "../../types";
 
 // components
 import { ColorVignette, Money } from "components";
+import { getTransferRouteLabel } from "../../utils/transferRoute";
 import { TransactionCardAvatar } from "../TransactionCardAvatar";
 import { TransactionRewardsPoints } from "../TransactionRewardsPoints";
 
@@ -144,9 +145,10 @@ export const getTransactionColumns = (
       },
       renderBody: (_value: unknown, entity: TransactionTableRowType) => (
         <span className="transaction-table-description">
-          {entity.auto
-            ? t("_entities:transactionCategory.name.init")
-            : renderEmpty(entity.description)}
+          {getTransferRouteLabel(entity, t) ??
+            (entity.auto
+              ? t("_entities:transactionCategory.name.init")
+              : renderEmpty(entity.description))}
         </span>
       ),
     },

@@ -55,6 +55,7 @@
       "transactionTypeResume": {
         "title": "{{transactionType}} per range",
         "configTitle": "Configure transaction summary",
+        "accountsSameCurrency": "Only accounts in the same currency can be combined.",
         "placeholder": "Type the title",
         "showOppositeTypeToggle": "Show the opposite type too",
         "showDifferenceToggle": "Show difference (income minus expenses)",

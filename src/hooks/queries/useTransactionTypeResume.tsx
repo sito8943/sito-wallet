@@ -24,6 +24,13 @@ export function useTransactionTypeResume(
   const filters = useMemo(
     () => ({
       accountId: props.accountId ?? 0,
+      ...(props.accountIds?.length
+        ? {
+            accountIds: [...new Set(props.accountIds)].sort(
+              (left, right) => left - right,
+            ),
+          }
+        : {}),
       time: props.time ?? TransactionTypeResumeTime.CurrentMonth,
       type: props.type ?? TransactionType.In,
       ...(props.excludedCategoryIds?.length
@@ -34,7 +41,13 @@ export function useTransactionTypeResume(
           }
         : {}),
     }),
-    [props.accountId, props.excludedCategoryIds, props.time, props.type],
+    [
+      props.accountId,
+      props.accountIds,
+      props.excludedCategoryIds,
+      props.time,
+      props.type,
+    ],
   );
 
   const manager = useManager();

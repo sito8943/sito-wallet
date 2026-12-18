@@ -17,7 +17,7 @@ import "../styles.css";
 export const ActiveFilters = (props: ActiveFiltersPropsType) => {
   const {
     type,
-    account,
+    accounts = [],
     clearAccount,
     time,
     excludedCategories = [],
@@ -28,15 +28,14 @@ export const ActiveFilters = (props: ActiveFiltersPropsType) => {
   } = props;
 
   const { t } = useTranslation();
-  const accountItems = account ? [account] : [];
 
   return (
     <div className="dashboard-card-active-filters">
-      {!!account && (
+      {!!accounts.length && (
         <ArrayChip
           id="account"
           text={t("_entities:entities.account.plural")}
-          items={accountItems}
+          items={accounts}
           onClearFilter={() => clearAccount()}
         />
       )}

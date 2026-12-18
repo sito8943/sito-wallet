@@ -174,6 +174,21 @@ describe("TransactionClient", () => {
     expect(builtUrl).not.toContain("accountId=");
   });
 
+  it("sends several accounts to getTypeResume as repeated filters", async () => {
+    mockDoQuery.mockResolvedValue({});
+
+    const client = new TransactionClient();
+    await client.getTypeResume({
+      type: 0,
+      time: "currentMonth",
+      accountId: 1,
+      accountIds: [1, 2, 1],
+    });
+
+    const builtUrl = decodeURIComponent(mockDoQuery.mock.calls[0][0] as string);
+    expect(builtUrl).toContain("filters=account==1,account==2");
+  });
+
   it("calls getTypeResumeBatch with request body on POST", async () => {
     mockDoQuery.mockResolvedValue({
       items: [

@@ -9,6 +9,9 @@
       "plural": "Monedas"
     },
     "transaction": {
+      "transfer": {
+        "route": "De {{from}} a {{to}}"
+      },
       "singular": "Transacción",
       "plural": "Transacciones"
     },
