@@ -13,9 +13,6 @@ vi.mock("react-i18next", () => ({
 
 vi.mock("@sito/dashboard-app", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
-  classNames: (...classes: Array<string | false | null | undefined>) =>
-    classes.filter(Boolean).join(" "),
-  Loading: () => null,
   IconButton: ({
     onClick,
     "aria-label": ariaLabel,
@@ -27,6 +24,13 @@ vi.mock("@sito/dashboard-app", async (importOriginal) => ({
       icon
     </button>
   ),
+}));
+
+vi.mock("@sito/dashboard", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  classNames: (...classes: Array<string | false | null | undefined>) =>
+    classes.filter(Boolean).join(" "),
+  Loading: () => null,
 }));
 
 // The components barrel pulls the PWA virtual module; load these directly.

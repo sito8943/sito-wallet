@@ -1,5 +1,5 @@
 import { css } from "@emotion/css";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 // types
 import type { ColorVignettePropsType } from "./types";

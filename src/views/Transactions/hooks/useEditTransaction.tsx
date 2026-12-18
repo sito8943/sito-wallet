@@ -2,8 +2,8 @@ import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 
-// @sito/dashboard-app
-import type { ActionType } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
 import {
   useEditAction,
   usePutDialog,

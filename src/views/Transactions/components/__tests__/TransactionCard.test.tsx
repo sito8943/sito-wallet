@@ -39,11 +39,14 @@ vi.mock("react-i18next", () => ({
 }));
 
 vi.mock("@sito/dashboard-app", () => ({
-  classNames: (...classes: Array<string | false | null | undefined>) =>
-    classes.filter(Boolean).join(" "),
   useTimeAge: () => ({
     timeAge: () => "1h",
   }),
+}));
+
+vi.mock("@sito/dashboard", () => ({
+  classNames: (...classes: Array<string | false | null | undefined>) =>
+    classes.filter(Boolean).join(" "),
 }));
 
 vi.mock("views/TransactionCategories/components/Type", () => ({

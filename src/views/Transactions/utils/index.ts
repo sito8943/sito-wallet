@@ -1,7 +1,9 @@
 import type { TFunction } from "i18next";
 
 // @sito/dashboard-app
-import { formatForDatetimeLocal, type Option } from "@sito/dashboard-app";
+import { formatForDatetimeLocal } from "@sito/dashboard-app";
+// @sito/dashboard
+import { type Option } from "@sito/dashboard";
 
 import type {
   CommonAccountDto,

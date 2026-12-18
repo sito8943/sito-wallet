@@ -2,14 +2,14 @@ import { useEffect, useMemo } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import type { Option } from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard";
+import { ParagraphInput } from "@sito/dashboard-app";
 import {
   AutocompleteInput,
   Button,
   CheckInput,
-  ParagraphInput,
   TextInput,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faReceipt } from "@fortawesome/free-solid-svg-icons";

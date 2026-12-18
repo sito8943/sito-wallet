@@ -1,8 +1,8 @@
 // @sito/ui
 import { useDelayedFlag } from "@sito/ui";
 
-// @sito/dashboard-app
-import { Loading } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Loading } from "@sito/dashboard";
 
 // types
 import type { DelayedLoadingPropsType } from "./types";

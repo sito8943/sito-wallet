@@ -1,7 +1,8 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useNotification, type ActionType } from "@sito/dashboard-app";
+import { useNotification } from "@sito/dashboard-app";
+import { type ActionType } from "@sito/dashboard";
 
 import { faLink } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

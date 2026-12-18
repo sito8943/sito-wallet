@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import { ArrayChip, Chip } from "@sito/dashboard-app";
+// @sito/dashboard
+import { ArrayChip, Chip } from "@sito/dashboard";
 
 // types
 import type { ActiveFiltersPropsType } from "./types";

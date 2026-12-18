@@ -3,7 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Controller, useWatch } from "react-hook-form";
 
 // @sito/dashboard-app
-import { Button, FormDialog, TextInput } from "@sito/dashboard-app";
+import { FormDialog } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button, TextInput } from "@sito/dashboard";
 
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

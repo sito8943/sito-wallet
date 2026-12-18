@@ -1,12 +1,9 @@
 import type { TFunction } from "i18next";
 
 // @sito/dashboard
-import type { Option, ColumnType } from "@sito/dashboard-app";
-import {
-  FilterTypes,
-  enumToKeyValueArray,
-  getFormattedDateTime,
-} from "@sito/dashboard-app";
+import type { Option, ColumnType } from "@sito/dashboard";
+import { enumToKeyValueArray, getFormattedDateTime } from "@sito/dashboard-app";
+import { FilterTypes } from "@sito/dashboard";
 
 // lib
 import type { CommonTransactionCategoryDto } from "lib";

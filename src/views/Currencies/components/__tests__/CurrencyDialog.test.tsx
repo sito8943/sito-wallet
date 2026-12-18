@@ -18,31 +18,6 @@ const mockUseAuth = vi.fn(() => ({
 
 vi.mock("@sito/dashboard-app", () => ({
   useAuth: () => mockUseAuth(),
-  TextInput: ({
-    value,
-    onChange,
-    label,
-    required,
-    disabled,
-    name,
-    maxLength,
-    ...rest
-  }: React.InputHTMLAttributes<HTMLInputElement> & {
-    label?: string;
-    maxLength?: number;
-  }) => (
-    <input
-      data-testid={`text-input-${label ?? name}`}
-      value={value ?? ""}
-      onChange={onChange}
-      aria-label={label}
-      required={required}
-      disabled={disabled}
-      name={name}
-      maxLength={maxLength}
-      {...rest}
-    />
-  ),
   ParagraphInput: ({
     value,
     onChange,
@@ -77,6 +52,34 @@ vi.mock("@sito/dashboard-app", () => ({
         </button>
       </div>
     ) : null,
+}));
+
+vi.mock("@sito/dashboard", () => ({
+  TextInput: ({
+    value,
+    onChange,
+    label,
+    required,
+    disabled,
+    name,
+    maxLength,
+    ...rest
+  }: React.InputHTMLAttributes<HTMLInputElement> & {
+    label?: string;
+    maxLength?: number;
+  }) => (
+    <input
+      data-testid={`text-input-${label ?? name}`}
+      value={value ?? ""}
+      onChange={onChange}
+      aria-label={label}
+      required={required}
+      disabled={disabled}
+      name={name}
+      maxLength={maxLength}
+      {...rest}
+    />
+  ),
 }));
 
 vi.mock("lib", () => ({

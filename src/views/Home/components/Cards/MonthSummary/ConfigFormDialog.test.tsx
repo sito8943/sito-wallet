@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { AutocompleteInput, TranslationProvider } from "@sito/dashboard-app";
+import { AutocompleteInput, TranslationProvider } from "@sito/dashboard";
 
 import { getGroupOptions } from "./utils";
 

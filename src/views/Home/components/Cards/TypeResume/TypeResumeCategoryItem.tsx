@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 
 import { Accordion } from "components";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { Money } from "components";
 import { useTypeResumeCategoryTransactions } from "./useTypeResumeCategoryTransactions";

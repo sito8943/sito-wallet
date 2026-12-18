@@ -20,6 +20,25 @@ vi.mock("@sito/dashboard-app", () => ({
     children: React.ReactNode;
     open: boolean;
   }) => (open ? <div data-testid="form-dialog">{children}</div> : null),
+  ParagraphInput: ({
+    value,
+    onChange,
+    label,
+    disabled,
+  }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
+    label?: string;
+  }) => (
+    <textarea
+      data-testid={`paragraph-input-${label}`}
+      value={value ?? ""}
+      onChange={onChange}
+      aria-label={label}
+      disabled={disabled}
+    />
+  ),
+}));
+
+vi.mock("@sito/dashboard", () => ({
   TextInput: ({
     value,
     onChange,
@@ -45,22 +64,6 @@ vi.mock("@sito/dashboard-app", () => ({
       type={type ?? "text"}
       maxLength={maxLength}
       {...rest}
-    />
-  ),
-  ParagraphInput: ({
-    value,
-    onChange,
-    label,
-    disabled,
-  }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
-    label?: string;
-  }) => (
-    <textarea
-      data-testid={`paragraph-input-${label}`}
-      value={value ?? ""}
-      onChange={onChange}
-      aria-label={label}
-      disabled={disabled}
     />
   ),
   AutocompleteInput: ({

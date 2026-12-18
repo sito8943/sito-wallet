@@ -1,7 +1,8 @@
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { CheckInput, PasswordInput, TextInput } from "@sito/dashboard-app";
+import { PasswordInput } from "@sito/dashboard-app";
+import { CheckInput, TextInput } from "@sito/dashboard";
 
 import { Tables } from "lib";
 

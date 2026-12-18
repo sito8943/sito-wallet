@@ -5,7 +5,7 @@ const setSortingBy = vi.fn();
 const setSortingOrder = vi.fn();
 const loadTableOptions = vi.fn();
 
-vi.mock("@sito/dashboard-app", () => ({
+vi.mock("@sito/dashboard", () => ({
   useTableOptions: () => ({
     filters: {},
     sortingBy: "id",

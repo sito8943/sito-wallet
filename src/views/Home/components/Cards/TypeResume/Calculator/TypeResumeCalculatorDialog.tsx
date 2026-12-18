@@ -4,13 +4,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateLeft, faWarning } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import {
-  Button,
-  classNames,
-  Dialog,
-  SelectInput,
-  TextInput,
-} from "@sito/dashboard-app";
+import { Dialog } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button, classNames, SelectInput, TextInput } from "@sito/dashboard";
 
 // components
 import { Money } from "components";

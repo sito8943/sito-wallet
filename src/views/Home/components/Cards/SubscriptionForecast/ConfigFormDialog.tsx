@@ -2,14 +2,10 @@ import { Controller } from "react-hook-form";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
-import {
-  CheckInput,
-  enumToKeyValueArray,
-  FormDialog,
-  SelectInput,
-} from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { enumToKeyValueArray, FormDialog } from "@sito/dashboard-app";
+import { CheckInput, SelectInput } from "@sito/dashboard";
 
 // lib
 import { RenewalRangePreset } from "lib";

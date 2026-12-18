@@ -1,6 +1,6 @@
 import type { DefaultValues } from "react-hook-form";
 
-import { SortOrder } from "@sito/dashboard-app";
+import { SortOrder } from "@sito/dashboard";
 
 import type {
   AddDebtDto,

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
-import { useNavbar, ActionsDropdown, Actions } from "@sito/dashboard-app";
-import type { BaseDto } from "@sito/dashboard-app";
+import { useNavbar } from "@sito/dashboard-app";
+import { ActionsDropdown, Actions } from "@sito/dashboard";
+import type { BaseDto } from "@sito/dashboard";
 import type { ActionsDropdownAction, ActionsDropdownActions } from "./types";
 import { MOBILE_NAVBAR_MEDIA_QUERY } from "./mobileNavbar.constants";
 import { getActionsSignature } from "./mobileNavbar.utils";

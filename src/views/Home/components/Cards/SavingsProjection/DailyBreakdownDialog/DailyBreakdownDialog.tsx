@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Dialog, Empty, classNames } from "@sito/dashboard-app";
+import { Dialog, Empty } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // components
 import { QueryError } from "components";

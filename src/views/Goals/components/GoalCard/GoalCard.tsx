@@ -8,8 +8,8 @@ import {
   faCreditCard,
 } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import { classNames } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // components
 import { EntityAvatar, ItemCard, ItemCardTitle, ProgressBar } from "components";

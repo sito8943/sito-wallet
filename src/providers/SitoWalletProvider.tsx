@@ -4,11 +4,9 @@ import { useTranslation } from "react-i18next";
 import { QueryClient } from "@tanstack/react-query";
 
 // @sito/dashboard-app
-import {
-  AppProviders,
-  ThemeProvider,
-  TranslationProvider,
-} from "@sito/dashboard-app";
+import { AppProviders, ThemeProvider } from "@sito/dashboard-app";
+// @sito/dashboard
+import { TranslationProvider } from "@sito/dashboard";
 
 // components
 import { SearchModal } from "components";

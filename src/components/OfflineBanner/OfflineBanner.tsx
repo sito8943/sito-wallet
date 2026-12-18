@@ -1,7 +1,5 @@
-import {
-  classNames,
-  OfflineBanner as DashboardAppOfflineBanner,
-} from "@sito/dashboard-app";
+import { OfflineBanner as DashboardAppOfflineBanner } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 import { useTranslation } from "react-i18next";
 
 import { useOnlineStatus } from "hooks";

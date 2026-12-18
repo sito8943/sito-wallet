@@ -3,7 +3,9 @@ import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { FormDialog, AutocompleteInput } from "@sito/dashboard-app";
+import { FormDialog } from "@sito/dashboard-app";
+// @sito/dashboard
+import { AutocompleteInput } from "@sito/dashboard";
 
 // hooks
 import { useTransactionCategoriesCommon } from "../../../hooks/queries/useTransactionCategoriesCommon";

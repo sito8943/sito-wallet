@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
-import { useTableOptions } from "@sito/dashboard-app";
+import { useTableOptions } from "@sito/dashboard";
 
 import {
   DEFAULT_TABLE_SORTING,

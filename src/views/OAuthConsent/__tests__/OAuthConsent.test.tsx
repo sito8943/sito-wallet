@@ -38,20 +38,6 @@ vi.mock("@sito/dashboard-app", () => ({
     typeof (error as { status?: unknown }).status === "number",
   useAuth: () => ({ account: { id: 1, email: "ana@example.com" } }),
   useNotification: () => ({ showErrorNotification: mockShowError }),
-  Button: ({
-    children,
-    ...rest
-  }: ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode }) => {
-    const { variant, color, ...props } = rest as Record<string, unknown>;
-    void variant;
-    void color;
-    return (
-      <button {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}>
-        {children}
-      </button>
-    );
-  },
-  Loading: () => <span>loading</span>,
   TabsLayout: ({
     tabs,
     onTabChange,
@@ -69,6 +55,23 @@ vi.mock("@sito/dashboard-app", () => ({
       ))}
     </ul>
   ),
+}));
+
+vi.mock("@sito/dashboard", () => ({
+  Button: ({
+    children,
+    ...rest
+  }: ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode }) => {
+    const { variant, color, ...props } = rest as Record<string, unknown>;
+    void variant;
+    void color;
+    return (
+      <button {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}>
+        {children}
+      </button>
+    );
+  },
+  Loading: () => <span>loading</span>,
 }));
 
 vi.mock("components", async () => ({

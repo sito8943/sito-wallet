@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 // icons
 import { faWandMagicSparkles } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 // components
 import { ItemCardTitle } from "components";

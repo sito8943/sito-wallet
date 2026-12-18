@@ -6,13 +6,10 @@ import { Controller, useWatch } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWarning } from "@fortawesome/free-solid-svg-icons";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
-import {
-  AutocompleteInput,
-  ParagraphInput,
-  TextInput,
-} from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { ParagraphInput } from "@sito/dashboard-app";
+import { AutocompleteInput, TextInput } from "@sito/dashboard";
 
 // hooks
 import {

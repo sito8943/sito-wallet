@@ -61,9 +61,6 @@ vi.mock("@sito/dashboard-app", () => ({
   ConfigProvider: ({ children }: { children: React.ReactNode }) => (
     <>{children}</>
   ),
-  TableOptionsProvider: ({ children }: { children: React.ReactNode }) => (
-    <>{children}</>
-  ),
   NavbarProvider: ({ children }: { children: React.ReactNode }) => (
     <>{children}</>
   ),
@@ -107,6 +104,12 @@ vi.mock("@sito/dashboard-app", () => ({
     showErrorNotification: vi.fn(),
   }),
   BaseLinkPropsType: class {},
+}));
+
+vi.mock("@sito/dashboard", () => ({
+  TableOptionsProvider: ({ children }: { children: React.ReactNode }) => (
+    <>{children}</>
+  ),
 }));
 
 vi.mock("react-i18next", () => ({

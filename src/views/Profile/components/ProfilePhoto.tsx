@@ -11,7 +11,9 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { FileInput, IconButton } from "@sito/dashboard-app";
+import { IconButton } from "@sito/dashboard-app";
+// @sito/dashboard
+import { FileInput } from "@sito/dashboard";
 
 // types
 import type { ProfilePhotoPropsType } from "../types";

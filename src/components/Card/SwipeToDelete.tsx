@@ -3,7 +3,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 import { useDrag } from "@use-gesture/react";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import { isMobileViewport } from "./utils";
 

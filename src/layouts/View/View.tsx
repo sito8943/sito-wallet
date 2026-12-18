@@ -13,9 +13,10 @@ import {
   DashboardHeader,
   fromLocal,
   NavbarProvider,
-  TableOptionsProvider,
   useAuth,
 } from "@sito/dashboard-app";
+// @sito/dashboard
+import { TableOptionsProvider } from "@sito/dashboard";
 import type { BottomNavigationItemType } from "@sito/dashboard-app";
 
 // @sito/ui

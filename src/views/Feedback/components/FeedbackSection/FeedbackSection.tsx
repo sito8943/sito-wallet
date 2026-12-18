@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import { Button } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 // components
 import { QueryError } from "components";

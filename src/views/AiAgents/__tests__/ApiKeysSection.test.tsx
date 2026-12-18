@@ -36,6 +36,25 @@ vi.mock("react-i18next", () => ({
 }));
 
 vi.mock("@sito/dashboard-app", () => ({
+  IconButton: ({
+    onClick,
+    disabled,
+    "aria-label": ariaLabel,
+  }: {
+    onClick: () => void;
+    disabled?: boolean;
+    "aria-label"?: string;
+  }) => (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
+    />
+  ),
+}));
+
+vi.mock("@sito/dashboard", () => ({
   Button: ({
     children,
     ...rest
@@ -54,22 +73,6 @@ vi.mock("@sito/dashboard-app", () => ({
       </button>
     );
   },
-  IconButton: ({
-    onClick,
-    disabled,
-    "aria-label": ariaLabel,
-  }: {
-    onClick: () => void;
-    disabled?: boolean;
-    "aria-label"?: string;
-  }) => (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={ariaLabel}
-    />
-  ),
   Loading: () => <span>loading</span>,
 }));
 

@@ -6,7 +6,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPencil, faScaleBalanced } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { Button, IconButton } from "@sito/dashboard-app";
+import { IconButton } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 // hooks
 import { useSavingsProjection } from "../../../../../hooks/queries/useSavingsProjection";

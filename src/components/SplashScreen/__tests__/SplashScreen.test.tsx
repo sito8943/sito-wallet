@@ -8,7 +8,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock("@sito/dashboard-app", () => ({
+vi.mock("@sito/dashboard", () => ({
   Loading: () => <div data-testid="loading" />,
   classNames: (...classes: string[]) => classes.filter(Boolean).join(" "),
 }));

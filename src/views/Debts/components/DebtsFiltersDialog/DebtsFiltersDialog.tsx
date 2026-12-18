@@ -1,15 +1,15 @@
 import { useMemo } from "react";
 import { Controller } from "react-hook-form";
 
-import type { Option } from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard";
+import { FormDialog } from "@sito/dashboard-app";
 import {
   AutocompleteInput,
-  FormDialog,
   SelectInput,
   SortOrder,
   TextInput,
   useTranslation,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 import { DEBT_DIRECTION_NAME, DEBT_DIRECTIONS } from "lib";
 

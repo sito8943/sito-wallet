@@ -9,7 +9,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock("@sito/dashboard-app", () => ({
+vi.mock("@sito/dashboard", () => ({
   classNames: (...classes: Array<string | false | null | undefined>) =>
     classes.filter(Boolean).join(" "),
   Actions: () => null,

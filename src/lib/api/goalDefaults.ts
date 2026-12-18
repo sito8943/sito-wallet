@@ -1,5 +1,5 @@
 import type { QueryParam } from "@sito/dashboard-app";
-import { SortOrder } from "@sito/dashboard-app";
+import { SortOrder } from "@sito/dashboard";
 
 import type { GoalDto } from "../entities/goal";
 

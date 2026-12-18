@@ -1,4 +1,4 @@
-import type { ActionType } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
 
 import type { CatalogRowDto } from "components";
 import type { FilterTransactionDto } from "lib";

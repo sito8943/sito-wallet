@@ -3,16 +3,16 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { useNotification } from "@sito/dashboard-app";
 import {
   Button,
   CheckInput,
   SelectInput,
   State,
   TextInput,
-  useNotification,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 // providers
 import { useManager } from "providers";

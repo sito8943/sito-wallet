@@ -6,7 +6,7 @@ import {
   faWarning,
 } from "@fortawesome/free-solid-svg-icons";
 import type { IconButtonPropsType, QueryParam } from "@sito/dashboard-app";
-import { SortOrder } from "@sito/dashboard-app";
+import { SortOrder } from "@sito/dashboard";
 
 import { TransactionType, TransactionTypeResumeTime } from "lib";
 import type { CommonTransactionDto } from "lib";

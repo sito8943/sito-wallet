@@ -210,6 +210,17 @@ vi.mock("@sito/dashboard-app", () => ({
     onOverrideChange: vi.fn(),
     action: () => ({ id: "import", onClick: vi.fn() }),
   }),
+  useNotification: () => ({
+    showErrorNotification: vi.fn(),
+    showSuccessNotification: vi.fn(),
+  }),
+  ConfirmationDialog: () => null,
+  ImportDialog: () => null,
+  ExportDialog: () => null,
+  TabsType: {},
+}));
+
+vi.mock("@sito/dashboard", () => ({
   useTableOptions: () => ({
     filters: {},
     sortingBy: "date",
@@ -228,18 +239,10 @@ vi.mock("@sito/dashboard-app", () => ({
     pageSizes: [20, 50, 100],
     countOfFilters: 0,
   }),
-  useNotification: () => ({
-    showErrorNotification: vi.fn(),
-    showSuccessNotification: vi.fn(),
-  }),
-  ConfirmationDialog: () => null,
-  ImportDialog: () => null,
-  ExportDialog: () => null,
   SortOrder: {
     ASC: "ASC",
     DESC: "DESC",
   },
-  TabsType: {},
 }));
 
 // Local components

@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 
-// @sito/dashboard-app
-import type { ActionType } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
 
 // lib
 import type { CommonTransactionCategoryDto, TransactionDto } from "lib";

@@ -5,7 +5,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWarning } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { Button, Dialog } from "@sito/dashboard-app";
+import { Dialog } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 // constants
 import { RAW_INTERPOLATION } from "../../constants";

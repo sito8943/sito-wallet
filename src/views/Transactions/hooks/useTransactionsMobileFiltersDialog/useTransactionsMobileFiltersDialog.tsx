@@ -3,12 +3,10 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
-import type {
-  FiltersValue,
-  Option,
-  SoftDeleteScope,
-} from "@sito/dashboard-app";
-import { useFormDialog, useTableOptions } from "@sito/dashboard-app";
+import type { SoftDeleteScope } from "@sito/dashboard-app";
+import type { FiltersValue, Option } from "@sito/dashboard";
+import { useFormDialog } from "@sito/dashboard-app";
+import { useTableOptions } from "@sito/dashboard";
 
 // hooks
 import { TransactionsQueryKeys } from "hooks";

@@ -1,4 +1,4 @@
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 import type {
   TransactionTypeResumeDto,

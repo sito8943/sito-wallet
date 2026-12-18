@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { css } from "@emotion/css";
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-// @sito/dashboard-app
-import { Chip } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Chip } from "@sito/dashboard";
 
 // components
 import { ItemCard, ItemCardTitle } from "components";

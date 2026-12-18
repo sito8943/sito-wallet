@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
-// @sito/dashboard-app
-import type { ActionType } from "@sito/dashboard-app";
-import { useTranslation } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
+import { useTranslation } from "@sito/dashboard";
 
 // icons
 import { faMoneyBillWave } from "@fortawesome/free-solid-svg-icons";

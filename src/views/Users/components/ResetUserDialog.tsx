@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import { CheckInput, ConfirmationDialog, TextInput } from "@sito/dashboard-app";
+import { ConfirmationDialog } from "@sito/dashboard-app";
+import { CheckInput, TextInput } from "@sito/dashboard";
 
 import { faWarning } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

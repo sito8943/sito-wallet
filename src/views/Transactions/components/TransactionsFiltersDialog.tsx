@@ -3,14 +3,14 @@ import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
-import type { Option } from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard";
+import { FormDialog } from "@sito/dashboard-app";
 import {
   AutocompleteInput,
-  FormDialog,
   SelectInput,
   SortOrder,
   TextInput,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 // types
 import type { TransactionsMobileFiltersDialogPropsType } from "../types";

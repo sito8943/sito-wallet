@@ -10,7 +10,7 @@ vi.mock("react-i18next", () => ({
   }),
 }));
 
-vi.mock("@sito/dashboard-app", async (importOriginal) => ({
+vi.mock("@sito/dashboard", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   classNames: (...classes: Array<string | false | null | undefined>) =>
     classes.filter(Boolean).join(" "),

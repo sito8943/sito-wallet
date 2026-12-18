@@ -3,7 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Controller } from "react-hook-form";
 
 // @sito/dashboard-app
-import { TextInput, ParagraphInput } from "@sito/dashboard-app";
+import { ParagraphInput } from "@sito/dashboard-app";
+// @sito/dashboard
+import { TextInput } from "@sito/dashboard";
 
 // components
 import { FieldWithInfo } from "../../../components/FieldWithInfo";

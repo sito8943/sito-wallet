@@ -2,13 +2,9 @@ import { useEffect, useMemo } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import type { Option } from "@sito/dashboard-app";
-import {
-  AutocompleteInput,
-  CheckInput,
-  ParagraphInput,
-  TextInput,
-} from "@sito/dashboard-app";
+import type { Option } from "@sito/dashboard";
+import { ParagraphInput } from "@sito/dashboard-app";
+import { AutocompleteInput, CheckInput, TextInput } from "@sito/dashboard";
 
 import { useAccountsCommon } from "hooks/queries/useAccountsCommon";
 import { useTransactionCategoriesCommon } from "hooks/queries/useTransactionCategoriesCommon";

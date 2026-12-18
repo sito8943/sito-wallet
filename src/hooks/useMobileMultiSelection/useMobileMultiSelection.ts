@@ -1,7 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 
 // @sito/dashboard-app
-import type { ActionType, BaseEntityDto } from "@sito/dashboard-app";
+import type { BaseEntityDto } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
 
 // types
 import type {

@@ -11,9 +11,9 @@ import {
   useExportActionMutate,
   useNotification,
   useRestoreDialog,
-  useTableOptions,
-  useTranslation,
 } from "@sito/dashboard-app";
+// @sito/dashboard
+import { useTableOptions, useTranslation } from "@sito/dashboard";
 
 // icons
 

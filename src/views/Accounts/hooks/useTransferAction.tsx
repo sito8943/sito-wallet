@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { faMoneyBillTransfer } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import type { ActionType } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
 
 import { useFeatureFlags } from "providers";
 

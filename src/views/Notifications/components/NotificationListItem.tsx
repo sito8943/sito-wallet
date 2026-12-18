@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Button, classNames } from "@sito/dashboard-app";
+import { Button, classNames } from "@sito/dashboard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheckCircle, faCircle } from "@fortawesome/free-solid-svg-icons";
 import { useCalendarTimeAge } from "hooks";

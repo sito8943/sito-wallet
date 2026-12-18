@@ -31,8 +31,6 @@ vi.mock("providers", () => ({
 }));
 
 vi.mock("@sito/dashboard-app", () => ({
-  classNames: (...classes: Array<string | false | null | undefined>) =>
-    classes.filter(Boolean).join(" "),
   useNotification: () => ({
     showErrorNotification: mockShowErrorNotification,
   }),
@@ -54,14 +52,6 @@ vi.mock("@sito/dashboard-app", () => ({
     handleSubmit: (fn: (d: unknown) => void) => () => fn(defaultValues),
     reset: vi.fn(),
   }),
-  Loading: ({ className }: { className?: string }) => (
-    <div data-testid="loading" className={className} />
-  ),
-  Badge: ({ count, className }: { count: number; className?: string }) => (
-    <div data-testid="badge" data-count={count} className={className}>
-      {count}
-    </div>
-  ),
   IconButton: ({
     onClick,
     disabled,
@@ -85,6 +75,19 @@ vi.mock("@sito/dashboard-app", () => ({
   DialogPropsType: class {},
   FormPropsType: class {},
   ValidationError: class extends Error {},
+}));
+
+vi.mock("@sito/dashboard", () => ({
+  classNames: (...classes: Array<string | false | null | undefined>) =>
+    classes.filter(Boolean).join(" "),
+  Loading: ({ className }: { className?: string }) => (
+    <div data-testid="loading" className={className} />
+  ),
+  Badge: ({ count, className }: { count: number; className?: string }) => (
+    <div data-testid="badge" data-count={count} className={className}>
+      {count}
+    </div>
+  ),
 }));
 
 vi.mock("lib", () => ({

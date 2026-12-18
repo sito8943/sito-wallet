@@ -12,8 +12,9 @@ import {
   useImportDialog,
   useNotification,
   useRestoreDialog,
-  useTranslation,
 } from "@sito/dashboard-app";
+// @sito/dashboard
+import { useTranslation } from "@sito/dashboard";
 
 // icons
 import { faCoins } from "@fortawesome/free-solid-svg-icons";

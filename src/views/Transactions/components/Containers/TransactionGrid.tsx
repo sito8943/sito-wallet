@@ -2,16 +2,14 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
-import type { ActionType } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
+import { Empty, GlobalActions, PrettyGrid } from "@sito/dashboard-app";
 import {
-  Empty,
-  GlobalActions,
   classNames,
   SortOrder,
   Loading,
-  PrettyGrid,
   TableSelectionBar,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 // components
 import { QueryError } from "components";

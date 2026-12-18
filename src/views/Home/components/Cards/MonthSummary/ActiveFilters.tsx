@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-// @sito/dashboard-app
-import { Chip } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Chip } from "@sito/dashboard";
 
 // lib
 import { MonthSummaryPeriod } from "lib";

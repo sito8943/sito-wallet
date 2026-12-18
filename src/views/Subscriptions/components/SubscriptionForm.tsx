@@ -1,16 +1,16 @@
 import { useMemo } from "react";
 import { Controller, useFormState, useWatch } from "react-hook-form";
 
-// @sito/dashboard-app
-import type { Option } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { Option } from "@sito/dashboard";
+import { ParagraphInput } from "@sito/dashboard-app";
 import {
   AutocompleteInput,
   CheckInput,
-  ParagraphInput,
   SelectInput,
   TextInput,
   useTranslation,
-} from "@sito/dashboard-app";
+} from "@sito/dashboard";
 
 // hooks
 import {

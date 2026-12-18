@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { SortOrder } from "@sito/dashboard-app";
-import { Dialog, Empty, TableOptionsProvider } from "@sito/dashboard-app";
+import type { SortOrder } from "@sito/dashboard";
+import { Dialog, Empty } from "@sito/dashboard-app";
+import { TableOptionsProvider } from "@sito/dashboard";
 
 import { QueryError, WalletTable } from "components";
 import { useWeeklyTransactionsList } from "../../hooks";

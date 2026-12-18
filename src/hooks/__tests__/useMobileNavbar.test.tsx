@@ -9,6 +9,9 @@ vi.mock("@sito/dashboard-app", () => ({
     setTitle,
     setRightContent,
   }),
+}));
+
+vi.mock("@sito/dashboard", () => ({
   ActionsDropdown: () => null,
   Actions: () => null,
 }));

@@ -2,13 +2,8 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Controller } from "react-hook-form";
 
-// @sito/dashboard-app
-import {
-  Button,
-  SelectInput,
-  TextInput,
-  classNames,
-} from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button, SelectInput, TextInput, classNames } from "@sito/dashboard";
 
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

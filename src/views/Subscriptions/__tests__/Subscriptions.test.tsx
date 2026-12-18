@@ -19,7 +19,6 @@ vi.mock("@sito/dashboard-app", async (importOriginal) => {
   };
   return {
     ...(await importOriginal<Record<string, unknown>>()),
-    useTranslation: () => ({ t: (key: string) => key }),
     useNotification: () => ({ showErrorNotification: vi.fn() }),
     useDeleteDialog: dialog,
     useRestoreDialog: dialog,
@@ -50,6 +49,11 @@ vi.mock("@sito/dashboard-app", async (importOriginal) => {
     ),
   };
 });
+
+vi.mock("@sito/dashboard", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  useTranslation: () => ({ t: (key: string) => key }),
+}));
 
 vi.mock("hooks", () => ({
   SubscriptionsQueryKeys: { all: () => ({ queryKey: ["subscriptions"] }) },

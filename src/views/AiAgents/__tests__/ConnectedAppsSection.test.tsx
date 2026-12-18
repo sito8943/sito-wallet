@@ -48,6 +48,9 @@ vi.mock("@sito/dashboard-app", () => ({
       aria-label={ariaLabel}
     />
   ),
+}));
+
+vi.mock("@sito/dashboard", () => ({
   Loading: () => <span>loading</span>,
 }));
 

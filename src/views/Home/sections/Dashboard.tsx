@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 // @sito/dashboard-app
-import {
-  useDeleteDialog,
-  ConfirmationDialog,
-  classNames,
-} from "@sito/dashboard-app";
+import { useDeleteDialog, ConfirmationDialog } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // components
 import { BottomNavAction, QueryError } from "components";

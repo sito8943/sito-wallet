@@ -9,7 +9,8 @@ import { useQuery } from "@tanstack/react-query";
 
 // @sito/dashboard-app
 import type { QueryParam } from "@sito/dashboard-app";
-import { IconButton, SortOrder, useAuth, useDialog } from "@sito/dashboard-app";
+import { IconButton, useAuth, useDialog } from "@sito/dashboard-app";
+import { SortOrder } from "@sito/dashboard";
 
 // lib
 import type { FilterTransactionDto, TransactionDto } from "lib";

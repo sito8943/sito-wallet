@@ -1,7 +1,9 @@
 import { faCopy } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { IconButton, classNames } from "@sito/dashboard-app";
+import { IconButton } from "@sito/dashboard-app";
+// @sito/dashboard
+import { classNames } from "@sito/dashboard";
 
 // hooks
 import { useCopyToClipboard } from "hooks";

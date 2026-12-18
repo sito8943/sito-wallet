@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 
-import { useAuth, useTableOptions } from "@sito/dashboard-app";
+import { useAuth } from "@sito/dashboard-app";
+import { useTableOptions } from "@sito/dashboard";
 
 import { useManager } from "providers";
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button, Empty, Page, useNotification } from "@sito/dashboard-app";
+import { Empty, Page, useNotification } from "@sito/dashboard-app";
+import { Button } from "@sito/dashboard";
 import { faBell } from "@fortawesome/free-solid-svg-icons";
 
 // components

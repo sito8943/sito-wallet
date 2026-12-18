@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Button, Dialog } from "@sito/dashboard-app";
+import { Dialog } from "@sito/dashboard-app";
+// @sito/dashboard
+import { Button } from "@sito/dashboard";
 
 // components
 import { SavingsInterestFields } from "../SavingsInterestFields";

@@ -1,4 +1,4 @@
-import { SortOrder } from "@sito/dashboard-app";
+import { SortOrder } from "@sito/dashboard";
 
 import { DebtDirection, DebtStatus } from "lib";
 

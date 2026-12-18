@@ -19,6 +19,10 @@ vi.mock("@sito/dashboard-app", async (importOriginal) => ({
   Dialog: ({ open, children }: { open: boolean; children: React.ReactNode }) =>
     open ? <div>{children}</div> : null,
   Empty: ({ message }: { message: string }) => <p>{message}</p>,
+}));
+
+vi.mock("@sito/dashboard", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   SelectInput: ({
     options,
     value,

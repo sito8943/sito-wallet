@@ -12,7 +12,9 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import { IconButton, SortOrder, useDialog } from "@sito/dashboard-app";
+import { IconButton, useDialog } from "@sito/dashboard-app";
+// @sito/dashboard
+import { SortOrder } from "@sito/dashboard";
 
 // hooks
 import { useSubscriptionsRenewalsForecast } from "hooks";

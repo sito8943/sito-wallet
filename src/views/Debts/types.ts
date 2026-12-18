@@ -1,11 +1,7 @@
 import type { Control, FieldValues, UseFormSetValue } from "react-hook-form";
 
-import type {
-  ActionType,
-  Option,
-  SortOrder,
-  TriggerFormDialogPropsType,
-} from "@sito/dashboard-app";
+import type { TriggerFormDialogPropsType } from "@sito/dashboard-app";
+import type { ActionType, Option, SortOrder } from "@sito/dashboard";
 
 import type {
   CommonAccountDto,

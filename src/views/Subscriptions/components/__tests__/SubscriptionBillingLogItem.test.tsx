@@ -13,8 +13,6 @@ vi.mock("react-i18next", () => ({
 
 vi.mock("@sito/dashboard-app", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
-  classNames: (...classes: Array<string | false | null | undefined>) =>
-    classes.filter(Boolean).join(" "),
   IconButton: ({
     onClick,
     "aria-label": ariaLabel,
@@ -26,6 +24,12 @@ vi.mock("@sito/dashboard-app", async (importOriginal) => ({
       icon
     </button>
   ),
+}));
+
+vi.mock("@sito/dashboard", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  classNames: (...classes: Array<string | false | null | undefined>) =>
+    classes.filter(Boolean).join(" "),
 }));
 
 // The components barrel pulls the PWA virtual module; load Money directly.

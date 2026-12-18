@@ -1,6 +1,7 @@
 import type { FieldValues } from "react-hook-form";
 
-import type { ActionType, FormDialogPropsType } from "@sito/dashboard-app";
+import type { FormDialogPropsType } from "@sito/dashboard-app";
+import type { ActionType } from "@sito/dashboard";
 
 import type { UserDto } from "lib";
 

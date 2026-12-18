@@ -1,7 +1,7 @@
 // types
 import type { TextLogoProps } from "./types";
 
-import { classNames } from "@sito/dashboard-app";
+import { classNames } from "@sito/dashboard";
 
 // components
 import Vector from "./Vector";

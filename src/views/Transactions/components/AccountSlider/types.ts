@@ -1,5 +1,5 @@
-// @sito/dashboard-app
-import type { ActionType } from "@sito/dashboard-app";
+// @sito/dashboard
+import type { ActionType } from "@sito/dashboard";
 
 // lib
 import type { AccountDto } from "lib";
