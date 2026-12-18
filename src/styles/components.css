@@ -178,3 +178,9 @@ a.primary {
 .card-empty {
   @apply flex flex-col items-center gap-3 py-6 text-center text-sm text-text-muted;
 }
+
+/* Round floating action button shown on mobile only (fixed bottom-right).
+   Pair with a `bottom-*` override in the owning component's styles.css. */
+.mobile-fab {
+  @apply fixed right-4 bottom-20 z-30 h-12! w-12! min-w-0! rounded-full! p-0! shadow-lg sm:hidden;
+}

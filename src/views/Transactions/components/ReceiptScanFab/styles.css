@@ -1,11 +1,16 @@
 @reference "../../../../styles/variables.css";
 
+/* Doubled with .mobile-fab so the lower offset wins whatever the CSS order */
+.mobile-fab.receipt-scan-fab {
+  @apply bottom-5;
+}
+
 .receipt-scan-input {
   @apply hidden;
 }
 
 /* IconButton doesn't take an icon class, so the spinner is animated here
    (`rotate` keyframes live in index.css). */
-.receipt-scan-fab.scanning svg {
+.receipt-scan-fab--scanning svg {
   animation: rotate 1000ms linear infinite;
 }

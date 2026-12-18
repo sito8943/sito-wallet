@@ -64,8 +64,8 @@ export function ReceiptScanFab(props: ReceiptScanFabPropsType) {
         onClick={() => document.getElementById(RECEIPT_SCAN_INPUT_ID)?.click()}
         aria-label={label}
         className={classNames(
-          "receipt-scan-fab fixed right-4 bottom-5 z-30 !h-12 !w-12 !min-w-0 !rounded-full !p-0 shadow-lg sm:hidden",
-          isScanning && "scanning",
+          "mobile-fab receipt-scan-fab",
+          isScanning && "receipt-scan-fab--scanning",
         )}
       />
       <ReceiptScanInput onScan={onScan} />

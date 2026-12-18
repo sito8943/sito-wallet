@@ -294,7 +294,7 @@ export function TransactionCategories() {
             disabled={isLoading}
             onClick={() => prefabCategories.openDialog()}
             aria-label={t("_pages:prefabs.trySuggestions")}
-            className="fixed right-4 bottom-20 z-30 !h-12 !w-12 !min-w-0 !rounded-full !p-0 shadow-lg sm:hidden"
+            className="mobile-fab"
           />
           {/* Dialogs */}
           <AddTransactionCategoryDialog {...addTransactionCategory} />
