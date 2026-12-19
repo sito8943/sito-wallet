@@ -7,7 +7,6 @@ import { useQueryClient } from "@tanstack/react-query";
 // @sito-dashboard-app
 import {
   Page,
-  useDeleteDialog,
   useExportDialog,
   useRestoreDialog,
   ConfirmationDialog,
@@ -28,6 +27,7 @@ import {
   useAssignTransactionAccountAction,
   useAssignTransactionCategoryAction,
   useQuickAddTransaction,
+  useDeleteTransactionDialog,
 } from "./hooks";
 import { useAddAccountDialog } from "../Accounts/hooks";
 import { useEditTransactionCategoryDialog } from "../TransactionCategories/hooks";
@@ -52,8 +52,10 @@ import {
   EditTransactionDialog,
   RECEIPT_SCAN_INPUT_ID,
   ReceiptScanFab,
+  TransactionContextMenu,
   TransactionGrid,
   TransactionTable,
+  useTransactionContextMenu,
   WeeklyTransactionsDialog,
 } from "./components";
 import { AddAccountDialog } from "../Accounts";
@@ -75,6 +77,7 @@ import {
   RouteQueryParam,
   getTransactionsRouteWithAccountId,
   sortAccountsByPosition,
+  getTransactionCategoryDisplayName,
 } from "lib";
 
 // providers
@@ -140,9 +143,7 @@ export function Transactions() {
 
   const parsedCategories = categories.data?.map((category) => ({
     ...category,
-    name: category.auto
-      ? t("_entities:transactionCategory.name.init")
-      : category.name,
+    name: getTransactionCategoryDisplayName(category, t),
   }));
 
   // #endregion categories
@@ -205,33 +206,16 @@ export function Transactions() {
 
   // #region actions
 
-  const deleteTransaction = useDeleteDialog({
-    mutationFn: (data) => manager.Transactions.softDelete(data),
-    onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ ...AccountsQueryKeys.all() }),
-        // Products and sellers carry a transaction count.
-        queryClient.invalidateQueries({ ...ProductsQueryKeys.all() }),
-        queryClient.invalidateQueries({ ...PurchaseProvidersQueryKeys.all() }),
-        queryClient.invalidateQueries({
-          queryKey: [...TransactionsQueryKeys.all().queryKey, "weekly"],
-        }),
-        queryClient.invalidateQueries({
-          queryKey: [...TransactionsQueryKeys.all().queryKey, "groupedByType"],
-        }),
-        queryClient.invalidateQueries({
-          queryKey: [...TransactionsQueryKeys.all().queryKey, "typeResume"],
-        }),
-        queryClient.invalidateQueries({
-          queryKey: [
-            ...TransactionsQueryKeys.all().queryKey,
-            "typeResumeBatch",
-          ],
-        }),
-      ]);
-    },
-    ...TransactionsQueryKeys.all(),
+  const deleteTransaction = useDeleteTransactionDialog();
+  const openDeleteTransaction = deleteTransaction.onClick;
+  const handleContextMenuDelete = useCallback(
+    (transactionId: number) => openDeleteTransaction([transactionId]),
+    [openDeleteTransaction],
+  );
+  const transactionContextMenu = useTransactionContextMenu({
+    onDelete: handleContextMenuDelete,
   });
+  const openTransactionContextMenu = transactionContextMenu.openMenu;
   const transactionSwipeDelete = useSwipeDeleteState(
     deleteTransaction.handleClose,
   );
@@ -451,6 +435,7 @@ export function Transactions() {
             onAddTransaction={openAddTransaction}
             onSwipeDeleteTrigger={transactionSwipeDelete.openSwipe}
             onSwipeDeleteReset={resetTransactionSwipe}
+            onOpenContextMenu={openTransactionContextMenu}
           />
         ),
       })) ?? []
@@ -461,6 +446,7 @@ export function Transactions() {
     getGridActions,
     hideDeletedEntities,
     openAddTransaction,
+    openTransactionContextMenu,
     parsedCategories,
     showFilters,
     setShowFilters,
@@ -612,6 +598,7 @@ export function Transactions() {
         isScanning={receiptScan.isScanning}
         disabled={isAccountLoading}
       />
+      <TransactionContextMenu {...transactionContextMenu.menuProps} />
       <ConfirmationDialog
         {...deleteTransaction}
         handleClose={transactionSwipeDelete.handleDialogClose}

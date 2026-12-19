@@ -150,6 +150,13 @@ vi.mock("../TransactionProductsField", () => ({
 }));
 
 vi.mock("lib", () => ({
+  getTransactionCategoryDisplayName: (
+    category: { name: string; auto?: boolean },
+    t: (key: string) => string,
+  ) =>
+    category.auto
+      ? t("_entities:transactionCategory.name.init")
+      : category.name,
   Tables: { Transactions: "transactions" },
 }));
 

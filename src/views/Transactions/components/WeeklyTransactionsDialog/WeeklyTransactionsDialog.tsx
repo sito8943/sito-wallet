@@ -1,13 +1,20 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { SortOrder } from "@sito/dashboard";
-import { Dialog, Empty } from "@sito/dashboard-app";
+import { ConfirmationDialog, Dialog, Empty } from "@sito/dashboard-app";
 import { TableOptionsProvider } from "@sito/dashboard";
 
 import { QueryError, WalletTable } from "components";
-import { useWeeklyTransactionsList } from "../../hooks";
+import {
+  useDeleteTransactionDialog,
+  useWeeklyTransactionsList,
+} from "../../hooks";
 import { TransactionCard } from "../TransactionCard";
+import {
+  TransactionContextMenu,
+  useTransactionContextMenu,
+} from "../TransactionContextMenu";
 
 import {
   WEEKLY_TRANSACTIONS_DIALOG_CLASS_NAME,
@@ -38,6 +45,16 @@ export const WeeklyTransactionsDialog = (
   } = props;
 
   const { t } = useTranslation();
+
+  const deleteTransaction = useDeleteTransactionDialog();
+  const openDeleteTransaction = deleteTransaction.onClick;
+  const handleDeleteTransaction = useCallback(
+    (transactionId: number) => openDeleteTransaction([transactionId]),
+    [openDeleteTransaction],
+  );
+  const contextMenu = useTransactionContextMenu({
+    onDelete: handleDeleteTransaction,
+  });
 
   const { data, isLoading, error, dateRange } = useWeeklyTransactionsList({
     accountId,
@@ -125,12 +142,15 @@ export const WeeklyTransactionsDialog = (
                   {...transaction}
                   actions={getActions(transaction)}
                   onClick={onTransactionClick}
+                  onOpenContextMenu={contextMenu.openMenu}
                 />
               ))}
             </div>
           </>
         )}
       </div>
+      <TransactionContextMenu {...contextMenu.menuProps} />
+      <ConfirmationDialog {...deleteTransaction} containerClassName="!z-60" />
     </Dialog>
   );
 };

@@ -1,15 +1,19 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Dialog, Empty } from "@sito/dashboard-app";
+import { ConfirmationDialog, Dialog, Empty } from "@sito/dashboard-app";
 
 import { QueryError } from "components";
 import type { TransactionDto } from "lib";
 
-import { useEditTransaction } from "../../hooks";
+import { useDeleteTransactionDialog, useEditTransaction } from "../../hooks";
 import { EditTransactionDialog } from "../EditTransactionDialog";
 import { TransactionCard } from "../TransactionCard";
 import { TransactionProductPrice } from "../TransactionProductPrice";
+import {
+  TransactionContextMenu,
+  useTransactionContextMenu,
+} from "../TransactionContextMenu";
 
 import { RECENT_TRANSACTIONS_DIALOG_CLASS_NAME } from "./constants";
 import type { RecentTransactionsDialogPropsType } from "./types";
@@ -26,6 +30,15 @@ export const RecentTransactionsDialog = (
   const { t } = useTranslation();
 
   const editTransaction = useEditTransaction();
+  const deleteTransaction = useDeleteTransactionDialog();
+  const openDeleteTransaction = deleteTransaction.onClick;
+  const handleDeleteTransaction = useCallback(
+    (transactionId: number) => openDeleteTransaction([transactionId]),
+    [openDeleteTransaction],
+  );
+  const contextMenu = useTransactionContextMenu({
+    onDelete: handleDeleteTransaction,
+  });
 
   const { data, isLoading, error } = useRecentTransactions(props);
   const transactions = useMemo<TransactionDto[]>(() => data ?? [], [data]);
@@ -58,6 +71,7 @@ export const RecentTransactionsDialog = (
                 {...transaction}
                 actions={[]}
                 onClick={editTransaction.openDialog}
+                onOpenContextMenu={contextMenu.openMenu}
                 footer={
                   productId ? (
                     <TransactionProductPrice
@@ -74,6 +88,8 @@ export const RecentTransactionsDialog = (
       </div>
 
       <EditTransactionDialog {...editTransaction} containerClassName="!z-60" />
+      <TransactionContextMenu {...contextMenu.menuProps} />
+      <ConfirmationDialog {...deleteTransaction} containerClassName="!z-60" />
     </Dialog>
   );
 };

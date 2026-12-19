@@ -7,7 +7,10 @@ import type { ActionType } from "@sito/dashboard";
 import type { CommonTransactionCategoryDto, TransactionDto } from "lib";
 
 // types
-import type { UseEditTransactionReturnType } from "../../types";
+import type {
+  TransactionCardPropsType,
+  UseEditTransactionReturnType,
+} from "../../types";
 
 export type TransactionContainerPropsType = {
   accountId: number;
@@ -22,4 +25,5 @@ export type TransactionContainerPropsType = {
   onAddTransaction?: () => void;
   onSwipeDeleteTrigger?: (id: number) => void;
   onSwipeDeleteReset?: () => void;
+  onOpenContextMenu?: TransactionCardPropsType["onOpenContextMenu"];
 };

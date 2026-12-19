@@ -13,6 +13,7 @@ import type {
   UpdateDashboardCardConfigDto,
 } from "lib";
 import type { DashboardCardItemPropsType } from "../types";
+import type { OpenTransactionContextMenu } from "views/Transactions/components/TransactionContextMenu";
 
 export type {
   ConfigFormDialogPropsType,
@@ -131,6 +132,7 @@ export type TypeResumeCategoriesListPropsType = {
   expandedCategoryId: number | null;
   onToggle: (categoryId: number) => void;
   onTransactionClick: (id: number) => void;
+  onTransactionContextMenu?: OpenTransactionContextMenu;
 };
 
 export type TypeResumeCategoryItemPropsType = {
@@ -147,6 +149,7 @@ export type TypeResumeCategoryItemPropsType = {
   transactionType: TransactionType;
   excludedCategoryIds?: number[];
   onTransactionClick: (id: number) => void;
+  onTransactionContextMenu?: OpenTransactionContextMenu;
 };
 
 export type UseTypeResumeCategoryTransactionsPropsType = {

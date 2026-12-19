@@ -7,6 +7,7 @@ import {
   TransactionType,
   getPrimaryTransactionCategory,
   getTransactionCategories,
+  getTransactionCategoryDisplayName,
 } from "lib";
 
 import type { WeeklyTransactionsDateRangeType } from "../../utils";
@@ -47,11 +48,7 @@ export const getWeeklyTransactionCategoryLabel = (
   if (!categories.length) return "-";
 
   return categories
-    .map((category) =>
-      category.auto
-        ? t("_entities:transactionCategory.name.init")
-        : category.name,
-    )
+    .map((category) => getTransactionCategoryDisplayName(category, t))
     .join(", ");
 };
 

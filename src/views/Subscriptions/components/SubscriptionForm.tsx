@@ -30,6 +30,7 @@ import {
   SUBSCRIPTION_BILLING_UNITS,
   SUBSCRIPTION_STATUSES,
   Tables,
+  getTransactionCategoryDisplayName,
 } from "lib";
 
 // types
@@ -87,9 +88,7 @@ export function SubscriptionForm(props: SubscriptionFormPropsType) {
     () =>
       (categoriesQuery.data ?? []).map((category) => ({
         ...category,
-        name: category.auto
-          ? t("_entities:transactionCategory.name.init")
-          : category.name,
+        name: getTransactionCategoryDisplayName(category, t),
       })) as CommonTransactionCategoryDto[],
     [categoriesQuery.data, t],
   );

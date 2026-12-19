@@ -27,6 +27,7 @@ export const TypeResumeCategoriesList = (
     expandedCategoryId,
     onToggle,
     onTransactionClick,
+    onTransactionContextMenu,
   } = props;
   const { t } = useTranslation();
 
@@ -55,6 +56,7 @@ export const TypeResumeCategoriesList = (
           transactionType={transactionType}
           excludedCategoryIds={excludedCategoryIds}
           onTransactionClick={onTransactionClick}
+          onTransactionContextMenu={onTransactionContextMenu}
         />
       ))}
     </ul>

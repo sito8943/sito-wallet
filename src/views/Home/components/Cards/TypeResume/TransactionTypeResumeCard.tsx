@@ -61,6 +61,7 @@ import type {
 import { useTypeResumeDialog } from "./useTypeResumeDialog";
 import type { CardConfigOverrideType } from "../types";
 import type { FilterTransactionDto } from "lib";
+import { getTransactionCategoryDisplayName } from "lib";
 
 export const TransactionTypeResume = (props: TransactionTypePropsType) => {
   const {
@@ -192,9 +193,7 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
       )
       .map((category) => ({
         ...category,
-        name: category.auto
-          ? t("_entities:transactionCategory.name.init")
-          : category.name,
+        name: getTransactionCategoryDisplayName(category, t),
       }));
   }, [
     resolvedFormConfig.excludedCategoryIds,
@@ -213,9 +212,7 @@ export const TransactionTypeResume = (props: TransactionTypePropsType) => {
       )
       .map((category) => ({
         ...category,
-        name: category.auto
-          ? t("_entities:transactionCategory.name.init")
-          : category.name,
+        name: getTransactionCategoryDisplayName(category, t),
       }));
   }, [
     oppositeType,

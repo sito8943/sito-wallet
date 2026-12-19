@@ -33,6 +33,7 @@ export const TypeResumeCategoryItem = (
     transactionType,
     excludedCategoryIds,
     onTransactionClick,
+    onTransactionContextMenu,
   } = props;
   const { t } = useTranslation();
 
@@ -112,6 +113,7 @@ export const TypeResumeCategoryItem = (
                   {...transaction}
                   actions={[]}
                   onClick={onTransactionClick}
+                  onOpenContextMenu={onTransactionContextMenu}
                   compact
                 />
               </li>

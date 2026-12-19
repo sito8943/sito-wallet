@@ -53,3 +53,30 @@ export const normalizeSelectedTransactionCategories = (
   const firstType = nextCategories[0].type;
   return nextCategories.filter((category) => category.type === firstType);
 };
+
+const TRANSFER_IN_KEY = "TRANSFER_IN";
+const TRANSFER_OUT_KEY = "TRANSFER_OUT";
+const TRANSFER_IN_NAME = "transfer-in";
+const TRANSFER_OUT_NAME = "transfer-out";
+
+/** Display name of a category: translated for system categories, raw otherwise. */
+export const getTransactionCategoryDisplayName = (
+  category: Pick<CommonTransactionCategoryDto, "name" | "auto" | "systemKey">,
+  t: (key: string) => string,
+): string => {
+  const systemKey = category.systemKey?.toUpperCase();
+  const isAuto = Boolean(category.auto);
+
+  if (
+    systemKey === TRANSFER_IN_KEY ||
+    (isAuto && category.name === TRANSFER_IN_NAME)
+  )
+    return t("_entities:transactionCategory.name.transferIn");
+  if (
+    systemKey === TRANSFER_OUT_KEY ||
+    (isAuto && category.name === TRANSFER_OUT_NAME)
+  )
+    return t("_entities:transactionCategory.name.transferOut");
+
+  return isAuto ? t("_entities:transactionCategory.name.init") : category.name;
+};

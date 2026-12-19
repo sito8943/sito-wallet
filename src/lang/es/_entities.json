@@ -409,6 +409,8 @@
       "label": "Nombre",
       "placeholder": "Ej: Alimentos",
       "unique": "Ya existe una categoría con ese nombre",
+      "transferIn": "Transferencia entrante",
+      "transferOut": "Transferencia saliente",
       "init": "Creada automáticamente"
     },
     "description": {

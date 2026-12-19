@@ -51,6 +51,7 @@ export const TransactionGrid = (props: TransactionContainerPropsType) => {
     onAddTransaction,
     onSwipeDeleteTrigger,
     onSwipeDeleteReset,
+    onOpenContextMenu,
   } = props;
 
   const {
@@ -263,6 +264,7 @@ export const TransactionGrid = (props: TransactionContainerPropsType) => {
               selected={selectedTransactionsSet.has(transaction.id)}
               onSelect={handleToggleSelection}
               onLongPress={handleLongPressSelection}
+              onOpenContextMenu={onOpenContextMenu}
               swipeDeleteOpen={activeSwipedTransactionId === transaction.id}
               onSwipeDelete={
                 deleteAction

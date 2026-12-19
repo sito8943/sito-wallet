@@ -19,6 +19,7 @@ import {
   Tables,
   hasMixedTransactionCategoryTypes,
   normalizeSelectedTransactionCategories,
+  getTransactionCategoryDisplayName,
 } from "lib";
 
 // hooks
@@ -70,9 +71,7 @@ export function TransactionForm(props: TransactionFormPropsType) {
       [
         ...(categories?.data?.map((category) => ({
           ...category,
-          name: category.auto
-            ? t("_entities:transactionCategory.name.init")
-            : category.name,
+          name: getTransactionCategoryDisplayName(category, t),
         })) ?? []),
       ] as CommonTransactionCategoryDto[],
     [categories?.data, t],
@@ -161,7 +160,14 @@ export function TransactionForm(props: TransactionFormPropsType) {
           <AutocompleteInput
             required
             options={categoryOptionsByType}
-            value={Array.isArray(value) ? value : []}
+            value={
+              Array.isArray(value)
+                ? value.map((category) => ({
+                    ...category,
+                    name: getTransactionCategoryDisplayName(category, t),
+                  }))
+                : []
+            }
             onChange={(nextValue) =>
               onChange(
                 normalizeSelectedTransactionCategories(

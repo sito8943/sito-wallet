@@ -2,9 +2,15 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { Dialog, TabsLayout } from "@sito/dashboard-app";
+import { ConfirmationDialog, Dialog, TabsLayout } from "@sito/dashboard-app";
 
-import { EditTransactionDialog, useEditTransaction } from "views/Transactions";
+import {
+  EditTransactionDialog,
+  TransactionContextMenu,
+  useDeleteTransactionDialog,
+  useEditTransaction,
+  useTransactionContextMenu,
+} from "views/Transactions";
 
 import { TypeResumeCategoriesList } from "./TypeResumeCategoriesList";
 
@@ -41,6 +47,15 @@ export const TypeResumeCategoriesDialog = (
   );
   const [currentTab, setCurrentTab] = useState(0);
   const editTransaction = useEditTransaction();
+  const deleteTransaction = useDeleteTransactionDialog();
+  const openDeleteTransaction = deleteTransaction.onClick;
+  const handleDeleteTransaction = useCallback(
+    (transactionId: number) => openDeleteTransaction([transactionId]),
+    [openDeleteTransaction],
+  );
+  const transactionContextMenu = useTransactionContextMenu({
+    onDelete: handleDeleteTransaction,
+  });
 
   const handleClose = useCallback(() => {
     setExpandedCategoryId(null);
@@ -66,6 +81,7 @@ export const TypeResumeCategoriesDialog = (
     expandedCategoryId,
     onToggle: handleToggle,
     onTransactionClick: editTransaction.openDialog,
+    onTransactionContextMenu: transactionContextMenu.openMenu,
   };
 
   const tabs = previous
@@ -128,6 +144,8 @@ export const TypeResumeCategoriesDialog = (
         />
       )}
       <EditTransactionDialog {...editTransaction} containerClassName="!z-60" />
+      <TransactionContextMenu {...transactionContextMenu.menuProps} />
+      <ConfirmationDialog {...deleteTransaction} containerClassName="!z-60" />
     </Dialog>
   );
 };

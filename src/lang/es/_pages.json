@@ -1231,6 +1231,10 @@
       }
     },
     "add": "Agregar una transacción",
+    "contextMenu": {
+      "label": "Acciones de la transacción",
+      "delete": "Eliminar"
+    },
     "actions": {
       "assignAccount": {
         "text": "Asignar a cuenta",

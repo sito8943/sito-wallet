@@ -22,7 +22,12 @@ import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/use
 
 // lib
 import type { CommonAccountDto, CommonTransactionCategoryDto } from "lib";
-import { Tables, TransactionType, TransactionTypeResumeTime } from "lib";
+import {
+  Tables,
+  TransactionType,
+  TransactionTypeResumeTime,
+  getTransactionCategoryDisplayName,
+} from "lib";
 
 // types
 import type {
@@ -174,9 +179,7 @@ export const ConfigFormDialog = (
         .filter((category) => category.type === (type ?? TransactionType.Out))
         .map((category) => ({
           ...category,
-          name: category.auto
-            ? t("_entities:transactionCategory.name.init")
-            : category.name,
+          name: getTransactionCategoryDisplayName(category, t),
         })),
     [t, transactionCategories.data, type],
   );
@@ -190,9 +193,7 @@ export const ConfigFormDialog = (
         )
         .map((category) => ({
           ...category,
-          name: category.auto
-            ? t("_entities:transactionCategory.name.init")
-            : category.name,
+          name: getTransactionCategoryDisplayName(category, t),
         })),
     [oppositeType, t, transactionCategories.data],
   );
