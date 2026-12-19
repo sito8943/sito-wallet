@@ -9,9 +9,6 @@
       "plural": "Monedas"
     },
     "transaction": {
-      "transfer": {
-        "route": "De {{from}} a {{to}}"
-      },
       "singular": "Transacción",
       "plural": "Transacciones"
     },
@@ -402,6 +399,9 @@
     },
     "rewardsPoints": {
       "label": "+{{points}} {{name}}"
+    },
+    "transfer": {
+      "route": "De {{from}} a {{to}}"
     }
   },
   "transactionCategory": {

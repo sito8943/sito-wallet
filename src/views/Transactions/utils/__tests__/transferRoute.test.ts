@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { TFunction } from "i18next";
 
 import { TransactionType } from "lib";
+import en from "../../../../lang/en/_entities.json";
+import es from "../../../../lang/es/_entities.json";
 
 import {
   getTransferRouteLabel,
@@ -89,5 +91,12 @@ describe("getTransferRouteLabel", () => {
   it("recognizes the server's auto descriptions", () => {
     expect(isAutoTransferDescription("Transfer from Cash")).toBe(true);
     expect(isAutoTransferDescription("Transfer rent")).toBe(false);
+  });
+});
+
+describe("transfer route translations", () => {
+  it("lives where the label looks it up in every language", () => {
+    expect(es.transaction.transfer.route).toBe("De {{from}} a {{to}}");
+    expect(en.transaction.transfer.route).toBe("From {{from}} to {{to}}");
   });
 });
