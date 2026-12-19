@@ -91,6 +91,11 @@ describe("getTransferRouteLabel", () => {
   it("recognizes the server's auto descriptions", () => {
     expect(isAutoTransferDescription("Transfer from Cash")).toBe(true);
     expect(isAutoTransferDescription("Transfer rent")).toBe(false);
+    expect(isAutoTransferDescription("Transferencia entre cuentas")).toBe(true);
+    expect(isAutoTransferDescription("Transfer between accounts")).toBe(true);
+    expect(isAutoTransferDescription("Transferencia entre cuentas extra")).toBe(
+      false,
+    );
   });
 });
 

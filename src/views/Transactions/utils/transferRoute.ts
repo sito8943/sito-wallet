@@ -14,8 +14,12 @@ type TransferRouteSourceType = Pick<
   | "transferPeerAccountName"
 >;
 
-/** Descriptions the server writes for transfers the user left blank. */
-const AUTO_TRANSFER_DESCRIPTION = /^Transfer (to|from)\s/i;
+/**
+ * Descriptions nobody typed: the server's "Transfer to/from X" and the web
+ * transfer dialog's default ("Transfer between accounts", in en and es).
+ */
+const AUTO_TRANSFER_DESCRIPTION =
+  /^(Transfer (to|from)\s|Transfer between accounts$|Transferencia entre cuentas$)/i;
 
 /**
  * Out and in account of a transfer between own accounts, or null when the
