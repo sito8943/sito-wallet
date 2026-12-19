@@ -1231,6 +1231,10 @@
       }
     },
     "add": "Add a transaction",
+    "contextMenu": {
+      "label": "Transaction actions",
+      "delete": "Delete"
+    },
     "actions": {
       "assignAccount": {
         "text": "Assign to account",

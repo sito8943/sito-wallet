@@ -104,6 +104,13 @@ vi.mock("components", async () => {
 });
 
 vi.mock("lib", () => ({
+  getTransactionCategoryDisplayName: (
+    category: { name: string; auto?: boolean },
+    t: (key: string) => string,
+  ) =>
+    category.auto
+      ? t("_entities:transactionCategory.name.init")
+      : category.name,
   formatRewardsPoints: (value: number) => String(value),
   TransactionType: {
     Out: 0,
@@ -497,6 +504,74 @@ describe("TransactionCard", () => {
       expect(
         screen.getByRole("img", { name: "Mercadona" }),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("context menu", () => {
+    it("opens the menu at the pointer on right click", () => {
+      const onOpenContextMenu = vi.fn();
+      render(
+        <TransactionCard
+          {...baseTransaction}
+          actions={[]}
+          onClick={() => undefined}
+          onOpenContextMenu={onOpenContextMenu}
+        />,
+      );
+
+      const button = screen.getByRole("button");
+      const event = createEvent.contextMenu(button, {
+        clientX: 120,
+        clientY: 80,
+      });
+      fireEvent(button, event);
+
+      expect(event.defaultPrevented).toBe(true);
+      expect(onOpenContextMenu).toHaveBeenCalledWith(42, { x: 120, y: 80 });
+    });
+
+    it("keeps long press selection on touch when the list supports it", () => {
+      const onOpenContextMenu = vi.fn();
+      render(
+        <TransactionCard
+          {...baseTransaction}
+          actions={[]}
+          onClick={() => undefined}
+          onLongPress={() => undefined}
+          onOpenContextMenu={onOpenContextMenu}
+        />,
+      );
+
+      const button = screen.getByRole("button");
+      fireEvent.touchStart(button);
+      const event = createEvent.contextMenu(button, {
+        clientX: 10,
+        clientY: 10,
+      });
+      fireEvent(button, event);
+
+      expect(event.defaultPrevented).toBe(true);
+      expect(onOpenContextMenu).not.toHaveBeenCalled();
+    });
+
+    it("does not open the menu for deleted transactions", () => {
+      const onOpenContextMenu = vi.fn();
+      render(
+        <TransactionCard
+          {...baseTransaction}
+          deletedAt={new Date("2025-01-02T10:00:00.000Z")}
+          actions={[]}
+          onClick={() => undefined}
+          onOpenContextMenu={onOpenContextMenu}
+        />,
+      );
+
+      fireEvent.contextMenu(screen.getByRole("button"), {
+        clientX: 10,
+        clientY: 10,
+      });
+
+      expect(onOpenContextMenu).not.toHaveBeenCalled();
     });
   });
 });

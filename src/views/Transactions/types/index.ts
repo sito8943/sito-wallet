@@ -12,6 +12,7 @@ import type {
   SoftDeleteScope,
 } from "@sito/dashboard-app";
 import type { ActionType, SortOrder, Option } from "@sito/dashboard";
+import type { ContextMenuPosition } from "@sito/ui";
 
 // types
 import type {
@@ -43,6 +44,8 @@ export interface TransactionCardPropsType extends TransactionDto {
   footer?: ReactNode;
   /** Denser row (32px avatar, smaller text) for nested/short lists. */
   compact?: boolean;
+  /** Right click (or menu key): open the transaction's context menu. */
+  onOpenContextMenu?: (id: number, position: ContextMenuPosition) => void;
 }
 
 export interface TransactionFormType

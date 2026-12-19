@@ -1,13 +1,22 @@
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import { classNames } from "@sito/dashboard";
 
+// @sito/dashboard-app
+import { ConfirmationDialog } from "@sito/dashboard-app";
+
 // @sito/ui
 import { Skeleton } from "@sito/ui";
 
 // views
-import { TransactionCard } from "views/Transactions";
+import {
+  TransactionCard,
+  TransactionContextMenu,
+  useDeleteTransactionDialog,
+  useTransactionContextMenu,
+} from "views/Transactions";
 
 // types
 import type { LastTransactionsListPropsType } from "./types";
@@ -17,6 +26,14 @@ import "./styles.css";
 export const LastTransactionsList = (props: LastTransactionsListPropsType) => {
   const { transactions, isLoading, onClick } = props;
   const { t } = useTranslation();
+
+  const deleteTransaction = useDeleteTransactionDialog();
+  const openDeleteTransaction = deleteTransaction.onClick;
+  const handleDelete = useCallback(
+    (transactionId: number) => openDeleteTransaction([transactionId]),
+    [openDeleteTransaction],
+  );
+  const contextMenu = useTransactionContextMenu({ onDelete: handleDelete });
 
   return (
     <div className="last-transactions-content">
@@ -45,11 +62,14 @@ export const LastTransactionsList = (props: LastTransactionsListPropsType) => {
                 {...transaction}
                 actions={[]}
                 onClick={onClick}
+                onOpenContextMenu={contextMenu.openMenu}
               />
             </li>
           ))}
         </ul>
       )}
+      <TransactionContextMenu {...contextMenu.menuProps} />
+      <ConfirmationDialog {...deleteTransaction} />
     </div>
   );
 };

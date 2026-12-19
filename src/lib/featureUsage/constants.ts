@@ -2,7 +2,8 @@
  * Catalogue sent to sito-feature-usage: every feature of Sito Wallet, so the
  * ones nobody uses show up. Dotted slugs; only these names are ever sent.
  * Pages are `page.<route key in snake_case>` (see `toPageFeature`); the rest
- * are user actions (`empty.add`, `search.clear`, `error.retry`, `error.copy_id`).
+ * are user actions (`empty.add`, `search.clear`, `error.retry`, `error.copy_id`,
+ * `context_menu.transaction_delete`).
  */
 export const WALLET_FEATURES = [
   "page.sign_in",
@@ -45,6 +46,7 @@ export const WALLET_FEATURES = [
   "search.clear",
   "error.retry",
   "error.copy_id",
+  "context_menu.transaction_delete",
 ] as const;
 
 /** `AppRoutes` keys that are not screens: layout roots and catch-alls. */

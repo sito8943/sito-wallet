@@ -104,6 +104,11 @@ vi.mock("components/EmptyList", () => ({
 // Local hooks
 const mockOpenDialog = vi.fn();
 vi.mock("../hooks", () => ({
+  useDeleteTransactionDialog: () => ({
+    action: () => ({ id: "delete", onClick: vi.fn() }),
+    onClick: vi.fn(),
+    handleClose: vi.fn(),
+  }),
   useQuickAddTransaction: () => ({
     addTransaction: {
       openDialog: mockOpenDialog,
@@ -248,6 +253,16 @@ vi.mock("@sito/dashboard", () => ({
 // Local components
 vi.mock("../components", () => ({
   AddTransactionDialog: () => null,
+  TransactionContextMenu: () => null,
+  useTransactionContextMenu: () => ({
+    openMenu: vi.fn(),
+    menuProps: {
+      open: false,
+      position: { x: 0, y: 0 },
+      onClose: vi.fn(),
+      onDelete: vi.fn(),
+    },
+  }),
   RECEIPT_SCAN_INPUT_ID: "receipt-scan-input",
   ReceiptScanFab: () => null,
   AssignAccountDialog: () => null,
@@ -381,6 +396,13 @@ vi.mock("../../TransactionCategories/components", () => ({
 }));
 
 vi.mock("lib", () => ({
+  getTransactionCategoryDisplayName: (
+    category: { name: string; auto?: boolean },
+    t: (key: string) => string,
+  ) =>
+    category.auto
+      ? t("_entities:transactionCategory.name.init")
+      : category.name,
   Tables: { Transactions: "transactions", Accounts: "accounts" },
   TransactionType: { In: "in", Out: "out" },
   RouteQueryParam: { accountId: "accountId" },

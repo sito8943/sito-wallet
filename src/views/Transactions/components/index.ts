@@ -7,3 +7,4 @@ export * from "./TransactionsFiltersDialog";
 export * from "./WeeklyTransactionsDialog";
 export * from "./ReceiptScanFab";
 export * from "./RecentTransactionsDialog";
+export * from "./TransactionContextMenu";
