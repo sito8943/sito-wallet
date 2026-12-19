@@ -11,6 +11,7 @@ import {
   TransactionType,
   getPrimaryTransactionCategory,
   getTransactionCategories,
+  getTransactionCategoryDisplayName,
 } from "lib";
 import type { TransactionTableRowType } from "../../types";
 
@@ -70,10 +71,12 @@ export const getTransactionColumns = (
         const transactionCategories = getTransactionCategories(entity);
         if (!transactionCategories.length) return undefined;
 
-        return transactionCategories.map((category) =>
-          category.auto ? (
-            t("_entities:transactionCategory.name.init")
-          ) : onCategoryClick ? (
+        return transactionCategories.map((category) => {
+          const displayName = getTransactionCategoryDisplayName(category, t);
+
+          if (category.auto) return displayName;
+
+          return onCategoryClick ? (
             <button
               key={category.id}
               type="button"
@@ -84,15 +87,15 @@ export const getTransactionColumns = (
               className="transaction-table-category-button"
             >
               {category.color && <ColorVignette color={category.color} />}
-              {category.name}
+              {displayName}
             </button>
           ) : (
             <p key={category.id} className="transaction-table-category-label">
               {category.color && <ColorVignette color={category.color} />}
-              {category.name}
+              {displayName}
             </p>
-          ),
-        );
+          );
+        });
         /* .join(", "); */
       },
     },

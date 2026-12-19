@@ -407,6 +407,8 @@
   "transactionCategory": {
     "name": {
       "label": "Name",
+      "transferIn": "Incoming transfer",
+      "transferOut": "Outgoing transfer",
       "init": "Automatically created",
       "placeholder": "Ex: Food",
       "unique": "A category with that name already exists"

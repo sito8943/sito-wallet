@@ -10,7 +10,12 @@ import { useAccountsCommon } from "hooks/queries/useAccountsCommon";
 import { useTransactionCategoriesCommon } from "hooks/queries/useTransactionCategoriesCommon";
 
 import type { CommonTransactionCategoryDto } from "lib";
-import { DebtDirection, Tables, TransactionType } from "lib";
+import {
+  DebtDirection,
+  Tables,
+  TransactionType,
+  getTransactionCategoryDisplayName,
+} from "lib";
 
 import type { AddDebtPaymentDialogPropsType } from "../types";
 
@@ -52,9 +57,7 @@ export function DebtPaymentForm(props: AddDebtPaymentDialogPropsType) {
         .filter((category) => category.type === expectedCategoryType)
         .map((category) => ({
           ...category,
-          name: category.auto
-            ? t("_entities:transactionCategory.name.init")
-            : category.name,
+          name: getTransactionCategoryDisplayName(category, t),
         })) as CommonTransactionCategoryDto[],
     [categoriesQuery.data, expectedCategoryType, t],
   );

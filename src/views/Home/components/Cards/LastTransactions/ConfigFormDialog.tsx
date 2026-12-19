@@ -13,7 +13,7 @@ import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/use
 
 // lib
 import type { CommonTransactionCategoryDto } from "lib";
-import { Tables } from "lib";
+import { Tables, getTransactionCategoryDisplayName } from "lib";
 
 // types
 import {
@@ -43,9 +43,7 @@ export const ConfigFormDialog = (
     () =>
       (transactionCategories.data ?? []).map((category) => ({
         ...category,
-        name: category.auto
-          ? t("_entities:transactionCategory.name.init")
-          : category.name,
+        name: getTransactionCategoryDisplayName(category, t),
       })),
     [t, transactionCategories.data],
   );

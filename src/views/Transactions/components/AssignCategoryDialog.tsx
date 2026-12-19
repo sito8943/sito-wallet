@@ -16,6 +16,7 @@ import {
   Tables,
   hasMixedTransactionCategoryTypes,
   normalizeSelectedTransactionCategories,
+  getTransactionCategoryDisplayName,
 } from "lib";
 
 // types
@@ -35,9 +36,7 @@ export function AssignCategoryDialog(
       [
         ...(categories?.data?.map((category) => ({
           ...category,
-          name: category.auto
-            ? t("_entities:transactionCategory.name.init")
-            : category.name,
+          name: getTransactionCategoryDisplayName(category, t),
         })) ?? []),
       ] as CommonTransactionCategoryDto[],
     [categories?.data, t],

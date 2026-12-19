@@ -25,6 +25,7 @@ import { resolveCardConfig } from "../utils";
 
 // lib
 import type { MonthSummaryPeriod } from "lib";
+import { getTransactionCategoryDisplayName } from "lib";
 
 // styles
 import "../styles.css";
@@ -99,11 +100,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
   const getCategoryNames = (ids: number[]): string[] =>
     (transactionCategories.data ?? [])
       .filter((category) => ids.includes(category.id))
-      .map((category) =>
-        category.auto
-          ? t("_entities:transactionCategory.name.init")
-          : category.name,
-      );
+      .map((category) => getTransactionCategoryDisplayName(category, t));
 
   return (
     <DashboardCard
