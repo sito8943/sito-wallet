@@ -16,6 +16,7 @@
   @apply shrink-0 items-center justify-center gap-1 rounded-lg border !px-2 !py-1 text-xs max-xs:inline-flex max-xs:px-1.5 max-xs:py-0.5 sm:!hidden;
 }
 
+/* `!` beats @sito/dashboard-app theme.css `.chip-main.chip-default` colours. */
 .transaction-category-card-mobile-type--income {
   @apply border-bg-success/30 bg-bg-success/10 !text-text-success;
 }

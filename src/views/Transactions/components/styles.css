@@ -62,7 +62,7 @@
 }
 
 .transaction-card--deleted {
-  @apply border-2 !border-bg-error opacity-60;
+  @apply border-2 border-bg-error opacity-60;
 }
 
 .transaction-card--selected {
