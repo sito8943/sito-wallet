@@ -29,7 +29,7 @@
 }
 
 .item-card--deleted {
-  @apply border-2 !border-bg-error opacity-60;
+  @apply border-2 border-bg-error opacity-60;
 }
 
 .item-card--selected {
@@ -66,7 +66,7 @@
 }
 
 .item-card-title--deleted {
-  @apply !text-text-error;
+  @apply text-text-error;
 }
 
 .item-card-title--active {
