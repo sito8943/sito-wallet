@@ -97,7 +97,9 @@ select > option {
 }
 
 /* Layout, radius, padding, gap, colour, size and transition come from the
-   lib Button (`size` prop, `--sito-ui-*` tokens). Only the weight differs. */
+   lib Button (`size` prop, `--sito-ui-*` tokens). Only the weight differs.
+   Not `--sito-ui-button-font-weight` yet: @sito/dashboard's bundled copy of
+   the @sito/ui sheet (sitoUi.css) still hardcodes semibold. */
 .button {
   @apply font-medium;
 }
@@ -262,37 +264,11 @@ main,
   @apply whitespace-nowrap;
 }
 
-/* Dark mode: brand chips and submit buttons still get `--color-base-light`
-   (a dark surface in this theme) from the shared UI packages. Point those
-   foregrounds at `--color-on-brand`. Header, page header, navbar and brand
-   banners are covered by @sito/dashboard-app >= 0.3.4. */
-.dark .chip-main.chip-primary,
-.dark .chip-main.chip-secondary,
-.dark .button.submit.primary,
-.dark .button.submit.secondary,
-.dark .icon-button.submit.primary,
-.dark .icon-button.submit.secondary {
-  color: var(--color-on-brand);
-}
-
-/* Spinner inside primary submit buttons (`color="stroke-base"` in the lib):
-   `--color-base` is dark in this theme, so it vanished on the brand fill. */
-.dark .stroke-base {
-  stroke: var(--color-on-brand);
-}
-
 /* Desktop dialogs 25% wider than the lib's 22.5rem minimum: forms felt cramped. */
 @media (min-width: 48rem) {
   .dialog.sito-ui-dialog {
     min-width: 28.125rem;
   }
-}
-
-/* Dropdowns (z-30) sat under dashboard-app's sticky `.dialog-actions` (z-40),
-   so a list opened near the bottom of a dialog got cut off. Float them above. */
-.dialog .select-input-options-container,
-.dialog .autocomplete-suggestions-container {
-  z-index: 50;
 }
 
 /* Forms space fields 1.75rem apart for the floating labels; stacked
