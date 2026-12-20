@@ -51,7 +51,3 @@
     max-height: none;
   }
 }
-
-.tabs-layout-main {
-  @apply !h-auto;
-}

@@ -1,7 +1,7 @@
 @reference "../../../../../styles/variables.css";
 
 .card-rewards-card {
-  @apply !h-auto overflow-hidden;
+  @apply overflow-hidden;
 }
 
 .card-rewards-content {

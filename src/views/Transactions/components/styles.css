@@ -117,7 +117,7 @@
 }
 
 .weekly-card {
-  @apply !h-auto !min-h-0 !min-w-0 !py-2;
+  @apply !min-h-0 !min-w-0 !py-2;
 }
 
 .weekly-card-button {

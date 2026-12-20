@@ -1,7 +1,7 @@
 @reference "../../../../../styles/variables.css";
 
 .category-average-card {
-  @apply !h-auto overflow-hidden;
+  @apply overflow-hidden;
 }
 
 .category-average-content {
