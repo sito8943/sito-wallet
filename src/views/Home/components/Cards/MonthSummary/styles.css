@@ -1,7 +1,7 @@
 @reference "../../../../../styles/variables.css";
 
 .month-summary-card {
-  @apply !h-auto overflow-hidden;
+  @apply overflow-hidden;
 }
 
 .month-summary-content {
