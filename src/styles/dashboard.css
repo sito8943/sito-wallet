@@ -230,7 +230,7 @@ select > option {
 }
 
 .page-fab {
-  @apply !hidden;
+  @apply hidden;
 }
 
 .to-top {
