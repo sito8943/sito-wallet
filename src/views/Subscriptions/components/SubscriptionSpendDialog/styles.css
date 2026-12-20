@@ -5,7 +5,7 @@
  * dialog; the content scrolls inside. Phones keep the full-screen dialog.
  */
 .subscription-spend-dialog.dialog.sito-ui-dialog {
-  @apply sm:!h-[min(46rem,calc(100dvh-4rem))] sm:!w-[36rem] sm:!max-w-[calc(100vw-2rem)] sm:!overflow-y-auto;
+  @apply sm:h-[min(46rem,calc(100dvh-4rem))] sm:w-[36rem] sm:max-w-[calc(100vw-2rem)] sm:overflow-y-auto;
 }
 
 .subscription-spend-body {
