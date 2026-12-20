@@ -40,11 +40,17 @@ select > option {
 }
 
 .text-input-label {
-  @apply left-2 peer-focus:!left-2;
+  @apply left-2;
 }
 
 .select-input-label {
-  @apply top-2 left-0 peer-focus:!left-0;
+  @apply top-2 left-0;
+}
+
+/* The lib moves a focused select label with `peer-focus:start-0`; one more
+   class keeps ours in any load order. */
+.select-input-container .peer:focus ~ .select-input-label {
+  @apply left-0;
 }
 
 .autocomplete-input-container,
