@@ -36,7 +36,7 @@ export function PriceHistoryRow(props: PriceHistoryRowPropsType) {
           <EntityAvatar
             photo={row.seller?.photo}
             alt={sellerName}
-            size="sm"
+            size="md"
             shape="circle"
             fallbackIcon={faStore}
           />

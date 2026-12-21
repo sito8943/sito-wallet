@@ -13,7 +13,7 @@
 }
 
 .price-history-dialog__scroll {
-  @apply flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-4 sm:max-h-[60vh];
+  @apply flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pb-4 sm:max-h-[60vh];
 }
 
 .price-history-dialog__scroll > * {
@@ -21,7 +21,7 @@
 }
 
 .price-history-dialog__rows {
-  @apply flex flex-col gap-1;
+  @apply flex flex-col gap-3;
 }
 
 .price-history-group__title {
@@ -33,7 +33,15 @@
 }
 
 .price-history-row {
-  @apply flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-base-light focus-visible:bg-base-light motion-reduce:transition-none;
+  /* Same surface as the transaction cards of the dialog lists. */
+  @apply flex w-full min-w-0 items-center gap-3 rounded-lg bg-base-light p-2 pr-3 text-left transition-colors hover:bg-hover-primary hover:text-on-brand focus-visible:bg-hover-primary focus-visible:text-on-brand motion-reduce:transition-none;
+}
+
+.price-history-row:hover .price-history-row__date,
+.price-history-row:hover .price-history-row__quantity,
+.price-history-row:focus-visible .price-history-row__date,
+.price-history-row:focus-visible .price-history-row__quantity {
+  @apply text-on-brand;
 }
 
 .price-history-row__info {
