@@ -71,13 +71,29 @@ const loadLanguageResources = async (
   return parsed;
 };
 
+type AddBundleOptionsType = {
+  /** Replace keys that already exist in the namespace. */
+  overwrite: boolean;
+};
+
+/** Deep-merges `bundle` into the namespace (named wrapper of `addResourceBundle`). */
+const addBundle = (
+  lng: SupportedLng,
+  ns: string,
+  bundle: Parameters<typeof i18n.addResourceBundle>[2],
+  { overwrite }: AddBundleOptionsType,
+) => {
+  // addResourceBundle(lng, ns, resources, deep, overwrite)
+  i18n.addResourceBundle(lng, ns, bundle, true, overwrite);
+};
+
 /**
  * Adds @sito/dashboard-app's default translations (e.g. password toggle
  * labels) under the app's own: existing app keys are never overwritten.
  */
 const addLibraryDefaults = (lng: SupportedLng) => {
   Object.entries(dashboardAppResources[lng]).forEach(([ns, bundle]) => {
-    i18n.addResourceBundle(lng, ns, bundle, true, false);
+    addBundle(lng, ns, bundle, { overwrite: false });
   });
 };
 
@@ -86,15 +102,11 @@ const applyLanguageResources = (
   resources: LanguageResources,
 ) => {
   if (appliedLanguages.has(lng)) return;
-  i18n.addResourceBundle(
-    lng,
-    "_accessibility",
-    resources._accessibility,
-    true,
-    true,
-  );
-  i18n.addResourceBundle(lng, "_pages", resources._pages, true, true);
-  i18n.addResourceBundle(lng, "_entities", resources._entities, true, true);
+  addBundle(lng, "_accessibility", resources._accessibility, {
+    overwrite: true,
+  });
+  addBundle(lng, "_pages", resources._pages, { overwrite: true });
+  addBundle(lng, "_entities", resources._entities, { overwrite: true });
   addLibraryDefaults(lng);
   appliedLanguages.add(lng);
 };
