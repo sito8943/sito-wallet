@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 import { AutocompleteInput } from "@sito/dashboard";
 
 // hooks

@@ -1,4 +1,4 @@
-import { FormDialog } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 
 import type { AddDebtPaymentDialogPropsType } from "../types";
 

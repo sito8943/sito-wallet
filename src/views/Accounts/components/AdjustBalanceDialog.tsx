@@ -3,11 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Controller } from "react-hook-form";
 
 // @sito/dashboard-app
-import {
-  ConfirmationDialog,
-  FormDialog,
-  ParagraphInput,
-} from "@sito/dashboard-app";
+import { ConfirmationDialog, ParagraphInput } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 // @sito/dashboard
 import { TextInput } from "@sito/dashboard";
 

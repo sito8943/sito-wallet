@@ -128,6 +128,8 @@
     "banner": " Offline mode is active. Your data is saved locally."
   },
   "messages": {
+    "discardChangesTitle": "Discard changes?",
+    "discardChangesText": "You have unsaved changes. If you close this form, you will lose them.",
     "saved": "Saved successfully",
     "empty": "Nothing to show",
     "message": "Nothing to show",

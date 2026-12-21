@@ -48,7 +48,7 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
     showMonthPicker,
     months,
   } = useMemo(() => parseFormConfig(effectiveConfig), [effectiveConfig]);
-  const { filters, navigator } = useCardMonth(configMonth, showMonthPicker);
+  const { filters, navigator } = useCardMonth(id, configMonth, showMonthPicker);
 
   // One request for the whole window (the server sums each month)
   const flowFilters = useMemo(

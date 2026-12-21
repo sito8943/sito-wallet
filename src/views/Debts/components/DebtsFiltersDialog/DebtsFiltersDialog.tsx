@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Controller } from "react-hook-form";
 
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 import {
   AutocompleteInput,
   SelectInput,

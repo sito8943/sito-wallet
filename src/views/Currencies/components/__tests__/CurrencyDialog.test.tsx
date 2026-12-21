@@ -37,6 +37,7 @@ vi.mock("@sito/dashboard-app", () => ({
       maxLength={maxLength}
     />
   ),
+  ConfirmationDialog: () => null,
   FormDialog: ({
     children,
     open,

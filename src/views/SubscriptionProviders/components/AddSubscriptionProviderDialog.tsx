@@ -1,5 +1,6 @@
 // @sito/dashboard-app
-import { ConfirmationDialog, FormDialog } from "@sito/dashboard-app";
+import { ConfirmationDialog } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 
 // types
 import type { AddSubscriptionProviderDialogPropsType } from "../types";

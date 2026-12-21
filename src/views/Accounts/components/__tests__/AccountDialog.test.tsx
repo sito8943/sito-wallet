@@ -27,6 +27,7 @@ vi.mock("@sito/dashboard-app", () => ({
   filterSitemap: (routes: unknown) => routes,
   findPathInSitemap: () => "",
   flattenSitemap: () => [],
+  ConfirmationDialog: () => null,
   FormDialog: ({
     children,
     open,

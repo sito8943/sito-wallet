@@ -1,5 +1,5 @@
 // @sito/dashboard-app
-import { FormDialog } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 
 // types
 import type { EditPurchaseProviderDialogPropsType } from "../types";

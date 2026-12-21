@@ -46,7 +46,7 @@ export const PlanVsActualCard = (props: PlanVsActualPropsType) => {
     [effectiveConfig],
   );
 
-  const { filters, navigator } = useCardMonth(configMonth, showMonthPicker);
+  const { filters, navigator } = useCardMonth(id, configMonth, showMonthPicker);
   // Same request as the month summary card and the monthly finances dialog
   const { data, isLoading, error } = useMonthSummary(filters, {
     keepPrevious: true,

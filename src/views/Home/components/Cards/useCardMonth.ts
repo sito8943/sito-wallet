@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { MonthSummaryPeriod } from "lib";
 
@@ -12,23 +12,26 @@ import {
   shiftMonth,
   toFilters,
 } from "./MonthSummary/utils";
+import { isMonthValue, usePersistedCardState } from "./usePersistedCardState";
 
 /**
  * Month of a month-based chart card: the configured one, or the in-card
- * navigator's (not persisted; back to the configured one when it changes).
+ * navigator's (kept across reloads; back to the configured one when the
+ * card config changes).
  */
 export const useCardMonth = (
+  cardId: number,
   configMonth: MonthSummaryMonthChoiceType,
   showPicker: boolean,
 ) => {
-  const [pickerKey, setPickerKey] = useState(configMonth);
-  const [pickerMonth, setPickerMonth] = useState<MonthSummaryMonthType>(() =>
-    resolveMonth(configMonth),
-  );
-  if (pickerKey !== configMonth) {
-    setPickerKey(configMonth);
-    setPickerMonth(resolveMonth(configMonth));
-  }
+  const [pickerMonth, setPickerMonth] =
+    usePersistedCardState<MonthSummaryMonthType>(
+      cardId,
+      "month",
+      configMonth,
+      () => resolveMonth(configMonth),
+      isMonthValue,
+    );
 
   const filters = useMemo(
     () =>
@@ -44,8 +47,8 @@ export const useCardMonth = (
     navigator: {
       value: pickerMonth,
       canGoNext: !isCurrentOrFutureMonth(pickerMonth),
-      onPrevious: () => setPickerMonth((v) => shiftMonth(v, -1)),
-      onNext: () => setPickerMonth((v) => shiftMonth(v, 1)),
+      onPrevious: () => setPickerMonth(shiftMonth(pickerMonth, -1)),
+      onNext: () => setPickerMonth(shiftMonth(pickerMonth, 1)),
     },
   };
 };

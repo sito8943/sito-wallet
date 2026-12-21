@@ -1,5 +1,5 @@
 // @sito/dashboard-app
-import { FormDialog } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 
 // components
 import { ConnectedAppFormFields } from "../ConnectedAppFormFields";

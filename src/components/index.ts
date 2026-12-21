@@ -32,3 +32,4 @@ export * from "./InfoTooltip";
 export * from "./FieldWithInfo";
 export * from "./DelayedLoading";
 export * from "./EmptyList";
+export * from "./FormDialog";

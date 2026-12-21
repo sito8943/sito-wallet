@@ -15,6 +15,10 @@ import { MonthNavigator } from "../MonthSummary/MonthNavigator";
 import { DashboardCard } from "../DashboardCard";
 import { resolveCardConfig } from "../utils";
 import { useCardMonth } from "../useCardMonth";
+import {
+  isBooleanValue,
+  usePersistedCardState,
+} from "../usePersistedCardState";
 
 // constants
 import { CATEGORY_SHARES_KEY } from "./constants";
@@ -49,15 +53,16 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
     showMonthPicker,
     byGroup: configByGroup,
   } = useMemo(() => parseFormConfig(effectiveConfig), [effectiveConfig]);
-  const { filters, navigator } = useCardMonth(configMonth, showMonthPicker);
+  const { filters, navigator } = useCardMonth(id, configMonth, showMonthPicker);
 
-  // In-card chips (not persisted); back to the config when it changes.
-  const [byGroupKey, setByGroupKey] = useState(configByGroup);
-  const [byGroup, setByGroup] = useState(configByGroup);
-  if (byGroupKey !== configByGroup) {
-    setByGroupKey(configByGroup);
-    setByGroup(configByGroup);
-  }
+  // In-card chips (kept across reloads); back to the config when it changes.
+  const [byGroup, setByGroup] = usePersistedCardState<boolean>(
+    id,
+    "byGroup",
+    String(configByGroup),
+    () => configByGroup,
+    isBooleanValue,
+  );
 
   // Same request as the month summary card and the monthly finances dialog
   const { data, isLoading, error } = useMonthSummary(filters, {
