@@ -1,0 +1,58 @@
+@reference "../../../../styles/variables.css";
+
+.price-history-dialog {
+  @apply sm:max-h-[calc(100vh-4rem)] sm:overflow-hidden;
+}
+
+.price-history-dialog__content {
+  @apply mt-2 flex min-h-0 flex-1 flex-col;
+}
+
+.price-history-dialog__loading {
+  @apply flex min-h-40 flex-1 items-center justify-center py-10;
+}
+
+.price-history-dialog__scroll {
+  @apply flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pb-4 sm:max-h-[60vh];
+}
+
+.price-history-dialog__scroll > * {
+  @apply shrink-0;
+}
+
+.price-history-dialog__rows {
+  @apply flex flex-col gap-1;
+}
+
+.price-history-group__title {
+  @apply flex items-center gap-2 px-2 pb-1 text-sm font-semibold;
+}
+
+.price-history-group__name {
+  @apply min-w-0 truncate;
+}
+
+.price-history-row {
+  @apply flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-base-light focus-visible:bg-base-light motion-reduce:transition-none;
+}
+
+.price-history-row__info {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+.price-history-row__seller {
+  @apply truncate font-medium;
+}
+
+.price-history-row__date,
+.price-history-row__quantity {
+  @apply text-xs text-text-muted;
+}
+
+.price-history-row__price {
+  @apply flex shrink-0 flex-col items-end;
+}
+
+.price-history-row__unit {
+  @apply font-semibold;
+}
