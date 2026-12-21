@@ -3,9 +3,11 @@ import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { FormDialog } from "components/FormDialog";
 // @sito/dashboard
-import { AutocompleteInput, CheckInput } from "@sito/dashboard";
+import { AutocompleteInput } from "@sito/dashboard";
+
+// components
+import { CardConfigFormDialog, CardToggleField } from "../ConfigDialog";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
@@ -17,7 +19,6 @@ import { Tables, filterRewardsAccounts } from "lib";
 // types
 import type { CardRewardsFormType, ConfigFormDialogPropsType } from "./types";
 
-import "../styles.css";
 import "./styles.css";
 
 export const ConfigFormDialog = (
@@ -45,7 +46,7 @@ export const ConfigFormDialog = (
   }, [setValue, account, accountId, cardAccounts]);
 
   return (
-    <FormDialog
+    <CardConfigFormDialog
       title={t("_pages:home.dashboard.cardRewards.configTitle")}
       {...props}
     >
@@ -78,21 +79,12 @@ export const ConfigFormDialog = (
             : "_pages:home.dashboard.cardRewards.accountHint",
         )}
       </p>
-      <Controller
+      <CardToggleField
         control={control}
         name="showFiltersAsBadge"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="card-rewards-show-filters-as-badge"
-            checked={!!value}
-            label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="card-rewards-show-filters-as-badge"
+        label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
       />
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };

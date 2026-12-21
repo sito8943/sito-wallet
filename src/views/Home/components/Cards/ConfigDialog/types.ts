@@ -10,6 +10,7 @@ export type CardFieldPropsType<TForm extends FieldValues> = {
   control?: Control<TForm>;
   name: Path<TForm>;
   label: ReactNode;
+  helperText?: string;
 };
 
 export type CardToggleFieldPropsType<TForm extends FieldValues> =

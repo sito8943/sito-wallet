@@ -8,7 +8,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
 import { enumToKeyValueArray } from "@sito/dashboard-app";
-import { FormDialog } from "components/FormDialog";
 import {
   classNames,
   AutocompleteInput,
@@ -16,6 +15,9 @@ import {
   SelectInput,
   TextInput,
 } from "@sito/dashboard";
+
+// components
+import { CardConfigFormDialog, CardToggleField } from "../ConfigDialog";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
@@ -46,8 +48,6 @@ import {
   haveSameIds,
   isPredictableTime,
 } from "./utils";
-
-import "../styles.css";
 
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<TypeResumeTypeFormType>,
@@ -307,7 +307,7 @@ export const ConfigFormDialog = (
   ]);
 
   return (
-    <FormDialog
+    <CardConfigFormDialog
       title={t("_pages:home.dashboard.transactionTypeResume.configTitle")}
       {...props}
     >
@@ -471,36 +471,18 @@ export const ConfigFormDialog = (
         />
       </div>
       <div className="dashboard-card-toggle-container">
-        <Controller
+        <CardToggleField
           control={control}
           name="showFiltersAsBadge"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <CheckInput
-              {...rest}
-              id="type-resume-show-filters-as-badge"
-              checked={!!value}
-              label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
-              inputClassName="dashboard-card-toggle-input"
-              containerClassName="dashboard-card-toggle"
-              onChange={(event) => onChange(event.currentTarget.checked)}
-            />
-          )}
+          id="type-resume-show-filters-as-badge"
+          label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
         />
-        <Controller
+        <CardToggleField
           control={control}
           name="showOppositeType"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <CheckInput
-              {...rest}
-              id="type-resume-show-opposite-type"
-              checked={!!value}
-              label={t(
-                "_pages:home.dashboard.transactionTypeResume.showOppositeTypeToggle",
-              )}
-              inputClassName="dashboard-card-toggle-input"
-              containerClassName="dashboard-card-toggle"
-              onChange={(event) => onChange(event.currentTarget.checked)}
-            />
+          id="type-resume-show-opposite-type"
+          label={t(
+            "_pages:home.dashboard.transactionTypeResume.showOppositeTypeToggle",
           )}
         />
         <Controller
@@ -521,20 +503,11 @@ export const ConfigFormDialog = (
             />
           )}
         />
-        <Controller
+        <CardToggleField
           control={control}
           name="compare"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <CheckInput
-              {...rest}
-              id="type-resume-compare"
-              checked={!!value}
-              label={compareLabel}
-              inputClassName="dashboard-card-toggle-input"
-              containerClassName="dashboard-card-toggle"
-              onChange={(event) => onChange(event.currentTarget.checked)}
-            />
-          )}
+          id="type-resume-compare"
+          label={compareLabel}
         />
         <Controller
           control={control}
@@ -555,6 +528,6 @@ export const ConfigFormDialog = (
           )}
         />
       </div>
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };

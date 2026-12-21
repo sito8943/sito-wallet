@@ -12,6 +12,7 @@ export const CardSelectField = <TForm extends FieldValues>({
   control,
   name,
   label,
+  helperText,
   options,
   required,
   fallbackValue,
@@ -32,6 +33,7 @@ export const CardSelectField = <TForm extends FieldValues>({
           afterChange?.(next);
         }}
         label={label}
+        helperText={helperText}
         inputClassName="dashboard-card-select-input"
         {...rest}
       />

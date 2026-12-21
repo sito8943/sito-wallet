@@ -5,8 +5,10 @@ import { useTranslation } from "react-i18next";
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
 import { enumToKeyValueArray } from "@sito/dashboard-app";
-import { FormDialog } from "components/FormDialog";
-import { AutocompleteInput, CheckInput, SelectInput } from "@sito/dashboard";
+import { AutocompleteInput, SelectInput } from "@sito/dashboard";
+
+// components
+import { CardConfigFormDialog, CardToggleField } from "../ConfigDialog";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
@@ -29,8 +31,6 @@ import {
 
 // constants
 import { DEFAULT_CATEGORY_AVERAGE_PRESET } from "./constants";
-
-import "../styles.css";
 
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<CategoryAverageFormType>,
@@ -83,7 +83,7 @@ export const ConfigFormDialog = (
   );
 
   return (
-    <FormDialog
+    <CardConfigFormDialog
       title={t("_pages:home.dashboard.categoryAverage.configTitle")}
       {...props}
     >
@@ -174,21 +174,12 @@ export const ConfigFormDialog = (
           />
         )}
       />
-      <Controller
+      <CardToggleField
         control={control}
         name="showFiltersAsBadge"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="category-average-show-filters-as-badge"
-            checked={!!value}
-            label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="category-average-show-filters-as-badge"
+        label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
       />
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };

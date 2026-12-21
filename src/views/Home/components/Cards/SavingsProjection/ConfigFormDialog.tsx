@@ -4,13 +4,14 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "components/FormDialog";
+import { AutocompleteInput, TextInput } from "@sito/dashboard";
+
+// components
 import {
-  AutocompleteInput,
-  CheckInput,
-  SelectInput,
-  TextInput,
-} from "@sito/dashboard";
+  CardConfigFormDialog,
+  CardSelectField,
+  CardToggleField,
+} from "../ConfigDialog";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
@@ -37,7 +38,6 @@ import {
   SAVINGS_PROJECTION_HORIZONS,
 } from "./constants";
 
-import "../styles.css";
 import "./styles.css";
 
 export const ConfigFormDialog = (
@@ -81,7 +81,7 @@ export const ConfigFormDialog = (
   }, [setValue, horizon]);
 
   return (
-    <FormDialog
+    <CardConfigFormDialog
       title={t("_pages:home.dashboard.savingsProjection.configTitle")}
       {...props}
     >
@@ -108,20 +108,12 @@ export const ConfigFormDialog = (
           {t("_pages:home.dashboard.savingsProjection.noSavingAccounts")}
         </p>
       )}
-      <Controller
+      <CardSelectField
         control={control}
         name="horizon"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <SelectInput
-            required
-            options={horizonOptions}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            label={t("_pages:home.dashboard.savingsProjection.horizonLabel")}
-            inputClassName="dashboard-card-select-input"
-            {...rest}
-          />
-        )}
+        required
+        options={horizonOptions}
+        label={t("_pages:home.dashboard.savingsProjection.horizonLabel")}
       />
       <Controller
         control={control}
@@ -155,42 +147,24 @@ export const ConfigFormDialog = (
         )}
       />
       {hasDeposit && (
-        <Controller
+        <CardSelectField
           control={control}
           name="depositDay"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              required
-              options={depositDayOptions}
-              value={value}
-              onChange={(e) => onChange(Number(e.target.value))}
-              label={t(
-                "_pages:home.dashboard.savingsProjection.depositDayLabel",
-              )}
-              helperText={t(
-                "_pages:home.dashboard.savingsProjection.depositDayHelper",
-              )}
-              inputClassName="dashboard-card-select-input"
-              {...rest}
-            />
+          required
+          options={depositDayOptions}
+          parse={Number}
+          label={t("_pages:home.dashboard.savingsProjection.depositDayLabel")}
+          helperText={t(
+            "_pages:home.dashboard.savingsProjection.depositDayHelper",
           )}
         />
       )}
-      <Controller
+      <CardToggleField
         control={control}
         name="showFiltersAsBadge"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="savings-projection-show-filters-as-badge"
-            checked={!!value}
-            label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="savings-projection-show-filters-as-badge"
+        label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
       />
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };
