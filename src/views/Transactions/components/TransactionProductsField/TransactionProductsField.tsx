@@ -49,8 +49,13 @@ export function TransactionProductsField(
 
   const watchedProducts = useWatch({ control, name: "products" });
   const total = getTransactionProductsTotal(watchedProducts);
-  const { errors, dirtyFields } = useFormState({ control, name: "products" });
-  const hasError = !!errors.products;
+  const { errors, dirtyFields, isSubmitted } = useFormState({
+    control,
+    name: "products",
+  });
+  // The field array validates on every append, so a just-added empty row
+  // would flag the list at once. Only warn after trying to save.
+  const hasError = isSubmitted && !!errors.products;
 
   // Once the user touches the products, their total drives the amount. Not
   // before: loading a transaction to edit must keep its stored amount.
