@@ -47,7 +47,9 @@ export function NotificationsProvider({ children }: BasicProviderPropTypes) {
             fallbackMessage: t("_pages:notifications.messages.newNotification"),
             t,
             language: i18n.language,
-          }).catch(() => {});
+          }).catch((error: unknown) => {
+            console.error("Notification socket message failed:", error);
+          });
         });
       },
       onStompError: (frame) => {
@@ -61,7 +63,9 @@ export function NotificationsProvider({ children }: BasicProviderPropTypes) {
     client.activate();
 
     return () => {
-      client.deactivate().catch(() => {});
+      client.deactivate().catch((error: unknown) => {
+        console.error("Notifications socket deactivate failed:", error);
+      });
     };
   }, [
     account?.id,

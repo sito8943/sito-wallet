@@ -82,7 +82,11 @@
         "allow": ["warn", "error"]
       }
     ],
-    "prefer-const": "error"
+    "prefer-const": "error",
+    "no-warning-comments": [
+      "error",
+      { "terms": ["todo", "fixme"], "location": "start" }
+    ]
   },
   "overrides": [
     {
