@@ -30,7 +30,7 @@ Summary: Wallet has strong tooling (oxlint `--max-warnings 0`, format/lint/test/
 
 ## Steps
 
-1. **S** — Env + CI: add the 3 vars to the example (rename to `.env.example`), bump `upload-artifact`, add `no-warning-comments`. Files: `_env.example`, `.github/workflows/ci.yml`, `.oxlintrc.json`. **Done** (`e859159f`). **Done** (`e859159f`).
+1. **S** — Env + CI: add the 3 vars to the example (rename to `.env.example`), bump `upload-artifact`, add `no-warning-comments`. Files: `_env.example`, `.github/workflows/ci.yml`, `.oxlintrc.json`. **Done** (`e859159f`).
 2. **S** — Surface/log background failures (`DeviceRegistrationProvider`, `NotificationsProvider`, `FeatureFlagsProvider:70`) and test the fallback. Files: those 3 providers. **Done** (`f05fd82f`).
 3. **M** — Shared `CardConfigFormDialog` shell, migrate the 14 card dialogs one batch at a time (move first, no visual change). Files: `src/views/Home/components/Cards/*/ConfigFormDialog.tsx`.
 4. **M** — Shared filters dialog for Debts/Transactions (and any third user) after step 3.
