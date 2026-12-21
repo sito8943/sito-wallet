@@ -2,12 +2,12 @@
 
 ### 🏠 Home
 
-- [ ] Guardar los filtros de las cards en config
+- [x] Guardar los filtros de las cards en config
 - [ ] Calculadora en Android: sigue con el interruptor "Distinto cada mes" y un campo por mes; decidir si pasa al selector de mes de la web (ver `plans/PLAN-calculator-per-month.md`)
 - [ ] Add calendar
 - [ ] Modo offline
 - [ ] Implementar card/dashboard para saber cuánto se ha gastado en un rango de fecha
-- [ ] Si estas trabajando con un Form Dialog y de repente das click afuera, deberia salir un confirmation dialog de decirte q perderas los cambios
+- [x] Si estas trabajando con un Form Dialog y de repente das click afuera, deberia salir un confirmation dialog de decirte q perderas los cambios
 
 ### 💳 Accounts
 
@@ -61,7 +61,7 @@
 ### 🔍 Filtros
 
 - [ ] Filtro por descripcion esta roto
-- [ ] Guardar filtros de las cards en config
+- [x] Guardar filtros de las cards en config
 - [ ] Filtrar por Nombre y Tipo devuelve resultados incorrectos
 
 ### 💸 Transactions

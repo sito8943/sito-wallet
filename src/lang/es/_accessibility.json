@@ -152,6 +152,8 @@
     "copyId": "Copiar ID del error"
   },
   "messages": {
+    "discardChangesTitle": "¿Descartar los cambios?",
+    "discardChangesText": "Tienes cambios sin guardar. Si cierras este formulario, los perderás.",
     "saved": "Guardado correctamente",
     "empty": "Nada que mostrar",
     "message": "Nada que mostrar",

@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { enumToKeyValueArray, FormDialog } from "@sito/dashboard-app";
+import { enumToKeyValueArray } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 import { CheckInput, SelectInput } from "@sito/dashboard";
 
 // lib

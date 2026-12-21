@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Controller, useWatch } from "react-hook-form";
 
 // @sito/dashboard-app
-import { FormDialog } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 // @sito/dashboard
 import { Button, TextInput } from "@sito/dashboard";
 

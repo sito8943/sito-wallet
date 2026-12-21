@@ -2,11 +2,8 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Controller } from "react-hook-form";
 
-import {
-  FormDialog,
-  ParagraphInput,
-  formatForDatetimeLocal,
-} from "@sito/dashboard-app";
+import { ParagraphInput, formatForDatetimeLocal } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 import { AutocompleteInput, TextInput } from "@sito/dashboard";
 
 import { Money } from "components";

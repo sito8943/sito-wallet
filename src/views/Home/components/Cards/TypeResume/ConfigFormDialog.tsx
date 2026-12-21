@@ -7,7 +7,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { enumToKeyValueArray, FormDialog } from "@sito/dashboard-app";
+import { enumToKeyValueArray } from "@sito/dashboard-app";
+import { FormDialog } from "components/FormDialog";
 import {
   classNames,
   AutocompleteInput,

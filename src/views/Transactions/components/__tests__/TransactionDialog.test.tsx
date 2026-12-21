@@ -13,6 +13,7 @@ vi.mock("react-i18next", () => ({
 }));
 
 vi.mock("@sito/dashboard-app", () => ({
+  ConfirmationDialog: () => null,
   FormDialog: ({
     children,
     open,
