@@ -96,14 +96,6 @@ select > option {
   @apply border-2 border-border text-text hover:bg-border;
 }
 
-/* Layout, radius, padding, gap, colour, size and transition come from the
-   lib Button (`size` prop, `--sito-ui-*` tokens). Only the weight differs.
-   Not `--sito-ui-button-font-weight` yet: @sito/dashboard's bundled copy of
-   the @sito/ui sheet (sitoUi.css) still hardcodes semibold. */
-.button {
-  @apply font-medium;
-}
-
 .button.close {
   @apply hover:bg-bg-error hover:text-error;
 }
