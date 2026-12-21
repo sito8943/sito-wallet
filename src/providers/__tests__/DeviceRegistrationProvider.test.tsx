@@ -38,6 +38,22 @@ describe("DeviceRegistrationProvider", () => {
     });
   });
 
+  it("logs a failed registration instead of swallowing it", async () => {
+    const error = new Error("offline");
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    mockRegister.mockRejectedValueOnce(error);
+    mockUseAuth.mockReturnValue({ account: { id: 7 } });
+    render(
+      <DeviceRegistrationProvider>
+        <span>child</span>
+      </DeviceRegistrationProvider>,
+    );
+    await waitFor(() =>
+      expect(spy).toHaveBeenCalledWith("Device registration failed:", error),
+    );
+    spy.mockRestore();
+  });
+
   it("does nothing without an account", () => {
     mockUseAuth.mockReturnValue({ account: null });
     render(

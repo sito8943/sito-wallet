@@ -38,7 +38,9 @@ export const DeviceRegistrationProvider = ({
     manager.UserDevices.register({
       deviceId: getDeviceId(),
       type: DeviceType.Web,
-    }).catch(() => {});
+    }).catch((error: unknown) => {
+      console.error("Device registration failed:", error);
+    });
   }, [account?.id, manager]);
 
   return <>{children}</>;

@@ -247,6 +247,60 @@ describe("FeatureFlagsProvider", () => {
     ).toEqual(result.current.features);
   });
 
+  it("logs a failed user-config load and still applies backend flags", async () => {
+    const { FeatureFlagsProvider, useFeatureFlags } =
+      await loadFeatureFlagsModule();
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <FeatureFlagsProvider>{children}</FeatureFlagsProvider>
+    );
+    const error = new Error("configs down");
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    mockGetFeatures.mockResolvedValue({ accountsEnabled: false });
+    mockGetUserEntityConfigs.mockRejectedValue(error);
+
+    const { result } = renderHook(() => useFeatureFlags(), { wrapper });
+
+    await act(async () => {
+      await result.current.refreshFeatures();
+    });
+
+    expect(spy).toHaveBeenCalledWith(
+      "Loading user entity configs failed; using defaults:",
+      error,
+    );
+    expect(result.current.features).toEqual({
+      ...config.featureFlags.defaults,
+      accountsEnabled: false,
+    });
+    spy.mockRestore();
+  });
+
+  it("logs a failed flags load and falls back to defaults", async () => {
+    const { FeatureFlagsProvider, useFeatureFlags } =
+      await loadFeatureFlagsModule();
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <FeatureFlagsProvider>{children}</FeatureFlagsProvider>
+    );
+    const error = new Error("flags down");
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    mockGetFeatures.mockRejectedValue(error);
+
+    const { result } = renderHook(() => useFeatureFlags(), { wrapper });
+
+    await act(async () => {
+      await result.current.refreshFeatures();
+    });
+
+    expect(spy).toHaveBeenCalledWith(
+      "Loading feature flags failed; using fallback:",
+      error,
+    );
+    expect(result.current.features).toEqual(config.featureFlags.defaults);
+    spy.mockRestore();
+  });
+
   it("clears persisted flags and restores env defaults", async () => {
     const { FeatureFlagsProvider, useFeatureFlags } =
       await loadFeatureFlagsModule();

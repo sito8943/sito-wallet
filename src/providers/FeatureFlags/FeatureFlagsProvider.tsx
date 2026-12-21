@@ -67,7 +67,13 @@ export const FeatureFlagsProvider = (props: BasicProviderPropTypes) => {
     try {
       const [payload, entityConfigs] = await Promise.all([
         manager.FeatureFlags.getFeatures(),
-        manager.UserEntityConfigs.getAll().catch(() => []),
+        manager.UserEntityConfigs.getAll().catch((error: unknown) => {
+          console.error(
+            "Loading user entity configs failed; using defaults:",
+            error,
+          );
+          return [];
+        }),
       ]);
       const entityPayload =
         entityConfigs.length > 0
@@ -86,7 +92,8 @@ export const FeatureFlagsProvider = (props: BasicProviderPropTypes) => {
       persistFeatureFlags(storageKey, nextFeatures);
 
       return nextFeatures;
-    } catch {
+    } catch (error) {
+      console.error("Loading feature flags failed; using fallback:", error);
       const fallbackFeatures = mergeAppFeatures({ defaults, persisted });
 
       setFeatures(fallbackFeatures);
