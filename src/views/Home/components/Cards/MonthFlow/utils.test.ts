@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  formatSavingsRate,
+  formatRate,
+  getSpendingRate,
   formToDto,
   getActiveFiltersCount,
   getSavingsRate,
@@ -57,6 +58,8 @@ describe("MonthFlow utils", () => {
       excludedCategories: [],
       excludedCategoryIds: [9, 7],
       showFiltersAsBadge: true,
+      showSavingsRate: false,
+      showSpendingRate: true,
     });
     expect(JSON.parse(dto.config ?? "")).toEqual({
       month: "PREVIOUS",
@@ -65,6 +68,8 @@ describe("MonthFlow utils", () => {
       accountIds: [2, 5],
       excludedCategoryIds: [7, 9],
       showFiltersAsBadge: true,
+      showSavingsRate: false,
+      showSpendingRate: true,
     });
   });
 
@@ -76,6 +81,8 @@ describe("MonthFlow utils", () => {
     ).toMatchObject({
       accountIds: [1, 3],
       excludedCategoryIds: [4],
+      showSavingsRate: true,
+      showSpendingRate: false,
       showFiltersAsBadge: true,
     });
     expect(parseFormConfig(null)).toMatchObject({
@@ -88,9 +95,11 @@ describe("MonthFlow utils", () => {
     expect(getSavingsRate({ income: 200, profit: 50 })).toBe(25);
     expect(getSavingsRate({ income: 100, profit: -10 })).toBe(-10);
     expect(getSavingsRate({ income: 0, profit: -10 })).toBeNull();
-    expect(formatSavingsRate(null, "en")).toBe("—");
-    expect(formatSavingsRate(25, "en")).toBe("25.0%");
-    expect(formatSavingsRate(-12.34, "es")).toBe("-12,3%");
+    expect(getSpendingRate({ income: 200, expenses: 150 })).toBe(75);
+    expect(getSpendingRate({ income: 0, expenses: 10 })).toBeNull();
+    expect(formatRate(null, "en")).toBe("—");
+    expect(formatRate(25, "en")).toBe("25.0%");
+    expect(formatRate(-12.34, "es")).toBe("-12,3%");
   });
 
   it("counts the month and window as active filters", () => {

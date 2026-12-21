@@ -333,6 +333,10 @@
       "placeholder": "Selecciona una categoría",
       "required": "La categoría es requerida"
     },
+    "accounts": {
+      "label": "Cuentas",
+      "placeholder": "Todas las cuentas"
+    },
     "account": {
       "label": "Cuenta",
       "placeholder": "Selecciona una cuenta",

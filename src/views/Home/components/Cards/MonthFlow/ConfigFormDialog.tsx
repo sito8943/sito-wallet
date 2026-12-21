@@ -172,6 +172,18 @@ export const ConfigFormDialog = (
       />
       <CardToggleField
         control={control}
+        name="showSavingsRate"
+        id="month-flow-show-savings-rate"
+        label={t(`${MONTH_FLOW_KEY}.showSavingsRate`)}
+      />
+      <CardToggleField
+        control={control}
+        name="showSpendingRate"
+        id="month-flow-show-spending-rate"
+        label={t(`${MONTH_FLOW_KEY}.showSpendingRate`)}
+      />
+      <CardToggleField
+        control={control}
         name="showFiltersAsBadge"
         id="month-flow-show-filters-as-badge"
         label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}

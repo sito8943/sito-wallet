@@ -49,7 +49,15 @@ export const getSavingsRate = (
     ? null
     : (flow.profit / flow.income) * 100;
 
-export const formatSavingsRate = (rate: number | null, locale: string) =>
+/** expenses / income * 100; null when there was no income to compare to. */
+export const getSpendingRate = (
+  flow: Pick<MonthFlowMonthDto, "income" | "expenses">,
+): number | null =>
+  Math.round(flow.income * 100) === 0
+    ? null
+    : (flow.expenses / flow.income) * 100;
+
+export const formatRate = (rate: number | null, locale: string) =>
   rate === null
     ? "—"
     : `${new Intl.NumberFormat(locale, {
@@ -64,6 +72,8 @@ export const CONFIG_KEYS = [
   "accountIds",
   "excludedCategoryIds",
   "showFiltersAsBadge",
+  "showSavingsRate",
+  "showSpendingRate",
 ] as const;
 
 export const formToDto = (
@@ -78,6 +88,8 @@ export const formToDto = (
     accountIds: normalizeIds(data.accountIds),
     excludedCategoryIds: normalizeIds(data.excludedCategoryIds),
     showFiltersAsBadge: !!data.showFiltersAsBadge,
+    showSavingsRate: !!data.showSavingsRate,
+    showSpendingRate: !!data.showSpendingRate,
   }),
 });
 
@@ -97,6 +109,14 @@ export const parseFormConfig = (cfg?: string | null): MonthFlowFormType =>
       excludedCategories: [],
       excludedCategoryIds: normalizeIds(parsed.excludedCategoryIds),
       showFiltersAsBadge: !!parsed.showFiltersAsBadge,
+      showSavingsRate:
+        typeof parsed.showSavingsRate === "boolean"
+          ? parsed.showSavingsRate
+          : defaultConfig.showSavingsRate,
+      showSpendingRate:
+        typeof parsed.showSpendingRate === "boolean"
+          ? parsed.showSpendingRate
+          : defaultConfig.showSpendingRate,
     }),
   );
 

@@ -14,13 +14,18 @@ import { MONTH_FLOW_KEY } from "./constants";
 
 // utils
 import { formatMonthLabel } from "../SavingsProjection/utils";
-import { formatSavingsRate, getSavingsRate, monthKeyOf } from "./utils";
+import {
+  formatRate,
+  getSavingsRate,
+  getSpendingRate,
+  monthKeyOf,
+} from "./utils";
 
 const SUMMARY_KEY = "_pages:home.dashboard.monthSummary";
 
 /** The chart's figures, the chosen (latest) month on top. */
 export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
-  const { months, currency } = props;
+  const { months, currency, showSavingsRate, showSpendingRate } = props;
   const { t, i18n } = useTranslation();
   const newestFirst = months.map((_, i) => months[months.length - 1 - i]);
 
@@ -33,7 +38,12 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
           <th scope="col">{t(`${SUMMARY_KEY}.sections.allocations`)}</th>
           <th scope="col">{t(`${SUMMARY_KEY}.sections.expenses`)}</th>
           <th scope="col">{t(`${SUMMARY_KEY}.profit`)}</th>
-          <th scope="col">{t(`${MONTH_FLOW_KEY}.savingsRateColumn`)}</th>
+          {showSavingsRate && (
+            <th scope="col">{t(`${MONTH_FLOW_KEY}.savingsRateColumn`)}</th>
+          )}
+          {showSpendingRate && (
+            <th scope="col">{t(`${MONTH_FLOW_KEY}.spendingRateColumn`)}</th>
+          )}
         </tr>
       </thead>
       <tbody>
@@ -58,13 +68,25 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
             >
               <Money amount={flow.profit} currency={currency} />
             </td>
-            <td
-              className={classNames(
-                Math.round(flow.profit * 100) < 0 && "month-flow-loss",
-              )}
-            >
-              {formatSavingsRate(getSavingsRate(flow), i18n.language)}
-            </td>
+            {showSavingsRate && (
+              <td
+                className={classNames(
+                  Math.round(flow.profit * 100) < 0 && "month-flow-loss",
+                )}
+              >
+                {formatRate(getSavingsRate(flow), i18n.language)}
+              </td>
+            )}
+            {showSpendingRate && (
+              <td
+                className={classNames(
+                  Math.round(flow.expenses * 100) >
+                    Math.round(flow.income * 100) && "month-flow-loss",
+                )}
+              >
+                {formatRate(getSpendingRate(flow), i18n.language)}
+              </td>
+            )}
           </tr>
         ))}
       </tbody>

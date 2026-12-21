@@ -14,4 +14,6 @@ export const defaultConfig: MonthFlowFormType = {
   excludedCategories: [],
   excludedCategoryIds: [],
   showFiltersAsBadge: false,
+  showSavingsRate: true,
+  showSpendingRate: false,
 };

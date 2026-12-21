@@ -142,6 +142,8 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
                 <MonthFlowTable
                   months={data.months}
                   currency={data.baseCurrency}
+                  showSavingsRate={formConfig.showSavingsRate}
+                  showSpendingRate={formConfig.showSpendingRate}
                 />
               </div>
               <p className="month-flow-note">

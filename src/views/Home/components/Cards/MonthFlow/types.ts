@@ -36,6 +36,10 @@ export interface MonthFlowFormType
   excludedCategoryIds: number[];
   /** Show the active filters as a count badge instead of chips. */
   showFiltersAsBadge: boolean;
+  /** Table column: profit as a percent of income. */
+  showSavingsRate: boolean;
+  /** Table column: expenses as a percent of income. */
+  showSpendingRate: boolean;
 }
 
 export type MonthFlowChartPropsType = {
@@ -43,4 +47,7 @@ export type MonthFlowChartPropsType = {
   currency: MonthSummaryCurrencyDto | null;
 };
 
-export type MonthFlowTablePropsType = MonthFlowChartPropsType;
+export type MonthFlowTablePropsType = MonthFlowChartPropsType & {
+  showSavingsRate: boolean;
+  showSpendingRate: boolean;
+};

@@ -29,10 +29,10 @@ export const CardAccountsField = <TForm extends FieldValues>({
         <AutocompleteInput
           value={value ?? []}
           multiple
-          label={t("_entities:transaction.account.label")}
-          placeholder={t("_entities:transaction.account.placeholder")}
+          label={t("_entities:transaction.accounts.label")}
+          placeholder={t("_entities:transaction.accounts.placeholder")}
           autoComplete={`${Tables.Accounts}-${t(
-            "_entities:transaction.account.label",
+            "_entities:transaction.accounts.label",
           )}`}
           onChange={(nextValue) => {
             const next = (nextValue as CommonAccountDto[] | null) ?? [];
