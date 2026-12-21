@@ -4,13 +4,13 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "components/FormDialog";
 import {
-  AutocompleteInput,
-  SelectInput,
-  SortOrder,
-  TextInput,
-} from "@sito/dashboard";
+  FilterDateRange,
+  FilterSelectField,
+  FilterTextField,
+  FiltersFormDialog,
+} from "components/FiltersFormDialog";
+import { AutocompleteInput, SortOrder } from "@sito/dashboard";
 
 // types
 import type { TransactionsMobileFiltersDialogPropsType } from "../types";
@@ -110,18 +110,7 @@ export const TransactionsMobileFilters = (
     : softDeleteScopeValue;
 
   return (
-    <FormDialog
-      {...props}
-      extraActions={[
-        {
-          id: "clear",
-          type: "button",
-          variant: "outlined",
-          onClick: handleClear,
-          children: "Clear",
-        },
-      ]}
-    >
+    <FiltersFormDialog {...props} handleClear={handleClear} clearLabel="Clear">
       <Controller
         control={control}
         name="category"
@@ -139,183 +128,94 @@ export const TransactionsMobileFilters = (
         )}
       />
       <div className="transactions-filter-grid">
-        <Controller
+        <FilterSelectField
           control={control}
           name="type"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              id="mobile-transaction-type-filter"
-              label={t("_entities:transactionCategory.type.label")}
-              value={value ?? ""}
-              onChange={(event) => onChange(event.target.value)}
-              options={[
-                {
-                  id: "",
-                  name: t("_pages:transactions.mobileFilters.any"),
-                },
-                ...typeOptions,
-              ]}
-              {...rest}
-            />
-          )}
+          id="mobile-transaction-type-filter"
+          label={t("_entities:transactionCategory.type.label")}
+          options={[
+            {
+              id: "",
+              name: t("_pages:transactions.mobileFilters.any"),
+            },
+            ...typeOptions,
+          ]}
         />
-        <Controller
+        <FilterSelectField
           control={control}
           name="auto"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              id="mobile-transaction-auto-filter"
-              label={t("_entities:transaction.auto.label")}
-              value={value ?? ""}
-              onChange={(event) => onChange(event.target.value)}
-              options={autoFilterOptions}
-              {...rest}
-            />
-          )}
+          id="mobile-transaction-auto-filter"
+          label={t("_entities:transaction.auto.label")}
+          options={autoFilterOptions}
         />
       </div>
       <div className="transactions-filter-grid">
-        <Controller
+        <FilterTextField
           control={control}
           name="amount"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <TextInput
-              id="mobile-transaction-amount-filter"
-              type="number"
-              step="any"
-              label={t("_entities:transaction.amount.label")}
-              placeholder={t("_entities:transaction.amount.placeholder")}
-              value={value ?? ""}
-              onChange={(event) => onChange(event.target.value)}
-              {...rest}
-            />
-          )}
+          id="mobile-transaction-amount-filter"
+          type="number"
+          step="any"
+          label={t("_entities:transaction.amount.label")}
+          placeholder={t("_entities:transaction.amount.placeholder")}
         />
       </div>
-      <Controller
+      <FilterTextField
         control={control}
         name="description"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <TextInput
-            id="mobile-transaction-description-filter"
-            label={t("_entities:base.description.label")}
-            placeholder={t("_entities:base.description.placeholder")}
-            value={value ?? ""}
-            onChange={(event) => onChange(event.target.value)}
-            {...rest}
-          />
-        )}
+        id="mobile-transaction-description-filter"
+        label={t("_entities:base.description.label")}
+        placeholder={t("_entities:base.description.placeholder")}
       />
 
-      <div className="transactions-filter-grid">
-        <Controller
-          control={control}
-          name="dateStart"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <TextInput
-              id="mobile-transaction-date-start-filter"
-              type="date"
-              label={t("_accessibility:components.table.filters.range.start")}
-              value={value ?? ""}
-              onChange={(event) => onChange(event.target.value)}
-              {...rest}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="dateEnd"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <TextInput
-              id="mobile-transaction-date-end-filter"
-              type="date"
-              label={t("_accessibility:components.table.filters.range.end")}
-              value={value ?? ""}
-              onChange={(event) => onChange(event.target.value)}
-              {...rest}
-            />
-          )}
-        />
-      </div>
+      <FilterDateRange
+        control={control}
+        startName="dateStart"
+        endName="dateEnd"
+        startId="mobile-transaction-date-start-filter"
+        endId="mobile-transaction-date-end-filter"
+        gridClassName="transactions-filter-grid"
+      />
       {!hideDeletedEntities ? (
-        <Controller
+        <FilterSelectField
           control={control}
           name="softDeleteScope"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              id="mobile-transaction-soft-delete-scope-filter"
-              label={t("_entities:base.deleted.scope.label")}
-              value={value ?? "ACTIVE"}
-              onChange={(event) => onChange(event.target.value)}
-              options={softDeleteScopeOptions}
-              {...rest}
-            />
-          )}
+          id="mobile-transaction-soft-delete-scope-filter"
+          label={t("_entities:base.deleted.scope.label")}
+          fallbackValue="ACTIVE"
+          options={softDeleteScopeOptions}
         />
       ) : null}
       {effectiveSoftDeleteScopeValue === "DELETED" ? (
-        <div className="transactions-filter-grid">
-          <Controller
-            control={control}
-            name="deletedAtStart"
-            render={({ field: { value, onChange, ...rest } }) => (
-              <TextInput
-                id="mobile-transaction-deleted-at-start-filter"
-                type="date"
-                label={t("_accessibility:components.table.filters.range.start")}
-                value={value ?? ""}
-                onChange={(event) => onChange(event.target.value)}
-                {...rest}
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="deletedAtEnd"
-            render={({ field: { value, onChange, ...rest } }) => (
-              <TextInput
-                id="mobile-transaction-deleted-at-end-filter"
-                type="date"
-                label={t("_accessibility:components.table.filters.range.end")}
-                value={value ?? ""}
-                onChange={(event) => onChange(event.target.value)}
-                {...rest}
-              />
-            )}
-          />
-        </div>
+        <FilterDateRange
+          control={control}
+          startName="deletedAtStart"
+          endName="deletedAtEnd"
+          startId="mobile-transaction-deleted-at-start-filter"
+          endId="mobile-transaction-deleted-at-end-filter"
+          gridClassName="transactions-filter-grid"
+        />
       ) : null}
       <div className="transactions-filter-grid">
-        <Controller
+        <FilterSelectField
           control={control}
           name="sortingBy"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              id="mobile-transaction-sort-by"
-              label={t("_pages:transactions.mobileFilters.sortBy")}
-              value={value ?? DEFAULT_SORTING_BY}
-              onChange={(event) => onChange(event.target.value)}
-              options={sortingByOptions}
-              {...rest}
-            />
-          )}
+          id="mobile-transaction-sort-by"
+          label={t("_pages:transactions.mobileFilters.sortBy")}
+          fallbackValue={DEFAULT_SORTING_BY}
+          options={sortingByOptions}
         />
-        <Controller
+        <FilterSelectField
           control={control}
           name="sortingOrder"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              id="mobile-transaction-sort-order"
-              label={t("_pages:transactions.mobileFilters.sortOrder")}
-              value={value ?? DEFAULT_SORTING_ORDER}
-              onChange={(event) => onChange(parseSortOrder(event.target.value))}
-              options={sortingOrderOptions}
-              {...rest}
-            />
-          )}
+          id="mobile-transaction-sort-order"
+          label={t("_pages:transactions.mobileFilters.sortOrder")}
+          fallbackValue={DEFAULT_SORTING_ORDER}
+          parse={parseSortOrder}
+          options={sortingOrderOptions}
         />
       </div>
-    </FormDialog>
+    </FiltersFormDialog>
   );
 };
 
