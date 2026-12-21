@@ -32,6 +32,7 @@ import {
   AddTransactionCategoryDialog,
   TransactionCategoryCard,
   EditTransactionCategoryDialog,
+  MoveToGroupDialog,
 } from "./components";
 import {
   LocalSearchInput,
@@ -55,6 +56,7 @@ import {
   useAddPrefabCategoriesDialog,
   useAddTransactionCategoryDialog,
   useEditTransactionCategoryDialog,
+  useMoveToGroupDialog,
 } from "./hooks";
 
 // types
@@ -133,6 +135,8 @@ export function TransactionCategories() {
 
   const editTransactionCategory = useEditTransactionCategoryDialog();
 
+  const moveToGroup = useMoveToGroupDialog();
+
   const exportTransactionCategory = useExportActionMutate({
     entity: Tables.TransactionCategories,
     mutationFn: () =>
@@ -158,12 +162,13 @@ export function TransactionCategories() {
 
   const getActions = useCallback(
     (record: TransactionCategoryDto) => [
+      moveToGroup.action(record),
       deleteTransactionCategory.action(record),
       // restore defaults to multiple:false in the lib; enable batch restore
       // so deleted rows can be multi-selected and restored together
       { ...restoreTransactionCategory.action(record), multiple: true },
     ],
-    [deleteTransactionCategory, restoreTransactionCategory],
+    [deleteTransactionCategory, moveToGroup, restoreTransactionCategory],
   );
 
   const mobileSelection = useMobileMultiSelection<TransactionCategoryDto>({
@@ -330,6 +335,7 @@ export function TransactionCategories() {
           {/* Dialogs */}
           <AddTransactionCategoryDialog {...addTransactionCategory} />
           <EditTransactionCategoryDialog {...editTransactionCategory} />
+          <MoveToGroupDialog {...moveToGroup} />
           <ConfirmationDialog
             {...deleteTransactionCategory}
             handleClose={transactionCategorySwipeDelete.handleDialogClose}

@@ -68,3 +68,15 @@
 .transaction-category-card-target {
   @apply text-start text-xs text-text-muted;
 }
+
+.transaction-category-move-summary {
+  @apply text-sm text-text;
+}
+
+.transaction-category-move-warning {
+  @apply rounded-lg border border-bg-error/30 bg-bg-error/10 p-2 text-sm text-text-error;
+}
+
+.transaction-category-move-hint {
+  @apply text-xs text-text-muted;
+}

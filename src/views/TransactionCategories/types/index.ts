@@ -1,7 +1,10 @@
 import type { FieldValues } from "react-hook-form";
 
 // @sito/dashboard-app
-import type { FormDialogPropsType } from "@sito/dashboard-app";
+import type {
+  FormDialogPropsType,
+  TriggerFormDialogPropsType,
+} from "@sito/dashboard-app";
 // @sito/dashboard
 import type { ActionType } from "@sito/dashboard";
 
@@ -65,3 +68,27 @@ export interface PrefabCategoriesPayload {
 
 export type AddPrefabCategoriesDialogPropsType =
   FormDialogPropsType<PrefabCategoriesFormType>;
+
+export interface MoveToGroupFormType extends FieldValues {
+  /** Full selected categories; the batch update needs every field. */
+  categories: TransactionCategoryDto[];
+  /** Group id as string, or NEW_GROUP_OPTION, or "" while not chosen. */
+  groupId: string;
+  newGroupName: string;
+}
+
+export interface MoveToGroupPayload {
+  categories: TransactionCategoryDto[];
+  /** Existing target group; null when `newGroupName` is set. */
+  groupId: number | null;
+  newGroupName: string | null;
+}
+
+export interface MoveToGroupResult {
+  count: number;
+  skipped: number;
+  groupName: string;
+}
+
+export type MoveToGroupDialogPropsType =
+  TriggerFormDialogPropsType<MoveToGroupFormType>;

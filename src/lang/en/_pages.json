@@ -1299,7 +1299,32 @@
       "edit": "Edit category",
       "editAria": "Click to edit category"
     },
-    "search": "Search categories"
+    "search": "Search categories",
+    "move": {
+      "text": "Move to group",
+      "title": "Move to group",
+      "summary_one": "Move {{count}} category into a group.",
+      "summary_other": "Move {{count}} categories into a group.",
+      "pick": "Choose a group",
+      "new": "New group…",
+      "newName": "New group name",
+      "required": "Choose a group",
+      "nameRequired": "Enter the group name",
+      "mixedTypes": "Choose categories of the same type",
+      "planAll_one": "{{count}} category will be moved.",
+      "planAll_other": "{{count}} categories will be moved.",
+      "plan_one": "{{count}} category will be moved; {{skipped}} skipped (already in the group or groups with categories inside).",
+      "plan_other": "{{count}} categories will be moved; {{skipped}} skipped (already in the group or groups with categories inside).",
+      "successMessage_one": "{{count}} category moved to {{group}}",
+      "successMessage_other": "{{count}} categories moved to {{group}}",
+      "skipped_one": "{{count}} skipped.",
+      "skipped_other": "{{count}} skipped.",
+      "nothingToMove": "None of the categories can be moved to that group"
+    },
+    "sections": {
+      "out": "Outflows",
+      "in": "Inflows"
+    }
   },
   "currencies": {
     "title": "Currencies",
