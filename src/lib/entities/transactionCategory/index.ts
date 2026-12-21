@@ -5,3 +5,4 @@ export * from "./CommonTransactionCategoryDto";
 export * from "./TransactionCategoryDto";
 export * from "./ImportPreviewTransactionCategoryDto";
 export * from "./utils";
+export * from "./MoveTransactionCategoriesDto";

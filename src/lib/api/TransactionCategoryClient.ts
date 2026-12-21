@@ -12,6 +12,7 @@ import type {
   AddTransactionCategoryDto,
   ImportPreviewTransactionCategoryDto,
   ImportDto,
+  MoveTransactionCategoriesDto,
 } from "lib";
 import { parseJSONFile } from "lib";
 
@@ -52,12 +53,9 @@ export default class TransactionCategoryClient extends BaseClient<
     );
   }
 
-  /**
-   * Updates several categories in one request; answers the updated count.
-   * The server copies every field, so each element must be the full category.
-   */
-  async updateBatch(data: UpdateTransactionCategoryDto[]): Promise<number> {
-    return await this.api.patch(`${this.table}/batch`, data);
+  /** Moves categories into a group in one request; answers the moved count. */
+  async move(data: MoveTransactionCategoriesDto): Promise<number> {
+    return await this.api.patch(`${this.table}/move`, data);
   }
 
   async import(

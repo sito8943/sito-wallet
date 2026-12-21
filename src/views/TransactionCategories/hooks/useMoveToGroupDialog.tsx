@@ -37,7 +37,6 @@ import { TransactionCategoriesActions } from "../types";
 import {
   NEW_GROUP_OPTION,
   NothingToMoveError,
-  buildMovePayload,
   buildNewGroupDto,
   planMove,
 } from "../utils/moveToGroup";
@@ -102,9 +101,10 @@ export function useMoveToGroupDialog(): UseActionDialog<
 
       if (targetId === null) throw new NothingToMoveError();
 
-      const count = await manager.TransactionCategories.updateBatch(
-        buildMovePayload(plan.movable, targetId),
-      );
+      const count = await manager.TransactionCategories.move({
+        ids: plan.movable.map((category) => category.id),
+        parentId: targetId,
+      });
       createdGroupRef.current = null;
       return { count, skipped, groupName };
     },

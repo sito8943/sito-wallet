@@ -4,7 +4,6 @@ import type { CommonTransactionCategoryDto, TransactionCategoryDto } from "lib";
 import { TransactionType } from "lib";
 
 import {
-  buildMovePayload,
   buildNewGroupDto,
   hasMixedTypes,
   planMove,
@@ -99,43 +98,6 @@ describe("targetGroupsFor", () => {
     ];
     const groups = targetGroupsFor([category({ id: 1 })], all);
     expect(groups.map((group) => group.id)).toEqual([2]);
-  });
-});
-
-describe("buildMovePayload", () => {
-  it("keeps every field and only changes parentId", () => {
-    const [dto] = buildMovePayload(
-      [
-        category({
-          id: 5,
-          code: "A",
-          description: "algo",
-          color: "#abcdef",
-        }),
-      ],
-      10,
-    );
-    expect(dto).toEqual({
-      id: 5,
-      name: "Comida",
-      description: "algo",
-      color: "#abcdef",
-      type: TransactionType.Out,
-      userId: 9,
-      code: "A",
-      parentId: 10,
-      kind: null,
-      budgetPercent: null,
-    });
-  });
-
-  it("drops kind and target, which only a group carries", () => {
-    const [dto] = buildMovePayload(
-      [category({ id: 5, kind: 1, budgetPercent: 20 })],
-      10,
-    );
-    expect(dto.kind).toBeNull();
-    expect(dto.budgetPercent).toBeNull();
   });
 });
 

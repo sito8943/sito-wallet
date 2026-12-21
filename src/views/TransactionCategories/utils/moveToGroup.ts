@@ -2,14 +2,9 @@ import type {
   AddTransactionCategoryDto,
   CommonTransactionCategoryDto,
   TransactionCategoryDto,
-  UpdateTransactionCategoryDto,
 } from "lib";
 
-import {
-  dtoToForm,
-  formToDto,
-  DEFAULT_TRANSACTION_CATEGORY_COLOR,
-} from "./index";
+import { DEFAULT_TRANSACTION_CATEGORY_COLOR } from "./index";
 import { groupsFor, hasLeaves } from "./grouping";
 
 /** Value of the group picker option that creates a new group. */
@@ -81,17 +76,6 @@ export const targetGroupsFor = (
     (group) => !selectedIds.has(group.id),
   );
 };
-
-/**
- * Full current category with only `parentId` changed. The backend copies every
- * field, so it goes through the same mapping as the edit form (a leaf carries
- * no kind or target).
- */
-export const buildMovePayload = (
-  movable: TransactionCategoryDto[],
-  parentId: number,
-): UpdateTransactionCategoryDto[] =>
-  movable.map((category) => formToDto({ ...dtoToForm(category), parentId }));
 
 /** A plain top-level group of the same type, created before the move. */
 export const buildNewGroupDto = (
