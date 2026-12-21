@@ -89,6 +89,11 @@ export const getSavingsRate = (
     ? null
     : (flow.profit / flow.income) * 100;
 
+/** All money out of the month (OUT type): allocations + expenses. */
+export const getOutflow = (
+  flow: Pick<MonthFlowMonthDto, "allocations" | "expenses">,
+): number => flow.allocations + flow.expenses;
+
 /** expenses / income * 100; null when there was no income to compare to. */
 export const getSpendingRate = (
   flow: Pick<MonthFlowMonthDto, "income" | "expenses">,
@@ -173,8 +178,7 @@ export const getCategoryColumns = (
 /** Column totals of the in/out table (the profit is the sum of the profits). */
 export const getFlowTotals = (months: MonthFlowMonthDto[]) => ({
   income: sumRounded(months.map((flow) => flow.income)),
-  allocations: sumRounded(months.map((flow) => flow.allocations)),
-  expenses: sumRounded(months.map((flow) => flow.expenses)),
+  outflow: sumRounded(months.map(getOutflow)),
   profit: sumRounded(months.map((flow) => flow.profit)),
 });
 

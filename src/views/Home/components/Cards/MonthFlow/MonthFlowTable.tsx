@@ -23,6 +23,7 @@ import {
   getCategoryTotals,
   getFlowTotals,
   getSavingsRate,
+  getOutflow,
   getSpendingRate,
   getCategoryIncome,
   getCategoryOutflow,
@@ -151,7 +152,6 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
         <tr>
           <th scope="col">{t(`${MONTH_FLOW_KEY}.monthColumn`)}</th>
           <th scope="col">{t(`${SUMMARY_KEY}.sections.income`)}</th>
-          <th scope="col">{t(`${SUMMARY_KEY}.sections.allocations`)}</th>
           <th scope="col">{t(`${SUMMARY_KEY}.sections.expenses`)}</th>
           <th scope="col">{t(`${SUMMARY_KEY}.profit`)}</th>
           {showSavingsRate && (
@@ -172,10 +172,7 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
               <Money amount={flow.income} currency={currency} />
             </td>
             <td>
-              <Money amount={flow.allocations} currency={currency} />
-            </td>
-            <td>
-              <Money amount={flow.expenses} currency={currency} />
+              <Money amount={getOutflow(flow)} currency={currency} />
             </td>
             <td
               className={classNames(
@@ -196,11 +193,17 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
             {showSpendingRate && (
               <td
                 className={classNames(
-                  Math.round(flow.expenses * 100) >
+                  Math.round(getOutflow(flow) * 100) >
                     Math.round(flow.income * 100) && "month-flow-loss",
                 )}
               >
-                {formatRate(getSpendingRate(flow), i18n.language)}
+                {formatRate(
+                  getSpendingRate({
+                    income: flow.income,
+                    expenses: getOutflow(flow),
+                  }),
+                  i18n.language,
+                )}
               </td>
             )}
           </tr>
@@ -214,10 +217,7 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
               <Money amount={flowTotals.income} currency={currency} />
             </td>
             <td>
-              <Money amount={flowTotals.allocations} currency={currency} />
-            </td>
-            <td>
-              <Money amount={flowTotals.expenses} currency={currency} />
+              <Money amount={flowTotals.outflow} currency={currency} />
             </td>
             <td
               className={classNames(

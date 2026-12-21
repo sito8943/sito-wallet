@@ -11,6 +11,7 @@ import {
   getFlowTotals,
   isIncomeType,
   normalizeCategoryIds,
+  getOutflow,
   getSpendingRate,
   formToDto,
   getActiveFiltersCount,
@@ -185,7 +186,7 @@ describe("MonthFlow utils", () => {
         profit: 110,
       });
       expect(getFlowTotals([flow(1, 100, 10, 20), flow(2, 50, 0, 70)])).toEqual(
-        { income: 150, allocations: 10, expenses: 90, profit: 50 },
+        { income: 150, outflow: 100, profit: 50 },
       );
     });
 
@@ -223,6 +224,7 @@ describe("MonthFlow utils", () => {
     expect(getSavingsRate({ income: 100, profit: -10 })).toBe(-10);
     expect(getSavingsRate({ income: 0, profit: -10 })).toBeNull();
     expect(getSpendingRate({ income: 200, expenses: 150 })).toBe(75);
+    expect(getOutflow({ allocations: 10, expenses: 20 })).toBe(30);
     expect(getSpendingRate({ income: 0, expenses: 10 })).toBeNull();
     expect(formatRate(null, "en")).toBe("—");
     expect(formatRate(25, "en")).toBe("25.0%");
