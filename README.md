@@ -12,7 +12,7 @@ Personal finance web app built with React, TypeScript, Vite and Tailwind CSS v4.
 - Enable pnpm: `corepack enable`
 - Activate the project version: `corepack prepare pnpm@10.34.4 --activate`
 - Install dependencies: `pnpm install`
-- Copy env vars: `cp _env.example .env`
+- Copy env vars: `cp .env.example .env`
 - Development: `pnpm run dev` (opens `http://localhost:5173`)
 
 ## Scripts
@@ -28,7 +28,7 @@ Personal finance web app built with React, TypeScript, Vite and Tailwind CSS v4.
 
 ## Environment Variables
 
-Keys are read in `src/config.ts`, with a sample in `_env.example`.
+Keys are read in `src/config.ts`, with a sample in `.env.example`.
 
 Main keys:
 
@@ -38,7 +38,7 @@ Main keys:
 - User/state `VITE_*`: `BASIC_KEY`, `CACHE`, `VALIDATION_COOKIE`, `RECOVERING_COOKIE`, `USER`, `ACCEPT_COOKIE`, `DECLINE_COOKIE`, `LANGUAGE`, `REMEMBER`, `ONBOARDING`, `GUEST_MODE`, `RECENT_SEARCHES`
 - `VITE_SUPABASE_CO`, `VITE_SUPABASE_ANON`: Supabase credentials
 
-Runtime config: see `src/config.ts:1` and `_env.example:1`.
+Runtime config: see `src/config.ts:1` and `.env.example:1`.
 
 ## Project Structure
 
@@ -49,7 +49,7 @@ sito-wallet/
 ├─ tsconfig.json
 ├─ .oxlintrc.json
 ├─ index.html
-├─ _env.example
+├─ .env.example
 ├─ src/
 │  ├─ main.tsx               # Entry: providers, fonts, global styles
 │  ├─ App.tsx                # Initial auth load and routes
