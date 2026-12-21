@@ -7,6 +7,7 @@ import { faFolderTree } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
 import {
+  useAuth,
   useNotification,
   usePostDialog,
   type UseActionDialog,
@@ -52,6 +53,7 @@ export function useMoveToGroupDialog(): UseActionDialog<
 > {
   const { t } = useTranslation();
   const manager = useManager();
+  const { account } = useAuth();
   const { showErrorNotification, showSuccessNotification } = useNotification();
   const categories = useTransactionCategoriesCommon();
 
@@ -89,7 +91,7 @@ export function useMoveToGroupDialog(): UseActionDialog<
           targetId = reusable.id;
         } else {
           const created = await manager.TransactionCategories.insert(
-            buildNewGroupDto(newGroupName, first.type, first.user?.id ?? 0),
+            buildNewGroupDto(newGroupName, first.type, account?.id ?? 0),
           );
           createdGroupRef.current = { name: newGroupName, id: created.id };
           targetId = created.id;
