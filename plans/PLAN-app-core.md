@@ -1,7 +1,7 @@
 # Migrar a `@sito/app-core`
 
-Estado: **parcial**: la alternativa (feature usage) está hecha (2026-12-06, #112) y dashboard-app 0.5.0/0.5.1 publicados (sub-path `/table`, `@sito/ui` hasta 0.13); el resto espera a `@sito/dashboard-app` 1.0.0 (decidido el 2026-12-06 en la sesión
-de habbit-tracker). Plan maestro: `lib/PLAN-app-core.md` (§3.3, §4, §6).
+Estado: **hecho en wallet** (2026-12-18: dashboard-app 1.1.0 + app-core alpha.3, #142 imports, #143 bump; sesión en `user:session`, migración automática). Antes: **parcial**: la alternativa (feature usage) está hecha (2026-12-06, #112) y dashboard-app 0.5.0/0.5.1 publicados (sub-path `/table`, `@sito/ui` hasta 0.13); el resto espera a `@sito/dashboard-app` 1.0.0 (decidido el 2026-12-06 en la sesión
+de habbit-tracker). **2026-12-18**: 1.0.0 se parte en 1.0.0 (quitar re-export de `@sito/dashboard`) + 1.1.0 (auth/sesión sobre app-core); ver `lib/PLAN-app-core.md` §8. Plan maestro: `lib/PLAN-app-core.md` (§3.3, §4, §6).
 
 ## Qué es
 
