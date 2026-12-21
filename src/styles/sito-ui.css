@@ -10,6 +10,8 @@
   --sito-ui-skeleton-radius: var(--radius-sm);
   --sito-ui-skeleton-block-radius: var(--radius-xl);
   --sito-ui-load-error-radius: var(--radius-xl);
+  /* Medium labels on every button (lib default: semibold). */
+  --sito-ui-button-font-weight: 500;
 }
 
 /* Previous answer kept while the next one loads (list/filter hooks use
