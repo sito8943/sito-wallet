@@ -2,9 +2,11 @@ import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
-import { FormDialog } from "components/FormDialog";
 // @sito/dashboard
-import { AutocompleteInput, CheckInput } from "@sito/dashboard";
+import { AutocompleteInput } from "@sito/dashboard";
+
+// components
+import { CardConfigFormDialog, CardToggleField } from "../ConfigDialog";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
@@ -18,8 +20,6 @@ import type {
   CurrentBalanceFormType,
 } from "./types";
 
-import "../styles.css";
-
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<CurrentBalanceFormType>,
 ) => {
@@ -32,7 +32,7 @@ export const ConfigFormDialog = (
   const isSingle = (selectedAccounts?.length ?? 0) === 1;
 
   return (
-    <FormDialog
+    <CardConfigFormDialog
       title={t("_pages:home.dashboard.currentBalance.configTitle")}
       {...props}
     >
@@ -60,58 +60,29 @@ export const ConfigFormDialog = (
       <div>
         {isSingle && (
           <>
-            <Controller
+            <CardToggleField
               control={control}
               name="showDebts"
-              render={({ field: { value, onChange, ...rest } }) => (
-                <CheckInput
-                  {...rest}
-                  id="current-balance-show-debts"
-                  checked={!!value}
-                  label={t(
-                    "_pages:home.dashboard.currentBalance.showDebtsToggle",
-                  )}
-                  inputClassName="dashboard-card-toggle-input"
-                  containerClassName="dashboard-card-toggle"
-                  onChange={(event) => onChange(event.currentTarget.checked)}
-                />
-              )}
+              id="current-balance-show-debts"
+              label={t("_pages:home.dashboard.currentBalance.showDebtsToggle")}
             />
-            <Controller
+            <CardToggleField
               control={control}
               name="showLastTransactions"
-              render={({ field: { value, onChange, ...rest } }) => (
-                <CheckInput
-                  {...rest}
-                  id="current-balance-show-last-transactions"
-                  checked={!!value}
-                  label={t(
-                    "_pages:home.dashboard.currentBalance.showLastTransactionsToggle",
-                  )}
-                  inputClassName="dashboard-card-toggle-input"
-                  containerClassName="dashboard-card-toggle"
-                  onChange={(event) => onChange(event.currentTarget.checked)}
-                />
+              id="current-balance-show-last-transactions"
+              label={t(
+                "_pages:home.dashboard.currentBalance.showLastTransactionsToggle",
               )}
             />
           </>
         )}
-        <Controller
+        <CardToggleField
           control={control}
           name="showFiltersAsBadge"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <CheckInput
-              {...rest}
-              id="current-balance-show-filters-as-badge"
-              checked={!!value}
-              label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
-              inputClassName="dashboard-card-toggle-input"
-              containerClassName="dashboard-card-toggle"
-              onChange={(event) => onChange(event.currentTarget.checked)}
-            />
-          )}
+          id="current-balance-show-filters-as-badge"
+          label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
         />
       </div>
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };

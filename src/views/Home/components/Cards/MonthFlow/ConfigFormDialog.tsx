@@ -1,22 +1,22 @@
 import { useMemo } from "react";
-import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "components/FormDialog";
-import { CheckInput, SelectInput } from "@sito/dashboard";
+
+// components
+import {
+  CardConfigFormDialog,
+  CardSelectField,
+  CardToggleField,
+  useMonthOptions,
+} from "../ConfigDialog";
 
 // constants
-import { MONTH_SUMMARY_MONTH_CHOICES } from "../MonthSummary/constants";
 import { MONTH_FLOW_KEY, MONTH_FLOW_WINDOWS } from "./constants";
 
 // types
 import type { ConfigFormDialogPropsType, MonthFlowFormType } from "./types";
-
-import "../styles.css";
-
-const SUMMARY_KEY = "_pages:home.dashboard.monthSummary";
 
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<MonthFlowFormType>,
@@ -24,14 +24,7 @@ export const ConfigFormDialog = (
   const { control } = props;
   const { t } = useTranslation();
 
-  const monthOptions = useMemo<Option[]>(
-    () =>
-      MONTH_SUMMARY_MONTH_CHOICES.map((value) => ({
-        id: value,
-        value: t(`${SUMMARY_KEY}.monthOptions.${value}`),
-      })),
-    [t],
-  );
+  const monthOptions = useMonthOptions();
   const windowOptions = useMemo<Option[]>(
     () =>
       MONTH_FLOW_WINDOWS.map((count) => ({
@@ -42,50 +35,26 @@ export const ConfigFormDialog = (
   );
 
   return (
-    <FormDialog title={t(`${MONTH_FLOW_KEY}.configTitle`)} {...props}>
-      <Controller
+    <CardConfigFormDialog title={t(`${MONTH_FLOW_KEY}.configTitle`)} {...props}>
+      <CardSelectField
         control={control}
         name="month"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <SelectInput
-            options={monthOptions}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            label={t(`${MONTH_FLOW_KEY}.lastMonthLabel`)}
-            inputClassName="dashboard-card-select-input"
-            {...rest}
-          />
-        )}
+        options={monthOptions}
+        label={t(`${MONTH_FLOW_KEY}.lastMonthLabel`)}
       />
-      <Controller
+      <CardSelectField
         control={control}
         name="months"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <SelectInput
-            options={windowOptions}
-            value={value}
-            onChange={(e) => onChange(Number(e.target.value))}
-            label={t(`${MONTH_FLOW_KEY}.monthsLabel`)}
-            inputClassName="dashboard-card-select-input"
-            {...rest}
-          />
-        )}
+        options={windowOptions}
+        parse={Number}
+        label={t(`${MONTH_FLOW_KEY}.monthsLabel`)}
       />
-      <Controller
+      <CardToggleField
         control={control}
         name="showMonthPicker"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="month-flow-show-month-picker"
-            checked={!!value}
-            label={t(`${MONTH_FLOW_KEY}.showMonthPicker`)}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="month-flow-show-month-picker"
+        label={t(`${MONTH_FLOW_KEY}.showMonthPicker`)}
       />
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };

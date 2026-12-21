@@ -8,13 +8,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
 import { enumToKeyValueArray } from "@sito/dashboard-app";
-import { FormDialog } from "components/FormDialog";
-import {
-  AutocompleteInput,
-  CheckInput,
-  classNames,
-  SelectInput,
-} from "@sito/dashboard";
+import { AutocompleteInput, classNames, SelectInput } from "@sito/dashboard";
+
+// components
+import { CardConfigFormDialog, CardToggleField } from "../ConfigDialog";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
@@ -27,8 +24,6 @@ import type { ConfigFormDialogPropsType, WeeklySpentFormType } from "./types";
 
 // utils
 import { icons } from "../../../../Transactions/components/utils";
-
-import "../styles.css";
 
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<WeeklySpentFormType>,
@@ -56,7 +51,7 @@ export const ConfigFormDialog = (
   }, [setValue, type]);
 
   return (
-    <FormDialog
+    <CardConfigFormDialog
       title={t("_pages:home.dashboard.weeklySpent.configTitle")}
       {...props}
     >
@@ -104,21 +99,12 @@ export const ConfigFormDialog = (
           </SelectInput>
         )}
       />
-      <Controller
+      <CardToggleField
         control={control}
         name="showFiltersAsBadge"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="weekly-spent-show-filters-as-badge"
-            checked={!!value}
-            label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="weekly-spent-show-filters-as-badge"
+        label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
       />
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };

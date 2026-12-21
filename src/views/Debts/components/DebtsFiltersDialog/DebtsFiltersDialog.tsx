@@ -2,14 +2,13 @@ import { useMemo } from "react";
 import { Controller } from "react-hook-form";
 
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "components/FormDialog";
 import {
-  AutocompleteInput,
-  SelectInput,
-  SortOrder,
-  TextInput,
-  useTranslation,
-} from "@sito/dashboard";
+  FilterDateRange,
+  FilterSelectField,
+  FilterTextField,
+  FiltersFormDialog,
+} from "components/FiltersFormDialog";
+import { AutocompleteInput, SortOrder, useTranslation } from "@sito/dashboard";
 
 import { DEBT_DIRECTION_NAME, DEBT_DIRECTIONS } from "lib";
 
@@ -72,17 +71,10 @@ export function DebtsFiltersDialog(props: DebtsFiltersDialogPropsType) {
   };
 
   return (
-    <FormDialog
+    <FiltersFormDialog
       {...props}
-      extraActions={[
-        {
-          id: "clear",
-          type: "button",
-          variant: "outlined",
-          onClick: handleClear,
-          children: t("_accessibility:buttons.clear"),
-        },
-      ]}
+      handleClear={handleClear}
+      clearLabel={t("_accessibility:buttons.clear")}
     >
       <Controller
         control={control}
@@ -102,19 +94,12 @@ export function DebtsFiltersDialog(props: DebtsFiltersDialogPropsType) {
       />
 
       <div className="debt-filters-grid">
-        <Controller
+        <FilterSelectField
           control={control}
           name="direction"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              id="debt-direction-filter"
-              label={t("_entities:debt.direction.label")}
-              value={value ?? ""}
-              onChange={(event) => onChange(event.target.value)}
-              options={[anyOption, ...directionOptions]}
-              {...rest}
-            />
-          )}
+          id="debt-direction-filter"
+          label={t("_entities:debt.direction.label")}
+          options={[anyOption, ...directionOptions]}
         />
         <Controller
           control={control}
@@ -134,125 +119,61 @@ export function DebtsFiltersDialog(props: DebtsFiltersDialogPropsType) {
         />
       </div>
 
-      <Controller
+      <FilterTextField
         control={control}
         name="counterpartyName"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <TextInput
-            id="debt-counterparty-filter"
-            label={t("_entities:debt.counterpartyName.label")}
-            placeholder={t("_entities:debt.counterpartyName.placeholder")}
-            value={value ?? ""}
-            onChange={(event) => onChange(event.target.value)}
-            {...rest}
-          />
-        )}
+        id="debt-counterparty-filter"
+        label={t("_entities:debt.counterpartyName.label")}
+        placeholder={t("_entities:debt.counterpartyName.placeholder")}
       />
 
       <div className="debt-filters-section">
         <p className="debt-filters-section-title">
           {t("_entities:debt.issuedAt.label")}
         </p>
-        <div className="debt-filters-grid">
-          <Controller
-            control={control}
-            name="issuedAtStart"
-            render={({ field: { value, onChange, ...rest } }) => (
-              <TextInput
-                id="debt-issued-at-start-filter"
-                type="date"
-                label={t("_accessibility:components.table.filters.range.start")}
-                value={value ?? ""}
-                onChange={(event) => onChange(event.target.value)}
-                {...rest}
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="issuedAtEnd"
-            render={({ field: { value, onChange, ...rest } }) => (
-              <TextInput
-                id="debt-issued-at-end-filter"
-                type="date"
-                label={t("_accessibility:components.table.filters.range.end")}
-                value={value ?? ""}
-                onChange={(event) => onChange(event.target.value)}
-                {...rest}
-              />
-            )}
-          />
-        </div>
+        <FilterDateRange
+          control={control}
+          startName="issuedAtStart"
+          endName="issuedAtEnd"
+          startId="debt-issued-at-start-filter"
+          endId="debt-issued-at-end-filter"
+          gridClassName="debt-filters-grid"
+        />
       </div>
 
       <div className="debt-filters-section">
         <p className="debt-filters-section-title">
           {t("_entities:debt.dueAt.label")}
         </p>
-        <div className="debt-filters-grid">
-          <Controller
-            control={control}
-            name="dueAtStart"
-            render={({ field: { value, onChange, ...rest } }) => (
-              <TextInput
-                id="debt-due-at-start-filter"
-                type="date"
-                label={t("_accessibility:components.table.filters.range.start")}
-                value={value ?? ""}
-                onChange={(event) => onChange(event.target.value)}
-                {...rest}
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="dueAtEnd"
-            render={({ field: { value, onChange, ...rest } }) => (
-              <TextInput
-                id="debt-due-at-end-filter"
-                type="date"
-                label={t("_accessibility:components.table.filters.range.end")}
-                value={value ?? ""}
-                onChange={(event) => onChange(event.target.value)}
-                {...rest}
-              />
-            )}
-          />
-        </div>
+        <FilterDateRange
+          control={control}
+          startName="dueAtStart"
+          endName="dueAtEnd"
+          startId="debt-due-at-start-filter"
+          endId="debt-due-at-end-filter"
+          gridClassName="debt-filters-grid"
+        />
       </div>
 
       <div className="debt-filters-grid">
-        <Controller
+        <FilterSelectField
           control={control}
           name="sortingBy"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              id="debt-sort-by"
-              label={t("_pages:debts.filters.sortBy")}
-              value={value ?? DEFAULT_DEBT_FILTER_SORTING_BY}
-              onChange={(event) => onChange(event.target.value)}
-              options={sortingByOptions}
-              {...rest}
-            />
-          )}
+          id="debt-sort-by"
+          label={t("_pages:debts.filters.sortBy")}
+          fallbackValue={DEFAULT_DEBT_FILTER_SORTING_BY}
+          options={sortingByOptions}
         />
-        <Controller
+        <FilterSelectField
           control={control}
           name="sortingOrder"
-          render={({ field: { value, onChange, ...rest } }) => (
-            <SelectInput
-              id="debt-sort-order"
-              label={t("_pages:debts.filters.sortOrder")}
-              value={value ?? DEFAULT_DEBT_FILTER_SORTING_ORDER}
-              onChange={(event) =>
-                onChange(parseDebtFilterSortOrder(event.target.value))
-              }
-              options={sortingOrderOptions}
-              {...rest}
-            />
-          )}
+          id="debt-sort-order"
+          label={t("_pages:debts.filters.sortOrder")}
+          fallbackValue={DEFAULT_DEBT_FILTER_SORTING_ORDER}
+          parse={parseDebtFilterSortOrder}
+          options={sortingOrderOptions}
         />
       </div>
-    </FormDialog>
+    </FiltersFormDialog>
   );
 }

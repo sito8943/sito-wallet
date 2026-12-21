@@ -4,8 +4,14 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "components/FormDialog";
-import { AutocompleteInput, CheckInput, SelectInput } from "@sito/dashboard";
+import { AutocompleteInput } from "@sito/dashboard";
+
+// components
+import {
+  CardConfigFormDialog,
+  CardSelectField,
+  CardToggleField,
+} from "../ConfigDialog";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
@@ -25,8 +31,6 @@ import { DEFAULT_BALANCE_HISTORY_PRESET } from "./constants";
 
 // utils
 import { filterAccountsByCurrency } from "./utils";
-
-import "../styles.css";
 
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<BalanceHistoryFormType>,
@@ -60,7 +64,7 @@ export const ConfigFormDialog = (
   }, [setValue, preset]);
 
   return (
-    <FormDialog
+    <CardConfigFormDialog
       title={t("_pages:home.dashboard.balanceHistory.configTitle")}
       {...props}
     >
@@ -82,36 +86,19 @@ export const ConfigFormDialog = (
           />
         )}
       />
-      <Controller
+      <CardSelectField
         control={control}
         name="preset"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <SelectInput
-            required
-            options={presetOptions}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            label={t("_pages:home.dashboard.balanceHistory.presetLabel")}
-            inputClassName="dashboard-card-select-input"
-            {...rest}
-          />
-        )}
+        required
+        options={presetOptions}
+        label={t("_pages:home.dashboard.balanceHistory.presetLabel")}
       />
-      <Controller
+      <CardToggleField
         control={control}
         name="showFiltersAsBadge"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="balance-history-show-filters-as-badge"
-            checked={!!value}
-            label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="balance-history-show-filters-as-badge"
+        label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
       />
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };

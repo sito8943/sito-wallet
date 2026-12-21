@@ -4,8 +4,14 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "components/FormDialog";
-import { AutocompleteInput, CheckInput, SelectInput } from "@sito/dashboard";
+import { AutocompleteInput } from "@sito/dashboard";
+
+// components
+import {
+  CardConfigFormDialog,
+  CardSelectField,
+  CardToggleField,
+} from "../ConfigDialog";
 
 // hooks
 import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/useTransactionCategoriesCommon";
@@ -28,8 +34,6 @@ import { FieldWithInfo } from "components";
 
 // types
 import type { ConfigFormDialogPropsType, MonthSummaryFormType } from "./types";
-
-import "../styles.css";
 
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<MonthSummaryFormType>,
@@ -79,52 +83,27 @@ export const ConfigFormDialog = (
   );
 
   return (
-    <FormDialog
+    <CardConfigFormDialog
       title={t("_pages:home.dashboard.monthSummary.configTitle")}
       {...props}
     >
-      <Controller
+      <CardSelectField
         control={control}
         name="period"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <SelectInput
-            options={periodOptions}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            label={t("_pages:home.dashboard.monthSummary.periodLabel")}
-            inputClassName="dashboard-card-select-input"
-            {...rest}
-          />
-        )}
+        options={periodOptions}
+        label={t("_pages:home.dashboard.monthSummary.periodLabel")}
       />
-      <Controller
+      <CardSelectField
         control={control}
         name="month"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <SelectInput
-            options={monthOptions}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            label={t("_pages:home.dashboard.monthSummary.monthLabel")}
-            inputClassName="dashboard-card-select-input"
-            {...rest}
-          />
-        )}
+        options={monthOptions}
+        label={t("_pages:home.dashboard.monthSummary.monthLabel")}
       />
-      <Controller
+      <CardToggleField
         control={control}
         name="showPeriodPicker"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="month-summary-show-period-picker"
-            checked={!!value}
-            label={t("_pages:home.dashboard.monthSummary.showPeriodPicker")}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="month-summary-show-period-picker"
+        label={t("_pages:home.dashboard.monthSummary.showPeriodPicker")}
       />
       <FieldWithInfo info={groupsHelper}>
         <Controller
@@ -163,20 +142,11 @@ export const ConfigFormDialog = (
           )}
         />
       </FieldWithInfo>
-      <Controller
+      <CardToggleField
         control={control}
         name="pickCategories"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="month-summary-pick-categories"
-            checked={!!value}
-            label={t("_pages:home.dashboard.monthSummary.pickCategories")}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="month-summary-pick-categories"
+        label={t("_pages:home.dashboard.monthSummary.pickCategories")}
       />
       {pickCategories && (
         <Controller
@@ -207,21 +177,12 @@ export const ConfigFormDialog = (
           )}
         />
       )}
-      <Controller
+      <CardToggleField
         control={control}
         name="showFiltersAsBadge"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <CheckInput
-            {...rest}
-            id="month-summary-show-filters-as-badge"
-            checked={!!value}
-            label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
-            inputClassName="dashboard-card-toggle-input"
-            containerClassName="dashboard-card-toggle"
-            onChange={(event) => onChange(event.currentTarget.checked)}
-          />
-        )}
+        id="month-summary-show-filters-as-badge"
+        label={t("_pages:home.dashboard.filterDisplay.badgeToggle")}
       />
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };

@@ -2,7 +2,7 @@
 
 Date: 2026-12-21
 
-Status: **in progress** (steps 1, 2, 5 done in 0.7.1; 3, 4, 6, 7 remain)
+Status: **done** (steps 1, 2, 5 in 0.7.1; 3, 4, 6, 7 in 0.7.2)
 
 Summary: Wallet has strong tooling (oxlint `--max-warnings 0`, format/lint/test/e2e CI on current actions, pinned pnpm/Node, 156 test files, 0 TODOs). Its risks are size-driven: jscpd finds 146 clones (3.72%) concentrated in card config dialogs and list hooks, several `.catch(() => {})` hide failed background calls, and `AGENTS.md` is 251 lines. Loading/empty items (`?? []`, 170 sites) already live in `plans/ui-states.md` and are not repeated. Wallet has no uncommitted changes.
 
@@ -32,8 +32,8 @@ Summary: Wallet has strong tooling (oxlint `--max-warnings 0`, format/lint/test/
 
 1. **S** — Env + CI: add the 3 vars to the example (rename to `.env.example`), bump `upload-artifact`, add `no-warning-comments`. Files: `_env.example`, `.github/workflows/ci.yml`, `.oxlintrc.json`. **Done** (`e859159f`).
 2. **S** — Surface/log background failures (`DeviceRegistrationProvider`, `NotificationsProvider`, `FeatureFlagsProvider:70`) and test the fallback. Files: those 3 providers. **Done** (`f05fd82f`).
-3. **M** — Shared `CardConfigFormDialog` shell, migrate the 14 card dialogs one batch at a time (move first, no visual change). Files: `src/views/Home/components/Cards/*/ConfigFormDialog.tsx`.
-4. **M** — Shared filters dialog for Debts/Transactions (and any third user) after step 3.
+3. **M** — Shared `CardConfigFormDialog` shell, migrate the 14 card dialogs one batch at a time (move first, no visual change). Files: `src/views/Home/components/Cards/*/ConfigFormDialog.tsx`. **Done** (`ac52f98c`, `90cde711`, `ec570187`): `Cards/ConfigDialog/` holds `CardConfigFormDialog` (guarded `FormDialog` + card styles) and field components (`CardSelectField`, `CardToggleField`, `CardAccountField`, `CardCategoriesField`, `useMonthOptions`); all 14 dialogs use the shell. Autocomplete/text fields unique to one card stay inline. jscpd (`--min-lines 10`): 214 → 194 clones, 3.44% → 3.13% (card dialog clones 29 → 7).
+4. **M** — Shared filters dialog for Debts/Transactions (and any third user) after step 3. **Done** (`ebef9345`): `src/components/FiltersFormDialog/` (`FiltersFormDialog`, `FilterTextField`, `FilterSelectField`, `FilterDateRange`) used by Debts and Transactions; no third filters dialog exists.
 5. **S** — Compare `useCopyToClipboard`/`formatDate`/`capitalize` with `@sito/ui`/`@sito/app-core`; replace only exact matches. **Done**: no exact match, nothing replaced (`@sito/ui` `useCopyText(text)` returns a status and shows no notification; `formatDate`/`capitalize` are not exported by `@sito/ui` 0.17.0 or `@sito/app-core` 0.1.0-alpha.3).
-6. **S** — Trim `AGENTS.md` (move sections to `docs/`), add "search before writing a helper".
-7. **S** — Wrap `addResourceBundle` booleans in `src/i18.ts`.
+6. **S** — Trim `AGENTS.md` (move sections to `docs/`), add "search before writing a helper". **Done** (`e595bc0f`): `AGENTS.md` is a 21-line index to `docs/agents/{styling,icons,offline,form-dialogs}.md`.
+7. **S** — Wrap `addResourceBundle` booleans in `src/i18.ts`. **Done** (`d82df948`): `addBundle(lng, ns, bundle, { overwrite })`.

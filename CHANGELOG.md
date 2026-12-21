@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.2 - 2026-12-21
+
+### Refactors
+
+- Dashboard card config dialogs share one shell and field components (`CardConfigFormDialog`, select/toggle/account/categories fields); all 14 dialogs migrated, no visible change (`ac52f98c`, `90cde711`, `ec570187`)
+- Debts and Transactions filters dialogs share `FiltersFormDialog` and filter field components, no visible change (`ebef9345`)
+- `src/i18.ts` wraps `addResourceBundle` in a named `addBundle(lng, ns, bundle, { overwrite })` helper (`d82df948`)
+
+### Docs
+
+- `AGENTS.md` is now a short index; styling, icons, offline/sync and form-dialog rules moved to `docs/agents/*.md`; added the "search existing helpers before writing one" rule (`e595bc0f`)
+- Code-health plan finished and moved to `plans/done/` (`f44c70fd`)
+
 ## 0.7.1 - 2026-12-21
 
 ### Fixes
