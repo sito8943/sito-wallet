@@ -456,6 +456,7 @@
         "monthsOption_one": "{{count}} mes",
         "monthsOption_other": "{{count}} meses",
         "monthColumn": "Mes",
+        "savingsRateColumn": "% ahorro",
         "note": "Las entradas no incluyen el saldo inicial.",
         "empty": "No hay movimientos en estos meses."
       }

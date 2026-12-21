@@ -456,6 +456,7 @@
         "monthsOption_one": "{{count}} month",
         "monthsOption_other": "{{count}} months",
         "monthColumn": "Month",
+        "savingsRateColumn": "Savings %",
         "note": "Money in leaves out the opening balance.",
         "empty": "No movements in these months."
       }

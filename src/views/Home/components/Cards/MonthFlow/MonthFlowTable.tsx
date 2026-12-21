@@ -14,7 +14,7 @@ import { MONTH_FLOW_KEY } from "./constants";
 
 // utils
 import { formatMonthLabel } from "../SavingsProjection/utils";
-import { monthKeyOf } from "./utils";
+import { formatSavingsRate, getSavingsRate, monthKeyOf } from "./utils";
 
 const SUMMARY_KEY = "_pages:home.dashboard.monthSummary";
 
@@ -33,6 +33,7 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
           <th scope="col">{t(`${SUMMARY_KEY}.sections.allocations`)}</th>
           <th scope="col">{t(`${SUMMARY_KEY}.sections.expenses`)}</th>
           <th scope="col">{t(`${SUMMARY_KEY}.profit`)}</th>
+          <th scope="col">{t(`${MONTH_FLOW_KEY}.savingsRateColumn`)}</th>
         </tr>
       </thead>
       <tbody>
@@ -56,6 +57,13 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
               )}
             >
               <Money amount={flow.profit} currency={currency} />
+            </td>
+            <td
+              className={classNames(
+                Math.round(flow.profit * 100) < 0 && "month-flow-loss",
+              )}
+            >
+              {formatSavingsRate(getSavingsRate(flow), i18n.language)}
             </td>
           </tr>
         ))}
