@@ -17,6 +17,7 @@ import {
 // hooks
 import {
   ProductsQueryKeys,
+  useListSearch,
   RESTORE_NAME_IN_USE_KEY,
   useInfiniteProductsList,
   useMobileNavbar,
@@ -26,16 +27,26 @@ import {
 
 // views
 import {
+  PriceHistoryDialog,
   RecentTransactionsDialog,
   useCatalogTransactionsDialog,
+  usePriceHistoryDialog,
 } from "views/Transactions";
+
+// lib
+import { defaultProductsListFilters } from "lib";
 
 // providers
 import { useManager, useRegisterBottomNavAction } from "providers";
 
 // components
 import type { CatalogRowDto } from "components";
-import { CatalogCard, QueryError } from "components";
+import {
+  CatalogCard,
+  LocalSearchInput,
+  LocalSearchNoResults,
+  QueryError,
+} from "components";
 import { getDeleteAction } from "../../components/Card/utils";
 import { AddProductDialog, EditProductDialog } from "./components";
 
@@ -49,6 +60,15 @@ export function Products() {
 
   const handleMutationError = useMutationErrorHandler();
 
+  const search = useListSearch();
+  const filters = useMemo(
+    () =>
+      search.query
+        ? { ...defaultProductsListFilters, name: search.query }
+        : defaultProductsListFilters,
+    [search.query],
+  );
+
   const {
     data,
     isLoading,
@@ -56,7 +76,7 @@ export function Products() {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useInfiniteProductsList({});
+  } = useInfiniteProductsList({ filters });
   const items = useMemo(
     () =>
       data?.pages?.flatMap((page) => page.items.map(productToCatalogRow)) ?? [],
@@ -82,13 +102,16 @@ export function Products() {
     emptyMessage: t("_pages:products.transactionsEmpty"),
   });
 
+  const productPrices = usePriceHistoryDialog("product");
+
   const getActions = useCallback(
     (record: CatalogRowDto) => [
+      productPrices.action(record),
       productTransactions.action(record),
       deleteProduct.action(record),
       restoreProduct.action(record),
     ],
-    [deleteProduct, restoreProduct, productTransactions],
+    [deleteProduct, restoreProduct, productTransactions, productPrices],
   );
 
   useMobileNavbar(t("_pages:products.title"));
@@ -116,6 +139,11 @@ export function Products() {
         <QueryError error={error} />
       ) : (
         <>
+          <LocalSearchInput
+            value={search.value}
+            onChange={search.setValue}
+            placeholder={t("_pages:products.search")}
+          />
           <PrettyGrid
             data={items}
             className="full-grid"
@@ -126,17 +154,25 @@ export function Products() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <Empty
-                message={t("_pages:products.empty")}
-                iconProps={{ icon: faCubes }}
-                action={{
-                  icon: <FontAwesomeIcon icon={faPlus} />,
-                  id: GlobalActions.Add,
-                  disabled: isLoading,
-                  onClick: () => addProduct.openDialog(),
-                  tooltip: t("_pages:products.add"),
-                }}
-              />
+              search.query ? (
+                <LocalSearchNoResults
+                  query={search.query}
+                  onClear={search.clear}
+                  icon={faCubes}
+                />
+              ) : (
+                <Empty
+                  message={t("_pages:products.empty")}
+                  iconProps={{ icon: faCubes }}
+                  action={{
+                    icon: <FontAwesomeIcon icon={faPlus} />,
+                    id: GlobalActions.Add,
+                    disabled: isLoading,
+                    onClick: () => addProduct.openDialog(),
+                    tooltip: t("_pages:products.add"),
+                  }}
+                />
+              )
             }
             renderComponent={(item) => {
               const actions = getActions(item);
@@ -168,6 +204,7 @@ export function Products() {
           <AddProductDialog {...addProduct} />
           <EditProductDialog {...editProduct} />
           <RecentTransactionsDialog {...productTransactions.dialog} />
+          <PriceHistoryDialog {...productPrices.dialog} />
           <ConfirmationDialog
             {...deleteProduct}
             handleClose={swipeDelete.handleDialogClose}

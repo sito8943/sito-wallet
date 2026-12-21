@@ -1277,6 +1277,16 @@
       "title": "Transactions · {{name}}",
       "productPrice": "{{unitPrice}} × {{quantity}} = {{total}}",
       "actionWithCount": "View transactions ({{count}})"
+    },
+    "priceHistory": {
+      "action": "Price history",
+      "title": "Prices · {{name}}",
+      "noSeller": "No seller",
+      "noDate": "No date",
+      "openTransaction": "Open transaction from {{date}}",
+      "quantityTotal": "× {{quantity}} =",
+      "emptyProduct": "This product has no purchases with a price yet",
+      "emptySeller": "No products bought from this seller yet"
     }
   },
   "transactionCategories": {
@@ -1381,7 +1391,8 @@
       "edit": "Edit product",
       "editAria": "Click to edit product"
     },
-    "transactionsEmpty": "No transactions with this product"
+    "transactionsEmpty": "No transactions with this product",
+    "search": "Search products"
   },
   "purchaseProviders": {
     "title": "Sellers",
@@ -1392,7 +1403,8 @@
       "edit": "Edit seller",
       "editAria": "Click to edit seller"
     },
-    "transactionsEmpty": "No transactions from this seller"
+    "transactionsEmpty": "No transactions from this seller",
+    "search": "Search sellers"
   },
   "purchaseCatalog": {
     "add": "Add",

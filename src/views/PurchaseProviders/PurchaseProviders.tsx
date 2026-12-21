@@ -17,6 +17,7 @@ import {
 // hooks
 import {
   PurchaseProvidersQueryKeys,
+  useListSearch,
   RESTORE_NAME_IN_USE_KEY,
   useCounterpartAction,
   useDeleteCounterpart,
@@ -28,16 +29,26 @@ import {
 
 // views
 import {
+  PriceHistoryDialog,
   RecentTransactionsDialog,
   useCatalogTransactionsDialog,
+  usePriceHistoryDialog,
 } from "views/Transactions";
+
+// lib
+import { defaultPurchaseProvidersListFilters } from "lib";
 
 // providers
 import { useManager, useRegisterBottomNavAction } from "providers";
 
 // components
 import type { CatalogRowDto } from "components";
-import { CatalogCard, QueryError } from "components";
+import {
+  CatalogCard,
+  LocalSearchInput,
+  LocalSearchNoResults,
+  QueryError,
+} from "components";
 import { getDeleteAction } from "../../components/Card/utils";
 import {
   AddPurchaseProviderDialog,
@@ -56,6 +67,15 @@ export function PurchaseProviders() {
 
   const handleMutationError = useMutationErrorHandler();
 
+  const search = useListSearch();
+  const filters = useMemo(
+    () =>
+      search.query
+        ? { ...defaultPurchaseProvidersListFilters, name: search.query }
+        : defaultPurchaseProvidersListFilters,
+    [search.query],
+  );
+
   const {
     data,
     isLoading,
@@ -63,7 +83,7 @@ export function PurchaseProviders() {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useInfinitePurchaseProvidersList({});
+  } = useInfinitePurchaseProvidersList({ filters });
   const items = useMemo<CatalogRowDto[]>(
     () => data?.pages?.flatMap((page) => page.items) ?? [],
     [data?.pages],
@@ -94,8 +114,11 @@ export function PurchaseProviders() {
     emptyMessage: t("_pages:purchaseProviders.transactionsEmpty"),
   });
 
+  const sellerPrices = usePriceHistoryDialog("seller");
+
   const getActions = useCallback(
     (record: CatalogRowDto) => [
+      sellerPrices.action(record),
       purchaseProviderTransactions.action(record),
       createProvider.action(record),
       deletePurchaseProvider.action(record),
@@ -106,6 +129,7 @@ export function PurchaseProviders() {
       deletePurchaseProvider,
       restorePurchaseProvider,
       purchaseProviderTransactions,
+      sellerPrices,
     ],
   );
 
@@ -134,6 +158,11 @@ export function PurchaseProviders() {
         <QueryError error={error} />
       ) : (
         <>
+          <LocalSearchInput
+            value={search.value}
+            onChange={search.setValue}
+            placeholder={t("_pages:purchaseProviders.search")}
+          />
           <PrettyGrid
             data={items}
             className="full-grid"
@@ -144,17 +173,25 @@ export function PurchaseProviders() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <Empty
-                message={t("_pages:purchaseProviders.empty")}
-                iconProps={{ icon: faStore }}
-                action={{
-                  icon: <FontAwesomeIcon icon={faPlus} />,
-                  id: GlobalActions.Add,
-                  disabled: isLoading,
-                  onClick: () => addPurchaseProvider.openDialog(),
-                  tooltip: t("_pages:purchaseProviders.add"),
-                }}
-              />
+              search.query ? (
+                <LocalSearchNoResults
+                  query={search.query}
+                  onClear={search.clear}
+                  icon={faStore}
+                />
+              ) : (
+                <Empty
+                  message={t("_pages:purchaseProviders.empty")}
+                  iconProps={{ icon: faStore }}
+                  action={{
+                    icon: <FontAwesomeIcon icon={faPlus} />,
+                    id: GlobalActions.Add,
+                    disabled: isLoading,
+                    onClick: () => addPurchaseProvider.openDialog(),
+                    tooltip: t("_pages:purchaseProviders.add"),
+                  }}
+                />
+              )
             }
             renderComponent={(item) => {
               const actions = getActions(item);
@@ -189,6 +226,7 @@ export function PurchaseProviders() {
           <AddPurchaseProviderDialog {...addPurchaseProvider} />
           <EditPurchaseProviderDialog {...editPurchaseProvider} />
           <RecentTransactionsDialog {...purchaseProviderTransactions.dialog} />
+          <PriceHistoryDialog {...sellerPrices.dialog} />
           <ConfirmationDialog
             {...deletePurchaseProvider}
             handleClose={swipeDelete.handleDialogClose}

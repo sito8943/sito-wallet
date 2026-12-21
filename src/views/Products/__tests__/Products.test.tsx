@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 const {
   mockUseProductsList,
+  mockSearch,
   mockIsOnline,
   mockOpenAdd,
   mockRestore,
@@ -11,6 +12,7 @@ const {
   mockUseRestoreDialog,
 } = vi.hoisted(() => ({
   mockUseProductsList: vi.fn(),
+  mockSearch: vi.fn(),
   mockIsOnline: vi.fn(() => true),
   mockOpenAdd: vi.fn(),
   mockRestore: vi.fn(),
@@ -34,7 +36,8 @@ vi.mock("react-i18next", () => ({
 vi.mock("hooks", () => ({
   ProductsQueryKeys: { all: () => ({ queryKey: ["products"] }) },
   RESTORE_NAME_IN_USE_KEY: "_entities:base.restore.nameInUse",
-  useInfiniteProductsList: () => mockUseProductsList(),
+  useInfiniteProductsList: (props: unknown) => mockUseProductsList(props),
+  useListSearch: () => mockSearch(),
   useMutationErrorHandler: () => mockHandleMutationError,
   useMobileNavbar: vi.fn(),
   useOnlineStatus: () => mockIsOnline(),
@@ -47,6 +50,7 @@ vi.mock("hooks", () => ({
 
 // utils.ts pulls form helpers from lib; the page only needs the row mapper.
 vi.mock("lib", () => ({
+  defaultProductsListFilters: { softDeleteScope: "ACTIVE" },
   photoToFormValues: vi.fn(),
   resolvePhotoPayload: vi.fn(),
 }));
@@ -61,6 +65,14 @@ vi.mock("providers", () => ({
 
 vi.mock("views/Transactions", () => ({
   RecentTransactionsDialog: () => null,
+  PriceHistoryDialog: () => null,
+  usePriceHistoryDialog: () => ({
+    action: (record: { transactionCount?: number }) => ({
+      id: "prices",
+      hidden: !record.transactionCount,
+    }),
+    dialog: {},
+  }),
   useCatalogTransactionsDialog: () => ({
     action: () => ({ id: "transactions" }),
     dialog: {},
@@ -68,6 +80,12 @@ vi.mock("views/Transactions", () => ({
 }));
 
 vi.mock("components", async () => ({
+  LocalSearchInput: ({ placeholder }: { placeholder: string }) => (
+    <input aria-label={placeholder} />
+  ),
+  LocalSearchNoResults: ({ query }: { query: string }) => (
+    <p>no results {query}</p>
+  ),
   ...(await vi.importActual<typeof import("../../../components/QueryError")>(
     "../../../components/QueryError",
   )),
@@ -167,10 +185,18 @@ vi.mock("@sito/dashboard-app", () => ({
 
 import { Products } from "../Products";
 
+const searchState = (query: string) => ({
+  value: query,
+  setValue: vi.fn(),
+  query,
+  clear: vi.fn(),
+});
+
 describe("Products", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockIsOnline.mockReturnValue(true);
+    mockSearch.mockReturnValue(searchState(""));
   });
 
   it("offers an add action from the empty state", () => {
@@ -272,5 +298,20 @@ describe("Products", () => {
     expect(mockHandleMutationError).toHaveBeenCalledWith(conflict, {
       uniqueKey: "_entities:base.restore.nameInUse",
     });
+  });
+
+  it("sends the local search as name filter and shows no-results", () => {
+    mockSearch.mockReturnValue(searchState("leche"));
+    mockUseProductsList.mockReturnValue(listResult([]));
+
+    render(<Products />);
+
+    expect(
+      screen.getByRole("textbox", { name: "_pages:products.search" }),
+    ).toBeInTheDocument();
+    expect(mockUseProductsList).toHaveBeenCalledWith({
+      filters: { softDeleteScope: "ACTIVE", name: "leche" },
+    });
+    expect(screen.getByText("no results leche")).toBeInTheDocument();
   });
 });

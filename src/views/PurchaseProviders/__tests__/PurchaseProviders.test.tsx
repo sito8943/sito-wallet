@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 const {
   mockUseProvidersList,
+  mockSearch,
   mockIsOnline,
   mockOpenAdd,
   mockRestore,
@@ -11,6 +12,7 @@ const {
   mockUseRestoreDialog,
 } = vi.hoisted(() => ({
   mockUseProvidersList: vi.fn(),
+  mockSearch: vi.fn(),
   mockIsOnline: vi.fn(() => true),
   mockOpenAdd: vi.fn(),
   mockRestore: vi.fn(),
@@ -44,7 +46,9 @@ vi.mock("hooks", () => ({
     afterDelete: vi.fn(),
     confirmDialog: { open: false },
   }),
-  useInfinitePurchaseProvidersList: () => mockUseProvidersList(),
+  useInfinitePurchaseProvidersList: (props: unknown) =>
+    mockUseProvidersList(props),
+  useListSearch: () => mockSearch(),
   useMutationErrorHandler: () => mockHandleMutationError,
   useMobileNavbar: vi.fn(),
   useOnlineStatus: () => mockIsOnline(),
@@ -63,8 +67,20 @@ vi.mock("providers", () => ({
   useRegisterBottomNavAction: vi.fn(),
 }));
 
+vi.mock("lib", () => ({
+  defaultPurchaseProvidersListFilters: { softDeleteScope: "ACTIVE" },
+}));
+
 vi.mock("views/Transactions", () => ({
   RecentTransactionsDialog: () => null,
+  PriceHistoryDialog: () => null,
+  usePriceHistoryDialog: () => ({
+    action: (record: { transactionCount?: number }) => ({
+      id: "prices",
+      hidden: !record.transactionCount,
+    }),
+    dialog: {},
+  }),
   useCatalogTransactionsDialog: () => ({
     action: () => ({ id: "transactions" }),
     dialog: {},
@@ -72,6 +88,12 @@ vi.mock("views/Transactions", () => ({
 }));
 
 vi.mock("components", async () => ({
+  LocalSearchInput: ({ placeholder }: { placeholder: string }) => (
+    <input aria-label={placeholder} />
+  ),
+  LocalSearchNoResults: ({ query }: { query: string }) => (
+    <p>no results {query}</p>
+  ),
   ...(await vi.importActual<typeof import("../../../components/QueryError")>(
     "../../../components/QueryError",
   )),
@@ -171,10 +193,18 @@ vi.mock("@sito/dashboard-app", () => ({
 
 import { PurchaseProviders } from "../PurchaseProviders";
 
+const searchState = (query: string) => ({
+  value: query,
+  setValue: vi.fn(),
+  query,
+  clear: vi.fn(),
+});
+
 describe("PurchaseProviders", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockIsOnline.mockReturnValue(true);
+    mockSearch.mockReturnValue(searchState(""));
   });
 
   it("offers an add action from the empty state", () => {
@@ -267,5 +297,20 @@ describe("PurchaseProviders", () => {
     expect(mockHandleMutationError).toHaveBeenCalledWith(conflict, {
       uniqueKey: "_entities:base.restore.nameInUse",
     });
+  });
+
+  it("sends the local search as name filter and shows no-results", () => {
+    mockSearch.mockReturnValue(searchState("leche"));
+    mockUseProvidersList.mockReturnValue(listResult([]));
+
+    render(<PurchaseProviders />);
+
+    expect(
+      screen.getByRole("textbox", { name: "_pages:purchaseProviders.search" }),
+    ).toBeInTheDocument();
+    expect(mockUseProvidersList).toHaveBeenCalledWith({
+      filters: { softDeleteScope: "ACTIVE", name: "leche" },
+    });
+    expect(screen.getByText("no results leche")).toBeInTheDocument();
   });
 });

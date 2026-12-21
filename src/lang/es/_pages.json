@@ -1277,6 +1277,16 @@
       "title": "Transacciones · {{name}}",
       "productPrice": "{{unitPrice}} × {{quantity}} = {{total}}",
       "actionWithCount": "Ver transacciones ({{count}})"
+    },
+    "priceHistory": {
+      "action": "Historial de precios",
+      "title": "Precios · {{name}}",
+      "noSeller": "Sin vendedor",
+      "noDate": "Sin fecha",
+      "openTransaction": "Abrir transacción del {{date}}",
+      "quantityTotal": "× {{quantity}} =",
+      "emptyProduct": "Este producto aún no tiene compras con precio",
+      "emptySeller": "Aún no has comprado productos a este vendedor"
     }
   },
   "transactionCategories": {
@@ -1381,7 +1391,8 @@
       "edit": "Editar producto",
       "editAria": "Haz clic para editar el producto"
     },
-    "transactionsEmpty": "No hay transacciones con este producto"
+    "transactionsEmpty": "No hay transacciones con este producto",
+    "search": "Buscar productos"
   },
   "purchaseProviders": {
     "title": "Vendedores",
@@ -1392,7 +1403,8 @@
       "edit": "Editar vendedor",
       "editAria": "Haz clic para editar el vendedor"
     },
-    "transactionsEmpty": "No hay transacciones de este vendedor"
+    "transactionsEmpty": "No hay transacciones de este vendedor",
+    "search": "Buscar vendedores"
   },
   "purchaseCatalog": {
     "add": "Agregar",
