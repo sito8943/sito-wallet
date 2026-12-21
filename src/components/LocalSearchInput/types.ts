@@ -11,5 +11,6 @@ export type LocalSearchInputPropsType = {
 export type LocalSearchNoResultsPropsType = {
   query: string;
   onClear: () => void;
-  icon: IconDefinition;
+  /** Defaults to a magnifying glass. */
+  icon?: IconDefinition;
 };

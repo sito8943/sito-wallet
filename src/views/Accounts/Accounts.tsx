@@ -33,11 +33,18 @@ import {
   TransferDialog,
 } from "./components";
 import { AddTransactionDialog } from "../Transactions/components/AddTransactionDialog";
-import { EmptyList, MobileSelectionBar, QueryError } from "components";
+import {
+  EmptyList,
+  LocalSearchInput,
+  LocalSearchNoResults,
+  MobileSelectionBar,
+  QueryError,
+} from "components";
 
 // hooks
 import {
   useInfiniteAccountsList,
+  useListSearch,
   AccountsQueryKeys,
   useMobileNavbar,
   useMobileMultiSelection,
@@ -84,6 +91,15 @@ export function Accounts() {
   const [selectedTransactionAccount, setSelectedTransactionAccount] =
     useState<AccountDto | null>(null);
 
+  const search = useListSearch();
+  const searchFilters = useMemo(
+    () =>
+      search.query
+        ? { ...defaultAccountsListFilters, name: search.query }
+        : defaultAccountsListFilters,
+    [search.query],
+  );
+
   const {
     data,
     isLoading,
@@ -91,7 +107,7 @@ export function Accounts() {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useInfiniteAccountsList({});
+  } = useInfiniteAccountsList({ filters: searchFilters });
 
   const items = useMemo(
     () => data?.pages?.flatMap((page) => page.items) ?? [],
@@ -232,6 +248,11 @@ export function Accounts() {
             onActionClick={mobileSelection.onMultiActionClick}
             onCancel={mobileSelection.clearSelection}
           />
+          <LocalSearchInput
+            value={search.value}
+            onChange={search.setValue}
+            placeholder={t("_pages:accounts.search")}
+          />
           <PrettyGrid
             data={items}
             className="accounts-grid"
@@ -243,13 +264,20 @@ export function Accounts() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <EmptyList
-                title={t("_pages:accounts.emptyTitle")}
-                text={t("_pages:accounts.empty")}
-                actionLabel={t("_pages:accounts.add")}
-                disabled={isLoading}
-                onAction={() => addAccount.openDialog()}
-              />
+              search.query ? (
+                <LocalSearchNoResults
+                  query={search.query}
+                  onClear={search.clear}
+                />
+              ) : (
+                <EmptyList
+                  title={t("_pages:accounts.emptyTitle")}
+                  text={t("_pages:accounts.empty")}
+                  actionLabel={t("_pages:accounts.add")}
+                  disabled={isLoading}
+                  onAction={() => addAccount.openDialog()}
+                />
+              )
             }
             renderComponent={(account) => {
               const actions = getActions(account);

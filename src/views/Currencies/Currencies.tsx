@@ -33,11 +33,17 @@ import {
   CurrencyCard,
   EditCurrencyDialog,
 } from "./components";
-import { MobileSelectionBar, QueryError } from "components";
+import {
+  LocalSearchInput,
+  LocalSearchNoResults,
+  MobileSelectionBar,
+  QueryError,
+} from "components";
 
 // hooks
 import {
   useInfiniteCurrenciesList,
+  useListSearch,
   CurrenciesQueryKeys,
   useMobileNavbar,
   useMobileMultiSelection,
@@ -73,6 +79,15 @@ export function Currencies() {
 
   const prefabCurrencies = useAddPrefabCurrenciesDialog();
 
+  const search = useListSearch();
+  const searchFilters = useMemo(
+    () =>
+      search.query
+        ? { ...defaultCurrenciesListFilters, name: search.query }
+        : defaultCurrenciesListFilters,
+    [search.query],
+  );
+
   const {
     data,
     isLoading,
@@ -80,7 +95,7 @@ export function Currencies() {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useInfiniteCurrenciesList({});
+  } = useInfiniteCurrenciesList({ filters: searchFilters });
 
   const items = useMemo(
     () => data?.pages?.flatMap((page) => page.items) ?? [],
@@ -220,6 +235,11 @@ export function Currencies() {
             onActionClick={mobileSelection.onMultiActionClick}
             onCancel={mobileSelection.clearSelection}
           />
+          <LocalSearchInput
+            value={search.value}
+            onChange={search.setValue}
+            placeholder={t("_pages:currencies.search")}
+          />
           <PrettyGrid
             data={items}
             className="currencies-grid full-grid"
@@ -230,14 +250,22 @@ export function Currencies() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <Empty
-                message={t("_pages:currencies.empty")}
-                iconProps={{
-                  icon: faCoins,
-                  className: "currencies-empty-icon",
-                }}
-                action={[addCurrencyAction, prefabCurrenciesAction]}
-              />
+              search.query ? (
+                <LocalSearchNoResults
+                  query={search.query}
+                  onClear={search.clear}
+                  icon={faCoins}
+                />
+              ) : (
+                <Empty
+                  message={t("_pages:currencies.empty")}
+                  iconProps={{
+                    icon: faCoins,
+                    className: "currencies-empty-icon",
+                  }}
+                  action={[addCurrencyAction, prefabCurrenciesAction]}
+                />
+              )
             }
             renderComponent={(account) => {
               const actions = getActions(account);
