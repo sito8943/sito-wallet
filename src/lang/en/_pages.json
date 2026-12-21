@@ -460,6 +460,12 @@
         "spendingRateColumn": "Spending %",
         "showSavingsRate": "Show savings %",
         "showSpendingRate": "Show spending %",
+        "byType": "Summary by type (money in and out)",
+        "categoriesLabel": "Categories or groups",
+        "categoriesPlaceholder": "Pick categories or groups",
+        "maxCategories": "Maximum 3",
+        "showTotals": "Show totals",
+        "pickCategories": "Pick up to 3 categories or groups in the filters.",
         "note": "Money in leaves out the opening balance.",
         "empty": "No movements in these months."
       }

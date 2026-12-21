@@ -1,7 +1,16 @@
-import type { MonthFlowMonthDto, UpdateDashboardCardConfigDto } from "lib";
+import type {
+  CommonTransactionCategoryDto,
+  MonthFlowMonthDto,
+  UpdateDashboardCardConfigDto,
+} from "lib";
+import { TransactionType } from "lib";
 
-import { MONTH_FLOW_WINDOWS, defaultConfig } from "./constants";
-import type { MonthFlowFormType } from "./types";
+import {
+  MONTH_FLOW_MAX_CATEGORIES,
+  MONTH_FLOW_WINDOWS,
+  defaultConfig,
+} from "./constants";
+import type { MonthFlowCategoryColumnType, MonthFlowFormType } from "./types";
 import { parseCardConfig } from "../utils";
 import { normalizeMonthChoice } from "../MonthSummary/utils";
 
@@ -10,12 +19,18 @@ export const monthKeyOf = (flow: Pick<MonthFlowMonthDto, "year" | "month">) =>
   `${flow.year}-${String(flow.month).padStart(2, "0")}`;
 
 /** No month moved any money: the card shows a message, not empty bars. */
-export const isEmptyFlow = (months: MonthFlowMonthDto[]): boolean =>
-  months.every(
-    (flow) =>
-      Math.round(flow.income * 100) === 0 &&
-      Math.round(flow.allocations * 100) === 0 &&
-      Math.round(flow.expenses * 100) === 0,
+export const isEmptyFlow = (
+  months: MonthFlowMonthDto[],
+  byType = true,
+): boolean =>
+  months.every((flow) =>
+    byType
+      ? Math.round(flow.income * 100) === 0 &&
+        Math.round(flow.allocations * 100) === 0 &&
+        Math.round(flow.expenses * 100) === 0
+      : (flow.categories ?? []).every(
+          (item) => Math.round(item.amount * 100) === 0,
+        ),
   );
 
 export const normalizeWindow = (value: unknown): number => {
@@ -34,6 +49,31 @@ export const normalizeIds = (value: unknown): number[] =>
         ),
       ].sort((left, right) => left - right)
     : [];
+
+/**
+ * Valid ids, deduped, in the user's order (the order is the column order),
+ * capped at the by-category maximum.
+ */
+export const normalizeCategoryIds = (value: unknown): number[] =>
+  Array.isArray(value)
+    ? [
+        ...new Set(
+          value.map(Number).filter((id) => Number.isInteger(id) && id > 0),
+        ),
+      ].slice(0, MONTH_FLOW_MAX_CATEGORIES)
+    : [];
+
+/** Same ids in the same order. */
+export const haveSameOrderedIds = (left: number[], right: number[]): boolean =>
+  left.length === right.length && left.every((id, i) => id === right[i]);
+
+/**
+ * The one place that maps the server's category `type` to in/out. Accepts the
+ * numeric enum (1 = In) and its name ("In"/"IN") in case it comes as text.
+ */
+export const isIncomeType = (type: unknown): boolean =>
+  type === TransactionType.In ||
+  (typeof type === "string" && type.toUpperCase() === "IN");
 
 /** Same ids, whatever the order. */
 export const haveSameIds = (left: number[], right: number[]): boolean =>
@@ -57,6 +97,101 @@ export const getSpendingRate = (
     ? null
     : (flow.expenses / flow.income) * 100;
 
+const sumRounded = (values: number[]) =>
+  values.reduce((total, value) => total + value, 0);
+
+/** Amount of one picked item in a month (0 when the server left it out). */
+export const getCategoryAmount = (
+  flow: Pick<MonthFlowMonthDto, "categories">,
+  categoryId: number,
+): number =>
+  (flow.categories ?? []).find((item) => item.categoryId === categoryId)
+    ?.amount ?? 0;
+
+/** Σ IN items. */
+export const getCategoryIncome = (
+  flow: Pick<MonthFlowMonthDto, "categories">,
+): number =>
+  sumRounded(
+    (flow.categories ?? [])
+      .filter((item) => isIncomeType(item.type))
+      .map((item) => item.amount),
+  );
+
+/** Σ OUT items. */
+export const getCategoryOutflow = (
+  flow: Pick<MonthFlowMonthDto, "categories">,
+): number =>
+  sumRounded(
+    (flow.categories ?? [])
+      .filter((item) => !isIncomeType(item.type))
+      .map((item) => item.amount),
+  );
+
+/** Σ IN items − Σ OUT items. */
+export const getCategoryProfit = (
+  flow: Pick<MonthFlowMonthDto, "categories">,
+): number => getCategoryIncome(flow) - getCategoryOutflow(flow);
+
+/** profit / ΣIN * 100; null when ΣIN rounds to 0. */
+export const getCategorySavingsRate = (
+  flow: Pick<MonthFlowMonthDto, "categories">,
+): number | null =>
+  getSavingsRate({
+    income: getCategoryIncome(flow),
+    profit: getCategoryProfit(flow),
+  });
+
+/** ΣOUT / ΣIN * 100; null when ΣIN rounds to 0. */
+export const getCategorySpendingRate = (
+  flow: Pick<MonthFlowMonthDto, "categories">,
+): number | null =>
+  getSpendingRate({
+    income: getCategoryIncome(flow),
+    expenses: getCategoryOutflow(flow),
+  });
+
+/** By-category columns, in the order the user picked them. */
+export const getCategoryColumns = (
+  categoryIds: number[],
+  categories: Pick<CommonTransactionCategoryDto, "id" | "name" | "color">[],
+  months: MonthFlowMonthDto[],
+): MonthFlowCategoryColumnType[] =>
+  categoryIds.map((categoryId) => {
+    const category = categories.find((item) => item.id === categoryId);
+    const item = months
+      .flatMap((flow) => flow.categories ?? [])
+      .find((entry) => entry.categoryId === categoryId);
+    return {
+      categoryId,
+      label: category?.name ?? `#${categoryId}`,
+      color: category?.color ?? null,
+      isIncome: isIncomeType(item?.type),
+    };
+  });
+
+/** Column totals of the in/out table (the profit is the sum of the profits). */
+export const getFlowTotals = (months: MonthFlowMonthDto[]) => ({
+  income: sumRounded(months.map((flow) => flow.income)),
+  allocations: sumRounded(months.map((flow) => flow.allocations)),
+  expenses: sumRounded(months.map((flow) => flow.expenses)),
+  profit: sumRounded(months.map((flow) => flow.profit)),
+});
+
+/** Column totals of the by-category table. */
+export const getCategoryTotals = (
+  months: MonthFlowMonthDto[],
+  categoryIds: number[],
+) => ({
+  byCategory: Object.fromEntries(
+    categoryIds.map((categoryId) => [
+      categoryId,
+      sumRounded(months.map((flow) => getCategoryAmount(flow, categoryId))),
+    ]),
+  ) as Record<number, number>,
+  profit: sumRounded(months.map(getCategoryProfit)),
+});
+
 export const formatRate = (rate: number | null, locale: string) =>
   rate === null
     ? "—"
@@ -71,6 +206,9 @@ export const CONFIG_KEYS = [
   "months",
   "accountIds",
   "excludedCategoryIds",
+  "byType",
+  "categoryIds",
+  "showTotals",
   "showFiltersAsBadge",
   "showSavingsRate",
   "showSpendingRate",
@@ -87,6 +225,9 @@ export const formToDto = (
     months: normalizeWindow(data.months),
     accountIds: normalizeIds(data.accountIds),
     excludedCategoryIds: normalizeIds(data.excludedCategoryIds),
+    byType: !!data.byType,
+    categoryIds: normalizeCategoryIds(data.categoryIds),
+    showTotals: !!data.showTotals,
     showFiltersAsBadge: !!data.showFiltersAsBadge,
     showSavingsRate: !!data.showSavingsRate,
     showSpendingRate: !!data.showSpendingRate,
@@ -108,6 +249,13 @@ export const parseFormConfig = (cfg?: string | null): MonthFlowFormType =>
       accountIds: normalizeIds(parsed.accountIds),
       excludedCategories: [],
       excludedCategoryIds: normalizeIds(parsed.excludedCategoryIds),
+      byType:
+        typeof parsed.byType === "boolean"
+          ? parsed.byType
+          : defaultConfig.byType,
+      categories: [],
+      categoryIds: normalizeCategoryIds(parsed.categoryIds),
+      showTotals: !!parsed.showTotals,
       showFiltersAsBadge: !!parsed.showFiltersAsBadge,
       showSavingsRate:
         typeof parsed.showSavingsRate === "boolean"
@@ -124,4 +272,10 @@ export const getActiveFiltersCount = (formConfig: MonthFlowFormType): number =>
   (formConfig.month !== defaultConfig.month ? 1 : 0) +
   (formConfig.months !== defaultConfig.months ? 1 : 0) +
   ((formConfig.accountIds?.length ?? 0) > 0 ? 1 : 0) +
-  ((formConfig.excludedCategoryIds?.length ?? 0) > 0 ? 1 : 0);
+  (!formConfig.byType
+    ? (formConfig.categoryIds?.length ?? 0) > 0
+      ? 1
+      : 0
+    : (formConfig.excludedCategoryIds?.length ?? 0) > 0
+      ? 1
+      : 0);

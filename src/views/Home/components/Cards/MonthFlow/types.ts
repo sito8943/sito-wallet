@@ -34,6 +34,14 @@ export interface MonthFlowFormType
   excludedCategories: CommonTransactionCategoryDto[];
   /** Categories (or groups, with their children) left out. */
   excludedCategoryIds: number[];
+  /** true: in/out summary; false: the chosen categories/groups instead. */
+  byType: boolean;
+  /** Resolved from `categoryIds` (in order); never persisted. */
+  categories: CommonTransactionCategoryDto[];
+  /** By-category mode: up to 3 categories or groups, in column order. */
+  categoryIds: number[];
+  /** Last row with the column totals. */
+  showTotals: boolean;
   /** Show the active filters as a count badge instead of chips. */
   showFiltersAsBadge: boolean;
   /** Table column: profit as a percent of income. */
@@ -42,12 +50,24 @@ export interface MonthFlowFormType
   showSpendingRate: boolean;
 }
 
+/** One by-category column: the picked item and how to show it. */
+export type MonthFlowCategoryColumnType = {
+  categoryId: number;
+  label: string;
+  /** Category colour; null falls back to the palette. */
+  color: string | null;
+  isIncome: boolean;
+};
+
 export type MonthFlowChartPropsType = {
   months: MonthFlowMonthDto[];
   currency: MonthSummaryCurrencyDto | null;
+  /** Set (non-empty) = by-category mode. */
+  columns?: MonthFlowCategoryColumnType[];
 };
 
 export type MonthFlowTablePropsType = MonthFlowChartPropsType & {
   showSavingsRate: boolean;
   showSpendingRate: boolean;
+  showTotals: boolean;
 };

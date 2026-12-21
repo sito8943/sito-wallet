@@ -24,13 +24,17 @@ import type { CommonAccountDto, CommonTransactionCategoryDto } from "lib";
 import { getTransactionCategoryDisplayName } from "lib";
 
 // constants
-import { MONTH_FLOW_KEY, MONTH_FLOW_WINDOWS } from "./constants";
+import {
+  MONTH_FLOW_KEY,
+  MONTH_FLOW_MAX_CATEGORIES,
+  MONTH_FLOW_WINDOWS,
+} from "./constants";
 
 // types
 import type { ConfigFormDialogPropsType, MonthFlowFormType } from "./types";
 
 // utils
-import { haveSameIds } from "./utils";
+import { haveSameIds, haveSameOrderedIds } from "./utils";
 
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<MonthFlowFormType>,
@@ -53,6 +57,12 @@ export const ConfigFormDialog = (
     control,
     name: "excludedCategories",
   }) as CommonTransactionCategoryDto[] | undefined;
+
+  const byType = useWatch({ control, name: "byType" }) as boolean | undefined;
+  const categoryIds = useWatch({ control, name: "categoryIds" }) as
+    number[] | undefined;
+  const pickedCategories = useWatch({ control, name: "categories" }) as
+    CommonTransactionCategoryDto[] | undefined;
 
   // Only ids are stored: resolve them to objects (fresh names, deleted
   // accounts dropped) when the dialog opens.
@@ -119,6 +129,31 @@ export const ConfigFormDialog = (
     transactionCategories.data,
   ]);
 
+  // Picked categories keep the order the user chose (it is the column order)
+  useEffect(() => {
+    if (!setValue || !transactionCategories.data) return;
+    const resolved = (categoryIds ?? [])
+      .map((id) => categoryOptions.find((item) => item.id === id))
+      .filter((item): item is CommonTransactionCategoryDto => !!item)
+      .slice(0, MONTH_FLOW_MAX_CATEGORIES);
+    const resolvedIds = resolved.map((item) => item.id);
+    if (
+      !haveSameOrderedIds(
+        resolvedIds,
+        (pickedCategories ?? []).map((item) => item.id),
+      )
+    )
+      setValue("categories", resolved);
+    if (!haveSameOrderedIds(resolvedIds, categoryIds ?? []))
+      setValue("categoryIds", resolvedIds);
+  }, [
+    categoryIds,
+    categoryOptions,
+    pickedCategories,
+    setValue,
+    transactionCategories.data,
+  ]);
+
   const monthOptions = useMonthOptions();
   const windowOptions = useMemo<Option[]>(
     () =>
@@ -155,21 +190,51 @@ export const ConfigFormDialog = (
           )
         }
       />
-      <CardCategoriesField
+      <CardToggleField
         control={control}
-        name="excludedCategories"
-        options={categoryOptions}
-        label={t("_entities:transaction.typeResume.excludedCategories.label")}
-        placeholder={t(
-          "_entities:transaction.typeResume.excludedCategories.placeholder",
-        )}
-        afterChange={(next) =>
-          setValue?.(
-            "excludedCategoryIds",
-            next.map((category) => category.id),
-          )
-        }
+        name="byType"
+        id="month-flow-by-type"
+        label={t(`${MONTH_FLOW_KEY}.byType`)}
       />
+      {byType === false ? (
+        <>
+          <CardCategoriesField
+            control={control}
+            name="categories"
+            options={categoryOptions}
+            label={t(`${MONTH_FLOW_KEY}.categoriesLabel`)}
+            placeholder={t(`${MONTH_FLOW_KEY}.categoriesPlaceholder`)}
+            afterChange={(next) => {
+              // A 4th pick is trimmed: the first three stay
+              const kept = next.slice(0, MONTH_FLOW_MAX_CATEGORIES);
+              if (kept.length !== next.length) setValue?.("categories", kept);
+              setValue?.(
+                "categoryIds",
+                kept.map((category) => category.id),
+              );
+            }}
+          />
+          <p className="month-flow-hint">
+            {t(`${MONTH_FLOW_KEY}.maxCategories`)}
+          </p>
+        </>
+      ) : (
+        <CardCategoriesField
+          control={control}
+          name="excludedCategories"
+          options={categoryOptions}
+          label={t("_entities:transaction.typeResume.excludedCategories.label")}
+          placeholder={t(
+            "_entities:transaction.typeResume.excludedCategories.placeholder",
+          )}
+          afterChange={(next) =>
+            setValue?.(
+              "excludedCategoryIds",
+              next.map((category) => category.id),
+            )
+          }
+        />
+      )}
       <CardToggleField
         control={control}
         name="showSavingsRate"
@@ -181,6 +246,12 @@ export const ConfigFormDialog = (
         name="showSpendingRate"
         id="month-flow-show-spending-rate"
         label={t(`${MONTH_FLOW_KEY}.showSpendingRate`)}
+      />
+      <CardToggleField
+        control={control}
+        name="showTotals"
+        id="month-flow-show-totals"
+        label={t(`${MONTH_FLOW_KEY}.showTotals`)}
       />
       <CardToggleField
         control={control}

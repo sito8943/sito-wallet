@@ -300,6 +300,10 @@ export default class TransactionClient extends BaseClient<
       .forEach((categoryId) => {
         searchParams.append("excludedCategoryIds", String(categoryId));
       });
+    // Not sorted: the order of `categoryIds` defines the columns
+    [...new Set(filters.categoryIds ?? [])].forEach((categoryId) => {
+      searchParams.append("categoryIds", String(categoryId));
+    });
 
     return await this.api.doQuery<MonthFlowDto>(
       `${Tables.Transactions}/month-flow?${searchParams.toString()}`,

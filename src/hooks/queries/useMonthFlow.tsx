@@ -15,13 +15,14 @@ import { TransactionsQueryKeys } from "./queryKeys/transactionsQueryKeys";
 /** The whole window in one request; keeps the last data while another loads. */
 export function useMonthFlow(
   filters: FilterMonthFlowDto,
+  enabled = true,
 ): UseQueryResult<MonthFlowDto> {
   const manager = useManager();
   const { account } = useAuth();
 
   return useQuery({
     ...TransactionsQueryKeys.monthFlow(filters),
-    enabled: !!account?.id,
+    enabled: enabled && !!account?.id,
     queryFn: () => manager.Transactions.getMonthFlow(filters),
     placeholderData: keepPreviousData,
   });

@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatRate,
+  getCategoryAmount,
+  getCategoryColumns,
+  getCategoryProfit,
+  getCategorySavingsRate,
+  getCategorySpendingRate,
+  getCategoryTotals,
+  getFlowTotals,
+  isIncomeType,
+  normalizeCategoryIds,
   getSpendingRate,
   formToDto,
   getActiveFiltersCount,
@@ -57,6 +66,10 @@ describe("MonthFlow utils", () => {
       accountIds: [5, 2, 5],
       excludedCategories: [],
       excludedCategoryIds: [9, 7],
+      byType: true,
+      categories: [],
+      categoryIds: [],
+      showTotals: false,
       showFiltersAsBadge: true,
       showSavingsRate: false,
       showSpendingRate: true,
@@ -67,9 +80,123 @@ describe("MonthFlow utils", () => {
       months: 3,
       accountIds: [2, 5],
       excludedCategoryIds: [7, 9],
+      byType: true,
+      categoryIds: [],
+      showTotals: false,
       showFiltersAsBadge: true,
       showSavingsRate: false,
       showSpendingRate: true,
+    });
+  });
+
+  it("round-trips the by-category config keeping the order, max 3", () => {
+    const base = parseFormConfig(null);
+    expect(base).toMatchObject({
+      byType: true,
+      categoryIds: [],
+      showTotals: false,
+    });
+    const dto = formToDto({
+      ...base,
+      byType: false,
+      categoryIds: [9, 3, 9, 5, 1],
+      showTotals: true,
+    });
+    const stored = JSON.parse(dto.config ?? "");
+    expect(stored).toMatchObject({
+      byType: false,
+      categoryIds: [9, 3, 5],
+      showTotals: true,
+    });
+    expect(parseFormConfig(dto.config)).toMatchObject({
+      byType: false,
+      categoryIds: [9, 3, 5],
+      showTotals: true,
+    });
+    expect(normalizeCategoryIds(["x", 4, 2, 4])).toEqual([4, 2]);
+  });
+
+  it("counts the picked categories instead of the excluded ones", () => {
+    const base = parseFormConfig(null);
+    expect(
+      getActiveFiltersCount({
+        ...base,
+        byType: false,
+        categoryIds: [1, 2],
+        excludedCategoryIds: [7],
+      }),
+    ).toBe(1);
+  });
+
+  describe("by category", () => {
+    const month = {
+      ...flow(1),
+      categories: [
+        { categoryId: 1, type: 1, amount: 200 },
+        { categoryId: 2, type: 0, amount: 50 },
+        { categoryId: 3, type: 0, amount: 30 },
+      ],
+    };
+    const noIncome = {
+      ...flow(2),
+      categories: [{ categoryId: 2, type: 0, amount: 10 }],
+    };
+
+    it("maps the type in one place", () => {
+      expect(isIncomeType(1)).toBe(true);
+      expect(isIncomeType("IN")).toBe(true);
+      expect(isIncomeType(0)).toBe(false);
+      expect(isIncomeType(undefined)).toBe(false);
+    });
+
+    it("profit is IN minus OUT", () => {
+      expect(getCategoryProfit(month)).toBe(120);
+      expect(getCategoryProfit(noIncome)).toBe(-10);
+      expect(getCategoryProfit(flow(3))).toBe(0);
+      expect(getCategoryAmount(month, 2)).toBe(50);
+      expect(getCategoryAmount(month, 99)).toBe(0);
+    });
+
+    it("rates use the IN total and dash without it", () => {
+      expect(getCategorySavingsRate(month)).toBe(60);
+      expect(getCategorySpendingRate(month)).toBe(40);
+      expect(getCategorySavingsRate(noIncome)).toBeNull();
+      expect(getCategorySpendingRate(noIncome)).toBeNull();
+    });
+
+    it("builds the columns in the picked order", () => {
+      const columns = getCategoryColumns(
+        [3, 1],
+        [
+          { id: 1, name: "Salary", color: "#00ff00" },
+          { id: 3, name: "Food", color: null },
+        ],
+        [month],
+      );
+      expect(columns).toEqual([
+        { categoryId: 3, label: "Food", color: null, isIncome: false },
+        { categoryId: 1, label: "Salary", color: "#00ff00", isIncome: true },
+      ]);
+    });
+
+    it("totals each column and the profit", () => {
+      expect(getCategoryTotals([month, noIncome], [1, 2])).toEqual({
+        byCategory: { 1: 200, 2: 60 },
+        profit: 110,
+      });
+      expect(getFlowTotals([flow(1, 100, 10, 20), flow(2, 50, 0, 70)])).toEqual(
+        { income: 150, allocations: 10, expenses: 90, profit: 50 },
+      );
+    });
+
+    it("is empty when every picked amount is zero", () => {
+      expect(isEmptyFlow([month], false)).toBe(false);
+      expect(
+        isEmptyFlow(
+          [{ ...flow(1), categories: [{ categoryId: 1, type: 1, amount: 0 }] }],
+          false,
+        ),
+      ).toBe(true);
     });
   });
 

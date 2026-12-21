@@ -35,6 +35,7 @@ import type { CardConfigOverrideType } from "../types";
 import {
   CONFIG_KEYS,
   formToDto,
+  getCategoryColumns,
   getActiveFiltersCount,
   isEmptyFlow,
   parseFormConfig,
@@ -55,6 +56,8 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
     months,
     accountIds,
     excludedCategoryIds,
+    byType: configByType,
+    categoryIds: configCategoryIds,
   } = useMemo(() => parseFormConfig(effectiveConfig), [effectiveConfig]);
   const { filters, navigator } = useCardMonth(id, configMonth, showMonthPicker);
 
@@ -65,14 +68,37 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
       month: filters.month,
       months,
       accountIds,
-      excludedCategoryIds,
+      ...(configByType
+        ? { excludedCategoryIds }
+        : { categoryIds: configCategoryIds }),
     }),
-    [filters.year, filters.month, months, accountIds, excludedCategoryIds],
+    [
+      filters.year,
+      filters.month,
+      months,
+      accountIds,
+      configByType,
+      excludedCategoryIds,
+      configCategoryIds,
+    ],
   );
-  const { data, isLoading, error } = useMonthFlow(flowFilters);
+  // By-category with nothing picked: no request, the card asks to pick some
+  const needsCategories = !configByType && configCategoryIds.length === 0;
+  const { data, isLoading, error } = useMonthFlow(
+    flowFilters,
+    !needsCategories,
+  );
 
   const accountsCommon = useAccountsCommon();
   const categoriesCommon = useTransactionCategoriesCommon();
+  const namedCategories = useMemo(
+    () =>
+      (categoriesCommon.data ?? []).map((category) => ({
+        ...category,
+        name: getTransactionCategoryDisplayName(category, t),
+      })),
+    [categoriesCommon.data, t],
+  );
 
   return (
     <DashboardCard
@@ -102,14 +128,21 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
           accounts={(accountsCommon.data ?? []).filter((account) =>
             formConfig.accountIds.includes(account.id),
           )}
-          excludedCategories={(categoriesCommon.data ?? [])
-            .filter((category) =>
-              formConfig.excludedCategoryIds.includes(category.id),
+          excludedCategories={namedCategories.filter((category) =>
+            formConfig.excludedCategoryIds.includes(category.id),
+          )}
+          byType={formConfig.byType}
+          categories={formConfig.categoryIds
+            .map((categoryId) =>
+              namedCategories.find((category) => category.id === categoryId),
             )
-            .map((category) => ({
-              ...category,
-              name: getTransactionCategoryDisplayName(category, t),
-            }))}
+            .filter(
+              (category): category is (typeof namedCategories)[number] =>
+                !!category,
+            )}
+          clearCategories={() =>
+            onSubmit({ ...formConfig, categories: [], categoryIds: [] })
+          }
           clearAccounts={() =>
             onSubmit({ ...formConfig, accounts: [], accountIds: [] })
           }
@@ -123,38 +156,54 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
         />
       )}
     >
-      {({ formConfig }) => (
-        <div className="month-flow-content">
-          {formConfig.showMonthPicker && (
-            <MonthNavigator {...navigator} locale={i18n.language} />
-          )}
-          {error ? (
-            <QueryError error={error} compact />
-          ) : !data ? null : isEmptyFlow(data.months) ? (
-            <p className="card-empty">{t(`${MONTH_FLOW_KEY}.empty`)}</p>
-          ) : (
-            <>
-              <MonthFlowChart
-                months={data.months}
-                currency={data.baseCurrency}
-              />
-              <div className="month-flow-table-wrap">
-                <MonthFlowTable
+      {({ formConfig }) => {
+        const columns = formConfig.byType
+          ? undefined
+          : getCategoryColumns(
+              formConfig.categoryIds,
+              namedCategories,
+              data?.months ?? [],
+            );
+        return (
+          <div className="month-flow-content">
+            {formConfig.showMonthPicker && (
+              <MonthNavigator {...navigator} locale={i18n.language} />
+            )}
+            {!formConfig.byType && formConfig.categoryIds.length === 0 ? (
+              <p className="card-empty">
+                {t(`${MONTH_FLOW_KEY}.pickCategories`)}
+              </p>
+            ) : error ? (
+              <QueryError error={error} compact />
+            ) : !data ? null : isEmptyFlow(data.months, formConfig.byType) ? (
+              <p className="card-empty">{t(`${MONTH_FLOW_KEY}.empty`)}</p>
+            ) : (
+              <>
+                <MonthFlowChart
                   months={data.months}
                   currency={data.baseCurrency}
-                  showSavingsRate={formConfig.showSavingsRate}
-                  showSpendingRate={formConfig.showSpendingRate}
+                  columns={columns}
                 />
-              </div>
-              <p className="month-flow-note">
-                {t(`${MONTH_FLOW_KEY}.note`)}
-                {data.missingRateCurrencyIds.length > 0 &&
-                  ` ${t(`${SUMMARY_KEY}.missingRates`)}`}
-              </p>
-            </>
-          )}
-        </div>
-      )}
+                <div className="month-flow-table-wrap">
+                  <MonthFlowTable
+                    months={data.months}
+                    currency={data.baseCurrency}
+                    showSavingsRate={formConfig.showSavingsRate}
+                    showSpendingRate={formConfig.showSpendingRate}
+                    showTotals={formConfig.showTotals}
+                    columns={columns}
+                  />
+                </div>
+                <p className="month-flow-note">
+                  {t(`${MONTH_FLOW_KEY}.note`)}
+                  {data.missingRateCurrencyIds.length > 0 &&
+                    ` ${t(`${SUMMARY_KEY}.missingRates`)}`}
+                </p>
+              </>
+            )}
+          </div>
+        );
+      }}
     </DashboardCard>
   );
 };

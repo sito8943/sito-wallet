@@ -23,7 +23,7 @@ import type { MonthFlowChartPropsType } from "./types";
 // utils
 import { cssVar } from "../BalanceHistory/BalanceChart/utils";
 import { formatMonthLabel } from "../SavingsProjection/utils";
-import { monthKeyOf } from "./utils";
+import { getCategoryAmount, monthKeyOf } from "./utils";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
@@ -31,7 +31,7 @@ const SECTIONS_KEY = "_pages:home.dashboard.monthSummary.sections";
 
 /** Three bars per month: money in, allocations and expenses. */
 export const MonthFlowChart = (props: MonthFlowChartPropsType) => {
-  const { months, currency } = props;
+  const { months, currency, columns } = props;
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const symbol = currency?.symbol ?? "";
@@ -46,6 +46,25 @@ export const MonthFlowChart = (props: MonthFlowChartPropsType) => {
 
   const data = useMemo<ChartData<"bar">>(() => {
     const bar = { borderRadius: 4, maxBarThickness: 18 };
+    const labels = months.map((flow) =>
+      formatMonthLabel(monthKeyOf(flow), locale),
+    );
+    // By-category: one bar per picked item, its own colour when it has one
+    if (columns?.length) {
+      const fallbackColors = [incomeColor, allocationsColor, expensesColor];
+      return {
+        labels,
+        datasets: columns.map((column, index) => ({
+          ...bar,
+          label: column.label,
+          data: months.map((flow) =>
+            getCategoryAmount(flow, column.categoryId),
+          ),
+          backgroundColor:
+            column.color ?? fallbackColors[index % fallbackColors.length],
+        })),
+      };
+    }
     return {
       labels: months.map((flow) => formatMonthLabel(monthKeyOf(flow), locale)),
       datasets: [
@@ -69,7 +88,15 @@ export const MonthFlowChart = (props: MonthFlowChartPropsType) => {
         },
       ],
     };
-  }, [months, locale, t, incomeColor, allocationsColor, expensesColor]);
+  }, [
+    months,
+    columns,
+    locale,
+    t,
+    incomeColor,
+    allocationsColor,
+    expensesColor,
+  ]);
 
   const options = useMemo<ChartOptions<"bar">>(
     () => ({

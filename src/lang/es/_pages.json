@@ -460,6 +460,12 @@
         "spendingRateColumn": "% gasto",
         "showSavingsRate": "Mostrar % de ahorro",
         "showSpendingRate": "Mostrar % de gasto",
+        "byType": "Resumen por tipo (entradas y salidas)",
+        "categoriesLabel": "Categorías o grupos",
+        "categoriesPlaceholder": "Elige categorías o grupos",
+        "maxCategories": "Máximo 3",
+        "showTotals": "Mostrar totales",
+        "pickCategories": "Elige hasta 3 categorías o grupos en los filtros.",
         "note": "Las entradas no incluyen el saldo inicial.",
         "empty": "No hay movimientos en estos meses."
       }
