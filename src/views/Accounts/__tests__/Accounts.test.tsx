@@ -63,12 +63,20 @@ vi.mock("../../Transactions/components/AddTransactionDialog", () => ({
 }));
 
 vi.mock("components", () => ({
+  LocalSearchInput: () => null,
+  LocalSearchNoResults: () => null,
   EmptyList: () => null,
   MobileSelectionBar: () => null,
   QueryError: () => null,
 }));
 
 vi.mock("hooks", () => ({
+  useListSearch: () => ({
+    value: "",
+    setValue: vi.fn(),
+    query: "",
+    clear: vi.fn(),
+  }),
   useInfiniteAccountsList,
   AccountsQueryKeys: { all: () => ({ queryKey: ["accounts"] }) },
   useMobileNavbar: vi.fn(),
@@ -117,7 +125,9 @@ describe("Accounts page", () => {
 
     render(<Accounts />);
 
-    expect(useInfiniteAccountsList).toHaveBeenCalledWith({});
+    expect(useInfiniteAccountsList).toHaveBeenCalledWith({
+      filters: expect.not.objectContaining({ includeLastTransactions: true }),
+    });
     expect(screen.getByTestId("account-card")).toBeInTheDocument();
   });
 

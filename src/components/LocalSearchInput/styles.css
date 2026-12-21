@@ -1,0 +1,26 @@
+@reference "../../styles/variables.css";
+
+.local-search {
+  @apply relative mb-4 w-full;
+}
+
+.local-search__control {
+  @apply !pr-16 !pl-9;
+}
+
+/* Native "x" of type=search duplicates our clear button. */
+.local-search__control::-webkit-search-cancel-button {
+  @apply appearance-none;
+}
+
+.local-search__icon {
+  @apply pointer-events-none absolute top-3.5 left-3.5 text-text-muted;
+}
+
+.local-search__clear {
+  @apply absolute top-1/2 right-2 -translate-y-1/2;
+}
+
+.local-search__hotkey {
+  @apply pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded-md border border-border px-1.5 py-0.5 text-xs text-text-muted;
+}

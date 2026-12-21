@@ -8,3 +8,4 @@ export * from "./WeeklyTransactionsDialog";
 export * from "./ReceiptScanFab";
 export * from "./RecentTransactionsDialog";
 export * from "./TransactionContextMenu";
+export * from "./PriceHistoryDialog";

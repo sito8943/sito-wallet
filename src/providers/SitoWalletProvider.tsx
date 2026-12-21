@@ -21,6 +21,7 @@ import { FeatureFlagsProvider } from "./FeatureFlags/FeatureFlagsProvider";
 import { ConsentProvider } from "./Consent";
 import { FeatureUsageProvider } from "./FeatureUsage";
 import { NotificationsProvider } from "./Notifications";
+import { LocalSearchProvider } from "./LocalSearch";
 import { OnlineStatusSyncProvider } from "./OnlineStatusSyncProvider";
 import { ProfileLanguageSyncProvider } from "./ProfileLanguageSyncProvider";
 import { DeviceRegistrationProvider } from "./DeviceRegistrationProvider";
@@ -106,7 +107,9 @@ export const SitoWalletProvider = ({ children }: BasicProviderPropTypes) => {
                       <ConsentProvider>
                         <FeatureUsageProvider>
                           <NotificationsProvider>
-                            {children}
+                            <LocalSearchProvider>
+                              {children}
+                            </LocalSearchProvider>
                           </NotificationsProvider>
                         </FeatureUsageProvider>
                       </ConsentProvider>

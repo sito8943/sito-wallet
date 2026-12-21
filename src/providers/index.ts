@@ -8,6 +8,7 @@ export * from "./QueryPersistence";
 export * from "./FeatureFlags/";
 export * from "./Consent";
 export * from "./FeatureUsage";
+export * from "./LocalSearch";
 export {
   BottomNavActionProvider,
   useBottomNavAction,

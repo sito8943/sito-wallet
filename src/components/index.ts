@@ -29,6 +29,7 @@ export * from "./EntityAvatar";
 export * from "./ActivityItem";
 export * from "./Switch";
 export * from "./InfoTooltip";
+export * from "./LocalSearchInput";
 export * from "./FieldWithInfo";
 export * from "./DelayedLoading";
 export * from "./EmptyList";

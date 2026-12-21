@@ -24,6 +24,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   SubscriptionsQueryKeys,
   useInfiniteSubscriptionsList,
+  useListSearch,
   useMobileMultiSelection,
   useMobileNavbar,
   useSwipeDeleteState,
@@ -31,7 +32,13 @@ import {
 import { useAddSubscriptionBillingLogDialog } from "./hooks";
 
 // components
-import { EmptyList, MobileSelectionBar, QueryError } from "components";
+import {
+  EmptyList,
+  LocalSearchInput,
+  LocalSearchNoResults,
+  MobileSelectionBar,
+  QueryError,
+} from "components";
 import {
   AddSubscriptionBillingLogDialog,
   SubscriptionCard,
@@ -66,6 +73,15 @@ export function Subscriptions() {
   const subscriptionsClient =
     "Subscriptions" in manager ? manager.Subscriptions : null;
 
+  const search = useListSearch();
+  const searchFilters = useMemo(
+    () =>
+      search.query
+        ? { ...defaultSubscriptionsListFilters, name: search.query }
+        : defaultSubscriptionsListFilters,
+    [search.query],
+  );
+
   const {
     data,
     isLoading,
@@ -73,7 +89,7 @@ export function Subscriptions() {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useInfiniteSubscriptionsList({});
+  } = useInfiniteSubscriptionsList({ filters: searchFilters });
 
   const items = useMemo(
     () => data?.pages?.flatMap((page) => page.items) ?? [],
@@ -224,6 +240,11 @@ export function Subscriptions() {
             onActionClick={mobileSelection.onMultiActionClick}
             onCancel={mobileSelection.clearSelection}
           />
+          <LocalSearchInput
+            value={search.value}
+            onChange={search.setValue}
+            placeholder={t("_pages:subscriptions.search")}
+          />
           <PrettyGrid
             data={items}
             className="full-grid subscriptions-grid"
@@ -234,13 +255,20 @@ export function Subscriptions() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <EmptyList
-                title={t("_pages:subscriptions.emptyTitle")}
-                text={t("_pages:subscriptions.empty")}
-                actionLabel={t("_pages:subscriptions.add")}
-                disabled={isLoading || !subscriptionsClient}
-                onAction={() => navigate(AppRoutes.subscriptionNew)}
-              />
+              search.query ? (
+                <LocalSearchNoResults
+                  query={search.query}
+                  onClear={search.clear}
+                />
+              ) : (
+                <EmptyList
+                  title={t("_pages:subscriptions.emptyTitle")}
+                  text={t("_pages:subscriptions.empty")}
+                  actionLabel={t("_pages:subscriptions.add")}
+                  disabled={isLoading || !subscriptionsClient}
+                  onAction={() => navigate(AppRoutes.subscriptionNew)}
+                />
+              )
             }
             renderComponent={(subscription) => {
               const actions = getActions(subscription);

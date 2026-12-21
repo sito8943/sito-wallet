@@ -56,6 +56,12 @@ vi.mock("@sito/dashboard", async (importOriginal) => ({
 }));
 
 vi.mock("hooks", () => ({
+  useListSearch: () => ({
+    value: "",
+    setValue: vi.fn(),
+    query: "",
+    clear: vi.fn(),
+  }),
   SubscriptionsQueryKeys: { all: () => ({ queryKey: ["subscriptions"] }) },
   useInfiniteSubscriptionsList: () => ({
     data: { pages: [] },
@@ -73,6 +79,8 @@ vi.mock("providers", () => ({
 }));
 
 vi.mock("components", () => ({
+  LocalSearchInput: () => null,
+  LocalSearchNoResults: () => null,
   EmptyList: () => null,
   MobileSelectionBar: () => null,
   QueryError: () => null,

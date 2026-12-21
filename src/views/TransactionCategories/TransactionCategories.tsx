@@ -33,11 +33,17 @@ import {
   TransactionCategoryCard,
   EditTransactionCategoryDialog,
 } from "./components";
-import { MobileSelectionBar, QueryError } from "components";
+import {
+  LocalSearchInput,
+  LocalSearchNoResults,
+  MobileSelectionBar,
+  QueryError,
+} from "components";
 
 // hooks
 import {
   useInfiniteTransactionCategoriesList,
+  useListSearch,
   TransactionCategoriesQueryKeys,
   useMobileNavbar,
   useMobileMultiSelection,
@@ -74,6 +80,15 @@ export function TransactionCategories() {
 
   const prefabCategories = useAddPrefabCategoriesDialog();
 
+  const search = useListSearch();
+  const searchFilters = useMemo(
+    () =>
+      search.query
+        ? { ...defaultTransactionCategoriesListFilters, name: search.query }
+        : defaultTransactionCategoriesListFilters,
+    [search.query],
+  );
+
   const {
     data,
     isLoading,
@@ -81,7 +96,7 @@ export function TransactionCategories() {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useInfiniteTransactionCategoriesList({});
+  } = useInfiniteTransactionCategoriesList({ filters: searchFilters });
 
   const items = useMemo(
     () => data?.pages?.flatMap((page) => page.items) ?? [],
@@ -230,6 +245,11 @@ export function TransactionCategories() {
             onActionClick={mobileSelection.onMultiActionClick}
             onCancel={mobileSelection.clearSelection}
           />
+          <LocalSearchInput
+            value={search.value}
+            onChange={search.setValue}
+            placeholder={t("_pages:transactionCategories.search")}
+          />
           <PrettyGrid
             data={items}
             className="full-grid transaction-categories-grid"
@@ -240,14 +260,25 @@ export function TransactionCategories() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <Empty
-                message={t("_pages:transactionCategories.empty")}
-                iconProps={{
-                  icon: faTags,
-                  className: "transaction-categories-empty-icon",
-                }}
-                action={[addTransactionCategoryAction, prefabCategoriesAction]}
-              />
+              search.query ? (
+                <LocalSearchNoResults
+                  query={search.query}
+                  onClear={search.clear}
+                  icon={faTags}
+                />
+              ) : (
+                <Empty
+                  message={t("_pages:transactionCategories.empty")}
+                  iconProps={{
+                    icon: faTags,
+                    className: "transaction-categories-empty-icon",
+                  }}
+                  action={[
+                    addTransactionCategoryAction,
+                    prefabCategoriesAction,
+                  ]}
+                />
+              )
             }
             renderComponent={(transactionCategory) => {
               const actions = getActions(transactionCategory);

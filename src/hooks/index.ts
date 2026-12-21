@@ -13,3 +13,4 @@ export * from "./useInvalidateCatalogs";
 export * from "./useCopyToClipboard";
 export * from "./useCounterpartOffer";
 export * from "./useEscapeToLeave";
+export * from "./useListSearch";

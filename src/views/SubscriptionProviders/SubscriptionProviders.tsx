@@ -26,6 +26,7 @@ import {
 import {
   SubscriptionProvidersQueryKeys,
   useInfiniteSubscriptionProvidersList,
+  useListSearch,
   useMobileMultiSelection,
   useMobileNavbar,
   useSwipeDeleteState,
@@ -34,7 +35,12 @@ import {
   useCounterpartAction,
   useDeleteCounterpart,
 } from "hooks";
-import { MobileSelectionBar, QueryError } from "components";
+import {
+  LocalSearchInput,
+  LocalSearchNoResults,
+  MobileSelectionBar,
+  QueryError,
+} from "components";
 import { useManager, useRegisterBottomNavAction } from "providers";
 
 import type {
@@ -72,6 +78,15 @@ export function SubscriptionProviders() {
 
   const prefabSubscriptionProviders = useAddPrefabSubscriptionProvidersDialog();
 
+  const search = useListSearch();
+  const searchFilters = useMemo(
+    () =>
+      search.query
+        ? { ...defaultSubscriptionProvidersListFilters, name: search.query }
+        : defaultSubscriptionProvidersListFilters,
+    [search.query],
+  );
+
   const {
     data,
     isLoading,
@@ -79,7 +94,7 @@ export function SubscriptionProviders() {
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-  } = useInfiniteSubscriptionProvidersList({});
+  } = useInfiniteSubscriptionProvidersList({ filters: searchFilters });
 
   const items = useMemo(
     () => data?.pages?.flatMap((page) => page.items) ?? [],
@@ -277,6 +292,11 @@ export function SubscriptionProviders() {
             onActionClick={mobileSelection.onMultiActionClick}
             onCancel={mobileSelection.clearSelection}
           />
+          <LocalSearchInput
+            value={search.value}
+            onChange={search.setValue}
+            placeholder={t("_pages:subscriptionProviders.search")}
+          />
           <PrettyGrid
             data={items}
             className="full-grid subscription-providers-grid"
@@ -287,17 +307,25 @@ export function SubscriptionProviders() {
               void fetchNextPage();
             }}
             emptyComponent={
-              <Empty
-                message={t("_pages:subscriptionProviders.empty")}
-                iconProps={{
-                  icon: faBuilding,
-                  className: "subscription-providers-empty-icon",
-                }}
-                action={[
-                  addSubscriptionProviderAction,
-                  prefabSubscriptionProvidersAction,
-                ]}
-              />
+              search.query ? (
+                <LocalSearchNoResults
+                  query={search.query}
+                  onClear={search.clear}
+                  icon={faBuilding}
+                />
+              ) : (
+                <Empty
+                  message={t("_pages:subscriptionProviders.empty")}
+                  iconProps={{
+                    icon: faBuilding,
+                    className: "subscription-providers-empty-icon",
+                  }}
+                  action={[
+                    addSubscriptionProviderAction,
+                    prefabSubscriptionProvidersAction,
+                  ]}
+                />
+              )
             }
             renderComponent={(subscriptionProvider) => {
               const actions = getActions(subscriptionProvider);
