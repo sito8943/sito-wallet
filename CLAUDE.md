@@ -12,7 +12,7 @@ Consumes `@sito/dashboard-app` and `@sito/dashboard`.
 
 - `../shared-docs/SUMMARY.md`: MUST read first before writing code or proposing a plan that touches dashboard/dashboard-app tables, forms, layout, theme or translations. Full `../shared-docs/*` (README, usage-guide, getting-started, table-guide, table-state, style-customization, translations-reference, `app/*`) only when the summary points there or isn't enough.
 - `../ARCHITECTURE_RULES.md`: MUST read before adding a module/feature, moving files, or changing providers/routing.
-- `AGENTS.md`: MUST read before UI/styling, icons, form dialogs, offline/IndexedDB or sync changes (full tables and examples).
+- `AGENTS.md` (short index) → `docs/agents/{styling,icons,offline,form-dialogs}.md`: MUST read the matching page before UI/styling, icons, form dialogs, offline/IndexedDB or sync changes (full tables and examples).
 - `STYLE_GUIDE.md`: MUST read before creating/changing CSS, tokens or component styles.
 
 ## Stack
