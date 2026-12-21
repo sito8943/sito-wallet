@@ -4,10 +4,15 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { AutocompleteInput, SelectInput } from "@sito/dashboard";
+import { SelectInput } from "@sito/dashboard";
 
 // components
-import { CardConfigFormDialog, CardToggleField } from "../ConfigDialog";
+import {
+  CardAccountField,
+  CardCategoriesField,
+  CardConfigFormDialog,
+  CardToggleField,
+} from "../ConfigDialog";
 
 // hooks
 import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
@@ -15,7 +20,7 @@ import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/use
 
 // lib
 import type { CommonTransactionCategoryDto } from "lib";
-import { Tables, getTransactionCategoryDisplayName } from "lib";
+import { getTransactionCategoryDisplayName } from "lib";
 
 // types
 import {
@@ -90,58 +95,25 @@ export const ConfigFormDialog = (
           />
         )}
       />
-      <Controller
+      <CardAccountField
         control={control}
         name="account"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <AutocompleteInput
-            value={value ?? null}
-            multiple={false}
-            label={t("_entities:transaction.account.label")}
-            autoComplete={`${Tables.Accounts}-${t(
-              "_entities:transaction.account.label",
-            )}`}
-            onChange={(nextValue) => onChange(nextValue)}
-            options={[
-              {
-                id: "",
-                value: t("_entities:transaction.account.placeholder"),
-              },
-              ...(accounts ?? []),
-            ]}
-            containerClassName="dashboard-card-autocomplete-full"
-            {...rest}
-          />
-        )}
+        accounts={accounts ?? []}
       />
-      <Controller
+      <CardCategoriesField
         control={control}
         name="categories"
-        render={({ field: { value, onChange, ...rest } }) => (
-          <AutocompleteInput
-            value={value ?? []}
-            multiple
-            label={t("_pages:home.dashboard.lastTransactions.categoriesLabel")}
-            placeholder={t(
-              "_pages:home.dashboard.lastTransactions.categoriesPlaceholder",
-            )}
-            autoComplete={`${Tables.Transactions}-${t(
-              "_pages:home.dashboard.lastTransactions.categoriesLabel",
-            )}`}
-            onChange={(nextValue) => {
-              const nextCategories =
-                (nextValue as CommonTransactionCategoryDto[] | null) ?? [];
-              onChange(nextCategories);
-              setValue?.(
-                "categoryIds",
-                nextCategories.map((category) => category.id),
-              );
-            }}
-            options={categoryOptions}
-            containerClassName="dashboard-card-autocomplete-full"
-            {...rest}
-          />
+        options={categoryOptions}
+        label={t("_pages:home.dashboard.lastTransactions.categoriesLabel")}
+        placeholder={t(
+          "_pages:home.dashboard.lastTransactions.categoriesPlaceholder",
         )}
+        afterChange={(categories) =>
+          setValue?.(
+            "categoryIds",
+            categories.map((category) => category.id),
+          )
+        }
       />
       <CardToggleField
         control={control}

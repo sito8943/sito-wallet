@@ -7,6 +7,10 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
+vi.mock("lib", () => ({
+  Tables: { Accounts: "accounts", Transactions: "transactions" },
+}));
+
 vi.mock("@sito/dashboard-app", () => ({
   FormDialog: ({
     title,
@@ -24,6 +28,24 @@ vi.mock("@sito/dashboard-app", () => ({
 }));
 
 vi.mock("@sito/dashboard", () => ({
+  AutocompleteInput: ({
+    label,
+    options,
+    onChange,
+  }: {
+    label: string;
+    options: { id: string | number; name?: string; value?: string }[];
+    onChange: (value: unknown) => void;
+  }) => (
+    <div>
+      <span>{label}</span>
+      {options.map((o) => (
+        <button key={o.id} onClick={() => onChange([o])}>
+          {o.name ?? o.value}
+        </button>
+      ))}
+    </div>
+  ),
   CheckInput: ({
     id,
     label,
@@ -72,11 +94,17 @@ vi.mock("@sito/dashboard", () => ({
   ),
 }));
 
+import { CardCategoriesField } from "../CardCategoriesField";
 import { CardConfigFormDialog } from "../CardConfigFormDialog";
 import { CardSelectField } from "../CardSelectField";
 import { CardToggleField } from "../CardToggleField";
 
-type FormType = { flag: boolean; count: number; kind: string };
+type FormType = {
+  flag: boolean;
+  count: number;
+  kind: string;
+  categories: { id: number; name: string }[];
+};
 
 const OPTIONS = [
   { id: 1, value: "one" },
@@ -85,7 +113,7 @@ const OPTIONS = [
 
 const Harness = ({ afterChange }: { afterChange?: (v: unknown) => void }) => {
   const form = useForm<FormType>({
-    defaultValues: { flag: false, count: 1, kind: "a" },
+    defaultValues: { flag: false, count: 1, kind: "a", categories: [] },
   });
   const values = form.watch();
   return (
@@ -139,5 +167,25 @@ describe("card config dialog shell and fields", () => {
     });
     expect(screen.getByTestId("values").textContent).toContain('"count":2');
     expect(afterChange).toHaveBeenCalledWith(2);
+  });
+
+  it("lists categories and reports the picked ones", () => {
+    const afterChange = vi.fn();
+    const Cats = () => {
+      const form = useForm<FormType>({ defaultValues: { categories: [] } });
+      return (
+        <CardCategoriesField
+          control={form.control}
+          name="categories"
+          label="Categories"
+          placeholder="Pick"
+          options={[{ id: 7, name: "Food" } as never]}
+          afterChange={afterChange}
+        />
+      );
+    };
+    render(<Cats />);
+    fireEvent.click(screen.getByText("Food"));
+    expect(afterChange).toHaveBeenCalledWith([{ id: 7, name: "Food" }]);
   });
 });

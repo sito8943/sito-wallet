@@ -1,3 +1,4 @@
+import type { CommonTransactionCategoryDto } from "lib";
 import type { ReactNode } from "react";
 import type { Control, FieldValues, Path } from "react-hook-form";
 import type { Option } from "@sito/dashboard";
@@ -30,3 +31,20 @@ export type CardSelectFieldPropsType<TForm extends FieldValues> =
     /** Runs after the form value changed (e.g. to reset dependent fields). */
     afterChange?: (value: string | number) => void;
   };
+
+export type CardAccountFieldPropsType<TForm extends FieldValues> = {
+  control?: Control<TForm>;
+  name: Path<TForm>;
+  /** Common accounts; an empty "any account" choice is added in front. */
+  accounts: Option[];
+};
+
+export type CardCategoriesFieldPropsType<TForm extends FieldValues> = {
+  control?: Control<TForm>;
+  name: Path<TForm>;
+  options: CommonTransactionCategoryDto[];
+  label: string;
+  placeholder: string;
+  /** Runs after the picked categories changed (e.g. to sync their ids). */
+  afterChange?: (categories: CommonTransactionCategoryDto[]) => void;
+};
