@@ -17,13 +17,13 @@ Por eso wallet llega a app-core a través de dashboard-app, no con una migració
 
 ## Tareas (wallet, tras 1.0.0)
 
-- [ ] Subir `@sito/dashboard-app` a `1.0.0` exacto y añadir `@sito/app-core` exacto (la misma que pida dashboard-app).
-- [ ] Cambiar todo símbolo de tabla importado de `@sito/dashboard-app` a `@sito/dashboard` o `@sito/dashboard-app/table` (grep de imports).
-- [ ] Ajustar a los nombres que exporte 1.0.0 (`useAuth`, `ThemeProvider`…) según su guía de migración en el README.
+- [x] Subir `@sito/dashboard-app` a `1.0.0` exacto y añadir `@sito/app-core` exacto (la misma que pida dashboard-app).
+- [x] Cambiar todo símbolo de tabla importado de `@sito/dashboard-app` a `@sito/dashboard` o `@sito/dashboard-app/table` (grep de imports).
+- [x] Ajustar a los nombres que exporte 1.0.0 (`useAuth`, `ThemeProvider`…) según su guía de migración en el README.
 - [x] `src/providers/FeatureUsage/FeatureUsageProvider.tsx` → `ConsentGatedUsageProvider` de `@sito/app-core/usage` (no `/react`: alpha.2 lo exporta ahí) con `allowed = analytics === true` desde `useConsent`; `PageUsageTracker` se queda en wallet como `children`.
-- [ ] Revisar que la sesión y el tema existentes sobreviven (claves de `localStorage` que use dashboard-app hoy).
-- [ ] `npm run build`, tests, prueba manual: badge de filtros, export/import, diálogos CRUD, sign-in/out.
-- [ ] Release según `sito-release`.
+- [x] Revisar que la sesión y el tema existentes sobreviven (claves de `localStorage` que use dashboard-app hoy).
+- [x] `npm run build`, tests, prueba manual: badge de filtros, export/import, diálogos CRUD, sign-in/out.
+- [x] Release según `sito-release`.
 
 ## Alternativa si dashboard-app se retrasa
 
