@@ -4,8 +4,10 @@ import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
 import type { Option } from "@sito/dashboard";
-import { FormDialog } from "components/FormDialog";
 import { AutocompleteInput } from "@sito/dashboard";
+
+// components
+import { CardConfigFormDialog } from "../ConfigDialog";
 
 // hooks
 import { useGoalsList } from "../../../../../hooks/queries/useGoalsList";
@@ -19,7 +21,6 @@ import { ACTIVE_GOALS_FILTERS } from "./constants";
 // types
 import type { ConfigFormDialogPropsType, GoalsCardFormType } from "./types";
 
-import "../styles.css";
 import "./styles.css";
 
 export const ConfigFormDialog = (
@@ -38,7 +39,10 @@ export const ConfigFormDialog = (
   );
 
   return (
-    <FormDialog title={t("_pages:home.dashboard.goals.configTitle")} {...props}>
+    <CardConfigFormDialog
+      title={t("_pages:home.dashboard.goals.configTitle")}
+      {...props}
+    >
       <div className="goals-card-config">
         <Controller
           control={control}
@@ -60,6 +64,6 @@ export const ConfigFormDialog = (
           )}
         />
       </div>
-    </FormDialog>
+    </CardConfigFormDialog>
   );
 };
