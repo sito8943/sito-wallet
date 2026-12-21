@@ -151,8 +151,8 @@ export const MonthFlowTable = (props: MonthFlowTablePropsType) => {
       <thead>
         <tr>
           <th scope="col">{t(`${MONTH_FLOW_KEY}.monthColumn`)}</th>
-          <th scope="col">{t(`${SUMMARY_KEY}.sections.income`)}</th>
-          <th scope="col">{t(`${SUMMARY_KEY}.sections.expenses`)}</th>
+          <th scope="col">{t(`${MONTH_FLOW_KEY}.inColumn`)}</th>
+          <th scope="col">{t(`${MONTH_FLOW_KEY}.outColumn`)}</th>
           <th scope="col">{t(`${SUMMARY_KEY}.profit`)}</th>
           {showSavingsRate && (
             <th scope="col">{t(`${MONTH_FLOW_KEY}.savingsRateColumn`)}</th>

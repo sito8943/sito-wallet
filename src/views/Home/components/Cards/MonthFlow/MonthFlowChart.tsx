@@ -27,7 +27,7 @@ import { getOutflow, getCategoryAmount, monthKeyOf } from "./utils";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
-const SECTIONS_KEY = "_pages:home.dashboard.monthSummary.sections";
+import { MONTH_FLOW_KEY } from "./constants";
 
 /** Two bars per month: money in and money out (allocations + expenses). */
 export const MonthFlowChart = (props: MonthFlowChartPropsType) => {
@@ -70,13 +70,13 @@ export const MonthFlowChart = (props: MonthFlowChartPropsType) => {
       datasets: [
         {
           ...bar,
-          label: t(`${SECTIONS_KEY}.income`),
+          label: t(`${MONTH_FLOW_KEY}.inColumn`),
           data: months.map((flow) => flow.income),
           backgroundColor: incomeColor,
         },
         {
           ...bar,
-          label: t(`${SECTIONS_KEY}.expenses`),
+          label: t(`${MONTH_FLOW_KEY}.outColumn`),
           data: months.map(getOutflow),
           backgroundColor: expensesColor,
         },

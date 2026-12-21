@@ -456,6 +456,8 @@
         "monthsOption_one": "{{count}} mes",
         "monthsOption_other": "{{count}} meses",
         "monthColumn": "Mes",
+        "inColumn": "Entradas",
+        "outColumn": "Salidas",
         "savingsRateColumn": "% ahorro",
         "spendingRateColumn": "% gasto",
         "showSavingsRate": "Mostrar % de ahorro",

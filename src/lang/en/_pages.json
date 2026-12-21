@@ -456,6 +456,8 @@
         "monthsOption_one": "{{count}} month",
         "monthsOption_other": "{{count}} months",
         "monthColumn": "Month",
+        "inColumn": "Money in",
+        "outColumn": "Money out",
         "savingsRateColumn": "Savings %",
         "spendingRateColumn": "Spending %",
         "showSavingsRate": "Show savings %",
