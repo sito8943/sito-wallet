@@ -22,6 +22,11 @@ import { AccountsBlock } from "./AccountsBlock";
 import { WeeklyBars } from "./WeeklyBars";
 import { DashboardCard } from "../DashboardCard";
 import { resolveCardConfig } from "../utils";
+import {
+  isMonthValue,
+  isPeriodValue,
+  usePersistedCardState,
+} from "../usePersistedCardState";
 
 // lib
 import type { MonthSummaryPeriod } from "lib";
@@ -72,19 +77,24 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
     showPeriodPicker,
   } = useMemo(() => parseFormConfig(effectiveConfig), [effectiveConfig]);
 
-  // In-card picker state (not persisted); reset when the config values change.
+  // In-card picker state (kept across reloads); reset when the config values change.
   const configKey = `${configPeriod}|${configMonth}`;
-  const [pickerKey, setPickerKey] = useState(configKey);
-  const [pickerMonth, setPickerMonth] = useState<MonthSummaryMonthType>(() =>
-    resolveMonth(configMonth),
-  );
+  const [pickerMonth, setPickerMonth] =
+    usePersistedCardState<MonthSummaryMonthType>(
+      id,
+      "month",
+      configKey,
+      () => resolveMonth(configMonth),
+      isMonthValue,
+    );
   const [pickerPeriod, setPickerPeriod] =
-    useState<MonthSummaryPeriod>(configPeriod);
-  if (pickerKey !== configKey) {
-    setPickerKey(configKey);
-    setPickerMonth(resolveMonth(configMonth));
-    setPickerPeriod(configPeriod);
-  }
+    usePersistedCardState<MonthSummaryPeriod>(
+      id,
+      "period",
+      configKey,
+      () => configPeriod,
+      isPeriodValue,
+    );
 
   const period = showPeriodPicker ? pickerPeriod : configPeriod;
   const filters = useMemo(
@@ -145,8 +155,8 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
                 value={pickerMonth}
                 locale={i18n.language}
                 canGoNext={!isCurrentOrFutureMonth(pickerMonth)}
-                onPrevious={() => setPickerMonth((v) => shiftMonth(v, -1))}
-                onNext={() => setPickerMonth((v) => shiftMonth(v, 1))}
+                onPrevious={() => setPickerMonth(shiftMonth(pickerMonth, -1))}
+                onNext={() => setPickerMonth(shiftMonth(pickerMonth, 1))}
               />
               <PeriodChips value={pickerPeriod} onChange={setPickerPeriod} />
             </>

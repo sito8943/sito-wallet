@@ -129,6 +129,8 @@ export const config = {
     defaults: featureFlagsDefaults,
   },
   tableOptions: "sito-wallet:table-options",
+  /** In-card filters of the Home cards (month, period, grouping). */
+  cardState: "sito-wallet:card-state",
   /** Consent for optional technologies (cookie banner). */
   consent: {
     storageKey: VITE_ACCEPT_COOKIE || "consent_wallet",
