@@ -30,6 +30,7 @@ import { useManager, useRegisterBottomNavAction } from "providers";
 import {
   AddPrefabCategoriesDialog,
   AddTransactionCategoryDialog,
+  CategoryGroupedList,
   TransactionCategoryCard,
   EditTransactionCategoryDialog,
   MoveToGroupDialog,
@@ -99,6 +100,15 @@ export function TransactionCategories() {
     isFetchingNextPage,
     fetchNextPage,
   } = useInfiniteTransactionCategoriesList({ filters: searchFilters });
+
+  // Grouping needs every category: a leaf can sit on a later page than its
+  // group. The list is small, so load all pages up front. With a search the
+  // list stays flat (a match may not come with its group) and pages on scroll.
+  const groupedView = !search.query;
+  useEffect(() => {
+    if (!groupedView || !hasNextPage || isFetchingNextPage) return;
+    void fetchNextPage();
+  }, [groupedView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const items = useMemo(
     () => data?.pages?.flatMap((page) => page.items) ?? [],
@@ -228,6 +238,59 @@ export function TransactionCategories() {
     useCallback(() => openAddCategoryRef.current(), []),
   );
 
+  const emptyComponent = search.query ? (
+    <LocalSearchNoResults
+      query={search.query}
+      onClear={search.clear}
+      icon={faTags}
+    />
+  ) : (
+    <Empty
+      message={t("_pages:transactionCategories.empty")}
+      iconProps={{
+        icon: faTags,
+        className: "transaction-categories-empty-icon",
+      }}
+      action={[addTransactionCategoryAction, prefabCategoriesAction]}
+    />
+  );
+
+  const renderCard = (transactionCategory: TransactionCategoryDto) => {
+    const actions = getActions(transactionCategory);
+    const deleteAction = getDeleteAction(actions);
+
+    return (
+      <TransactionCategoryCard
+        actions={actions}
+        onClick={() =>
+          editTransactionCategory.openDialog({
+            id: transactionCategory.id,
+            entity: transactionCategory,
+          })
+        }
+        selectionMode={mobileSelection.selectionMode}
+        selected={mobileSelection.isSelected(transactionCategory.id)}
+        onSelect={mobileSelection.onToggleRowSelection}
+        onLongPress={mobileSelection.onLongPressRow}
+        swipeDeleteOpen={
+          !mobileSelection.selectionMode &&
+          transactionCategorySwipeDelete.swipedId === transactionCategory.id
+        }
+        onSwipeDelete={
+          deleteAction
+            ? () => {
+                transactionCategorySwipeDelete.openSwipe(
+                  transactionCategory.id,
+                );
+                deleteAction.onClick(transactionCategory);
+              }
+            : undefined
+        }
+        {...transactionCategory}
+      />
+    );
+  };
+
   return (
     <Page
       showBackButton
@@ -255,73 +318,22 @@ export function TransactionCategories() {
             onChange={search.setValue}
             placeholder={t("_pages:transactionCategories.search")}
           />
-          <PrettyGrid
-            data={items}
-            className="full-grid transaction-categories-grid"
-            hasMore={!!hasNextPage}
-            loadingMore={isFetchingNextPage}
-            onLoadMore={() => {
-              if (!hasNextPage || isFetchingNextPage) return;
-              void fetchNextPage();
-            }}
-            emptyComponent={
-              search.query ? (
-                <LocalSearchNoResults
-                  query={search.query}
-                  onClear={search.clear}
-                  icon={faTags}
-                />
-              ) : (
-                <Empty
-                  message={t("_pages:transactionCategories.empty")}
-                  iconProps={{
-                    icon: faTags,
-                    className: "transaction-categories-empty-icon",
-                  }}
-                  action={[
-                    addTransactionCategoryAction,
-                    prefabCategoriesAction,
-                  ]}
-                />
-              )
-            }
-            renderComponent={(transactionCategory) => {
-              const actions = getActions(transactionCategory);
-              const deleteAction = getDeleteAction(actions);
-
-              return (
-                <TransactionCategoryCard
-                  actions={actions}
-                  onClick={() =>
-                    editTransactionCategory.openDialog({
-                      id: transactionCategory.id,
-                      entity: transactionCategory,
-                    })
-                  }
-                  selectionMode={mobileSelection.selectionMode}
-                  selected={mobileSelection.isSelected(transactionCategory.id)}
-                  onSelect={mobileSelection.onToggleRowSelection}
-                  onLongPress={mobileSelection.onLongPressRow}
-                  swipeDeleteOpen={
-                    !mobileSelection.selectionMode &&
-                    transactionCategorySwipeDelete.swipedId ===
-                      transactionCategory.id
-                  }
-                  onSwipeDelete={
-                    deleteAction
-                      ? () => {
-                          transactionCategorySwipeDelete.openSwipe(
-                            transactionCategory.id,
-                          );
-                          deleteAction.onClick(transactionCategory);
-                        }
-                      : undefined
-                  }
-                  {...transactionCategory}
-                />
-              );
-            }}
-          />
+          {groupedView && items.length > 0 ? (
+            <CategoryGroupedList items={items} renderCard={renderCard} />
+          ) : (
+            <PrettyGrid
+              data={items}
+              className="full-grid transaction-categories-grid"
+              hasMore={!!hasNextPage}
+              loadingMore={isFetchingNextPage}
+              onLoadMore={() => {
+                if (!hasNextPage || isFetchingNextPage) return;
+                void fetchNextPage();
+              }}
+              emptyComponent={emptyComponent}
+              renderComponent={renderCard}
+            />
+          )}
           <IconButton
             type="button"
             icon={faWandMagicSparkles}

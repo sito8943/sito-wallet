@@ -80,3 +80,23 @@
 .transaction-category-move-hint {
   @apply text-xs text-text-muted;
 }
+
+.transaction-category-sections {
+  @apply flex flex-col gap-6;
+}
+
+.transaction-category-section {
+  @apply flex flex-col gap-3;
+}
+
+.transaction-category-section-title {
+  @apply text-sm font-semibold tracking-wide text-text-muted uppercase;
+}
+
+.transaction-category-group {
+  @apply flex flex-col gap-2;
+}
+
+.transaction-category-group-leaves {
+  @apply ml-3 border-l-2 border-bg-primary/30 pl-3;
+}

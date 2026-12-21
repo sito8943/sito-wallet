@@ -5,3 +5,4 @@ export * from "./Type";
 export * from "./AddPrefabCategoriesDialog";
 export * from "./PrefabCategoriesForm";
 export * from "./MoveToGroupDialog";
+export * from "./CategoryGroupedList";
