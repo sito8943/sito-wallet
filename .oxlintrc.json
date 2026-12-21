@@ -83,7 +83,10 @@
       }
     ],
     "prefer-const": "error",
-    "no-warning-comments": ["error", { "terms": ["todo", "fixme"], "location": "start" }]
+    "no-warning-comments": [
+      "error",
+      { "terms": ["todo", "fixme"], "location": "start" }
+    ]
   },
   "overrides": [
     {
