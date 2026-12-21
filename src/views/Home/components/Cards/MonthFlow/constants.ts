@@ -9,4 +9,9 @@ export const defaultConfig: MonthFlowFormType = {
   month: "CURRENT",
   showMonthPicker: true,
   months: 6,
+  accounts: [],
+  accountIds: [],
+  excludedCategories: [],
+  excludedCategoryIds: [],
+  showFiltersAsBadge: false,
 };

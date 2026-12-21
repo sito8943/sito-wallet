@@ -25,7 +25,46 @@ export const normalizeWindow = (value: unknown): number => {
     : defaultConfig.months;
 };
 
-export const CONFIG_KEYS = ["month", "showMonthPicker", "months"] as const;
+/** Valid ids only, deduped and sorted so the query key stays stable. */
+export const normalizeIds = (value: unknown): number[] =>
+  Array.isArray(value)
+    ? [
+        ...new Set(
+          value.map(Number).filter((id) => Number.isInteger(id) && id > 0),
+        ),
+      ].sort((left, right) => left - right)
+    : [];
+
+/** Same ids, whatever the order. */
+export const haveSameIds = (left: number[], right: number[]): boolean =>
+  left.length === right.length &&
+  new Set(left).size === left.length &&
+  left.every((id) => right.includes(id));
+
+/** profit / income * 100; null when there was no income to compare to. */
+export const getSavingsRate = (
+  flow: Pick<MonthFlowMonthDto, "income" | "profit">,
+): number | null =>
+  Math.round(flow.income * 100) === 0
+    ? null
+    : (flow.profit / flow.income) * 100;
+
+export const formatSavingsRate = (rate: number | null, locale: string) =>
+  rate === null
+    ? "—"
+    : `${new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      }).format(rate)}%`;
+
+export const CONFIG_KEYS = [
+  "month",
+  "showMonthPicker",
+  "months",
+  "accountIds",
+  "excludedCategoryIds",
+  "showFiltersAsBadge",
+] as const;
 
 export const formToDto = (
   data: MonthFlowFormType,
@@ -36,6 +75,9 @@ export const formToDto = (
     month: normalizeMonthChoice(data.month),
     showMonthPicker: !!data.showMonthPicker,
     months: normalizeWindow(data.months),
+    accountIds: normalizeIds(data.accountIds),
+    excludedCategoryIds: normalizeIds(data.excludedCategoryIds),
+    showFiltersAsBadge: !!data.showFiltersAsBadge,
   }),
 });
 
@@ -50,9 +92,16 @@ export const parseFormConfig = (cfg?: string | null): MonthFlowFormType =>
           ? parsed.showMonthPicker
           : defaultConfig.showMonthPicker,
       months: normalizeWindow(parsed.months),
+      accounts: [],
+      accountIds: normalizeIds(parsed.accountIds),
+      excludedCategories: [],
+      excludedCategoryIds: normalizeIds(parsed.excludedCategoryIds),
+      showFiltersAsBadge: !!parsed.showFiltersAsBadge,
     }),
   );
 
 export const getActiveFiltersCount = (formConfig: MonthFlowFormType): number =>
   (formConfig.month !== defaultConfig.month ? 1 : 0) +
-  (formConfig.months !== defaultConfig.months ? 1 : 0);
+  (formConfig.months !== defaultConfig.months ? 1 : 0) +
+  ((formConfig.accountIds?.length ?? 0) > 0 ? 1 : 0) +
+  ((formConfig.excludedCategoryIds?.length ?? 0) > 0 ? 1 : 0);

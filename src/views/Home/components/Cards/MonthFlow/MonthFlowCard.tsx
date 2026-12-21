@@ -3,9 +3,15 @@ import { useTranslation } from "react-i18next";
 
 // hooks
 import { useMonthFlow } from "hooks";
+import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
+import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/useTransactionCategoriesCommon";
+
+// lib
+import { getTransactionCategoryDisplayName } from "lib";
 
 // components
 import { QueryError } from "components";
+import { ActiveFilters } from "./ActiveFilters";
 import { ConfigFormDialog } from "./ConfigFormDialog";
 import { MonthFlowChart } from "./MonthFlowChart";
 import { MonthFlowTable } from "./MonthFlowTable";
@@ -47,15 +53,26 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
     month: configMonth,
     showMonthPicker,
     months,
+    accountIds,
+    excludedCategoryIds,
   } = useMemo(() => parseFormConfig(effectiveConfig), [effectiveConfig]);
   const { filters, navigator } = useCardMonth(id, configMonth, showMonthPicker);
 
   // One request for the whole window (the server sums each month)
   const flowFilters = useMemo(
-    () => ({ year: filters.year, month: filters.month, months }),
-    [filters.year, filters.month, months],
+    () => ({
+      year: filters.year,
+      month: filters.month,
+      months,
+      accountIds,
+      excludedCategoryIds,
+    }),
+    [filters.year, filters.month, months, accountIds, excludedCategoryIds],
   );
   const { data, isLoading, error } = useMonthFlow(flowFilters);
+
+  const accountsCommon = useAccountsCommon();
+  const categoriesCommon = useTransactionCategoriesCommon();
 
   return (
     <DashboardCard
@@ -76,7 +93,35 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
         setConfigOverride({ baseConfig: config, savedConfig })
       }
       ConfigFormDialog={ConfigFormDialog}
+      shouldShowActiveFiltersBadge={(formConfig) =>
+        !!formConfig.showFiltersAsBadge
+      }
       getActiveFiltersCount={getActiveFiltersCount}
+      renderActiveFilters={({ formConfig, onSubmit }) => (
+        <ActiveFilters
+          accounts={(accountsCommon.data ?? []).filter((account) =>
+            formConfig.accountIds.includes(account.id),
+          )}
+          excludedCategories={(categoriesCommon.data ?? [])
+            .filter((category) =>
+              formConfig.excludedCategoryIds.includes(category.id),
+            )
+            .map((category) => ({
+              ...category,
+              name: getTransactionCategoryDisplayName(category, t),
+            }))}
+          clearAccounts={() =>
+            onSubmit({ ...formConfig, accounts: [], accountIds: [] })
+          }
+          clearExcludedCategories={() =>
+            onSubmit({
+              ...formConfig,
+              excludedCategories: [],
+              excludedCategoryIds: [],
+            })
+          }
+        />
+      )}
     >
       {({ formConfig }) => (
         <div className="month-flow-content">

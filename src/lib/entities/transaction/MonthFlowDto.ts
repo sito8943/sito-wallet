@@ -27,4 +27,8 @@ export interface FilterMonthFlowDto {
   month: number;
   /** 1-12, how many months end at year/month. */
   months: number;
+  /** Only these accounts (any currency); empty/absent = all. */
+  accountIds?: number[];
+  /** Categories left out; excluding a group leaves out its children. */
+  excludedCategoryIds?: number[];
 }
