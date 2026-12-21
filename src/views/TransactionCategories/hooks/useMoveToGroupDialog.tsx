@@ -20,7 +20,6 @@ import {
   TransactionCategoriesQueryKeys,
   useTransactionCategoriesCommon,
 } from "hooks";
-import { useCategoryMutationError } from "./useCategoryMutationError";
 
 // lib
 import type { TransactionCategoryDto } from "lib";
@@ -53,7 +52,6 @@ export function useMoveToGroupDialog(): UseActionDialog<
 > {
   const { t } = useTranslation();
   const manager = useManager();
-  const handleCategoryError = useCategoryMutationError();
   const { showErrorNotification, showSuccessNotification } = useNotification();
   const categories = useTransactionCategoriesCommon();
 
@@ -127,7 +125,9 @@ export function useMoveToGroupDialog(): UseActionDialog<
         });
         return;
       }
-      handleCategoryError(error);
+      showErrorNotification({
+        message: t("_pages:transactionCategories.move.failed"),
+      });
     },
     ...TransactionCategoriesQueryKeys.all(),
   });

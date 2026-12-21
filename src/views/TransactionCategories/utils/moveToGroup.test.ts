@@ -72,6 +72,20 @@ describe("planMove", () => {
     expect(plan.skippedWithLeaves).toBe(1);
   });
 
+  it("skips groups that carry a kind or a target", () => {
+    const plan = planMove(
+      [
+        category({ id: 1, kind: 1 }),
+        category({ id: 2, budgetPercent: 10 }),
+        category({ id: 5 }),
+      ],
+      all,
+      10,
+    );
+    expect(plan.movable.map((item) => item.id)).toEqual([5]);
+    expect(plan.skippedGroupOnly).toBe(2);
+  });
+
   it("skips the target itself", () => {
     const plan = planMove([category({ id: 10 })], all, 10);
     expect(plan.movable).toEqual([]);

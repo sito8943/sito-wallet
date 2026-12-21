@@ -1313,13 +1313,14 @@
       "mixedTypes": "Elige categorías del mismo tipo",
       "planAll_one": "Se moverá {{count}} categoría.",
       "planAll_other": "Se moverán {{count}} categorías.",
-      "plan_one": "Se moverá {{count}} categoría; se omiten {{skipped}} (ya están en el grupo o son grupos con categorías dentro).",
-      "plan_other": "Se moverán {{count}} categorías; se omiten {{skipped}} (ya están en el grupo o son grupos con categorías dentro).",
+      "plan_one": "Se moverá {{count}} categoría; se omiten {{skipped}} (ya están en el grupo, son grupos con categorías dentro o tienen objetivo/asignación)",
+      "plan_other": "Se moverán {{count}} categorías; se omiten {{skipped}} (ya están en el grupo, son grupos con categorías dentro o tienen objetivo/asignación)",
       "successMessage_one": "{{count}} categoría movida a {{group}}",
       "successMessage_other": "{{count}} categorías movidas a {{group}}",
       "skipped_one": "Se omitió {{count}}.",
       "skipped_other": "Se omitieron {{count}}.",
-      "nothingToMove": "Ninguna categoría se puede mover a ese grupo"
+      "nothingToMove": "Ninguna categoría se puede mover a ese grupo",
+      "failed": "No se pudieron mover las categorías"
     },
     "sections": {
       "out": "Salidas",

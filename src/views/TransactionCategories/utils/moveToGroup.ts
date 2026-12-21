@@ -28,6 +28,8 @@ export interface MovePlan {
   movable: TransactionCategoryDto[];
   /** Groups with categories inside: grouping is one level deep. */
   skippedWithLeaves: number;
+  /** Empty groups that still carry group-only fields (kind, target). */
+  skippedGroupOnly: number;
   /** Already in the target group (or the target itself). */
   skippedAlready: number;
 }
@@ -44,6 +46,7 @@ export const planMove = (
   const plan: MovePlan = {
     movable: [],
     skippedWithLeaves: 0,
+    skippedGroupOnly: 0,
     skippedAlready: 0,
   };
 
@@ -57,6 +60,11 @@ export const planMove = (
       plan.skippedAlready += 1;
     } else if (hasLeaves(all, category.id)) {
       plan.skippedWithLeaves += 1;
+    } else if (
+      (category.kind ?? null) !== null ||
+      (category.budgetPercent ?? null) !== null
+    ) {
+      plan.skippedGroupOnly += 1;
     } else {
       plan.movable.push(category);
     }
