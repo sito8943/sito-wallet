@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import type { FieldValues } from "react-hook-form";
 
 // @sito/dashboard-app
@@ -130,4 +130,18 @@ export interface PickModeFabsPropsType {
 export interface UseMoveToGroupDialogOptions {
   /** After a successful move (e.g. leave pick mode). */
   onMoved?: () => void;
+}
+
+/** Categories list: nested by group, or flat by In/Out. */
+export type CategoryListMode = "group" | "type";
+
+export interface CategoryGroupedListPropsType {
+  items: TransactionCategoryDto[];
+  mode: CategoryListMode;
+  renderCard: (category: TransactionCategoryDto) => ReactElement;
+}
+
+export interface CategoryListModeFabPropsType {
+  mode: CategoryListMode;
+  onToggle: () => void;
 }

@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard-app
@@ -9,75 +8,78 @@ import { PrettyGrid } from "@sito/dashboard-app";
 import type { TransactionCategoryDto } from "lib";
 import { TransactionType } from "lib";
 
-// utils
-import { groupCategoriesForList, toCategoryBlocks } from "../utils";
+// types
+import type { CategoryGroupedListPropsType } from "../types";
 
-interface CategoryGroupedListPropsType {
-  items: TransactionCategoryDto[];
-  renderCard: (category: TransactionCategoryDto) => ReactElement;
-}
+// utils
+import { entriesByGroup, sectionsByType, toCategoryBlocks } from "../utils";
 
 const GRID_CLASS = "full-grid transaction-categories-grid";
 
+const sectionKey = (type: TransactionType) =>
+  type === TransactionType.In
+    ? "_pages:transactionCategories.sections.in"
+    : "_pages:transactionCategories.sections.out";
+
 /**
- * Categories nested under their group header: one section per type, each
- * group followed by its leaves (indented), categories without leaves together.
+ * "group": each group followed by its leaves (indented), categories without
+ * leaves together. "type": one flat section per type (Gastos, Ingresos).
  */
 export function CategoryGroupedList(props: CategoryGroupedListPropsType) {
-  const { items, renderCard } = props;
+  const { items, mode, renderCard } = props;
   const { t } = useTranslation();
 
-  const sections = useMemo(() => groupCategoriesForList(items), [items]);
+  const byType = useMemo(() => sectionsByType(items), [items]);
+  const blocks = useMemo(
+    () => toCategoryBlocks(entriesByGroup(items)),
+    [items],
+  );
+
+  const renderGrid = (key: string, data: TransactionCategoryDto[]) => (
+    <PrettyGrid<TransactionCategoryDto>
+      key={key}
+      data={data}
+      className={GRID_CLASS}
+      renderComponent={renderCard}
+    />
+  );
+
+  if (mode === "type") {
+    return (
+      <div className="transaction-category-sections">
+        {byType.map((section) => (
+          <section
+            key={section.type}
+            className="transaction-category-section"
+            aria-label={t(sectionKey(section.type))}
+          >
+            <h2 className="transaction-category-section-title">
+              {t(sectionKey(section.type))}
+            </h2>
+            {renderGrid(`type-${section.type}`, section.items)}
+          </section>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className="transaction-category-sections">
-      {sections.map((section) => (
-        <section
-          key={section.type}
-          className="transaction-category-section"
-          aria-label={t(
-            section.type === TransactionType.In
-              ? "_pages:transactionCategories.sections.in"
-              : "_pages:transactionCategories.sections.out",
-          )}
-        >
-          <h2 className="transaction-category-section-title">
-            {t(
-              section.type === TransactionType.In
-                ? "_pages:transactionCategories.sections.in"
-                : "_pages:transactionCategories.sections.out",
-            )}
-          </h2>
-          {toCategoryBlocks(section.entries).map((block) =>
-            block.kind === "flat" ? (
-              <PrettyGrid<TransactionCategoryDto>
-                key={`flat-${block.items[0].id}`}
-                data={block.items}
-                className={GRID_CLASS}
-                renderComponent={renderCard}
-              />
-            ) : (
-              <div
-                key={`group-${block.group.id}`}
-                className="transaction-category-group"
-              >
-                <PrettyGrid<TransactionCategoryDto>
-                  data={[block.group]}
-                  className={GRID_CLASS}
-                  renderComponent={renderCard}
-                />
-                <div className="transaction-category-group-leaves">
-                  <PrettyGrid<TransactionCategoryDto>
-                    data={block.leaves}
-                    className={GRID_CLASS}
-                    renderComponent={renderCard}
-                  />
-                </div>
-              </div>
-            ),
-          )}
-        </section>
-      ))}
+      {blocks.map((block) =>
+        block.kind === "flat" ? (
+          renderGrid(`flat-${block.items[0].id}`, block.items)
+        ) : (
+          <div
+            key={`group-${block.group.id}`}
+            className="transaction-category-group"
+          >
+            {renderGrid(`head-${block.group.id}`, [block.group])}
+            <div className="transaction-category-group-leaves">
+              {renderGrid(`leaves-${block.group.id}`, block.leaves)}
+            </div>
+          </div>
+        ),
+      )}
     </div>
   );
 }

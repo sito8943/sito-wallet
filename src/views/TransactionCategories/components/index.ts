@@ -7,3 +7,4 @@ export * from "./PrefabCategoriesForm";
 export * from "./MoveToGroupDialog";
 export * from "./CategoryGroupedList";
 export * from "./PickModeFabs";
+export * from "./CategoryListModeFab";

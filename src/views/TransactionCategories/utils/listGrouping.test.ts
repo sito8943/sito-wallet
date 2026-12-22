@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest";
 import type { TransactionCategoryDto } from "lib";
 import { TransactionType } from "lib";
 
-import { groupCategoriesForList, toCategoryBlocks } from "./listGrouping";
+import {
+  entriesByGroup,
+  groupCategoriesForList,
+  sectionsByType,
+  toCategoryBlocks,
+} from "./listGrouping";
 
 const category = (
   overrides: Partial<TransactionCategoryDto>,
@@ -69,5 +74,39 @@ describe("toCategoryBlocks", () => {
       "flat",
     ]);
     expect(blocks[0].kind === "flat" && blocks[0].items).toHaveLength(2);
+  });
+});
+
+describe("list views", () => {
+  const items = [
+    category({ id: 1, name: "Food" }),
+    category({ id: 2, name: "Lunch", parentId: 1 }),
+    category({ id: 3, name: "Salary", type: TransactionType.In }),
+    category({ id: 4, name: "Bonus", type: TransactionType.In, parentId: 3 }),
+  ];
+
+  it("by type: flat sections, Out then In, groups and leaves mixed", () => {
+    const sections = sectionsByType(items);
+    expect(sections.map((section) => section.type)).toEqual([
+      TransactionType.Out,
+      TransactionType.In,
+    ]);
+    expect(sections[0].items.map((item) => item.name)).toEqual([
+      "Food",
+      "Lunch",
+    ]);
+    expect(sections[1].items.map((item) => item.name)).toEqual([
+      "Bonus",
+      "Salary",
+    ]);
+  });
+
+  it("by group: one list of groups with leaves, no type sections", () => {
+    const entries = entriesByGroup(items);
+    expect(entries.map((entry) => entry.category.name)).toEqual([
+      "Food",
+      "Salary",
+    ]);
+    expect(entries[1].leaves.map((leaf) => leaf.name)).toEqual(["Bonus"]);
   });
 });

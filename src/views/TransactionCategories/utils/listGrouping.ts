@@ -73,3 +73,27 @@ export const toCategoryBlocks = (entries: CategoryEntry[]): CategoryBlock[] =>
     else blocks.push({ kind: "flat", items: [category] });
     return blocks;
   }, []);
+
+export interface CategoryFlatSection {
+  type: TransactionType;
+  items: TransactionCategoryDto[];
+}
+
+/** "By type" view: one flat section per type (Out, then In), by code then name. */
+export const sectionsByType = (
+  items: TransactionCategoryDto[],
+): CategoryFlatSection[] =>
+  [TransactionType.Out, TransactionType.In]
+    .map((type) => ({
+      type,
+      items: items
+        .filter((item) => Number(item.type) === Number(type))
+        .sort(byCodeThenName),
+    }))
+    .filter((section) => section.items.length > 0);
+
+/** "By group" view: groups with their leaves, no type sections (Out first). */
+export const entriesByGroup = (
+  items: TransactionCategoryDto[],
+): CategoryEntry[] =>
+  groupCategoriesForList(items).flatMap((section) => section.entries);

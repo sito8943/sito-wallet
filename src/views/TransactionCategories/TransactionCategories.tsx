@@ -31,6 +31,7 @@ import {
   AddPrefabCategoriesDialog,
   AddTransactionCategoryDialog,
   CategoryGroupedList,
+  CategoryListModeFab,
   PickModeFabs,
   TransactionCategoryCard,
   EditTransactionCategoryDialog,
@@ -60,6 +61,7 @@ import {
   useEditTransactionCategoryDialog,
   useMoveToGroupDialog,
   usePickMode,
+  useCategoryListMode,
 } from "./hooks";
 
 // types
@@ -148,6 +150,7 @@ export function TransactionCategories() {
   const editTransactionCategory = useEditTransactionCategoryDialog();
 
   const pickMode = usePickMode();
+  const listMode = useCategoryListMode();
   const moveToGroup = useMoveToGroupDialog({ onMoved: pickMode.cancel });
 
   const exportTransactionCategory = useExportActionMutate({
@@ -342,7 +345,11 @@ export function TransactionCategories() {
             placeholder={t("_pages:transactionCategories.search")}
           />
           {groupedView && items.length > 0 ? (
-            <CategoryGroupedList items={items} renderCard={renderCard} />
+            <CategoryGroupedList
+              items={items}
+              mode={listMode.mode}
+              renderCard={renderCard}
+            />
           ) : (
             <PrettyGrid
               data={items}
@@ -357,6 +364,12 @@ export function TransactionCategories() {
               renderComponent={renderCard}
             />
           )}
+          {!pickMode.active && groupedView && items.length > 0 ? (
+            <CategoryListModeFab
+              mode={listMode.mode}
+              onToggle={listMode.toggle}
+            />
+          ) : null}
           {pickMode.active ? (
             <PickModeFabs
               count={pickMode.pickedIds.length}

@@ -1300,6 +1300,10 @@
       "editAria": "Click to edit category"
     },
     "search": "Search categories",
+    "listMode": {
+      "showByType": "View by type (money in and out)",
+      "showByGroup": "View by group"
+    },
     "move": {
       "picking_zero": "Pick the categories to move",
       "picking_one": "{{count}} selected",

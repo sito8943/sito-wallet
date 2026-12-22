@@ -114,3 +114,9 @@
 .pick-mode-fabs__button {
   @apply h-12! w-12! min-w-0! rounded-full! p-0! shadow-lg;
 }
+
+/* List view toggle (by group / by type): above the mobile suggestions FAB,
+   bottom-right on desktop. */
+.category-list-mode-fab {
+  @apply fixed right-4 bottom-36 z-30 h-12! w-12! min-w-0! rounded-full! p-0! shadow-lg sm:bottom-6;
+}

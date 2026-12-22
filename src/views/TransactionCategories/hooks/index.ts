@@ -4,3 +4,4 @@ export * from "./useAddPrefabCategoriesDialog";
 export * from "./useCategoryMutationError";
 export * from "./useMoveToGroupDialog";
 export * from "./usePickMode";
+export * from "./useCategoryListMode";

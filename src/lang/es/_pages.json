@@ -1300,6 +1300,10 @@
       "editAria": "Haz clic para editar la categoría"
     },
     "search": "Buscar categorías",
+    "listMode": {
+      "showByType": "Ver por tipo (entradas y salidas)",
+      "showByGroup": "Ver por grupo"
+    },
     "move": {
       "picking_zero": "Elige las categorías a mover",
       "picking_one": "{{count}} seleccionada",
