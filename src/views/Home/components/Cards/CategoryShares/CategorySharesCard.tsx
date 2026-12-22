@@ -208,7 +208,12 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
           {error ? (
             <QueryError error={error} compact />
           ) : !data ? null : shares.length ? (
-            <ul className="category-shares-rows">
+            <ul
+              className={classNames(
+                "category-shares-rows",
+                direction === "IN" && "category-shares-rows--income",
+              )}
+            >
               {shares.map((share) => (
                 <CategoryShareBar
                   key={share.key}

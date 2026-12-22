@@ -41,6 +41,11 @@
   @apply h-full rounded-full bg-bg-error transition-[width] duration-300 motion-reduce:transition-none;
 }
 
+/* Money in: same green as income elsewhere */
+.category-shares-rows--income .category-shares-bar-fill {
+  @apply bg-bg-success;
+}
+
 /* "Others" is not one category: a quiet bar */
 .category-shares-row--others .category-shares-bar-fill {
   @apply bg-text-muted;
