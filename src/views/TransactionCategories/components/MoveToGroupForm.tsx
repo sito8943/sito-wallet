@@ -3,7 +3,8 @@ import { Controller, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
-import { SelectInput, State, TextInput } from "@sito/dashboard";
+import { AutocompleteInput, State, TextInput } from "@sito/dashboard";
+import type { Option } from "@sito/dashboard";
 
 // hooks
 import { useTransactionCategoriesCommon } from "hooks";
@@ -31,9 +32,8 @@ export function MoveToGroupForm(props: MoveToGroupDialogPropsType) {
 
   const mixed = hasMixedTypes(selected);
 
-  const options = useMemo(
+  const options = useMemo<Option[]>(
     () => [
-      { id: "", name: t("_pages:transactionCategories.move.pick") },
       ...(mixed ? [] : targetGroupsFor(selected, all)).map((group) => ({
         id: String(group.id),
         name: group.code ? `${group.code} · ${group.name}` : group.name,
@@ -76,11 +76,20 @@ export function MoveToGroupForm(props: MoveToGroupDialogPropsType) {
             return true;
           },
         }}
-        render={({ field: { value, ...rest }, fieldState }) => (
-          <SelectInput
+        render={({ field: { value, onChange, ...rest }, fieldState }) => (
+          <AutocompleteInput
             id="move-group"
+            multiple={false}
             options={options}
-            value={value ?? ""}
+            value={
+              options.find((option) => String(option.id) === value) ?? null
+            }
+            onChange={(next) => {
+              const picked = next as Option | null;
+              onChange(picked ? String(picked.id) : "");
+            }}
+            placeholder={t("_pages:transactionCategories.move.pick")}
+            autoComplete="off"
             label={t("_entities:transactionCategory.parent.label")}
             state={fieldState.error ? State.error : State.default}
             helperText={fieldState.error?.message}
