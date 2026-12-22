@@ -45,7 +45,7 @@ import { useTransactionCategoriesCommon } from "hooks/queries/useTransactionCate
 import "./styles.css";
 
 export function AccountForm(props: AccountFormPropsType) {
-  const { control, isLoading, setValue, open } = props;
+  const { control, isLoading, setValue, open, onCreateCurrency } = props;
   const { t } = useTranslation();
   const { account } = useAuth();
 
@@ -196,6 +196,17 @@ export function AccountForm(props: AccountFormPropsType) {
               onChange={(v) => onChange(v)}
               label={t("_entities:account.currency.label")}
               multiple={false}
+              createOption={
+                onCreateCurrency
+                  ? {
+                      onCreate: onCreateCurrency,
+                      renderLabel: (inputValue) =>
+                        t("_accessibility:labels.createOption", {
+                          name: inputValue,
+                        }),
+                    }
+                  : undefined
+              }
               {...rest}
             />
           )}

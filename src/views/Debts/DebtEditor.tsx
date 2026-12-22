@@ -30,6 +30,8 @@ import {
   EditTransactionDialog,
 } from "../Transactions/components";
 import { useEditTransaction } from "../Transactions/hooks";
+import { AddCurrencyDialog } from "../Currencies/components";
+import { useInlineCurrencyCreate } from "../Currencies/hooks";
 
 import type { DebtDto } from "lib";
 import { AppRoutes, DebtStatus, FormMode, parseErrorMessage } from "lib";
@@ -143,6 +145,13 @@ export function DebtEditor() {
         badRequest: { fallbackKey: "_pages:featureFlags.moduleUnavailable" },
       }),
   });
+
+  const createCurrency = useInlineCurrencyCreate((currency) =>
+    setValue?.("currency", currency, {
+      shouldDirty: true,
+      shouldValidate: true,
+    }),
+  );
 
   const debtQuery = useQuery({
     queryKey: [...DebtsQueryKeys.all().queryKey, "detail", debtId],
@@ -269,6 +278,7 @@ export function DebtEditor() {
                   isLoading={isLoading}
                   setValue={setValue}
                   mode={isEditMode ? FormMode.Edit : FormMode.Add}
+                  onCreateCurrency={createCurrency.onCreate}
                 />
               </div>
             </FormContainer>
@@ -298,6 +308,7 @@ export function DebtEditor() {
               onPaymentClick={editTransaction.openDialog}
             />
           ) : null}
+          <AddCurrencyDialog {...createCurrency.dialog} />
           <AddDebtPaymentDialog {...addPayment} />
           <EditDebtPaymentDialog {...editPayment} />
           <ConfirmationDialog {...deletePayment} />

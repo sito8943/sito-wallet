@@ -33,6 +33,8 @@ export interface GoalFormType extends FieldValues, PhotoFormValues {
 export interface GoalFormPropsType extends TriggerFormDialogPropsType<GoalFormType> {
   /** Loaded goals, to warn when the account is already used by another active goal. */
   goals: GoalDto[];
+  /** Shows "Create «name»" in the currency picker. */
+  onCreateCurrency?: (name: string) => void;
 }
 
 export type AddGoalDialogPropsType = GoalFormPropsType;
