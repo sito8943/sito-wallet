@@ -13,6 +13,7 @@ import {
   CardSelectField,
   CardToggleField,
   useMonthOptions,
+  useResolvedIds,
 } from "../ConfigDialog";
 
 // hooks
@@ -34,7 +35,7 @@ import {
 import type { ConfigFormDialogPropsType, MonthFlowFormType } from "./types";
 
 // utils
-import { haveSameIds, haveSameOrderedIds } from "./utils";
+import { haveSameOrderedIds } from "./utils";
 
 export const ConfigFormDialog = (
   props: ConfigFormDialogPropsType<MonthFlowFormType>,
@@ -65,30 +66,14 @@ export const ConfigFormDialog = (
     CommonTransactionCategoryDto[] | undefined;
 
   // Only ids are stored: resolve them to objects (fresh names, deleted
-  // accounts dropped) when the dialog opens.
-  useEffect(() => {
-    if (!setValue || !accounts) return;
-    const resolved = (accountIds ?? [])
-      .map((id) => accounts.find((item) => item.id === id))
-      .filter((item): item is CommonAccountDto => !!item);
-    if (
-      !haveSameIds(
-        resolved.map((item) => item.id),
-        (selectedAccounts ?? []).map((item) => item.id),
-      )
-    )
-      setValue("accounts", resolved);
-    if (
-      !haveSameIds(
-        resolved.map((item) => item.id),
-        accountIds ?? [],
-      )
-    )
-      setValue(
-        "accountIds",
-        resolved.map((item) => item.id),
-      );
-  }, [accounts, accountIds, selectedAccounts, setValue]);
+  // items dropped) when the dialog opens.
+  useResolvedIds(accounts, accountIds, selectedAccounts, (resolved) => {
+    setValue?.("accounts", resolved);
+    setValue?.(
+      "accountIds",
+      resolved.map((item) => item.id),
+    );
+  });
 
   const categoryOptions = useMemo<CommonTransactionCategoryDto[]>(
     () =>
@@ -99,35 +84,18 @@ export const ConfigFormDialog = (
     [t, transactionCategories.data],
   );
 
-  useEffect(() => {
-    if (!setValue || !transactionCategories.data) return;
-    const resolved = categoryOptions.filter((category) =>
-      (excludedCategoryIds ?? []).includes(category.id),
-    );
-    if (
-      !haveSameIds(
-        resolved.map((item) => item.id),
-        (excludedCategories ?? []).map((item) => item.id),
-      )
-    )
-      setValue("excludedCategories", resolved);
-    if (
-      !haveSameIds(
-        resolved.map((item) => item.id),
-        excludedCategoryIds ?? [],
-      )
-    )
-      setValue(
+  useResolvedIds(
+    transactionCategories.data ? categoryOptions : undefined,
+    excludedCategoryIds,
+    excludedCategories,
+    (resolved) => {
+      setValue?.("excludedCategories", resolved);
+      setValue?.(
         "excludedCategoryIds",
         resolved.map((item) => item.id),
       );
-  }, [
-    categoryOptions,
-    excludedCategories,
-    excludedCategoryIds,
-    setValue,
-    transactionCategories.data,
-  ]);
+    },
+  );
 
   // Picked categories keep the order the user chose (it is the column order)
   useEffect(() => {

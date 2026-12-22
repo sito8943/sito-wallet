@@ -274,6 +274,16 @@ export default class TransactionClient extends BaseClient<
       month: String(filters.month),
       period: filters.period,
     });
+    [...new Set(filters.accountIds ?? [])]
+      .sort((left, right) => left - right)
+      .forEach((accountId) => {
+        searchParams.append("accountIds", String(accountId));
+      });
+    [...new Set(filters.excludedCategoryIds ?? [])]
+      .sort((left, right) => left - right)
+      .forEach((categoryId) => {
+        searchParams.append("excludedCategoryIds", String(categoryId));
+      });
 
     return await this.api.doQuery<MonthSummaryDto>(
       `${Tables.Transactions}/month-summary?${searchParams.toString()}`,
