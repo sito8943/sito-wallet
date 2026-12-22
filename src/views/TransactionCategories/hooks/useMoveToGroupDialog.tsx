@@ -35,6 +35,7 @@ import {
   NEW_GROUP_OPTION,
   NothingToMoveError,
   buildNewGroupDto,
+  insertedId,
   planMove,
 } from "../utils/moveToGroup";
 
@@ -87,11 +88,13 @@ export function useMoveToGroupDialog(
         if (reusable?.name === newGroupName) {
           targetId = reusable.id;
         } else {
-          const created = await manager.TransactionCategories.insert(
-            buildNewGroupDto(newGroupName, first.type, account?.id ?? 0),
+          const createdId = insertedId(
+            await manager.TransactionCategories.insert(
+              buildNewGroupDto(newGroupName, first.type, account?.id ?? 0),
+            ),
           );
-          createdGroupRef.current = { name: newGroupName, id: created.id };
-          targetId = created.id;
+          createdGroupRef.current = { name: newGroupName, id: createdId };
+          targetId = createdId;
         }
         groupName = newGroupName;
       }

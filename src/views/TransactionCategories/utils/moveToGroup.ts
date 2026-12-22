@@ -104,3 +104,17 @@ export const buildNewGroupDto = (
   kind: null,
   budgetPercent: null,
 });
+
+/**
+ * Id of a just-created category. The server answers POST with the bare id
+ * (the client types it as the entity), so accept both shapes.
+ */
+export const insertedId = (result: unknown): number => {
+  const id =
+    typeof result === "number"
+      ? result
+      : Number((result as { id?: unknown } | null)?.id);
+  if (!Number.isFinite(id) || id <= 0)
+    throw new Error("Category created without an id");
+  return id;
+};

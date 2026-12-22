@@ -6,6 +6,7 @@ import { TransactionType } from "lib";
 import {
   buildNewGroupDto,
   hasMixedTypes,
+  insertedId,
   planMove,
   targetGroupsFor,
 } from "./moveToGroup";
@@ -124,5 +125,14 @@ describe("buildNewGroupDto", () => {
       parentId: null,
       kind: null,
     });
+  });
+});
+
+describe("insertedId", () => {
+  it("reads the bare id the server answers, or an entity", () => {
+    expect(insertedId(1208)).toBe(1208);
+    expect(insertedId({ id: 7 })).toBe(7);
+    expect(() => insertedId(undefined)).toThrow();
+    expect(() => insertedId({})).toThrow();
   });
 });

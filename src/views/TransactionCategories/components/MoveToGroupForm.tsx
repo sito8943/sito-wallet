@@ -34,12 +34,11 @@ export function MoveToGroupForm(props: MoveToGroupDialogPropsType) {
   const mixed = hasMixedTypes(selected);
 
   const options = useMemo<Option[]>(
-    () => [
-      ...(mixed ? [] : targetGroupsFor(selected, all)).map((group) => ({
+    () =>
+      (mixed ? [] : targetGroupsFor(selected, all)).map((group) => ({
         id: String(group.id),
         name: group.code ? `${group.code} · ${group.name}` : group.name,
       })),
-    ],
     [all, mixed, selected, t],
   );
 
