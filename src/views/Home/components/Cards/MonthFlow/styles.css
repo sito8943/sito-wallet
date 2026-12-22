@@ -35,11 +35,20 @@
   @apply font-medium text-text;
 }
 
+.month-flow-table tfoot th,
+.month-flow-table tfoot td {
+  @apply border-t border-border font-semibold text-text;
+}
+
 /* The month closed at a loss */
 .month-flow-loss {
   @apply text-text-error;
 }
 
 .month-flow-note {
+  @apply m-0 text-xs text-text-muted;
+}
+
+.month-flow-hint {
   @apply m-0 text-xs text-text-muted;
 }

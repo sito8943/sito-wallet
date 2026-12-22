@@ -23,15 +23,15 @@ import type { MonthFlowChartPropsType } from "./types";
 // utils
 import { cssVar } from "../BalanceHistory/BalanceChart/utils";
 import { formatMonthLabel } from "../SavingsProjection/utils";
-import { monthKeyOf } from "./utils";
+import { getOutflow, getCategoryAmount, monthKeyOf } from "./utils";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
-const SECTIONS_KEY = "_pages:home.dashboard.monthSummary.sections";
+import { MONTH_FLOW_KEY } from "./constants";
 
-/** Three bars per month: money in, allocations and expenses. */
+/** Two bars per month: money in and money out (allocations + expenses). */
 export const MonthFlowChart = (props: MonthFlowChartPropsType) => {
-  const { months, currency } = props;
+  const { months, currency, columns } = props;
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const symbol = currency?.symbol ?? "";
@@ -39,37 +39,50 @@ export const MonthFlowChart = (props: MonthFlowChartPropsType) => {
   // Subscribing re-renders on theme flips so the tokens below are re-read.
   useTheme();
   const incomeColor = cssVar("--color-bg-success", "#167a48");
-  const allocationsColor = cssVar("--color-bg-info", "#0070ba");
+  const otherColor = cssVar("--color-bg-info", "#0070ba");
   const expensesColor = cssVar("--color-bg-error", "#c04040");
   const textColor = cssVar("--color-text-muted", "#4d4d4d");
   const gridColor = cssVar("--color-border", "#cccccc");
 
   const data = useMemo<ChartData<"bar">>(() => {
     const bar = { borderRadius: 4, maxBarThickness: 18 };
+    const labels = months.map((flow) =>
+      formatMonthLabel(monthKeyOf(flow), locale),
+    );
+    // By-category: one bar per picked item, its own colour when it has one
+    if (columns?.length) {
+      const fallbackColors = [incomeColor, otherColor, expensesColor];
+      return {
+        labels,
+        datasets: columns.map((column, index) => ({
+          ...bar,
+          label: column.label,
+          data: months.map((flow) =>
+            getCategoryAmount(flow, column.categoryId),
+          ),
+          backgroundColor:
+            column.color ?? fallbackColors[index % fallbackColors.length],
+        })),
+      };
+    }
     return {
       labels: months.map((flow) => formatMonthLabel(monthKeyOf(flow), locale)),
       datasets: [
         {
           ...bar,
-          label: t(`${SECTIONS_KEY}.income`),
+          label: t(`${MONTH_FLOW_KEY}.inColumn`),
           data: months.map((flow) => flow.income),
           backgroundColor: incomeColor,
         },
         {
           ...bar,
-          label: t(`${SECTIONS_KEY}.allocations`),
-          data: months.map((flow) => flow.allocations),
-          backgroundColor: allocationsColor,
-        },
-        {
-          ...bar,
-          label: t(`${SECTIONS_KEY}.expenses`),
-          data: months.map((flow) => flow.expenses),
+          label: t(`${MONTH_FLOW_KEY}.outColumn`),
+          data: months.map(getOutflow),
           backgroundColor: expensesColor,
         },
       ],
     };
-  }, [months, locale, t, incomeColor, allocationsColor, expensesColor]);
+  }, [months, columns, locale, t, incomeColor, otherColor, expensesColor]);
 
   const options = useMemo<ChartOptions<"bar">>(
     () => ({

@@ -9,4 +9,18 @@ export const defaultConfig: MonthFlowFormType = {
   month: "CURRENT",
   showMonthPicker: true,
   months: 6,
+  accounts: [],
+  accountIds: [],
+  excludedCategories: [],
+  excludedCategoryIds: [],
+  byType: true,
+  categories: [],
+  categoryIds: [],
+  showTotals: false,
+  showFiltersAsBadge: false,
+  showSavingsRate: true,
+  showSpendingRate: false,
 };
+
+/** Most categories/groups the by-category mode compares. */
+export const MONTH_FLOW_MAX_CATEGORIES = 3;

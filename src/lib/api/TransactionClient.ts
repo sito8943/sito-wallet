@@ -290,6 +290,21 @@ export default class TransactionClient extends BaseClient<
       months: String(filters.months),
     });
 
+    [...new Set(filters.accountIds ?? [])]
+      .sort((left, right) => left - right)
+      .forEach((accountId) => {
+        searchParams.append("accountIds", String(accountId));
+      });
+    [...new Set(filters.excludedCategoryIds ?? [])]
+      .sort((left, right) => left - right)
+      .forEach((categoryId) => {
+        searchParams.append("excludedCategoryIds", String(categoryId));
+      });
+    // Not sorted: the order of `categoryIds` defines the columns
+    [...new Set(filters.categoryIds ?? [])].forEach((categoryId) => {
+      searchParams.append("categoryIds", String(categoryId));
+    });
+
     return await this.api.doQuery<MonthFlowDto>(
       `${Tables.Transactions}/month-flow?${searchParams.toString()}`,
       Methods.GET,
