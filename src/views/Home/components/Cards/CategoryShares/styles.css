@@ -13,6 +13,10 @@
   @apply w-full py-1.5 text-sm;
 }
 
+.category-shares-mode-option[aria-disabled="true"] {
+  @apply cursor-not-allowed opacity-50;
+}
+
 .category-shares-rows {
   @apply m-0 flex list-none flex-col gap-3 p-0;
 }

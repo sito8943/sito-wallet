@@ -7,6 +7,7 @@ import {
   categorySharesOf,
   formToDto,
   getActiveFiltersCount,
+  hasCategoryGroups,
   parseFormConfig,
   summaryFiltersOf,
 } from "./utils";
@@ -223,5 +224,17 @@ describe("config", () => {
         excludedCategoryIds: [2],
       }),
     ).toBe(3);
+  });
+});
+
+describe("hasCategoryGroups", () => {
+  it("is true only when some category is inside a group", () => {
+    expect(hasCategoryGroups([{ parentId: null }, {}])).toBe(false);
+    expect(hasCategoryGroups([])).toBe(false);
+    expect(hasCategoryGroups([{ parentId: null }, { parentId: 4 }])).toBe(true);
+  });
+
+  it("stays on while the categories load", () => {
+    expect(hasCategoryGroups(undefined)).toBe(true);
   });
 });

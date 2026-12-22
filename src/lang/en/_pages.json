@@ -454,6 +454,7 @@
         "modeLabel": "Group by",
         "byCategory": "Category",
         "byGroup": "Group",
+        "noGroups": "You don't have any category group.",
         "others": "Others",
         "empty": {
           "OUT": "No money out this month.",
