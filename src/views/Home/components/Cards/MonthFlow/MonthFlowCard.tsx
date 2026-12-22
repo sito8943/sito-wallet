@@ -37,6 +37,7 @@ import {
   formToDto,
   getCategoryColumns,
   getActiveFiltersCount,
+  hasCategoryOverlap,
   isEmptyFlow,
   parseFormConfig,
 } from "./utils";
@@ -196,6 +197,9 @@ export const MonthFlowCard = (props: MonthFlowPropsType) => {
                 </div>
                 <p className="month-flow-note">
                   {t(`${MONTH_FLOW_KEY}.note`)}
+                  {!formConfig.byType &&
+                    hasCategoryOverlap(data.months) &&
+                    ` ${t(`${MONTH_FLOW_KEY}.overlapNote`)}`}
                   {data.missingRateCurrencyIds.length > 0 &&
                     ` ${t(`${SUMMARY_KEY}.missingRates`)}`}
                 </p>

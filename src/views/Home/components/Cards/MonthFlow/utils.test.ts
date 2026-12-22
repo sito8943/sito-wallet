@@ -13,6 +13,7 @@ import {
   normalizeCategoryIds,
   getOutflow,
   getSpendingRate,
+  hasCategoryOverlap,
   formToDto,
   getActiveFiltersCount,
   getSavingsRate,
@@ -163,6 +164,28 @@ describe("MonthFlow utils", () => {
       expect(getCategorySpendingRate(month)).toBe(40);
       expect(getCategorySavingsRate(noIncome)).toBeNull();
       expect(getCategorySpendingRate(noIncome)).toBeNull();
+    });
+
+    it("uses the server totals that count a shared transaction once", () => {
+      // 300 tagged with both picked OUT categories: columns 300 + 300, money out 300
+      const shared = {
+        ...flow(4),
+        categories: [
+          { categoryId: 1, type: 1, amount: 1000 },
+          { categoryId: 2, type: 0, amount: 300 },
+          { categoryId: 3, type: 0, amount: 300 },
+        ],
+        categoryIncome: 1000,
+        categoryOutflow: 300,
+        categoryProfit: 700,
+        categoryOverlap: true,
+      };
+      expect(getCategoryProfit(shared)).toBe(700);
+      expect(getCategorySpendingRate(shared)).toBe(30);
+      expect(getCategorySavingsRate(shared)).toBe(70);
+      expect(getCategoryTotals([shared, month], [2, 3]).profit).toBe(820);
+      expect(hasCategoryOverlap([month, shared])).toBe(true);
+      expect(hasCategoryOverlap([month])).toBe(false);
     });
 
     it("builds the columns in the picked order", () => {

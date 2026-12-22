@@ -21,8 +21,19 @@ export interface MonthFlowMonthDto {
   expenses: number;
   /** income - allocations - expenses */
   profit: number;
-  /** Requested `categoryIds`, in request order; absent without them. */
+  /**
+   * Requested `categoryIds`, in request order; absent without them. A
+   * transaction with several categories counts in each of its columns.
+   */
   categories?: MonthFlowCategoryAmountDto[];
+  /** Money in of the movements in any column, each counted once; null without `categoryIds`. */
+  categoryIncome?: number | null;
+  /** Money out of the movements in any column, each counted once; null without `categoryIds`. */
+  categoryOutflow?: number | null;
+  /** categoryIncome - categoryOutflow; null without `categoryIds`. */
+  categoryProfit?: number | null;
+  /** Some movement is in more than one column, so columns add up to more than the money behind them. */
+  categoryOverlap?: boolean;
 }
 
 /** GET /transactions/month-flow: oldest month first. */

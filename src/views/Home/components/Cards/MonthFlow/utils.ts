@@ -113,34 +113,43 @@ export const getCategoryAmount = (
   (flow.categories ?? []).find((item) => item.categoryId === categoryId)
     ?.amount ?? 0;
 
-/** Σ IN items. */
-export const getCategoryIncome = (
-  flow: Pick<MonthFlowMonthDto, "categories">,
-): number =>
+type CategoryFlowFields = Pick<
+  MonthFlowMonthDto,
+  "categories" | "categoryIncome" | "categoryOutflow" | "categoryProfit"
+>;
+
+/**
+ * Money in of the picked items. The server counts a transaction once even
+ * when it is in several columns; Σ IN items only for an older server.
+ */
+export const getCategoryIncome = (flow: CategoryFlowFields): number =>
+  flow.categoryIncome ??
   sumRounded(
     (flow.categories ?? [])
       .filter((item) => isIncomeType(item.type))
       .map((item) => item.amount),
   );
 
-/** Σ OUT items. */
-export const getCategoryOutflow = (
-  flow: Pick<MonthFlowMonthDto, "categories">,
-): number =>
+/** Money out of the picked items, each transaction once (see getCategoryIncome). */
+export const getCategoryOutflow = (flow: CategoryFlowFields): number =>
+  flow.categoryOutflow ??
   sumRounded(
     (flow.categories ?? [])
       .filter((item) => !isIncomeType(item.type))
       .map((item) => item.amount),
   );
 
-/** Σ IN items − Σ OUT items. */
-export const getCategoryProfit = (
-  flow: Pick<MonthFlowMonthDto, "categories">,
-): number => getCategoryIncome(flow) - getCategoryOutflow(flow);
+/** Money in − money out of the picked items, each transaction once. */
+export const getCategoryProfit = (flow: CategoryFlowFields): number =>
+  flow.categoryProfit ?? getCategoryIncome(flow) - getCategoryOutflow(flow);
+
+/** Some month has a transaction in more than one column. */
+export const hasCategoryOverlap = (months: MonthFlowMonthDto[]): boolean =>
+  months.some((flow) => !!flow.categoryOverlap);
 
 /** profit / ΣIN * 100; null when ΣIN rounds to 0. */
 export const getCategorySavingsRate = (
-  flow: Pick<MonthFlowMonthDto, "categories">,
+  flow: CategoryFlowFields,
 ): number | null =>
   getSavingsRate({
     income: getCategoryIncome(flow),
@@ -149,7 +158,7 @@ export const getCategorySavingsRate = (
 
 /** ΣOUT / ΣIN * 100; null when ΣIN rounds to 0. */
 export const getCategorySpendingRate = (
-  flow: Pick<MonthFlowMonthDto, "categories">,
+  flow: CategoryFlowFields,
 ): number | null =>
   getSpendingRate({
     income: getCategoryIncome(flow),

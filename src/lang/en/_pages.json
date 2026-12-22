@@ -469,6 +469,7 @@
         "showTotals": "Show totals",
         "pickCategories": "Pick up to 3 categories or groups in the filters.",
         "note": "Money in leaves out the opening balance.",
+        "overlapNote": "A transaction with several categories counts in each column.",
         "empty": "No movements in these months."
       }
     },

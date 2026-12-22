@@ -469,6 +469,7 @@
         "showTotals": "Mostrar totales",
         "pickCategories": "Elige hasta 3 categorías o grupos en los filtros.",
         "note": "Las entradas no incluyen el saldo inicial.",
+        "overlapNote": "Una transacción con varias categorías cuenta en cada columna.",
         "empty": "No hay movimientos en estos meses."
       }
     },
