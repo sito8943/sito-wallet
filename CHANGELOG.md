@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.0 - 2026-12-22
+
+### Features
+
+- "Entradas y salidas por mes" card: Cuentas and excluded-categories filters, filters as chips, % ahorro / % gasto toggles and a totals row (`2e54ac48`, `bda08935`, `2a0155b9`)
+- "Entradas y salidas por mes" card: "Resumen por tipo" switch; off shows up to 3 categories or groups as columns (money in and out can be mixed); a transaction in two columns counts once in Beneficio and the % columns, with a note (`9ee14ed0`, `353a4b06`)
+- Categories: "Mover a grupo" picks categories on screen (check / close FABs, Escape cancels) and moves them into a group in one request; the group autocomplete offers "Crear «name»" (`95a85df2`, `3af3528f`, `29cc1cd7`, `d77511d9`, `59dbd494`)
+- Categories list nested under group headers, with a FAB to switch between by group and by type, remembered per device (`5ece5f75`, `47f9a2f6`)
+- Local search (Cmd/Ctrl+F) in products, sellers, categories, subscriptions, providers, accounts and currencies (`1f90a663`, `64ad0d7c`)
+- Price history for products and sellers, shown as transaction cards (`2fe95c65`, `f178b90b`)
+
+### Fixes
+
+- "Entradas y salidas por mes" by-type mode shows only Entradas / Salidas (allocations are a group, not a type) (`856bbddc`, `5c123f22`)
+- Categories: the type chip is green for money in and red for money out; moving into a new group sends its id; the new group belongs to the signed-in account; groups carrying kind or target are skipped and move errors are translated (`73e55eeb`, `a1150da7`, `2d685956`, `a6ee4d7c`)
+
+### Tests
+
+- Month flow query params and older-server fallback (`2d0e52cf`)
+
 ## 0.7.2 - 2026-12-21
 
 ### Refactors
