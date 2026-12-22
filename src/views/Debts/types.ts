@@ -42,6 +42,8 @@ export interface DebtFormPropsType {
   isLoading?: boolean;
   setValue?: UseFormSetValue<DebtFormType>;
   mode?: FormMode;
+  /** Shows "Create «name»" in the currency picker. */
+  onCreateCurrency?: (name: string) => void;
 }
 
 export interface DebtsFiltersFormType extends FieldValues {

@@ -112,6 +112,8 @@ export type TransactionFormPropsType =
     /** When set, the date is read-only and this explains where to change it. */
     dateLockedInfo?: string;
     account?: CommonAccountDto | null;
+    /** Shows "Create «name»" in the category picker. */
+    onCreateCategory?: (name: string) => void;
   };
 
 export interface TriggerTransactionPropsType extends TransactionFormPropsType {

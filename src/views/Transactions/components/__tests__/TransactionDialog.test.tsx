@@ -5,6 +5,14 @@ import { useForm } from "react-hook-form";
 
 // ─── Module mocks ──────────────────────────────────────────────────────────────
 
+vi.mock("../../hooks/useInlineCategoryCreate", () => ({
+  useInlineCategoryCreate: () => ({ onCreate: vi.fn(), dialog: {} }),
+}));
+
+vi.mock("../../../TransactionCategories/components", () => ({
+  AddTransactionCategoryDialog: () => null,
+}));
+
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (k: string) => k,

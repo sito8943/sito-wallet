@@ -5,6 +5,14 @@ import { useForm } from "react-hook-form";
 
 // ─── Module mocks ──────────────────────────────────────────────────────────────
 
+vi.mock("../../../Currencies/hooks", () => ({
+  useInlineCurrencyCreate: () => ({ onCreate: vi.fn(), dialog: {} }),
+}));
+
+vi.mock("../../../Currencies/components", () => ({
+  AddCurrencyDialog: () => null,
+}));
+
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (k: string) => k,

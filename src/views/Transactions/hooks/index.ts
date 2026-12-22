@@ -9,3 +9,4 @@ export * from "./useQuickAddTransaction";
 export * from "./useCatalogTransactionsDialog";
 export * from "./useDeleteTransactionDialog";
 export * from "./usePriceHistoryDialog";
+export * from "./useInlineCategoryCreate";

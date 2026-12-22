@@ -72,7 +72,10 @@ export interface AccountFormType
   userId: number;
 }
 
-export type AccountFormPropsType = FormDialogPropsType<AccountFormType>;
+export type AccountFormPropsType = FormDialogPropsType<AccountFormType> & {
+  /** Shows "Create «name»" in the currency picker. */
+  onCreateCurrency?: (name: string) => void;
+};
 
 export type AddAccountDialogPropsType = FormDialogPropsType<AccountFormType>;
 

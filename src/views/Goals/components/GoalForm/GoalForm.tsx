@@ -41,7 +41,8 @@ import type { GoalFormPropsType, GoalFormType } from "../../types";
 import "./styles.css";
 
 export function GoalForm(props: GoalFormPropsType) {
-  const { control, isLoading, setValue, getValues, goals } = props;
+  const { control, isLoading, setValue, getValues, goals, onCreateCurrency } =
+    props;
   const { t } = useTranslation();
 
   // Own catalog only: the backend rejects shared products.
@@ -179,6 +180,17 @@ export function GoalForm(props: GoalFormPropsType) {
               placeholder={t("_entities:goal.currency.placeholder")}
               autoComplete={`${Tables.Goals}-${t("_entities:goal.currency.label")}`}
               multiple={false}
+              createOption={
+                onCreateCurrency
+                  ? {
+                      onCreate: onCreateCurrency,
+                      renderLabel: (inputValue) =>
+                        t("_accessibility:labels.createOption", {
+                          name: inputValue,
+                        }),
+                    }
+                  : undefined
+              }
               {...rest}
             />
           )}

@@ -24,7 +24,7 @@ import { toDebtDirection } from "../utils";
 import "./styles.css";
 
 export function DebtForm(props: DebtFormPropsType) {
-  const { control, isLoading } = props;
+  const { control, isLoading, onCreateCurrency } = props;
   const { t } = useTranslation();
 
   const currenciesQuery = useCurrenciesCommon({ includeShared: true });
@@ -167,6 +167,17 @@ export function DebtForm(props: DebtFormPropsType) {
               placeholder={t("_entities:debt.currency.placeholder")}
               autoComplete={`${Tables.Debts}-${t("_entities:debt.currency.label")}`}
               multiple={false}
+              createOption={
+                onCreateCurrency
+                  ? {
+                      onCreate: onCreateCurrency,
+                      renderLabel: (inputValue) =>
+                        t("_accessibility:labels.createOption", {
+                          name: inputValue,
+                        }),
+                    }
+                  : undefined
+              }
               {...rest}
             />
           )}
