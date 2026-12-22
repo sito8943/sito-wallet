@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
 import type { FieldValues } from "react-hook-form";
 
 // @sito/dashboard-app
 import type {
   FormDialogPropsType,
   TriggerFormDialogPropsType,
+  UseActionDialog,
 } from "@sito/dashboard-app";
 // @sito/dashboard
 import type { ActionType } from "@sito/dashboard";
@@ -90,5 +92,42 @@ export interface MoveToGroupResult {
   groupName: string;
 }
 
+/** Move dialog plus the page toolbar button and the opener with picked rows. */
+export type UseMoveToGroupDialogType = UseActionDialog<
+  TransactionCategoryDto,
+  MoveToGroupFormType
+> & {
+  toolbarAction: (onClick: () => void) => {
+    id: string;
+    tooltip: string;
+    icon: ReactNode;
+    onClick: () => void;
+    disabled?: boolean;
+  };
+  openWith: (selected: TransactionCategoryDto[]) => void;
+};
+
 export type MoveToGroupDialogPropsType =
   TriggerFormDialogPropsType<MoveToGroupFormType>;
+
+/** On-screen picking of rows (move to group). */
+export interface PickModeType {
+  active: boolean;
+  /** In the order they were picked. */
+  pickedIds: number[];
+  start: () => void;
+  cancel: () => void;
+  toggle: (id: number) => void;
+  isPicked: (id: number) => boolean;
+}
+
+export interface PickModeFabsPropsType {
+  count: number;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+export interface UseMoveToGroupDialogOptions {
+  /** After a successful move (e.g. leave pick mode). */
+  onMoved?: () => void;
+}

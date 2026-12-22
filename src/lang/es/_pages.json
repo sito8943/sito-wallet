@@ -1301,6 +1301,11 @@
     },
     "search": "Buscar categorías",
     "move": {
+      "picking_zero": "Elige las categorías a mover",
+      "picking_one": "{{count}} seleccionada",
+      "picking_other": "{{count}} seleccionadas",
+      "cancelPick": "Cancelar selección",
+      "confirmPick": "Elegir grupo",
       "text": "Mover a grupo",
       "title": "Mover a grupo",
       "summary_one": "Mover {{count}} categoría a un grupo.",

@@ -6,12 +6,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFolderTree } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/dashboard-app
-import {
-  useAuth,
-  useNotification,
-  usePostDialog,
-  type UseActionDialog,
-} from "@sito/dashboard-app";
+import { useAuth, useNotification, usePostDialog } from "@sito/dashboard-app";
 
 // providers
 import { useManager } from "providers";
@@ -30,6 +25,8 @@ import type {
   MoveToGroupFormType,
   MoveToGroupPayload,
   MoveToGroupResult,
+  UseMoveToGroupDialogOptions,
+  UseMoveToGroupDialogType,
 } from "../types";
 import { TransactionCategoriesActions } from "../types";
 
@@ -47,10 +44,10 @@ const emptyForm: MoveToGroupFormType = {
   newGroupName: "",
 };
 
-export function useMoveToGroupDialog(): UseActionDialog<
-  TransactionCategoryDto,
-  MoveToGroupFormType
-> {
+export function useMoveToGroupDialog(
+  options: UseMoveToGroupDialogOptions = {},
+): UseMoveToGroupDialogType {
+  const { onMoved } = options;
   const { t } = useTranslation();
   const manager = useManager();
   const { account } = useAuth();
@@ -118,6 +115,7 @@ export function useMoveToGroupDialog(): UseActionDialog<
           ? `${message} ${t("_pages:transactionCategories.move.skipped", { count: skipped })}`
           : message,
       });
+      onMoved?.();
     },
     title: t("_pages:transactionCategories.move.title"),
     onError: (error) => {
@@ -159,5 +157,17 @@ export function useMoveToGroupDialog(): UseActionDialog<
     [handleOpenDialog, isLoading, t],
   );
 
-  return { action, ...dialog };
+  /** Page toolbar button; the page decides what it starts (pick mode). */
+  const toolbarAction = useCallback(
+    (onClick: () => void) => ({
+      id: TransactionCategoriesActions.MoveToGroup,
+      tooltip: t("_pages:transactionCategories.move.text"),
+      icon: <FontAwesomeIcon icon={faFolderTree} />,
+      onClick,
+      disabled: isLoading,
+    }),
+    [isLoading, t],
+  );
+
+  return { action, toolbarAction, openWith: handleOpenDialog, ...dialog };
 }

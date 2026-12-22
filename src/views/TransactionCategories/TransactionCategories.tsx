@@ -31,6 +31,7 @@ import {
   AddPrefabCategoriesDialog,
   AddTransactionCategoryDialog,
   CategoryGroupedList,
+  PickModeFabs,
   TransactionCategoryCard,
   EditTransactionCategoryDialog,
   MoveToGroupDialog,
@@ -58,6 +59,7 @@ import {
   useAddTransactionCategoryDialog,
   useEditTransactionCategoryDialog,
   useMoveToGroupDialog,
+  usePickMode,
 } from "./hooks";
 
 // types
@@ -145,7 +147,8 @@ export function TransactionCategories() {
 
   const editTransactionCategory = useEditTransactionCategoryDialog();
 
-  const moveToGroup = useMoveToGroupDialog();
+  const pickMode = usePickMode();
+  const moveToGroup = useMoveToGroupDialog({ onMoved: pickMode.cancel });
 
   const exportTransactionCategory = useExportActionMutate({
     entity: Tables.TransactionCategories,
@@ -212,21 +215,30 @@ export function TransactionCategories() {
   const pageToolbar = useMemo(() => {
     return [
       prefabCategoriesAction,
+      moveToGroup.toolbarAction(pickMode.start),
       exportTransactionCategory.action(),
       importTransactionCategories.action(),
     ];
   }, [
     exportTransactionCategory,
     importTransactionCategories,
+    moveToGroup,
+    pickMode.start,
     prefabCategoriesAction,
   ]);
 
   const mobilePageToolbar = useMemo(() => {
     return [
+      moveToGroup.toolbarAction(pickMode.start),
       exportTransactionCategory.action(),
       importTransactionCategories.action(),
     ];
-  }, [exportTransactionCategory, importTransactionCategories]);
+  }, [
+    exportTransactionCategory,
+    importTransactionCategories,
+    moveToGroup,
+    pickMode.start,
+  ]);
 
   useMobileNavbar(t("_pages:transactionCategories.title"), mobilePageToolbar);
 
@@ -268,11 +280,22 @@ export function TransactionCategories() {
             entity: transactionCategory,
           })
         }
-        selectionMode={mobileSelection.selectionMode}
-        selected={mobileSelection.isSelected(transactionCategory.id)}
-        onSelect={mobileSelection.onToggleRowSelection}
-        onLongPress={mobileSelection.onLongPressRow}
+        selectionMode={pickMode.active || mobileSelection.selectionMode}
+        selected={
+          pickMode.active
+            ? pickMode.isPicked(transactionCategory.id)
+            : mobileSelection.isSelected(transactionCategory.id)
+        }
+        onSelect={
+          pickMode.active
+            ? pickMode.toggle
+            : mobileSelection.onToggleRowSelection
+        }
+        onLongPress={
+          pickMode.active ? undefined : mobileSelection.onLongPressRow
+        }
         swipeDeleteOpen={
+          !pickMode.active &&
           !mobileSelection.selectionMode &&
           transactionCategorySwipeDelete.swipedId === transactionCategory.id
         }
@@ -334,16 +357,30 @@ export function TransactionCategories() {
               renderComponent={renderCard}
             />
           )}
-          <IconButton
-            type="button"
-            icon={faWandMagicSparkles}
-            variant="submit"
-            color="primary"
-            disabled={isLoading}
-            onClick={() => prefabCategories.openDialog()}
-            aria-label={t("_pages:prefabs.trySuggestions")}
-            className="mobile-fab"
-          />
+          {pickMode.active ? (
+            <PickModeFabs
+              count={pickMode.pickedIds.length}
+              onCancel={pickMode.cancel}
+              onConfirm={() =>
+                moveToGroup.openWith(
+                  pickMode.pickedIds
+                    .map((id) => items.find((item) => item.id === id))
+                    .filter((item): item is TransactionCategoryDto => !!item),
+                )
+              }
+            />
+          ) : (
+            <IconButton
+              type="button"
+              icon={faWandMagicSparkles}
+              variant="submit"
+              color="primary"
+              disabled={isLoading}
+              onClick={() => prefabCategories.openDialog()}
+              aria-label={t("_pages:prefabs.trySuggestions")}
+              className="mobile-fab"
+            />
+          )}
           {/* Dialogs */}
           <AddTransactionCategoryDialog {...addTransactionCategory} />
           <EditTransactionCategoryDialog {...editTransactionCategory} />

@@ -100,3 +100,17 @@
 .transaction-category-group-leaves {
   @apply ml-3 border-l-2 border-bg-primary/30 pl-3;
 }
+
+/* Confirm/cancel while picking categories on screen; all screen sizes. Above
+   the bottom nav on mobile. */
+.pick-mode-fabs {
+  @apply fixed right-4 bottom-20 z-30 flex items-center gap-3 sm:bottom-6;
+}
+
+.pick-mode-fabs__hint {
+  @apply rounded-lg border border-border bg-bg-secondary px-3 py-2 text-sm text-text shadow-lg;
+}
+
+.pick-mode-fabs__button {
+  @apply h-12! w-12! min-w-0! rounded-full! p-0! shadow-lg;
+}
