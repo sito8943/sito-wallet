@@ -122,6 +122,28 @@ describe("TransactionClient", () => {
     expect(mockPost).toHaveBeenCalledWith("transactions/transfer", payload);
   });
 
+  it("sends month flow filters: ids deduped, sorted except the columns", async () => {
+    mockDoQuery.mockResolvedValue({ months: [] });
+
+    const client = new TransactionClient();
+    await client.getMonthFlow({
+      year: 2026,
+      month: 12,
+      months: 6,
+      accountIds: [5, 2, 5],
+      excludedCategoryIds: [9, 3, 9],
+      categoryIds: [7, 1, 7, 4],
+    });
+
+    const url = String(mockDoQuery.mock.calls[0][0]);
+    const params = new URL(url, "https://x.test").searchParams;
+    expect(url).toContain("transactions/month-flow?");
+    expect(params.get("year")).toBe("2026");
+    expect(params.getAll("accountIds")).toEqual(["2", "5"]);
+    expect(params.getAll("excludedCategoryIds")).toEqual(["3", "9"]);
+    expect(params.getAll("categoryIds")).toEqual(["7", "1", "4"]);
+  });
+
   it("calls weekly without request body on GET", async () => {
     mockDoQuery.mockResolvedValue({
       currentWeek: 10,

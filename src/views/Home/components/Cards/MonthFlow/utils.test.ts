@@ -166,6 +166,12 @@ describe("MonthFlow utils", () => {
       expect(getCategorySpendingRate(noIncome)).toBeNull();
     });
 
+    it("without server totals (older server) sums the columns", () => {
+      expect(getCategoryProfit(month)).toBe(120);
+      expect(getCategorySpendingRate(month)).toBe(40);
+      expect(hasCategoryOverlap([month])).toBe(false);
+    });
+
     it("uses the server totals that count a shared transaction once", () => {
       // 300 tagged with both picked OUT categories: columns 300 + 300, money out 300
       const shared = {
