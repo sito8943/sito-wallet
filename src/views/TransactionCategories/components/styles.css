@@ -17,12 +17,14 @@
 }
 
 /* `!` beats @sito/dashboard-app theme.css `.chip-main.chip-default` colours. */
-.transaction-category-card-mobile-type--income {
-  @apply border-bg-success/30 bg-bg-success/10 !text-text-success;
+/* Type chip colours (mobile and desktop): green money in, red money out.
+   `!` because the lib Chip sets its own background and text colour. */
+.transaction-category-card-type--income {
+  @apply border-bg-success/30 !bg-bg-success/10 !text-text-success;
 }
 
-.transaction-category-card-mobile-type--expense {
-  @apply border-bg-error/30 bg-bg-error/10 !text-text-error;
+.transaction-category-card-type--expense {
+  @apply border-bg-error/30 !bg-bg-error/10 !text-text-error;
 }
 
 .transaction-category-card-mobile-type-text {
@@ -47,6 +49,10 @@
 
 .transaction-category-card-desktop-type {
   @apply max-sm:!hidden;
+}
+
+.transaction-category-card-desktop-type-chip {
+  @apply rounded-lg border;
 }
 
 .transaction-category-card-desktop-type-text {

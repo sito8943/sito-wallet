@@ -92,8 +92,8 @@ export function TransactionCategoryCard(
             className={classNames(
               "transaction-category-card-mobile-type",
               typeValue === TransactionType.In
-                ? "transaction-category-card-mobile-type--income"
-                : "transaction-category-card-mobile-type--expense",
+                ? "transaction-category-card-type--income"
+                : "transaction-category-card-type--expense",
             )}
             textClassName="transaction-category-card-mobile-type-text"
             text={
@@ -140,9 +140,12 @@ export function TransactionCategoryCard(
       ) : null}
       <div className="chip-container transaction-category-card-desktop-type">
         <Chip
-          className={
-            typeValue === TransactionType.In ? "status-success" : "status-error"
-          }
+          className={classNames(
+            "transaction-category-card-desktop-type-chip",
+            typeValue === TransactionType.In
+              ? "transaction-category-card-type--income"
+              : "transaction-category-card-type--expense",
+          )}
           text={
             <div className="transaction-category-card-desktop-type-text">
               <FontAwesomeIcon icon={icons[typeValue]} />
