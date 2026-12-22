@@ -454,6 +454,7 @@
         "modeLabel": "Agrupar por",
         "byCategory": "Categoría",
         "byGroup": "Grupo",
+        "noGroups": "No tienes ningún grupo de categorías.",
         "others": "Otros",
         "empty": {
           "OUT": "No hay salidas este mes.",

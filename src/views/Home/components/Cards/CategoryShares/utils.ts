@@ -207,3 +207,13 @@ export const getActiveFiltersCount = (
 export const isDirectionValue = (
   value: unknown,
 ): value is CategorySharesDirectionType => value === "IN" || value === "OUT";
+
+/**
+ * The user has at least one category group (a category with categories
+ * inside). True while the list is still loading, so nothing flickers off.
+ */
+export const hasCategoryGroups = (
+  categories: { parentId?: number | null }[] | undefined,
+): boolean =>
+  categories === undefined ||
+  categories.some((category) => category.parentId != null);

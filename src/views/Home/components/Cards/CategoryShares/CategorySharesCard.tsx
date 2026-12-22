@@ -47,6 +47,7 @@ import {
   categorySharesOf,
   formToDto,
   getActiveFiltersCount,
+  hasCategoryGroups,
   isDirectionValue,
   parseFormConfig,
   summaryFiltersOf,
@@ -95,13 +96,17 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
   const { data, isLoading, error } = useMonthSummary(summaryFilters, {
     keepPrevious: true,
   });
-  const shares = useMemo(
-    () => (data ? categorySharesOf(data, byGroup, direction) : []),
-    [data, byGroup, direction],
-  );
-
   const accountsCommon = useAccountsCommon();
   const categoriesCommon = useTransactionCategoriesCommon();
+  // No groups yet: "Group" would show the same bars, so it is off. Unknown
+  // while the categories load: keep it on.
+  const hasGroups = hasCategoryGroups(categoriesCommon.data);
+  const showByGroup = byGroup && hasGroups;
+
+  const shares = useMemo(
+    () => (data ? categorySharesOf(data, showByGroup, direction) : []),
+    [data, showByGroup, direction],
+  );
   const namedCategories = useMemo(
     () =>
       (categoriesCommon.data ?? []).map((category) => ({
@@ -188,22 +193,36 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
             role="group"
             aria-label={t(`${CATEGORY_SHARES_KEY}.modeLabel`)}
           >
-            {[false, true].map((option) => (
-              <button
-                key={String(option)}
-                type="button"
-                aria-pressed={byGroup === option}
-                className={classNames(
-                  "month-summary-chip category-shares-mode-option",
-                  byGroup === option && "month-summary-chip--active",
-                )}
-                onClick={() => setByGroup(option)}
-              >
-                {t(
-                  `${CATEGORY_SHARES_KEY}.${option ? "byGroup" : "byCategory"}`,
-                )}
-              </button>
-            ))}
+            {[false, true].map((option) => {
+              const unavailable = option && !hasGroups;
+              return (
+                <button
+                  key={String(option)}
+                  type="button"
+                  aria-pressed={showByGroup === option}
+                  // aria-disabled, not disabled: a disabled button gets no
+                  // hover, so the tooltip would never show
+                  aria-disabled={unavailable || undefined}
+                  data-tooltip-id={unavailable ? "tooltip" : undefined}
+                  data-tooltip-content={
+                    unavailable
+                      ? t(`${CATEGORY_SHARES_KEY}.noGroups`)
+                      : undefined
+                  }
+                  className={classNames(
+                    "month-summary-chip category-shares-mode-option",
+                    showByGroup === option && "month-summary-chip--active",
+                  )}
+                  onClick={() => {
+                    if (!unavailable) setByGroup(option);
+                  }}
+                >
+                  {t(
+                    `${CATEGORY_SHARES_KEY}.${option ? "byGroup" : "byCategory"}`,
+                  )}
+                </button>
+              );
+            })}
           </div>
           {error ? (
             <QueryError error={error} compact />
