@@ -45,6 +45,7 @@ export function TransactionForm(props: TransactionFormPropsType) {
     lockCategory = false,
     lockAccount = false,
     dateLockedInfo,
+    onCreateCategory,
   } = props;
   const { t, i18n } = useTranslation();
 
@@ -179,6 +180,17 @@ export function TransactionForm(props: TransactionFormPropsType) {
             }
             label={t("_entities:transaction.category.label")}
             placeholder={t("_entities:transaction.category.placeholder")}
+            createOption={
+              onCreateCategory
+                ? {
+                    onCreate: onCreateCategory,
+                    renderLabel: (inputValue) =>
+                      t("_accessibility:labels.createOption", {
+                        name: inputValue,
+                      }),
+                  }
+                : undefined
+            }
             autoComplete={`${Tables.Transactions}-${t(
               "_entities:transaction.category.label",
             )}`}
