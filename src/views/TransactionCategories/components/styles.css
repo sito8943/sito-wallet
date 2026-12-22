@@ -17,12 +17,14 @@
 }
 
 /* `!` beats @sito/dashboard-app theme.css `.chip-main.chip-default` colours. */
-.transaction-category-card-mobile-type--income {
-  @apply border-bg-success/30 bg-bg-success/10 !text-text-success;
+/* Type chip colours (mobile and desktop): green money in, red money out.
+   `!` because the lib Chip sets its own background and text colour. */
+.transaction-category-card-type--income {
+  @apply border-bg-success/30 !bg-bg-success/10 !text-text-success;
 }
 
-.transaction-category-card-mobile-type--expense {
-  @apply border-bg-error/30 bg-bg-error/10 !text-text-error;
+.transaction-category-card-type--expense {
+  @apply border-bg-error/30 !bg-bg-error/10 !text-text-error;
 }
 
 .transaction-category-card-mobile-type-text {
@@ -49,6 +51,10 @@
   @apply max-sm:!hidden;
 }
 
+.transaction-category-card-desktop-type-chip {
+  @apply rounded-lg border;
+}
+
 .transaction-category-card-desktop-type-text {
   @apply flex items-center justify-center gap-2;
 }
@@ -67,4 +73,56 @@
 
 .transaction-category-card-target {
   @apply text-start text-xs text-text-muted;
+}
+
+.transaction-category-move-summary {
+  @apply text-sm text-text;
+}
+
+.transaction-category-move-warning {
+  @apply rounded-lg border border-bg-error/30 bg-bg-error/10 p-2 text-sm text-text-error;
+}
+
+.transaction-category-move-hint {
+  @apply text-xs text-text-muted;
+}
+
+.transaction-category-sections {
+  @apply flex flex-col gap-6;
+}
+
+.transaction-category-section {
+  @apply flex flex-col gap-3;
+}
+
+.transaction-category-section-title {
+  @apply text-sm font-semibold tracking-wide text-text-muted uppercase;
+}
+
+.transaction-category-group {
+  @apply flex flex-col gap-2;
+}
+
+.transaction-category-group-leaves {
+  @apply ml-3 border-l-2 border-bg-primary/30 pl-3;
+}
+
+/* Confirm/cancel while picking categories on screen; all screen sizes. Above
+   the bottom nav on mobile. */
+.pick-mode-fabs {
+  @apply fixed right-4 bottom-20 z-30 flex items-center gap-3 sm:bottom-6;
+}
+
+.pick-mode-fabs__hint {
+  @apply rounded-lg border border-border bg-bg-secondary px-3 py-2 text-sm text-text shadow-lg;
+}
+
+.pick-mode-fabs__button {
+  @apply h-12! w-12! min-w-0! rounded-full! p-0! shadow-lg;
+}
+
+/* List view toggle (by group / by type): above the mobile suggestions FAB,
+   bottom-right on desktop. */
+.category-list-mode-fab {
+  @apply fixed right-4 bottom-36 z-30 h-12! w-12! min-w-0! rounded-full! p-0! shadow-lg sm:bottom-6;
 }

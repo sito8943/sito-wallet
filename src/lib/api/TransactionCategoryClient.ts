@@ -12,6 +12,7 @@ import type {
   AddTransactionCategoryDto,
   ImportPreviewTransactionCategoryDto,
   ImportDto,
+  MoveTransactionCategoriesDto,
 } from "lib";
 import { parseJSONFile } from "lib";
 
@@ -50,6 +51,11 @@ export default class TransactionCategoryClient extends BaseClient<
       items,
       this.api.defaultTokenAcquirer(),
     );
+  }
+
+  /** Moves categories into a group in one request; answers the moved count. */
+  async move(data: MoveTransactionCategoriesDto): Promise<number> {
+    return await this.api.patch(`${this.table}/move`, data);
   }
 
   async import(

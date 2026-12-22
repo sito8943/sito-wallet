@@ -1312,7 +1312,43 @@
       "edit": "Edit category",
       "editAria": "Click to edit category"
     },
-    "search": "Search categories"
+    "search": "Search categories",
+    "listMode": {
+      "showByType": "View by type (money in and out)",
+      "showByGroup": "View by group"
+    },
+    "move": {
+      "create": "Create “{{name}}”",
+      "picking_zero": "Pick the categories to move",
+      "picking_one": "{{count}} selected",
+      "picking_other": "{{count}} selected",
+      "cancelPick": "Cancel selection",
+      "confirmPick": "Choose group",
+      "text": "Move to group",
+      "title": "Move to group",
+      "summary_one": "Move {{count}} category into a group.",
+      "summary_other": "Move {{count}} categories into a group.",
+      "pick": "Choose a group",
+      "new": "New group…",
+      "newName": "New group name",
+      "required": "Choose a group",
+      "nameRequired": "Enter the group name",
+      "mixedTypes": "Choose categories of the same type",
+      "planAll_one": "{{count}} category will be moved.",
+      "planAll_other": "{{count}} categories will be moved.",
+      "plan_one": "{{count}} category will be moved; {{skipped}} skipped (already in the group, groups with categories inside, or with a target/allocation)",
+      "plan_other": "{{count}} categories will be moved; {{skipped}} skipped (already in the group, groups with categories inside, or with a target/allocation)",
+      "successMessage_one": "{{count}} category moved to {{group}}",
+      "successMessage_other": "{{count}} categories moved to {{group}}",
+      "skipped_one": "{{count}} skipped.",
+      "skipped_other": "{{count}} skipped.",
+      "nothingToMove": "None of the categories can be moved to that group",
+      "failed": "Could not move the categories"
+    },
+    "sections": {
+      "out": "Outflows",
+      "in": "Inflows"
+    }
   },
   "currencies": {
     "title": "Currencies",

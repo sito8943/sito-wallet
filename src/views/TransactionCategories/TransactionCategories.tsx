@@ -30,8 +30,12 @@ import { useManager, useRegisterBottomNavAction } from "providers";
 import {
   AddPrefabCategoriesDialog,
   AddTransactionCategoryDialog,
+  CategoryGroupedList,
+  CategoryListModeFab,
+  PickModeFabs,
   TransactionCategoryCard,
   EditTransactionCategoryDialog,
+  MoveToGroupDialog,
 } from "./components";
 import {
   LocalSearchInput,
@@ -55,6 +59,9 @@ import {
   useAddPrefabCategoriesDialog,
   useAddTransactionCategoryDialog,
   useEditTransactionCategoryDialog,
+  useMoveToGroupDialog,
+  usePickMode,
+  useCategoryListMode,
 } from "./hooks";
 
 // types
@@ -98,6 +105,15 @@ export function TransactionCategories() {
     fetchNextPage,
   } = useInfiniteTransactionCategoriesList({ filters: searchFilters });
 
+  // Grouping needs every category: a leaf can sit on a later page than its
+  // group. The list is small, so load all pages up front. With a search the
+  // list stays flat (a match may not come with its group) and pages on scroll.
+  const groupedView = !search.query;
+  useEffect(() => {
+    if (!groupedView || !hasNextPage || isFetchingNextPage) return;
+    void fetchNextPage();
+  }, [groupedView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+
   const items = useMemo(
     () => data?.pages?.flatMap((page) => page.items) ?? [],
     [data?.pages],
@@ -133,6 +149,10 @@ export function TransactionCategories() {
 
   const editTransactionCategory = useEditTransactionCategoryDialog();
 
+  const pickMode = usePickMode();
+  const listMode = useCategoryListMode();
+  const moveToGroup = useMoveToGroupDialog({ onMoved: pickMode.cancel });
+
   const exportTransactionCategory = useExportActionMutate({
     entity: Tables.TransactionCategories,
     mutationFn: () =>
@@ -158,12 +178,13 @@ export function TransactionCategories() {
 
   const getActions = useCallback(
     (record: TransactionCategoryDto) => [
+      moveToGroup.action(record),
       deleteTransactionCategory.action(record),
       // restore defaults to multiple:false in the lib; enable batch restore
       // so deleted rows can be multi-selected and restored together
       { ...restoreTransactionCategory.action(record), multiple: true },
     ],
-    [deleteTransactionCategory, restoreTransactionCategory],
+    [deleteTransactionCategory, moveToGroup, restoreTransactionCategory],
   );
 
   const mobileSelection = useMobileMultiSelection<TransactionCategoryDto>({
@@ -197,21 +218,30 @@ export function TransactionCategories() {
   const pageToolbar = useMemo(() => {
     return [
       prefabCategoriesAction,
+      moveToGroup.toolbarAction(pickMode.start),
       exportTransactionCategory.action(),
       importTransactionCategories.action(),
     ];
   }, [
     exportTransactionCategory,
     importTransactionCategories,
+    moveToGroup,
+    pickMode.start,
     prefabCategoriesAction,
   ]);
 
   const mobilePageToolbar = useMemo(() => {
     return [
+      moveToGroup.toolbarAction(pickMode.start),
       exportTransactionCategory.action(),
       importTransactionCategories.action(),
     ];
-  }, [exportTransactionCategory, importTransactionCategories]);
+  }, [
+    exportTransactionCategory,
+    importTransactionCategories,
+    moveToGroup,
+    pickMode.start,
+  ]);
 
   useMobileNavbar(t("_pages:transactionCategories.title"), mobilePageToolbar);
 
@@ -222,6 +252,70 @@ export function TransactionCategories() {
   useRegisterBottomNavAction(
     useCallback(() => openAddCategoryRef.current(), []),
   );
+
+  const emptyComponent = search.query ? (
+    <LocalSearchNoResults
+      query={search.query}
+      onClear={search.clear}
+      icon={faTags}
+    />
+  ) : (
+    <Empty
+      message={t("_pages:transactionCategories.empty")}
+      iconProps={{
+        icon: faTags,
+        className: "transaction-categories-empty-icon",
+      }}
+      action={[addTransactionCategoryAction, prefabCategoriesAction]}
+    />
+  );
+
+  const renderCard = (transactionCategory: TransactionCategoryDto) => {
+    const actions = getActions(transactionCategory);
+    const deleteAction = getDeleteAction(actions);
+
+    return (
+      <TransactionCategoryCard
+        actions={actions}
+        onClick={() =>
+          editTransactionCategory.openDialog({
+            id: transactionCategory.id,
+            entity: transactionCategory,
+          })
+        }
+        selectionMode={pickMode.active || mobileSelection.selectionMode}
+        selected={
+          pickMode.active
+            ? pickMode.isPicked(transactionCategory.id)
+            : mobileSelection.isSelected(transactionCategory.id)
+        }
+        onSelect={
+          pickMode.active
+            ? pickMode.toggle
+            : mobileSelection.onToggleRowSelection
+        }
+        onLongPress={
+          pickMode.active ? undefined : mobileSelection.onLongPressRow
+        }
+        swipeDeleteOpen={
+          !pickMode.active &&
+          !mobileSelection.selectionMode &&
+          transactionCategorySwipeDelete.swipedId === transactionCategory.id
+        }
+        onSwipeDelete={
+          deleteAction
+            ? () => {
+                transactionCategorySwipeDelete.openSwipe(
+                  transactionCategory.id,
+                );
+                deleteAction.onClick(transactionCategory);
+              }
+            : undefined
+        }
+        {...transactionCategory}
+      />
+    );
+  };
 
   return (
     <Page
@@ -250,86 +344,60 @@ export function TransactionCategories() {
             onChange={search.setValue}
             placeholder={t("_pages:transactionCategories.search")}
           />
-          <PrettyGrid
-            data={items}
-            className="full-grid transaction-categories-grid"
-            hasMore={!!hasNextPage}
-            loadingMore={isFetchingNextPage}
-            onLoadMore={() => {
-              if (!hasNextPage || isFetchingNextPage) return;
-              void fetchNextPage();
-            }}
-            emptyComponent={
-              search.query ? (
-                <LocalSearchNoResults
-                  query={search.query}
-                  onClear={search.clear}
-                  icon={faTags}
-                />
-              ) : (
-                <Empty
-                  message={t("_pages:transactionCategories.empty")}
-                  iconProps={{
-                    icon: faTags,
-                    className: "transaction-categories-empty-icon",
-                  }}
-                  action={[
-                    addTransactionCategoryAction,
-                    prefabCategoriesAction,
-                  ]}
-                />
-              )
-            }
-            renderComponent={(transactionCategory) => {
-              const actions = getActions(transactionCategory);
-              const deleteAction = getDeleteAction(actions);
-
-              return (
-                <TransactionCategoryCard
-                  actions={actions}
-                  onClick={() =>
-                    editTransactionCategory.openDialog({
-                      id: transactionCategory.id,
-                      entity: transactionCategory,
-                    })
-                  }
-                  selectionMode={mobileSelection.selectionMode}
-                  selected={mobileSelection.isSelected(transactionCategory.id)}
-                  onSelect={mobileSelection.onToggleRowSelection}
-                  onLongPress={mobileSelection.onLongPressRow}
-                  swipeDeleteOpen={
-                    !mobileSelection.selectionMode &&
-                    transactionCategorySwipeDelete.swipedId ===
-                      transactionCategory.id
-                  }
-                  onSwipeDelete={
-                    deleteAction
-                      ? () => {
-                          transactionCategorySwipeDelete.openSwipe(
-                            transactionCategory.id,
-                          );
-                          deleteAction.onClick(transactionCategory);
-                        }
-                      : undefined
-                  }
-                  {...transactionCategory}
-                />
-              );
-            }}
-          />
-          <IconButton
-            type="button"
-            icon={faWandMagicSparkles}
-            variant="submit"
-            color="primary"
-            disabled={isLoading}
-            onClick={() => prefabCategories.openDialog()}
-            aria-label={t("_pages:prefabs.trySuggestions")}
-            className="mobile-fab"
-          />
+          {groupedView && items.length > 0 ? (
+            <CategoryGroupedList
+              items={items}
+              mode={listMode.mode}
+              renderCard={renderCard}
+            />
+          ) : (
+            <PrettyGrid
+              data={items}
+              className="full-grid transaction-categories-grid"
+              hasMore={!!hasNextPage}
+              loadingMore={isFetchingNextPage}
+              onLoadMore={() => {
+                if (!hasNextPage || isFetchingNextPage) return;
+                void fetchNextPage();
+              }}
+              emptyComponent={emptyComponent}
+              renderComponent={renderCard}
+            />
+          )}
+          {!pickMode.active && groupedView && items.length > 0 ? (
+            <CategoryListModeFab
+              mode={listMode.mode}
+              onToggle={listMode.toggle}
+            />
+          ) : null}
+          {pickMode.active ? (
+            <PickModeFabs
+              count={pickMode.pickedIds.length}
+              onCancel={pickMode.cancel}
+              onConfirm={() =>
+                moveToGroup.openWith(
+                  pickMode.pickedIds
+                    .map((id) => items.find((item) => item.id === id))
+                    .filter((item): item is TransactionCategoryDto => !!item),
+                )
+              }
+            />
+          ) : (
+            <IconButton
+              type="button"
+              icon={faWandMagicSparkles}
+              variant="submit"
+              color="primary"
+              disabled={isLoading}
+              onClick={() => prefabCategories.openDialog()}
+              aria-label={t("_pages:prefabs.trySuggestions")}
+              className="mobile-fab"
+            />
+          )}
           {/* Dialogs */}
           <AddTransactionCategoryDialog {...addTransactionCategory} />
           <EditTransactionCategoryDialog {...editTransactionCategory} />
+          <MoveToGroupDialog {...moveToGroup} />
           <ConfirmationDialog
             {...deleteTransactionCategory}
             handleClose={transactionCategorySwipeDelete.handleDialogClose}
