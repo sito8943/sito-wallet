@@ -49,7 +49,10 @@
         "balanceHistory": "Balance history",
         "goals": "Goals",
         "planVsActual": "Actual vs target",
-        "categoryShares": "Spending by category",
+        "categoryShares": {
+          "OUT": "Money out by category",
+          "IN": "Money in by category"
+        },
         "monthFlow": "Money in and out by month"
       },
       "transactionTypeResume": {
@@ -439,14 +442,23 @@
         }
       },
       "categoryShares": {
-        "configTitle": "Set up spending by category",
+        "configTitle": "Set up by category",
         "showMonthPicker": "Show the month picker on the card",
         "byGroupDefault": "Start grouped by group",
+        "directionDefault": "Start showing",
+        "directionLabel": "Show",
+        "direction": {
+          "OUT": "Money out",
+          "IN": "Money in"
+        },
         "modeLabel": "Group by",
         "byCategory": "Category",
         "byGroup": "Group",
         "others": "Others",
-        "empty": "No expenses this month."
+        "empty": {
+          "OUT": "No money out this month.",
+          "IN": "No money in this month."
+        }
       },
       "monthFlow": {
         "configTitle": "Configure money in and out by month",

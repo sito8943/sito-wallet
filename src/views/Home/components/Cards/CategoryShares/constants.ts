@@ -1,4 +1,7 @@
-import type { CategorySharesFormType } from "./types";
+import type {
+  CategorySharesDirectionType,
+  CategorySharesFormType,
+} from "./types";
 
 export const CATEGORY_SHARES_KEY = "_pages:home.dashboard.categoryShares";
 
@@ -9,4 +12,15 @@ export const defaultConfig: CategorySharesFormType = {
   month: "CURRENT",
   showMonthPicker: true,
   byGroup: false,
+  direction: "OUT",
+  accounts: [],
+  accountIds: [],
+  excludedCategories: [],
+  excludedCategoryIds: [],
+  showFiltersAsBadge: false,
 };
+
+export const CATEGORY_SHARES_DIRECTIONS: CategorySharesDirectionType[] = [
+  "OUT",
+  "IN",
+];

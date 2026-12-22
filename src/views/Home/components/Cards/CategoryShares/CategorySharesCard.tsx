@@ -6,9 +6,15 @@ import { classNames } from "@sito/dashboard";
 
 // hooks
 import { useMonthSummary } from "hooks";
+import { useAccountsCommon } from "../../../../../hooks/queries/useAccountsCommon";
+import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/useTransactionCategoriesCommon";
+
+// lib
+import { getTransactionCategoryDisplayName } from "lib";
 
 // components
 import { QueryError } from "components";
+import { ActiveFilters } from "./ActiveFilters";
 import { ConfigFormDialog } from "./ConfigFormDialog";
 import { CategoryShareBar } from "./CategoryShareBar";
 import { MonthNavigator } from "../MonthSummary/MonthNavigator";
@@ -21,7 +27,7 @@ import {
 } from "../usePersistedCardState";
 
 // constants
-import { CATEGORY_SHARES_KEY } from "./constants";
+import { CATEGORY_SHARES_DIRECTIONS, CATEGORY_SHARES_KEY } from "./constants";
 
 // styles
 import "../styles.css";
@@ -29,7 +35,10 @@ import "../MonthSummary/styles.css";
 import "./styles.css";
 
 // types
-import type { CategorySharesPropsType } from "./types";
+import type {
+  CategorySharesDirectionType,
+  CategorySharesPropsType,
+} from "./types";
 import type { CardConfigOverrideType } from "../types";
 
 // utils
@@ -38,7 +47,9 @@ import {
   categorySharesOf,
   formToDto,
   getActiveFiltersCount,
+  isDirectionValue,
   parseFormConfig,
+  summaryFiltersOf,
 } from "./utils";
 
 export const CategorySharesCard = (props: CategorySharesPropsType) => {
@@ -52,6 +63,9 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
     month: configMonth,
     showMonthPicker,
     byGroup: configByGroup,
+    direction: configDirection,
+    accountIds,
+    excludedCategoryIds,
   } = useMemo(() => parseFormConfig(effectiveConfig), [effectiveConfig]);
   const { filters, navigator } = useCardMonth(id, configMonth, showMonthPicker);
 
@@ -63,14 +77,38 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
     () => configByGroup,
     isBooleanValue,
   );
+  const [direction, setDirection] =
+    usePersistedCardState<CategorySharesDirectionType>(
+      id,
+      "direction",
+      configDirection,
+      () => configDirection,
+      isDirectionValue,
+    );
 
-  // Same request as the month summary card and the monthly finances dialog
-  const { data, isLoading, error } = useMonthSummary(filters, {
+  // Without filters: same request as the month summary card and the monthly
+  // finances dialog
+  const summaryFilters = useMemo(
+    () => summaryFiltersOf(filters, { accountIds, excludedCategoryIds }),
+    [filters, accountIds, excludedCategoryIds],
+  );
+  const { data, isLoading, error } = useMonthSummary(summaryFilters, {
     keepPrevious: true,
   });
   const shares = useMemo(
-    () => (data ? categorySharesOf(data, byGroup) : []),
-    [data, byGroup],
+    () => (data ? categorySharesOf(data, byGroup, direction) : []),
+    [data, byGroup, direction],
+  );
+
+  const accountsCommon = useAccountsCommon();
+  const categoriesCommon = useTransactionCategoriesCommon();
+  const namedCategories = useMemo(
+    () =>
+      (categoriesCommon.data ?? []).map((category) => ({
+        ...category,
+        name: getTransactionCategoryDisplayName(category, t),
+      })),
+    [categoriesCommon.data, t],
   );
   const scale = Math.max(0, ...shares.map((share) => share.amount));
 
@@ -79,7 +117,9 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
       id={id}
       userId={user?.id ?? 0}
       title={title}
-      defaultTitle={t("_pages:home.dashboard.defaultTitles.categoryShares")}
+      defaultTitle={t(
+        `_pages:home.dashboard.defaultTitles.categoryShares.${direction}`,
+      )}
       config={effectiveConfig}
       className="category-shares-card"
       onDelete={onDelete}
@@ -93,13 +133,56 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
         setConfigOverride({ baseConfig: config, savedConfig })
       }
       ConfigFormDialog={ConfigFormDialog}
+      shouldShowActiveFiltersBadge={(formConfig) =>
+        !!formConfig.showFiltersAsBadge
+      }
       getActiveFiltersCount={getActiveFiltersCount}
+      renderActiveFilters={({ formConfig, onSubmit }) => (
+        <ActiveFilters
+          accounts={(accountsCommon.data ?? []).filter((account) =>
+            formConfig.accountIds.includes(account.id),
+          )}
+          excludedCategories={namedCategories.filter((category) =>
+            formConfig.excludedCategoryIds.includes(category.id),
+          )}
+          clearAccounts={() =>
+            onSubmit({ ...formConfig, accounts: [], accountIds: [] })
+          }
+          clearExcludedCategories={() =>
+            onSubmit({
+              ...formConfig,
+              excludedCategories: [],
+              excludedCategoryIds: [],
+            })
+          }
+        />
+      )}
     >
       {({ formConfig }) => (
         <div className="category-shares-content">
           {formConfig.showMonthPicker && (
             <MonthNavigator {...navigator} locale={i18n.language} />
           )}
+          <div
+            className="category-shares-mode"
+            role="group"
+            aria-label={t(`${CATEGORY_SHARES_KEY}.directionLabel`)}
+          >
+            {CATEGORY_SHARES_DIRECTIONS.map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={direction === option}
+                className={classNames(
+                  "month-summary-chip category-shares-mode-option",
+                  direction === option && "month-summary-chip--active",
+                )}
+                onClick={() => setDirection(option)}
+              >
+                {t(`${CATEGORY_SHARES_KEY}.direction.${option}`)}
+              </button>
+            ))}
+          </div>
           <div
             className="category-shares-mode"
             role="group"
@@ -136,7 +219,9 @@ export const CategorySharesCard = (props: CategorySharesPropsType) => {
               ))}
             </ul>
           ) : (
-            <p className="card-empty">{t(`${CATEGORY_SHARES_KEY}.empty`)}</p>
+            <p className="card-empty">
+              {t(`${CATEGORY_SHARES_KEY}.empty.${direction}`)}
+            </p>
           )}
         </div>
       )}

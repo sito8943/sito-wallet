@@ -49,7 +49,10 @@
         "balanceHistory": "Historial de saldo",
         "goals": "Metas",
         "planVsActual": "Real contra objetivo",
-        "categoryShares": "Gasto por categoría",
+        "categoryShares": {
+          "OUT": "Salidas por categoría",
+          "IN": "Entradas por categoría"
+        },
         "monthFlow": "Entradas y salidas por mes"
       },
       "transactionTypeResume": {
@@ -439,14 +442,23 @@
         }
       },
       "categoryShares": {
-        "configTitle": "Configurar gasto por categoría",
+        "configTitle": "Configurar por categoría",
         "showMonthPicker": "Mostrar el selector de mes en la tarjeta",
         "byGroupDefault": "Empezar agrupado por grupo",
+        "directionDefault": "Empezar mostrando",
+        "directionLabel": "Mostrar",
+        "direction": {
+          "OUT": "Salidas",
+          "IN": "Entradas"
+        },
         "modeLabel": "Agrupar por",
         "byCategory": "Categoría",
         "byGroup": "Grupo",
         "others": "Otros",
-        "empty": "No hay gastos este mes."
+        "empty": {
+          "OUT": "No hay salidas este mes.",
+          "IN": "No hay entradas este mes."
+        }
       },
       "monthFlow": {
         "configTitle": "Configurar entradas y salidas por mes",

@@ -1,13 +1,20 @@
 import type {
+  FilterMonthSummaryDto,
   MonthSummaryDto,
   MonthSummaryGroupDto,
+  MonthSummarySectionDto,
   UpdateDashboardCardConfigDto,
 } from "lib";
 
 import { TOP_CATEGORIES, defaultConfig } from "./constants";
-import type { CategorySharesFormType, CategoryShareType } from "./types";
+import type {
+  CategorySharesDirectionType,
+  CategorySharesFormType,
+  CategoryShareType,
+} from "./types";
 import { parseCardConfig } from "../utils";
 import { normalizeMonthChoice } from "../MonthSummary/utils";
+import { normalizeIds } from "../MonthFlow/utils";
 
 type EntryType = { key: string; name: string | null; amount: number };
 
@@ -38,27 +45,68 @@ const leavesOf = (group: MonthSummaryGroupDto): EntryType[] => {
     : [...leaves, { key: groupKey, name: group.name, amount: own / 100 }];
 };
 
+export const normalizeDirection = (
+  value: unknown,
+): CategorySharesDirectionType =>
+  isDirectionValue(value) ? value : defaultConfig.direction;
+
+/** IN: income. OUT: allocations + expenses, like the month flow's "Out". */
+const sectionsOf = (
+  summary: MonthSummaryDto,
+  direction: CategorySharesDirectionType,
+): MonthSummarySectionDto[] =>
+  direction === "IN"
+    ? [summary.income]
+    : [summary.allocations, summary.expenses];
+
 /**
- * The month's expenses by category, biggest first. The first `limit` go on
- * their own and the rest into "Others". "Others" is the total minus the ones
- * shown, so it also takes uncategorized spending and the bars always add up
- * to the month's expenses. Same rules as the phone's chart.
+ * Sums entries with the same key: uncategorized money can sit in both
+ * allocations and expenses, and it is one bar.
+ */
+const mergeByKey = (entries: EntryType[]): EntryType[] => {
+  const byKey = new Map<string, EntryType>();
+  entries.forEach((entry) => {
+    const seen = byKey.get(entry.key);
+    byKey.set(
+      entry.key,
+      seen
+        ? {
+            ...seen,
+            amount: (cents(seen.amount) + cents(entry.amount)) / 100,
+          }
+        : entry,
+    );
+  });
+  return [...byKey.values()];
+};
+
+/**
+ * The month's money in or out by category, biggest first. The first `limit`
+ * go on their own and the rest into "Others". "Others" is the total minus the
+ * ones shown, so it also takes uncategorized money and the bars always add up
+ * to the month's total. Same rules as the phone's chart.
  */
 export const categorySharesOf = (
   summary: MonthSummaryDto,
   byGroup: boolean,
+  direction: CategorySharesDirectionType = "OUT",
   limit = TOP_CATEGORIES,
 ): CategoryShareType[] => {
-  const total = summary.expenses.total;
+  const sections = sectionsOf(summary, direction);
+  const total =
+    sections.reduce((sum, section) => sum + cents(section.total), 0) / 100;
   if (total <= 0) return [];
 
-  const entries = byGroup
-    ? summary.expenses.groups.map((group) => ({
-        key: `g${group.id ?? "none"}`,
-        name: group.name,
-        amount: group.total,
-      }))
-    : summary.expenses.groups.flatMap(leavesOf);
+  const groups = sections.flatMap((section) => section.groups);
+  const entries = mergeByKey(
+    byGroup
+      ? groups.map((group) => ({
+          key: `g${group.id ?? "none"}`,
+          name: group.name,
+          amount: group.total,
+        }))
+      : groups.flatMap(leavesOf),
+  );
 
   const sorted = entries
     .filter((entry) => cents(entry.amount) !== 0)
@@ -86,9 +134,32 @@ export const categorySharesOf = (
 };
 
 /**
+ * The month summary request. Empty filters are left out so an unfiltered card
+ * shares its request with the month summary card.
+ */
+export const summaryFiltersOf = (
+  month: Pick<FilterMonthSummaryDto, "year" | "month" | "period">,
+  config: Pick<CategorySharesFormType, "accountIds" | "excludedCategoryIds">,
+): FilterMonthSummaryDto => ({
+  ...month,
+  ...(config.accountIds.length ? { accountIds: config.accountIds } : {}),
+  ...(config.excludedCategoryIds.length
+    ? { excludedCategoryIds: config.excludedCategoryIds }
+    : {}),
+});
+
+/**
  * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
  */
-export const CONFIG_KEYS = ["month", "showMonthPicker", "byGroup"] as const;
+export const CONFIG_KEYS = [
+  "month",
+  "showMonthPicker",
+  "byGroup",
+  "direction",
+  "accountIds",
+  "excludedCategoryIds",
+  "showFiltersAsBadge",
+] as const;
 
 export const formToDto = (
   data: CategorySharesFormType,
@@ -99,6 +170,10 @@ export const formToDto = (
     month: normalizeMonthChoice(data.month),
     showMonthPicker: !!data.showMonthPicker,
     byGroup: !!data.byGroup,
+    direction: normalizeDirection(data.direction),
+    accountIds: normalizeIds(data.accountIds),
+    excludedCategoryIds: normalizeIds(data.excludedCategoryIds),
+    showFiltersAsBadge: !!data.showFiltersAsBadge,
   }),
 });
 
@@ -113,9 +188,22 @@ export const parseFormConfig = (cfg?: string | null): CategorySharesFormType =>
           ? parsed.showMonthPicker
           : defaultConfig.showMonthPicker,
       byGroup: !!parsed.byGroup,
+      direction: normalizeDirection(parsed.direction),
+      accounts: [],
+      accountIds: normalizeIds(parsed.accountIds),
+      excludedCategories: [],
+      excludedCategoryIds: normalizeIds(parsed.excludedCategoryIds),
+      showFiltersAsBadge: !!parsed.showFiltersAsBadge,
     }),
   );
 
 export const getActiveFiltersCount = (
   formConfig: CategorySharesFormType,
-): number => (formConfig.month !== defaultConfig.month ? 1 : 0);
+): number =>
+  (formConfig.month !== defaultConfig.month ? 1 : 0) +
+  ((formConfig.accountIds?.length ?? 0) > 0 ? 1 : 0) +
+  ((formConfig.excludedCategoryIds?.length ?? 0) > 0 ? 1 : 0);
+
+export const isDirectionValue = (
+  value: unknown,
+): value is CategorySharesDirectionType => value === "IN" || value === "OUT";
