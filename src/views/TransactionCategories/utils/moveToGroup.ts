@@ -10,6 +10,9 @@ import { groupsFor, hasLeaves } from "./grouping";
 /** Value of the group picker option that creates a new group. */
 export const NEW_GROUP_OPTION = "new";
 
+/** Same limit as the category name field. */
+export const NEW_GROUP_NAME_MAX = 25;
+
 /** Nothing in the selection can go into the chosen group. */
 export class NothingToMoveError extends Error {
   constructor() {

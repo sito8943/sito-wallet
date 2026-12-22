@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-import { Controller, useWatch } from "react-hook-form";
+import { Controller, useController, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
-import { AutocompleteInput, State, TextInput } from "@sito/dashboard";
+import { AutocompleteInput, State } from "@sito/dashboard";
 import type { Option } from "@sito/dashboard";
 
 // hooks
@@ -14,6 +14,7 @@ import type { MoveToGroupDialogPropsType } from "../types";
 
 // utils
 import {
+  NEW_GROUP_NAME_MAX,
   NEW_GROUP_OPTION,
   hasMixedTypes,
   planMove,
@@ -38,15 +39,15 @@ export function MoveToGroupForm(props: MoveToGroupDialogPropsType) {
         id: String(group.id),
         name: group.code ? `${group.code} · ${group.name}` : group.name,
       })),
-      {
-        id: NEW_GROUP_OPTION,
-        name: t("_pages:transactionCategories.move.new"),
-      },
     ],
     [all, mixed, selected, t],
   );
 
   const isNew = groupId === NEW_GROUP_OPTION;
+  // The new group's name comes from the autocomplete's "Create «…»" row.
+  const {
+    field: { value: newGroupName, onChange: setNewGroupName },
+  } = useController({ control, name: "newGroupName" });
   const plan = useMemo(
     () => planMove(selected, all, groupId && !isNew ? Number(groupId) : null),
     [all, groupId, isNew, selected],
@@ -73,6 +74,8 @@ export function MoveToGroupForm(props: MoveToGroupDialogPropsType) {
           validate: (value: string) => {
             if (mixed) return t("_pages:transactionCategories.move.mixedTypes");
             if (!value) return t("_pages:transactionCategories.move.required");
+            if (value === NEW_GROUP_OPTION && !newGroupName.trim())
+              return t("_pages:transactionCategories.move.required");
             return true;
           },
         }}
@@ -82,11 +85,26 @@ export function MoveToGroupForm(props: MoveToGroupDialogPropsType) {
             multiple={false}
             options={options}
             value={
-              options.find((option) => String(option.id) === value) ?? null
+              value === NEW_GROUP_OPTION
+                ? { id: NEW_GROUP_OPTION, name: newGroupName }
+                : (options.find((option) => String(option.id) === value) ??
+                  null)
             }
             onChange={(next) => {
               const picked = next as Option | null;
               onChange(picked ? String(picked.id) : "");
+              if (!picked || picked.id !== NEW_GROUP_OPTION)
+                setNewGroupName("");
+            }}
+            createOption={{
+              onCreate: (name) => {
+                const trimmed = name.trim();
+                if (!trimmed) return;
+                setNewGroupName(trimmed.slice(0, NEW_GROUP_NAME_MAX));
+                onChange(NEW_GROUP_OPTION);
+              },
+              renderLabel: (name) =>
+                t("_pages:transactionCategories.move.create", { name }),
             }}
             placeholder={t("_pages:transactionCategories.move.pick")}
             autoComplete="off"
@@ -97,31 +115,6 @@ export function MoveToGroupForm(props: MoveToGroupDialogPropsType) {
           />
         )}
       />
-      {isNew && !mixed ? (
-        <Controller
-          control={control}
-          name="newGroupName"
-          disabled={isLoading}
-          rules={{
-            validate: (value: string) =>
-              value.trim().length > 0 ||
-              t("_pages:transactionCategories.move.nameRequired"),
-          }}
-          render={({ field: { value, ...rest }, fieldState }) => (
-            <TextInput
-              id="move-new-group-name"
-              required
-              maxLength={25}
-              autoComplete="off"
-              value={value ?? ""}
-              label={t("_pages:transactionCategories.move.newName")}
-              state={fieldState.error ? State.error : State.default}
-              helperText={fieldState.error?.message}
-              {...rest}
-            />
-          )}
-        />
-      ) : null}
       {groupId && !mixed ? (
         <p className="transaction-category-move-hint">
           {skipped

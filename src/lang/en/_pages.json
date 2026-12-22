@@ -1305,6 +1305,7 @@
       "showByGroup": "View by group"
     },
     "move": {
+      "create": "Create “{{name}}”",
       "picking_zero": "Pick the categories to move",
       "picking_one": "{{count}} selected",
       "picking_other": "{{count}} selected",
