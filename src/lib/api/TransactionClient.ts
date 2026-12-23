@@ -3,6 +3,7 @@ import {
   Methods,
   parseQueries,
   type QueryParam,
+  type QueryResult,
 } from "@sito/dashboard-app";
 
 // enum
@@ -179,6 +180,39 @@ export default class TransactionClient extends BaseClient<
     return await this.api.post(`${Tables.Transactions}/transfer`, data);
   }
 
+  /**
+   * Paginated list. `excludedCategoryIds` travels as repeated top-level
+   * params (parent-aware on the server), not inside the `filters` expression.
+   */
+  async get(
+    query?: QueryParam<TransactionDto>,
+    filters?: FilterTransactionDto,
+  ): Promise<QueryResult<TransactionDto>> {
+    const { excludedCategoryIds, ...rest } = filters ?? {};
+    const excluded = [...new Set(excludedCategoryIds ?? [])].sort(
+      (left, right) => left - right,
+    );
+    if (!excluded.length) return super.get(query, filters);
+
+    const searchParams = new URLSearchParams();
+    excluded.forEach((categoryId) => {
+      searchParams.append("excludedCategoryIds", String(categoryId));
+    });
+    const listUrl = parseQueries<TransactionDto, FilterTransactionDto>(
+      this.table,
+      query,
+      rest,
+    );
+    const separator = listUrl.includes("?") ? "&" : "?";
+
+    return await this.api.doQuery<QueryResult<TransactionDto>>(
+      `${listUrl}${separator}${searchParams.toString()}`,
+      Methods.GET,
+      undefined,
+      this.api.defaultTokenAcquirer(),
+    );
+  }
+
   async getCommon(
     filters: FilterTransactionDto,
     query?: QueryParam<CommonTransactionDto>,
@@ -254,6 +288,11 @@ export default class TransactionClient extends BaseClient<
       .sort((left, right) => left - right)
       .forEach((categoryId) => {
         searchParams.append("categoryIds", String(categoryId));
+      });
+    [...new Set(filters.excludedCategoryIds ?? [])]
+      .sort((left, right) => left - right)
+      .forEach((categoryId) => {
+        searchParams.append("excludedCategoryIds", String(categoryId));
       });
 
     const builtUrl = `${Tables.Transactions}/category-average?${searchParams.toString()}`;

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockDoQuery = vi.fn();
 const mockPost = vi.fn();
+const mockSuperGet = vi.fn();
 const mockDefaultTokenAcquirer = vi.fn(() => ({
   Authorization: "Bearer token",
 }));
@@ -63,6 +64,10 @@ vi.mock("@sito/dashboard-app", () => ({
     };
 
     table = "transactions";
+
+    get(...args: unknown[]) {
+      return mockSuperGet(...args);
+    }
   },
 }));
 
@@ -96,6 +101,7 @@ describe("TransactionClient", () => {
   beforeEach(() => {
     mockDoQuery.mockReset();
     mockPost.mockReset();
+    mockSuperGet.mockReset();
     mockDefaultTokenAcquirer.mockReset();
     mockDefaultTokenAcquirer.mockReturnValue({
       Authorization: "Bearer token",
@@ -142,6 +148,52 @@ describe("TransactionClient", () => {
     expect(params.getAll("accountIds")).toEqual(["2", "5"]);
     expect(params.getAll("excludedCategoryIds")).toEqual(["3", "9"]);
     expect(params.getAll("categoryIds")).toEqual(["7", "1", "4"]);
+  });
+
+  it("keeps the plain list request without excluded categories", async () => {
+    const client = new TransactionClient();
+    const query = { currentPage: 0, pageSize: 4 };
+
+    await client.get(query, { category: [2], excludedCategoryIds: [] });
+
+    expect(mockSuperGet).toHaveBeenCalledWith(query, {
+      category: [2],
+      excludedCategoryIds: [],
+    });
+    expect(mockDoQuery).not.toHaveBeenCalled();
+  });
+
+  it("sends excluded categories to the list as repeated top-level params", async () => {
+    mockDoQuery.mockResolvedValue({ items: [], total: 0 });
+
+    const client = new TransactionClient();
+    await client.get(
+      { currentPage: 0, pageSize: 4 },
+      { category: [2], excludedCategoryIds: [9, 3, 9] },
+    );
+
+    const url = String(mockDoQuery.mock.calls[0][0]);
+    const params = new URL(url, "https://x.test").searchParams;
+    expect(params.getAll("excludedCategoryIds")).toEqual(["3", "9"]);
+    expect(params.getAll("category")).toEqual(["2"]);
+    expect(mockSuperGet).not.toHaveBeenCalled();
+  });
+
+  it("sends excluded categories to the category average", async () => {
+    mockDoQuery.mockResolvedValue({});
+
+    const client = new TransactionClient();
+    await client.getCategoryAverage({
+      from: "2026-01-01",
+      to: "2026-03-31",
+      granularity: "MONTH",
+      excludedCategoryIds: [8, 5, 8],
+    } as never);
+
+    const url = String(mockDoQuery.mock.calls[0][0]);
+    const params = new URL(url, "https://x.test").searchParams;
+    expect(url).toContain("transactions/category-average?");
+    expect(params.getAll("excludedCategoryIds")).toEqual(["5", "8"]);
   });
 
   it("calls weekly without request body on GET", async () => {

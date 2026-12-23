@@ -11,6 +11,9 @@ export interface FilterTransactionDto extends BaseFilterDto {
   amount?: number;
   auto?: boolean | string;
   category?: number[];
+  /** Categories (or groups, with their children) left out. Sent as repeated
+   * `excludedCategoryIds` params, outside the `filters` expression. */
+  excludedCategoryIds?: number[];
   userId?: number;
   date?: RangeValue<string>;
   currencyId?: number;

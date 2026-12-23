@@ -39,10 +39,18 @@ export function useTransactionCategoryAverage(
             ),
           }
         : {}),
+      ...(props.excludedCategoryIds?.length
+        ? {
+            excludedCategoryIds: [...new Set(props.excludedCategoryIds)].sort(
+              (left, right) => left - right,
+            ),
+          }
+        : {}),
     }),
     [
       props.accountId,
       props.categoryIds,
+      props.excludedCategoryIds,
       props.from,
       props.granularity,
       props.to,
