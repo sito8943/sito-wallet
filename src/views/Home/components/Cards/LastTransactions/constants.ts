@@ -8,6 +8,8 @@ export const defaultConfig: LastTransactionsFormType = {
   account: null,
   categories: [],
   categoryIds: [],
+  excludedCategories: [],
+  excludedCategoryIds: [],
   limit: DEFAULT_LAST_TRANSACTIONS_LIMIT,
   showFiltersAsBadge: true,
 };
