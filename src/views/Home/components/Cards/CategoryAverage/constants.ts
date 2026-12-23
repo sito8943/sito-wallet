@@ -36,6 +36,8 @@ export const defaultConfig: CategoryAverageFormType = {
   type: TransactionType.Out,
   categories: [],
   categoryIds: [],
+  excludedCategories: [],
+  excludedCategoryIds: [],
   preset: DEFAULT_CATEGORY_AVERAGE_PRESET,
   showFiltersAsBadge: true,
 };

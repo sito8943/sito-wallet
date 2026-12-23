@@ -28,6 +28,20 @@ describe("CategoryAverage utils", () => {
     });
   });
 
+  it("round-trips the excluded category ids and counts them as a filter", () => {
+    const parsed = parseFormConfig(
+      JSON.stringify({ excludedCategoryIds: [9, 4, 9, "x"] }),
+    );
+    expect(parsed.excludedCategoryIds).toEqual([4, 9]);
+    expect(parsed.excludedCategories).toEqual([]);
+    expect(getActiveFiltersCount(parsed)).toBe(3);
+
+    const saved = JSON.parse(formToDto(parsed).config);
+    expect(saved.excludedCategoryIds).toEqual([4, 9]);
+    expect(saved).not.toHaveProperty("excludedCategories");
+    expect(parseFormConfig(JSON.stringify({})).excludedCategoryIds).toEqual([]);
+  });
+
   it("derives category ids from the stored categories", () => {
     const parsed = parseFormConfig(
       JSON.stringify({

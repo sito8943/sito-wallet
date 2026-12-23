@@ -13,6 +13,7 @@ import {
   CardCategoriesField,
   CardConfigFormDialog,
   CardToggleField,
+  useResolvedIds,
 } from "../ConfigDialog";
 
 // hooks
@@ -83,6 +84,30 @@ export const ConfigFormDialog = (
     [t, transactionCategories.data, type],
   );
 
+  const excludedCategoryIds = useWatch({
+    control,
+    name: "excludedCategoryIds",
+  }) as number[] | undefined;
+  const excludedCategories = useWatch({
+    control,
+    name: "excludedCategories",
+  }) as CommonTransactionCategoryDto[] | undefined;
+
+  // Only ids are stored: resolve them to objects (fresh names, deleted
+  // items dropped) when the dialog opens.
+  useResolvedIds(
+    transactionCategories.data ? categoryOptions : undefined,
+    excludedCategoryIds,
+    excludedCategories,
+    (resolved) => {
+      setValue?.("excludedCategories", resolved);
+      setValue?.(
+        "excludedCategoryIds",
+        resolved.map((item) => item.id),
+      );
+    },
+  );
+
   return (
     <CardConfigFormDialog
       title={t("_pages:home.dashboard.categoryAverage.configTitle")}
@@ -100,6 +125,8 @@ export const ConfigFormDialog = (
               onChange(Number(e.target.value));
               setValue?.("categories", []);
               setValue?.("categoryIds", []);
+              setValue?.("excludedCategories", []);
+              setValue?.("excludedCategoryIds", []);
             }}
             label={t("_entities:transactionCategory.type.label")}
             inputClassName="dashboard-card-select-input"
@@ -139,6 +166,21 @@ export const ConfigFormDialog = (
           setValue?.(
             "categoryIds",
             categories.map((category) => category.id),
+          )
+        }
+      />
+      <CardCategoriesField
+        control={control}
+        name="excludedCategories"
+        options={categoryOptions}
+        label={t("_entities:transaction.typeResume.excludedCategories.label")}
+        placeholder={t(
+          "_entities:transaction.typeResume.excludedCategories.placeholder",
+        )}
+        afterChange={(next) =>
+          setValue?.(
+            "excludedCategoryIds",
+            next.map((category) => category.id),
           )
         }
       />
