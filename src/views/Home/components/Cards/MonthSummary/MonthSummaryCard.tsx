@@ -75,6 +75,7 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
     period: configPeriod,
     month: configMonth,
     showPeriodPicker,
+    excludedCategoryIds,
   } = useMemo(() => parseFormConfig(effectiveConfig), [effectiveConfig]);
 
   // In-card picker state (kept across reloads); reset when the config values change.
@@ -102,8 +103,9 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
       toFilters(
         showPeriodPicker ? pickerMonth : resolveMonth(configMonth),
         period,
+        excludedCategoryIds,
       ),
-    [showPeriodPicker, pickerMonth, configMonth, period],
+    [showPeriodPicker, pickerMonth, configMonth, period, excludedCategoryIds],
   );
   const { data, isLoading, error } = useMonthSummary(filters);
   const transactionCategories = useTransactionCategoriesCommon();
@@ -135,10 +137,25 @@ export const MonthSummaryCard = (props: MonthSummaryPropsType) => {
         !!formConfig.showFiltersAsBadge
       }
       getActiveFiltersCount={getActiveFiltersCount}
-      renderActiveFilters={({ formConfig }) => (
+      renderActiveFilters={({ formConfig, onSubmit }) => (
         <ActiveFilters
           groupNames={getCategoryNames(formConfig.groupIds)}
           categoryNames={getCategoryNames(formConfig.categoryIds)}
+          excludedCategories={(transactionCategories.data ?? [])
+            .filter((category) =>
+              formConfig.excludedCategoryIds.includes(category.id),
+            )
+            .map((category) => ({
+              ...category,
+              name: getTransactionCategoryDisplayName(category, t),
+            }))}
+          clearExcludedCategories={() =>
+            onSubmit({
+              ...formConfig,
+              excludedCategories: [],
+              excludedCategoryIds: [],
+            })
+          }
           accountsInOwnCurrency={formConfig.accountsInOwnCurrency}
           view={formConfig.view}
           period={formConfig.period}

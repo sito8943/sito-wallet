@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
-import { Chip } from "@sito/dashboard";
+import { ArrayChip, Chip } from "@sito/dashboard";
 
 // lib
 import { MonthSummaryPeriod } from "lib";
@@ -18,6 +18,8 @@ export const ActiveFilters = (props: ActiveFiltersPropsType) => {
   const {
     groupNames = [],
     categoryNames = [],
+    excludedCategories = [],
+    clearExcludedCategories,
     accountsInOwnCurrency,
     view,
     period,
@@ -44,6 +46,14 @@ export const ActiveFilters = (props: ActiveFiltersPropsType) => {
       {[...groupNames, ...categoryNames].map((name) => (
         <Chip key={name} text={<p>{name}</p>} />
       ))}
+      {!!excludedCategories.length && (
+        <ArrayChip
+          id="excludedCategories"
+          text={t("_entities:transaction.typeResume.excludedCategories.label")}
+          items={excludedCategories}
+          onClearFilter={() => clearExcludedCategories?.()}
+        />
+      )}
       {accountsInOwnCurrency && view !== "CATEGORIES" ? (
         <Chip
           text={

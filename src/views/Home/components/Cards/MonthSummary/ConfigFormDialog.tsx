@@ -8,9 +8,11 @@ import { AutocompleteInput } from "@sito/dashboard";
 
 // components
 import {
+  CardCategoriesField,
   CardConfigFormDialog,
   CardSelectField,
   CardToggleField,
+  useResolvedIds,
 } from "../ConfigDialog";
 
 // hooks
@@ -65,6 +67,15 @@ export const ConfigFormDialog = (
     useWatch({ control, name: "categoryIds" }) ?? [];
   const pickCategories = !!useWatch({ control, name: "pickCategories" });
 
+  const excludedCategoryIds = useWatch({
+    control,
+    name: "excludedCategoryIds",
+  }) as number[] | undefined;
+  const excludedCategories = useWatch({
+    control,
+    name: "excludedCategories",
+  }) as CommonTransactionCategoryDto[] | undefined;
+
   const namedCategories = useMemo<CommonTransactionCategoryDto[]>(
     () =>
       (transactionCategories.data ?? []).map((category) => ({
@@ -72,6 +83,20 @@ export const ConfigFormDialog = (
         name: getTransactionCategoryDisplayName(category, t),
       })),
     [t, transactionCategories.data],
+  );
+  // Only ids are stored: resolve them to objects (fresh names, deleted
+  // items dropped) when the dialog opens.
+  useResolvedIds(
+    transactionCategories.data ? namedCategories : undefined,
+    excludedCategoryIds,
+    excludedCategories,
+    (resolved) => {
+      setValue?.("excludedCategories", resolved);
+      setValue?.(
+        "excludedCategoryIds",
+        resolved.map((item) => item.id),
+      );
+    },
   );
   const groupOptions = useMemo(
     () => getGroupOptions(namedCategories),
@@ -177,6 +202,21 @@ export const ConfigFormDialog = (
           )}
         />
       )}
+      <CardCategoriesField
+        control={control}
+        name="excludedCategories"
+        options={namedCategories}
+        label={t("_entities:transaction.typeResume.excludedCategories.label")}
+        placeholder={t(
+          "_entities:transaction.typeResume.excludedCategories.placeholder",
+        )}
+        afterChange={(next) =>
+          setValue?.(
+            "excludedCategoryIds",
+            next.map((category) => category.id),
+          )
+        }
+      />
       <CardToggleField
         control={control}
         name="showFiltersAsBadge"

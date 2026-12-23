@@ -2,6 +2,7 @@ import type { FieldValues } from "react-hook-form";
 
 // lib
 import type {
+  CommonTransactionCategoryDto,
   MonthSummaryCurrencyDto,
   MonthSummaryDto,
   MonthSummaryGroupDto,
@@ -33,6 +34,10 @@ export interface MonthSummaryFormType
   pickCategories: boolean;
   /** Category ids that narrow the groups; empty = whole groups. */
   categoryIds: number[];
+  /** Resolved from `excludedCategoryIds`; never persisted. */
+  excludedCategories: CommonTransactionCategoryDto[];
+  /** Categories (or groups, with their children) left out. */
+  excludedCategoryIds: number[];
   /** Legacy FULL cards only: accounts show their closing in their own currency. */
   accountsInOwnCurrency: boolean;
   showFiltersAsBadge: boolean;
@@ -50,6 +55,8 @@ export type ActiveFiltersPropsType = {
   groupNames?: string[];
   /** Names of the picked categories, shown as badges. */
   categoryNames?: string[];
+  excludedCategories?: CommonTransactionCategoryDto[];
+  clearExcludedCategories?: () => void;
   accountsInOwnCurrency: boolean;
   view?: MonthSummaryViewType;
   period: MonthSummaryPeriod;

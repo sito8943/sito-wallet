@@ -34,6 +34,7 @@ export const CONFIG_KEYS = [
   "groupIds",
   "pickCategories",
   "categoryIds",
+  "excludedCategoryIds",
   "accountsInOwnCurrency",
   "showFiltersAsBadge",
   "showPeriodPicker",
@@ -44,6 +45,16 @@ export const CONFIG_KEYS = [
 const normalizeIds = (value: unknown): number[] =>
   Array.isArray(value)
     ? value.filter((id): id is number => typeof id === "number")
+    : [];
+
+/** Valid ids, deduped and sorted so the query key stays stable. */
+const normalizeExcludedIds = (value: unknown): number[] =>
+  Array.isArray(value)
+    ? [
+        ...new Set(
+          value.map(Number).filter((id) => Number.isInteger(id) && id > 0),
+        ),
+      ].sort((left, right) => left - right)
     : [];
 
 export const normalizePeriod = (value: unknown): MonthSummaryPeriod =>
@@ -68,6 +79,7 @@ export const formToDto = (
     groupIds: normalizeIds(data.groupIds),
     pickCategories: !!data.pickCategories,
     categoryIds: data.pickCategories ? normalizeIds(data.categoryIds) : [],
+    excludedCategoryIds: normalizeExcludedIds(data.excludedCategoryIds),
     showFiltersAsBadge: !!data.showFiltersAsBadge,
     showPeriodPicker: !!data.showPeriodPicker,
     period: normalizePeriod(data.period),
@@ -96,6 +108,8 @@ export const parseFormConfig = (cfg?: string | null): MonthSummaryFormType =>
             ? parsed.pickCategories
             : normalizeIds(parsed.categoryIds).length > 0,
         categoryIds: legacyAccounts ? [] : normalizeIds(parsed.categoryIds),
+        excludedCategories: [],
+        excludedCategoryIds: normalizeExcludedIds(parsed.excludedCategoryIds),
         accountsInOwnCurrency: !!parsed.accountsInOwnCurrency,
         showFiltersAsBadge:
           typeof parsed.showFiltersAsBadge === "boolean"
@@ -118,7 +132,8 @@ export const getActiveFiltersCount = (
     ? 1
     : 0) +
   (formConfig.period !== DEFAULT_MONTH_SUMMARY_PERIOD ? 1 : 0) +
-  (formConfig.month !== DEFAULT_MONTH_SUMMARY_MONTH ? 1 : 0);
+  (formConfig.month !== DEFAULT_MONTH_SUMMARY_MONTH ? 1 : 0) +
+  ((formConfig.excludedCategoryIds?.length ?? 0) > 0 ? 1 : 0);
 
 export const getCurrentMonth = (
   now: Date = new Date(),
@@ -165,7 +180,13 @@ export const formatMonthLabel = (
 export const toFilters = (
   value: MonthSummaryMonthType,
   period: MonthSummaryPeriod,
-): FilterMonthSummaryDto => ({ year: value.year, month: value.month, period });
+  excludedCategoryIds: number[] = [],
+): FilterMonthSummaryDto => ({
+  year: value.year,
+  month: value.month,
+  period,
+  ...(excludedCategoryIds.length ? { excludedCategoryIds } : {}),
+});
 
 /** 0-3 for S1-S4, null for any other period. */
 export const getSelectedWeek = (period: MonthSummaryPeriod): number | null => {
