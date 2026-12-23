@@ -11,8 +11,9 @@ import {
   CardAccountField,
   CardCategoriesField,
   CardConfigFormDialog,
+  CardExcludedCategoriesField,
   CardToggleField,
-  useResolvedIds,
+  useExcludedCategories,
 } from "../ConfigDialog";
 
 // hooks
@@ -54,28 +55,10 @@ export const ConfigFormDialog = (
     [t, transactionCategories.data],
   );
 
-  const excludedCategoryIds = useWatch({
+  useExcludedCategories(
     control,
-    name: "excludedCategoryIds",
-  }) as number[] | undefined;
-  const excludedCategories = useWatch({
-    control,
-    name: "excludedCategories",
-  }) as CommonTransactionCategoryDto[] | undefined;
-
-  // Only ids are stored: resolve them to objects (fresh names, deleted
-  // items dropped) when the dialog opens.
-  useResolvedIds(
+    setValue,
     transactionCategories.data ? categoryOptions : undefined,
-    excludedCategoryIds,
-    excludedCategories,
-    (resolved) => {
-      setValue?.("excludedCategories", resolved);
-      setValue?.(
-        "excludedCategoryIds",
-        resolved.map((item) => item.id),
-      );
-    },
   );
 
   const limitOptions = useMemo<Option[]>(
@@ -140,20 +123,10 @@ export const ConfigFormDialog = (
           )
         }
       />
-      <CardCategoriesField
+      <CardExcludedCategoriesField
         control={control}
-        name="excludedCategories"
+        setValue={setValue}
         options={categoryOptions}
-        label={t("_entities:transaction.typeResume.excludedCategories.label")}
-        placeholder={t(
-          "_entities:transaction.typeResume.excludedCategories.placeholder",
-        )}
-        afterChange={(next) =>
-          setValue?.(
-            "excludedCategoryIds",
-            next.map((category) => category.id),
-          )
-        }
       />
       <CardToggleField
         control={control}

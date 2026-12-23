@@ -7,3 +7,5 @@ export * from "./CardToggleField";
 export * from "./useMonthOptions";
 export * from "./types";
 export * from "./useResolvedIds";
+export * from "./CardExcludedCategoriesField";
+export * from "./useExcludedCategories";

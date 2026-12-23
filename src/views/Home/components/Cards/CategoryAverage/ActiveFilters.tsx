@@ -1,10 +1,13 @@
 import { useTranslation } from "react-i18next";
 
 // @sito/dashboard
-import { ArrayChip, Chip } from "@sito/dashboard";
+import { Chip } from "@sito/dashboard";
 
 // lib
 import { TransactionType } from "lib";
+
+// components
+import { AccountCategoryChips } from "../ActiveFilterChips";
 
 // types
 import type { ActiveFiltersPropsType } from "./types";
@@ -40,19 +43,12 @@ export const ActiveFilters = (props: ActiveFiltersPropsType) => {
           </p>
         }
       />
-      {account && <Chip text={<p>{account.name}</p>} />}
-      {categories.map((category) => (
-        <Chip key={category.id} text={<p>{category.name}</p>} />
-      ))}
-
-      {!!excludedCategories.length && (
-        <ArrayChip
-          id="excludedCategories"
-          text={t("_entities:transaction.typeResume.excludedCategories.label")}
-          items={excludedCategories}
-          onClearFilter={() => clearExcludedCategories()}
-        />
-      )}
+      <AccountCategoryChips
+        account={account}
+        categories={categories}
+        excludedCategories={excludedCategories}
+        clearExcludedCategories={clearExcludedCategories}
+      />
     </div>
   );
 };
