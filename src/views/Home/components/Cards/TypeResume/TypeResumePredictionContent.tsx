@@ -30,6 +30,16 @@ export const TypeResumePredictionContent = (
     prediction;
   const currencyProps = { currencyName, currencySymbol };
   const hint = t("_pages:home.dashboard.transactionTypeResume.prediction.hint");
+  // The long explanation lives in the ⓘ tooltip, not under the title
+  const description = t(getPredictionDescriptionKey(prediction), {
+    current: expense.current,
+    previous: expense.previous,
+    predicted: expense.predicted,
+    currentBalance: balance?.current,
+    predictedBalance: balance?.predicted,
+    minBalance,
+    margin: Math.round(Math.abs(margin ?? 0) * 100),
+  });
 
   return (
     <div className="type-resume-prediction">
@@ -46,17 +56,7 @@ export const TypeResumePredictionContent = (
               `_pages:home.dashboard.transactionTypeResume.prediction.status.${status}.title`,
             )}
           </p>
-          <p className="type-resume-prediction-status-description">
-            {t(getPredictionDescriptionKey(prediction), {
-              current: expense.current,
-              previous: expense.previous,
-              predicted: expense.predicted,
-              currentBalance: balance?.current,
-              predictedBalance: balance?.predicted,
-              minBalance,
-              margin: Math.round(Math.abs(margin ?? 0) * 100),
-            })}
-          </p>
+          <InfoTooltip text={description} />
         </div>
       </div>
       <div className="type-resume-prediction-progress-row">
