@@ -54,6 +54,8 @@ describe("MonthSummary utils", () => {
       groupIds: [],
       pickCategories: false,
       categoryIds: [],
+      excludedCategories: [],
+      excludedCategoryIds: [],
       accountsInOwnCurrency: false,
       showFiltersAsBadge: true,
       showPeriodPicker: true,
@@ -74,12 +76,35 @@ describe("MonthSummary utils", () => {
       groupIds: [],
       pickCategories: false,
       categoryIds: [],
+      excludedCategoryIds: [],
       showFiltersAsBadge: true,
       showPeriodPicker: true,
       period: "MONTH",
       month: "CURRENT",
     });
     expect(dto.id).toBe(2);
+  });
+
+  it("round-trips the excluded category ids and counts them", () => {
+    const parsed = parseFormConfig(
+      JSON.stringify({ excludedCategoryIds: [8, 2, 8, "x"] }),
+    );
+    expect(parsed.excludedCategoryIds).toEqual([2, 8]);
+    expect(getActiveFiltersCount(parsed)).toBe(1);
+    expect(JSON.parse(formToDto(parsed).config).excludedCategoryIds).toEqual([
+      2, 8,
+    ]);
+    expect(parseFormConfig(null).excludedCategoryIds).toEqual([]);
+  });
+
+  it("adds the excluded ids to the request only when set", () => {
+    const month = { year: 2026, month: 12 };
+    expect(toFilters(month, MonthSummaryPeriod.Month)).not.toHaveProperty(
+      "excludedCategoryIds",
+    );
+    expect(toFilters(month, MonthSummaryPeriod.Month, [3])).toMatchObject({
+      excludedCategoryIds: [3],
+    });
   });
 
   it("counts the own-currency option as an active filter", () => {

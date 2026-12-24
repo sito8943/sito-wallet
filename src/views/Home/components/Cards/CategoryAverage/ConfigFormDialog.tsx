@@ -12,7 +12,9 @@ import {
   CardAccountField,
   CardCategoriesField,
   CardConfigFormDialog,
+  CardExcludedCategoriesField,
   CardToggleField,
+  useExcludedCategories,
 } from "../ConfigDialog";
 
 // hooks
@@ -83,6 +85,12 @@ export const ConfigFormDialog = (
     [t, transactionCategories.data, type],
   );
 
+  useExcludedCategories(
+    control,
+    setValue,
+    transactionCategories.data ? categoryOptions : undefined,
+  );
+
   return (
     <CardConfigFormDialog
       title={t("_pages:home.dashboard.categoryAverage.configTitle")}
@@ -100,6 +108,8 @@ export const ConfigFormDialog = (
               onChange(Number(e.target.value));
               setValue?.("categories", []);
               setValue?.("categoryIds", []);
+              setValue?.("excludedCategories", []);
+              setValue?.("excludedCategoryIds", []);
             }}
             label={t("_entities:transactionCategory.type.label")}
             inputClassName="dashboard-card-select-input"
@@ -141,6 +151,11 @@ export const ConfigFormDialog = (
             categories.map((category) => category.id),
           )
         }
+      />
+      <CardExcludedCategoriesField
+        control={control}
+        setValue={setValue}
+        options={categoryOptions}
       />
       <CardToggleField
         control={control}

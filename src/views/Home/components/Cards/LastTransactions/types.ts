@@ -23,6 +23,10 @@ export interface LastTransactionsFormType
   account: CommonAccountDto | null;
   categories: CommonTransactionCategoryDto[];
   categoryIds: number[];
+  /** Resolved from `excludedCategoryIds`; never persisted. */
+  excludedCategories: CommonTransactionCategoryDto[];
+  /** Categories (or groups, with their children) left out. */
+  excludedCategoryIds: number[];
   limit: number;
   showFiltersAsBadge: boolean;
 }
@@ -30,6 +34,8 @@ export interface LastTransactionsFormType
 export type ActiveFiltersPropsType = {
   account: CommonAccountDto | null;
   categories: CommonTransactionCategoryDto[];
+  excludedCategories: CommonTransactionCategoryDto[];
+  clearExcludedCategories: () => void;
   limit: number;
 };
 

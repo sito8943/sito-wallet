@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // hooks
+import { useTransactionCategoriesCommon } from "../../../../../hooks/queries/useTransactionCategoriesCommon";
 import { useTransactionCategoryAverage } from "../../../../../hooks/queries/useTransactionCategoryAverage";
 
 // components
@@ -13,7 +14,10 @@ import { DashboardCard } from "../DashboardCard";
 import { resolveCardConfig } from "../utils";
 
 // lib
-import { CategoryAverageGranularity } from "lib";
+import {
+  CategoryAverageGranularity,
+  getTransactionCategoryDisplayName,
+} from "lib";
 
 // styles
 import "../styles.css";
@@ -41,11 +45,20 @@ export const CategoryAverageCard = (props: CategoryAveragePropsType) => {
     useState<CardConfigOverrideType | null>(null);
   const effectiveConfig = resolveCardConfig(config, configOverride);
 
-  const { accountId, categoryIds, type, preset, currency } = useMemo(() => {
+  const categoriesCommon = useTransactionCategoriesCommon();
+  const {
+    accountId,
+    categoryIds,
+    excludedCategoryIds,
+    type,
+    preset,
+    currency,
+  } = useMemo(() => {
     const parsed = parseFormConfig(effectiveConfig);
     return {
       accountId: parsed.account?.id,
       categoryIds: parsed.categoryIds ?? [],
+      excludedCategoryIds: parsed.excludedCategoryIds ?? [],
       type: parsed.type,
       preset: resolvePreset(parsed.preset),
       currency: {
@@ -62,6 +75,7 @@ export const CategoryAverageCard = (props: CategoryAveragePropsType) => {
     useTransactionCategoryAverage({
       accountId,
       categoryIds,
+      excludedCategoryIds,
       type,
       from: range.from,
       to: range.to,
@@ -99,11 +113,26 @@ export const CategoryAverageCard = (props: CategoryAveragePropsType) => {
         !!formConfig.showFiltersAsBadge
       }
       getActiveFiltersCount={getActiveFiltersCount}
-      renderActiveFilters={({ formConfig }) => (
+      renderActiveFilters={({ formConfig, onSubmit }) => (
         <ActiveFilters
           account={formConfig.account}
           type={formConfig.type}
           categories={formConfig.categories ?? []}
+          excludedCategories={(categoriesCommon.data ?? [])
+            .filter((category) =>
+              (formConfig.excludedCategoryIds ?? []).includes(category.id),
+            )
+            .map((category) => ({
+              ...category,
+              name: getTransactionCategoryDisplayName(category, t),
+            }))}
+          clearExcludedCategories={() =>
+            onSubmit({
+              ...formConfig,
+              excludedCategories: [],
+              excludedCategoryIds: [],
+            })
+          }
           preset={resolvePreset(formConfig.preset)}
         />
       )}

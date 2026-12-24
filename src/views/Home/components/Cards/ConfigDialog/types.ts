@@ -1,6 +1,11 @@
 import type { CommonAccountDto, CommonTransactionCategoryDto } from "lib";
 import type { ReactNode } from "react";
-import type { Control, FieldValues, Path } from "react-hook-form";
+import type {
+  Control,
+  FieldValues,
+  Path,
+  UseFormSetValue,
+} from "react-hook-form";
 import type { Option } from "@sito/dashboard";
 import type { FormDialogPropsType } from "@sito/dashboard-app";
 
@@ -55,4 +60,17 @@ export type CardCategoriesFieldPropsType<TForm extends FieldValues> = {
   placeholder: string;
   /** Runs after the picked categories changed (e.g. to sync their ids). */
   afterChange?: (categories: CommonTransactionCategoryDto[]) => void;
+};
+
+/** Form fields shared by the cards that can leave categories out. */
+export type ExcludedCategoriesFormType = {
+  /** Resolved from `excludedCategoryIds`; never persisted. */
+  excludedCategories: CommonTransactionCategoryDto[];
+  excludedCategoryIds: number[];
+};
+
+export type CardExcludedCategoriesFieldPropsType<TForm extends FieldValues> = {
+  control?: Control<TForm>;
+  setValue?: UseFormSetValue<TForm>;
+  options: CommonTransactionCategoryDto[];
 };

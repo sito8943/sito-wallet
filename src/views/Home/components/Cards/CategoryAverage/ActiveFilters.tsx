@@ -6,13 +6,23 @@ import { Chip } from "@sito/dashboard";
 // lib
 import { TransactionType } from "lib";
 
+// components
+import { AccountCategoryChips } from "../ActiveFilterChips";
+
 // types
 import type { ActiveFiltersPropsType } from "./types";
 
 import "../styles.css";
 
 export const ActiveFilters = (props: ActiveFiltersPropsType) => {
-  const { account, categories, preset, type } = props;
+  const {
+    account,
+    categories,
+    excludedCategories,
+    clearExcludedCategories,
+    preset,
+    type,
+  } = props;
   const { t } = useTranslation();
 
   return (
@@ -33,10 +43,12 @@ export const ActiveFilters = (props: ActiveFiltersPropsType) => {
           </p>
         }
       />
-      {account && <Chip text={<p>{account.name}</p>} />}
-      {categories.map((category) => (
-        <Chip key={category.id} text={<p>{category.name}</p>} />
-      ))}
+      <AccountCategoryChips
+        account={account}
+        categories={categories}
+        excludedCategories={excludedCategories}
+        clearExcludedCategories={clearExcludedCategories}
+      />
     </div>
   );
 };

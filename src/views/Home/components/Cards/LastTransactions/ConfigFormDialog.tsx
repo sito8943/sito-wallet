@@ -11,7 +11,9 @@ import {
   CardAccountField,
   CardCategoriesField,
   CardConfigFormDialog,
+  CardExcludedCategoriesField,
   CardToggleField,
+  useExcludedCategories,
 } from "../ConfigDialog";
 
 // hooks
@@ -51,6 +53,12 @@ export const ConfigFormDialog = (
         name: getTransactionCategoryDisplayName(category, t),
       })),
     [t, transactionCategories.data],
+  );
+
+  useExcludedCategories(
+    control,
+    setValue,
+    transactionCategories.data ? categoryOptions : undefined,
   );
 
   const limitOptions = useMemo<Option[]>(
@@ -114,6 +122,11 @@ export const ConfigFormDialog = (
             categories.map((category) => category.id),
           )
         }
+      />
+      <CardExcludedCategoriesField
+        control={control}
+        setValue={setValue}
+        options={categoryOptions}
       />
       <CardToggleField
         control={control}

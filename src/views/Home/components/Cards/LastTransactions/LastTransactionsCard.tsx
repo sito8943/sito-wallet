@@ -14,10 +14,10 @@ import { SortOrder } from "@sito/dashboard";
 
 // lib
 import type { FilterTransactionDto, TransactionDto } from "lib";
-import { normalizeListFilters } from "lib";
+import { getTransactionCategoryDisplayName, normalizeListFilters } from "lib";
 
 // hooks
-import { TransactionsQueryKeys } from "hooks";
+import { TransactionsQueryKeys, useTransactionCategoriesCommon } from "hooks";
 
 // providers
 import { useManager } from "providers";
@@ -55,6 +55,7 @@ export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
   const { t } = useTranslation();
   const manager = useManager();
   const { account: authAccount } = useAuth();
+  const categoriesCommon = useTransactionCategoriesCommon();
   const [configOverride, setConfigOverride] =
     useState<CardConfigOverrideType | null>(null);
   const effectiveConfig = resolveCardConfig(config, configOverride);
@@ -62,32 +63,38 @@ export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
   // Everything derives from the (opaque) config string, so a single memo keyed
   // on it keeps the React Compiler happy — deriving filters/query in separate
   // memos off `account?.id` trips preserve-manual-memoization.
-  const { account, categories, limit, filters, query } = useMemo(() => {
-    const parsed = parseFormConfig(effectiveConfig);
-    const parsedAccount = parsed.account;
-    const categoryIds = parsed.categoryIds ?? [];
-    const parsedCategories = parsed.categories ?? [];
-    const parsedLimit = parsed.limit;
-    const parsedFilters: FilterTransactionDto = {
-      ...(parsedAccount?.id ? { accountId: parsedAccount.id } : {}),
-      ...(categoryIds.length ? { category: categoryIds } : {}),
-      softDeleteScope: "ACTIVE",
-    };
-    const parsedQuery: QueryParam<TransactionDto> = {
-      currentPage: 0,
-      pageSize: parsedLimit,
-      sortingBy: "date",
-      sortingOrder: SortOrder.DESC,
-    };
-    return {
-      account: parsedAccount,
-      categoryIds,
-      categories: parsedCategories,
-      limit: parsedLimit,
-      filters: parsedFilters,
-      query: parsedQuery,
-    };
-  }, [effectiveConfig]);
+  const { account, categories, excludedCategoryIds, limit, filters, query } =
+    useMemo(() => {
+      const parsed = parseFormConfig(effectiveConfig);
+      const parsedAccount = parsed.account;
+      const categoryIds = parsed.categoryIds ?? [];
+      const parsedCategories = parsed.categories ?? [];
+      const parsedExcluded = parsed.excludedCategoryIds ?? [];
+      const parsedLimit = parsed.limit;
+      const parsedFilters: FilterTransactionDto = {
+        ...(parsedAccount?.id ? { accountId: parsedAccount.id } : {}),
+        ...(categoryIds.length ? { category: categoryIds } : {}),
+        ...(parsedExcluded.length
+          ? { excludedCategoryIds: parsedExcluded }
+          : {}),
+        softDeleteScope: "ACTIVE",
+      };
+      const parsedQuery: QueryParam<TransactionDto> = {
+        currentPage: 0,
+        pageSize: parsedLimit,
+        sortingBy: "date",
+        sortingOrder: SortOrder.DESC,
+      };
+      return {
+        account: parsedAccount,
+        categoryIds,
+        categories: parsedCategories,
+        excludedCategoryIds: parsedExcluded,
+        limit: parsedLimit,
+        filters: parsedFilters,
+        query: parsedQuery,
+      };
+    }, [effectiveConfig]);
 
   const normalizedFilters = useMemo(
     () => normalizeListFilters(filters) as FilterTransactionDto,
@@ -161,10 +168,25 @@ export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
           !!formConfig.showFiltersAsBadge
         }
         getActiveFiltersCount={getActiveFiltersCount}
-        renderActiveFilters={({ formConfig }) => (
+        renderActiveFilters={({ formConfig, onSubmit }) => (
           <ActiveFilters
             account={formConfig.account}
             categories={formConfig.categories ?? []}
+            excludedCategories={(categoriesCommon.data ?? [])
+              .filter((category) =>
+                (formConfig.excludedCategoryIds ?? []).includes(category.id),
+              )
+              .map((category) => ({
+                ...category,
+                name: getTransactionCategoryDisplayName(category, t),
+              }))}
+            clearExcludedCategories={() =>
+              onSubmit({
+                ...formConfig,
+                excludedCategories: [],
+                excludedCategoryIds: [],
+              })
+            }
             limit={formConfig.limit}
           />
         )}
@@ -187,6 +209,7 @@ export const LastTransactionsCard = (props: LastTransactionsPropsType) => {
         onClose={recentTransactionsDialog.handleClose}
         title={t("_pages:home.dashboard.recentTransactions.title")}
         filters={filters}
+        excludedCategoryIds={excludedCategoryIds}
         enabled={!!authAccount?.id}
       />
     </>

@@ -10,9 +10,11 @@ import {
   CardAccountsField,
   CardCategoriesField,
   CardConfigFormDialog,
+  CardExcludedCategoriesField,
   CardSelectField,
   CardToggleField,
   useMonthOptions,
+  useExcludedCategories,
   useResolvedIds,
 } from "../ConfigDialog";
 
@@ -50,14 +52,6 @@ export const ConfigFormDialog = (
     number[] | undefined;
   const selectedAccounts = useWatch({ control, name: "accounts" }) as
     CommonAccountDto[] | undefined;
-  const excludedCategoryIds = useWatch({
-    control,
-    name: "excludedCategoryIds",
-  }) as number[] | undefined;
-  const excludedCategories = useWatch({
-    control,
-    name: "excludedCategories",
-  }) as CommonTransactionCategoryDto[] | undefined;
 
   const byType = useWatch({ control, name: "byType" }) as boolean | undefined;
   const categoryIds = useWatch({ control, name: "categoryIds" }) as
@@ -84,17 +78,10 @@ export const ConfigFormDialog = (
     [t, transactionCategories.data],
   );
 
-  useResolvedIds(
+  useExcludedCategories(
+    control,
+    setValue,
     transactionCategories.data ? categoryOptions : undefined,
-    excludedCategoryIds,
-    excludedCategories,
-    (resolved) => {
-      setValue?.("excludedCategories", resolved);
-      setValue?.(
-        "excludedCategoryIds",
-        resolved.map((item) => item.id),
-      );
-    },
   );
 
   // Picked categories keep the order the user chose (it is the column order)
@@ -187,20 +174,10 @@ export const ConfigFormDialog = (
           </p>
         </>
       ) : (
-        <CardCategoriesField
+        <CardExcludedCategoriesField
           control={control}
-          name="excludedCategories"
+          setValue={setValue}
           options={categoryOptions}
-          label={t("_entities:transaction.typeResume.excludedCategories.label")}
-          placeholder={t(
-            "_entities:transaction.typeResume.excludedCategories.placeholder",
-          )}
-          afterChange={(next) =>
-            setValue?.(
-              "excludedCategoryIds",
-              next.map((category) => category.id),
-            )
-          }
         />
       )}
       <CardToggleField

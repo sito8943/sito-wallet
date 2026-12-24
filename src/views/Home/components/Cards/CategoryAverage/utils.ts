@@ -12,6 +12,7 @@ import {
   defaultConfig,
 } from "./constants";
 import { parseCardConfig } from "../utils";
+import { normalizeIds } from "../MonthFlow/utils";
 
 /**
  * Config keys this card owns; other stored keys survive a save (mergeCardConfig).
@@ -21,6 +22,7 @@ export const CONFIG_KEYS = [
   "type",
   "categories",
   "categoryIds",
+  "excludedCategoryIds",
   "preset",
   "showFiltersAsBadge",
 ] as const;
@@ -34,6 +36,7 @@ export const formToDto = (
     type: data.type ?? TransactionType.Out,
     categories,
     categoryIds: categories.map((category) => category.id),
+    excludedCategoryIds: normalizeIds(data.excludedCategoryIds),
     preset: resolvePreset(data.preset),
     showFiltersAsBadge: !!data.showFiltersAsBadge,
   });
@@ -55,6 +58,8 @@ export const parseFormConfig = (cfg?: string | null): CategoryAverageFormType =>
         ...merged,
         categories,
         categoryIds: categories.map((category) => category.id),
+        excludedCategories: [],
+        excludedCategoryIds: normalizeIds(parsed.excludedCategoryIds),
         preset: resolvePreset(merged.preset),
       };
     },
@@ -63,7 +68,10 @@ export const parseFormConfig = (cfg?: string | null): CategoryAverageFormType =>
 export const getActiveFiltersCount = (
   formConfig: CategoryAverageFormType,
 ): number =>
-  2 + (formConfig.account ? 1 : 0) + (formConfig.categories?.length ? 1 : 0);
+  2 +
+  (formConfig.account ? 1 : 0) +
+  (formConfig.categories?.length ? 1 : 0) +
+  ((formConfig.excludedCategoryIds?.length ?? 0) > 0 ? 1 : 0);
 
 const toYMD = (date: Date) =>
   [

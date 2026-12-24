@@ -8,11 +8,12 @@ import type { Option } from "@sito/dashboard";
 // components
 import {
   CardAccountsField,
-  CardCategoriesField,
   CardConfigFormDialog,
+  CardExcludedCategoriesField,
   CardSelectField,
   CardToggleField,
   useMonthOptions,
+  useExcludedCategories,
   useResolvedIds,
 } from "../ConfigDialog";
 
@@ -57,14 +58,6 @@ export const ConfigFormDialog = (
     number[] | undefined;
   const selectedAccounts = useWatch({ control, name: "accounts" }) as
     CommonAccountDto[] | undefined;
-  const excludedCategoryIds = useWatch({
-    control,
-    name: "excludedCategoryIds",
-  }) as number[] | undefined;
-  const excludedCategories = useWatch({
-    control,
-    name: "excludedCategories",
-  }) as CommonTransactionCategoryDto[] | undefined;
 
   useResolvedIds(accounts, accountIds, selectedAccounts, (resolved) => {
     setValue?.("accounts", resolved);
@@ -73,18 +66,7 @@ export const ConfigFormDialog = (
       resolved.map((item) => item.id),
     );
   });
-  useResolvedIds(
-    categoryOptions,
-    excludedCategoryIds,
-    excludedCategories,
-    (resolved) => {
-      setValue?.("excludedCategories", resolved);
-      setValue?.(
-        "excludedCategoryIds",
-        resolved.map((item) => item.id),
-      );
-    },
-  );
+  useExcludedCategories(control, setValue, categoryOptions);
 
   const directionOptions = useMemo<Option[]>(
     () =>
@@ -123,20 +105,10 @@ export const ConfigFormDialog = (
           )
         }
       />
-      <CardCategoriesField
+      <CardExcludedCategoriesField
         control={control}
-        name="excludedCategories"
+        setValue={setValue}
         options={categoryOptions ?? []}
-        label={t("_entities:transaction.typeResume.excludedCategories.label")}
-        placeholder={t(
-          "_entities:transaction.typeResume.excludedCategories.placeholder",
-        )}
-        afterChange={(next) =>
-          setValue?.(
-            "excludedCategoryIds",
-            next.map((category) => category.id),
-          )
-        }
       />
       <CardToggleField
         control={control}

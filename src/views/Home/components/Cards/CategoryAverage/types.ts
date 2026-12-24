@@ -34,6 +34,10 @@ export interface CategoryAverageFormType
   type: TransactionType;
   categories: CommonTransactionCategoryDto[];
   categoryIds: number[];
+  /** Resolved from `excludedCategoryIds`; never persisted. */
+  excludedCategories: CommonTransactionCategoryDto[];
+  /** Categories (or groups, with their children) left out. */
+  excludedCategoryIds: number[];
   preset: CategoryAveragePreset;
   showFiltersAsBadge: boolean;
 }
@@ -42,6 +46,8 @@ export type ActiveFiltersPropsType = {
   account: CommonAccountDto | null;
   type: TransactionType;
   categories: CommonTransactionCategoryDto[];
+  excludedCategories: CommonTransactionCategoryDto[];
+  clearExcludedCategories: () => void;
   preset: CategoryAveragePreset;
 };
 
