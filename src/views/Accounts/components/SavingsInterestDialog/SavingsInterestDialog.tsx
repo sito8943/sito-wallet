@@ -11,6 +11,9 @@ import { SavingsInterestFields } from "../SavingsInterestFields";
 // types
 import type { SavingsInterestDialogPropsType } from "./types";
 
+// styles
+import "./styles.css";
+
 /**
  * Interest settings on top of the account dialog. Fields write straight into
  * the account form, so values stay there until the account is submitted.
@@ -26,6 +29,7 @@ export function SavingsInterestDialog(props: SavingsInterestDialogPropsType) {
       mobileFullScreen
       title={t("_entities:account.interest.title")}
       containerClassName="!z-60"
+      className="savings-interest-dialog"
     >
       <SavingsInterestFields {...fieldsProps} />
       <div className="dialog-actions justify-end">

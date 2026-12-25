@@ -29,8 +29,10 @@
   @apply rotate-180;
 }
 
+/* No wrap: collapsed to 0 height, a wrapping column puts every field in its own
+   column and stretches the dialog. */
 .savings-interest-advanced {
-  @apply !flex-col !items-stretch !gap-6;
+  @apply !flex-col !flex-nowrap !items-stretch !gap-6;
 }
 
 /* Room for the first floating label. A margin, not padding on the content:
