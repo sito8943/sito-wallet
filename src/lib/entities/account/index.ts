@@ -18,6 +18,8 @@ export * from "./InterestPayoutFrequency";
 export * from "./InterestCompoundingFrequency";
 export * from "./InterestRoundingStage";
 export * from "./InterestRoundingMode";
+export * from "./InterestRateBandDto";
+export * from "./InterestRatePeriodDto";
 export * from "./AccountInterestConfigDto";
 export * from "./SavingsProjectionHorizon";
 export * from "./SavingsProjectionPointDto";

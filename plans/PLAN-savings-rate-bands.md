@@ -1,8 +1,9 @@
 # Tramos de interés en cuentas de ahorro
 
-Estado (2026-12-25): **backend hecho** en la rama `feature/savings-rate-periods`
-(sin desplegar; contrato en su `docs/savings-rate-periods-frontend.md`) y preset
-de la web corregido. Falta la web y Android.
+Estado (2026-12-25): **backend y web hechos**, sin desplegar. Backend en la rama
+`feature/savings-rate-periods` (contrato en su
+`docs/savings-rate-periods-frontend.md`), web en `feature/savings-rate-bands`.
+Falta probarlo en local y Android.
 Toca backend (`servers/wallet`), web y Android (`mobile/SitoWallet`), en ese orden.
 
 ## Por qué
@@ -85,11 +86,12 @@ Validación (400 si falla): `from` obligatorio, sin repetir y ascendente; de 1 a
 ## Web
 
 1. Tipos en `lib/entities/account`, `normalizeInterestConfig` y formularios.
-2. Diálogo Intereses: debajo de TIN/TAE, sección "Tramos por saldo" con un
+2. Diálogo Intereses: debajo de TIN/TAE, sección "Tramos por saldo y fecha" con un
    bloque por fecha y filas "Hasta / TIN / TAE". La última fila es "Resto".
    Botones "Añadir tramo" y "Añadir cambio de fecha" (copia el periodo anterior).
    En móvil, filas apiladas.
-3. Resumen del campo en el formulario de cuenta: "TIN medio hoy".
+3. Resumen del campo en el formulario de cuenta: TIN de los tramos de hoy y
+   fecha del próximo cambio.
 4. Preset Revolut: sigue sin poner tasas, porque dependen del plan y de la fecha.
 
 ## Android

@@ -1,0 +1,65 @@
+@reference "../../../../styles/variables.css";
+
+.interest-rate-periods {
+  @apply flex flex-col gap-3;
+}
+
+.interest-rate-periods-title {
+  @apply flex items-center gap-2 text-sm font-medium text-text;
+}
+
+.interest-rate-periods-list {
+  @apply flex flex-col gap-3;
+}
+
+.interest-rate-period {
+  @apply flex flex-col gap-3 rounded-xl border border-border p-4 pt-6;
+}
+
+.interest-rate-period-header {
+  @apply flex items-center justify-between gap-2;
+}
+
+/* Inputs keep 1.25rem below for their helper text: match it to stay centered. */
+.interest-rate-period-header > button,
+.interest-rate-band > button,
+.interest-rate-band-rest {
+  @apply mb-5;
+}
+
+.interest-rate-band > button {
+  @apply justify-self-end;
+}
+
+/* Fixed last column, so "the rest" (no delete button) lines up with the others. */
+.interest-rate-band {
+  @apply grid grid-cols-[1fr_1fr_1fr_2.5rem] items-center gap-2;
+}
+
+.interest-rate-band-rest {
+  @apply text-sm text-text-muted;
+}
+
+/* Phones: limit and delete button on top, the two rates below. */
+@media not all and (min-width: 28rem) {
+  .interest-rate-band {
+    @apply grid-cols-2;
+  }
+
+  .interest-rate-band > .interest-rate-band-rest {
+    @apply col-span-2 mb-4;
+  }
+
+  .interest-rate-band > button {
+    @apply col-start-2 row-start-1;
+  }
+}
+
+.interest-rate-period-add-band,
+.interest-rate-periods-add {
+  @apply self-start;
+}
+
+.interest-rate-periods-error {
+  @apply flex items-center gap-2 text-sm text-text-error;
+}

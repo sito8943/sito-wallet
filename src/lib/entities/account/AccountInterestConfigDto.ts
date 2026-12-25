@@ -1,6 +1,7 @@
 import type { InterestCompoundingFrequency } from "./InterestCompoundingFrequency";
 import type { InterestDayCount } from "./InterestDayCount";
 import type { InterestPayoutFrequency } from "./InterestPayoutFrequency";
+import type { InterestRatePeriodDto } from "./InterestRatePeriodDto";
 import type { InterestRoundingMode } from "./InterestRoundingMode";
 import type { InterestRoundingStage } from "./InterestRoundingStage";
 
@@ -23,4 +24,9 @@ export interface AccountInterestConfigDto {
   interestRoundingMode?: InterestRoundingMode | null;
   /** Number of decimals used when rounding. */
   interestRoundingScale?: number | null;
+  /**
+   * Dated rate bands that replace `interestRate`/`aer` from their start date.
+   * When saving, null keeps the stored ones and [] clears them.
+   */
+  interestRatePeriods?: InterestRatePeriodDto[] | null;
 }

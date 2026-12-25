@@ -2,11 +2,18 @@ import type { AccountInterestConfigDto } from "lib";
 
 // types
 import type { AccountFormPropsType } from "../../types";
+import type { InterestRatePeriodsFieldPropsType } from "../InterestRatePeriodsField";
 
-export type SavingsInterestFieldsPropsType = Pick<
+/** What the account form gives to the interest summary. */
+export type SavingsInterestControlPropsType = Pick<
   AccountFormPropsType,
   "control" | "setValue" | "isLoading"
 >;
+
+export type SavingsInterestFieldsPropsType = SavingsInterestControlPropsType & {
+  /** Rate bands, registered by the always-mounted summary field. */
+  ratePeriods: Omit<InterestRatePeriodsFieldPropsType, "isLoading">;
+};
 
 /** Known bank products whose interest mechanics we can prefill. */
 export enum InterestPresetId {
@@ -18,7 +25,7 @@ export enum InterestPresetId {
  * change over time and must be entered by the user.
  */
 export type InterestPresetValues = Required<
-  Omit<AccountInterestConfigDto, "interestRate" | "aer">
+  Omit<AccountInterestConfigDto, "interestRate" | "aer" | "interestRatePeriods">
 >;
 
 /** Enum-backed interest fields rendered as selects. */

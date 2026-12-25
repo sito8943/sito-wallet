@@ -251,7 +251,33 @@
       "invalid": "Check the interest settings",
       "configure": "Set up",
       "edit": "Edit",
-      "done": "Done"
+      "done": "Done",
+      "periods": {
+        "title": "Rates by balance and date",
+        "info": "Each rate applies only to its part of the balance. Before the first date, the nominal rate above applies.",
+        "add": "Add rate bands",
+        "addDate": "Add a date change",
+        "addBand": "Add band",
+        "remove": "Remove this date",
+        "removeBand": "Remove this band",
+        "from": "From",
+        "upTo": "Up to",
+        "rest": "Rest of the balance",
+        "wholeBalance": "Whole balance",
+        "rate": "NIR %",
+        "aer": "AER %",
+        "nextChange": "Next change: {{date}}",
+        "errors": {
+          "baseRateRequired": "Enter the nominal rate above too: it applies before the first date",
+          "fromRequired": "Pick the start date of every change",
+          "fromDuplicated": "Two changes have the same date",
+          "upToRequired": "Enter the balance each band goes up to",
+          "upToOrder": "Each band must go up to a higher balance than the previous one",
+          "rateRequired": "Enter the nominal rate of every band",
+          "rateRange": "NIR and AER must be between 0 and 100",
+          "decimals": "Use 4 decimals at most"
+        }
+      }
     },
     "rewards": {
       "title": "Points / rewards",

@@ -24,6 +24,9 @@ import type {
   TransferFormType,
 } from "./types";
 
+// utils
+import { normalizeRatePeriods } from "./components/InterestRatePeriodsField/utils";
+
 // bankName only applies to Card and Saving accounts; strip it otherwise and drop empty
 // selections so we never persist a blank brand.
 const normalizeBankName = (
@@ -46,6 +49,7 @@ export const EMPTY_INTEREST_CONFIG: Required<AccountInterestConfigDto> = {
   interestRoundingStage: null,
   interestRoundingMode: null,
   interestRoundingScale: null,
+  interestRatePeriods: [],
 };
 
 /**
@@ -70,6 +74,7 @@ export const normalizeInterestConfig = (
     interestRoundingStage: parseNullableNumber(form.interestRoundingStage),
     interestRoundingMode: parseNullableNumber(form.interestRoundingMode),
     interestRoundingScale: parseNullableNumber(form.interestRoundingScale),
+    interestRatePeriods: normalizeRatePeriods(form.interestRatePeriods),
   };
 };
 
