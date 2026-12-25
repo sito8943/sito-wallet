@@ -8,3 +8,12 @@
 .field-with-info > :first-child {
   @apply !w-auto min-w-0 flex-1;
 }
+
+/* With a helper text below, center the icon on the input (44px), not on both */
+.field-with-info:has(.text-input-helper-text) {
+  @apply items-start;
+}
+
+.field-with-info:has(.text-input-helper-text) > .info-tooltip {
+  @apply mt-3.5;
+}

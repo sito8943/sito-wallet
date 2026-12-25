@@ -427,6 +427,12 @@
       "count_other": "{{count}} productos",
       "summaryTotal": "Total: {{total}}"
     },
+    "rewardsMultiplier": {
+      "label": "Multiplicador",
+      "placeholder": "Ej: 15",
+      "info": "Solo si la compra tiene una promoción: 15 para «15x». Vacío = puntos normales.",
+      "invalid": "Entre {{min}} y {{max}}, con 2 decimales como máximo"
+    },
     "rewardsPoints": {
       "label": "+{{points}} {{name}}"
     },

@@ -154,6 +154,9 @@ const mockPurchaseProvidersCommon = vi.fn(() => ({
 vi.mock("../../../../hooks/queries/usePurchaseProvidersCommon", () => ({
   usePurchaseProvidersCommon: () => mockPurchaseProvidersCommon(),
 }));
+vi.mock("../TransactionRewardsField", () => ({
+  TransactionRewardsField: () => null,
+}));
 vi.mock("../TransactionProductsField", () => ({
   TransactionProductsField: () => <div data-testid="transaction-products" />,
 }));
