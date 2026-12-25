@@ -175,3 +175,12 @@
 .weekly-card-difference--income-down {
   @apply text-text-error;
 }
+
+/* Amount takes the whole row when the card points field is hidden */
+.transaction-form-amount-row {
+  @apply flex items-start gap-3;
+}
+
+.transaction-form-amount-row > * {
+  @apply min-w-0 flex-1;
+}

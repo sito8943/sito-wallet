@@ -428,7 +428,7 @@
       "summaryTotal": "Total: {{total}}"
     },
     "rewardsMultiplier": {
-      "label": "Multiplicador de puntos",
+      "label": "Multiplicador",
       "placeholder": "Ej: 15",
       "info": "Solo si la compra tiene una promoción: 15 para «15x». Vacío = puntos normales.",
       "invalid": "Entre {{min}} y {{max}}, con 2 decimales como máximo"
