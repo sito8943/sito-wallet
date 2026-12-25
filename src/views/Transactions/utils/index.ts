@@ -22,6 +22,7 @@ import {
   getPrimaryTransactionCategory,
   getTransactionCategories,
   normalizeSelectedTransactionCategories,
+  parseNullableNumber,
 } from "lib";
 import type {
   AssignTransactionAccountFormType,
@@ -181,6 +182,7 @@ export const formToDto = ({
     ...(primaryCategory ? { type: primaryCategory.type } : {}),
     ...purchaseProviderToDto(purchaseProvider),
     products: transactionProductsFormToDto(products),
+    rewardsMultiplier: parseNullableNumber(data.rewardsMultiplier),
   };
 };
 
@@ -211,6 +213,7 @@ export const addEmptyTransaction = (
   purchaseProvider: null,
   products: [],
   amount: 0,
+  rewardsMultiplier: null,
   date: formatForDatetimeLocal(),
 });
 
@@ -225,6 +228,7 @@ export const emptyTransaction = (
   purchaseProvider: null,
   products: [],
   amount: 0,
+  rewardsMultiplier: null,
   date: formatForDatetimeLocal(),
 });
 

@@ -6,6 +6,8 @@ export interface AddTransactionDto {
   accountId: number;
   amount: number;
   date?: string | null;
+  /** Points multiplier (1-1000, 2 decimals). Omit to keep it; null clears it. */
+  rewardsMultiplier?: number | null;
   categoryIds?: number[];
   categoryId?: number;
   type?: TransactionType;

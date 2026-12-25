@@ -427,6 +427,12 @@
       "count_other": "{{count}} products",
       "summaryTotal": "Total: {{total}}"
     },
+    "rewardsMultiplier": {
+      "label": "Points multiplier",
+      "placeholder": "E.g. 15",
+      "info": "Only when the purchase has a promotion: 15 for \"15x\". Empty = normal points.",
+      "invalid": "Between {{min}} and {{max}}, with 2 decimals at most"
+    },
     "rewardsPoints": {
       "label": "+{{points}} {{name}}"
     },

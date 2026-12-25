@@ -1,5 +1,6 @@
 import type { BaseCommonEntityDto } from "@sito/dashboard-app";
 import type { CommonCurrencyDto } from "lib";
+import type { AccountRewardsRuleDto } from "./AccountRewardsRuleDto";
 import type { AccountType } from "./AccountType";
 
 export interface CommonAccountDto extends BaseCommonEntityDto {
@@ -13,4 +14,6 @@ export interface CommonAccountDto extends BaseCommonEntityDto {
   rewardsConfigured?: boolean;
   /** Rewards program name (e.g. "RevPoints"); null when not set. */
   rewardsName?: string | null;
+  /** Only in the common accounts list, for cards with rewards. */
+  rewardsRule?: AccountRewardsRuleDto | null;
 }

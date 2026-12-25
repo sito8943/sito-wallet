@@ -32,6 +32,7 @@ export * from "./SavingsProjectionDeposit";
 export * from "./SavingsProjectionDepositDto";
 export * from "./RewardsRounding";
 export * from "./AccountRewardsConfigDto";
+export * from "./AccountRewardsRuleDto";
 export * from "./AccountRewardsMonthDto";
 export * from "./AccountRewardsDto";
 export * from "./AdjustRewardsDto";

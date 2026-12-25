@@ -6,10 +6,12 @@ import { AdjustRewardsMode } from "../../entities/account/AdjustRewardsMode";
 import { RewardsPairError } from "../../entities/account/RewardsPairError";
 import { RewardsRounding } from "../../entities/account/RewardsRounding";
 import {
+  calculateRewardsPoints,
   findMatchingRewardsPreset,
   formatRewardsPoints,
   getRewardsPresetEntries,
   getRewardsPresets,
+  isRewardsMultiplierValid,
   resolveRewardsMonths,
   toAdjustRewardsDto,
   validateRewardsPair,
@@ -155,5 +157,38 @@ describe("formatRewardsPoints", () => {
     expect(formatRewardsPoints(1234.5, "en")).toBe("1,234.5");
     expect(formatRewardsPoints(12.345, "en")).toBe("12.35");
     expect(formatRewardsPoints(7, "en")).toBe("7");
+  });
+});
+
+describe("calculateRewardsPoints", () => {
+  const exact = {
+    spendUnit: 10,
+    pointsPerUnit: 1,
+    rounding: RewardsRounding.Exact,
+  };
+  const floor = { ...exact, rounding: RewardsRounding.FloorPerTransaction };
+
+  it("matches the backend for normal and promoted spends", () => {
+    expect(calculateRewardsPoints(exact, 7.77, null)).toBe(0.77);
+    expect(calculateRewardsPoints(exact, 12.34, 15)).toBe(18.51);
+    expect(calculateRewardsPoints(floor, 12.34, 15)).toBe(15);
+    expect(calculateRewardsPoints(floor, 9.99, 15)).toBe(0);
+  });
+
+  it("does not lose a cent to binary rounding", () => {
+    expect(calculateRewardsPoints(exact, 2.9, 1)).toBe(0.29);
+    expect(calculateRewardsPoints({ ...floor, spendUnit: 0.1 }, 0.3, 1)).toBe(
+      3,
+    );
+  });
+});
+
+describe("isRewardsMultiplierValid", () => {
+  it.each(["", null, undefined, 1, "15", 1.55, 1000])("accepts %s", (value) => {
+    expect(isRewardsMultiplierValid(value)).toBe(true);
+  });
+
+  it.each([0, -15, "0.99", 1000.01, 1.555])("rejects %s", (value) => {
+    expect(isRewardsMultiplierValid(value)).toBe(false);
   });
 });
