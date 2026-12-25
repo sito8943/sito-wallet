@@ -1,6 +1,8 @@
 # Tramos de interés en cuentas de ahorro
 
-Estado: **propuesta** (2026-12-25), nada hecho salvo el preset de la web.
+Estado (2026-12-25): **backend hecho** en la rama `feature/savings-rate-periods`
+(sin desplegar; contrato en su `docs/savings-rate-periods-frontend.md`) y preset
+de la web corregido. Falta la web y Android.
 Toca backend (`servers/wallet`), web y Android (`mobile/SitoWallet`), en ese orden.
 
 ## Por qué
@@ -26,7 +28,7 @@ periodo. Se añade un campo opcional con los periodos:
 ```json
 "interestRatePeriods": [
   {
-    "from": "2026-12-24",
+    "from": "2026-12-26",
     "bands": [
       { "upTo": 3000, "rate": 2.72, "aer": 2.75 },
       { "upTo": null, "rate": 1.1434, "aer": 1.15 }
@@ -61,7 +63,7 @@ Validación (400 si falla): `from` obligatorio, sin repetir y ascendente; de 1 a
 
 ## Backend
 
-1. Migración `V50`: columna `interest_rate_periods` JSON NULL en `account`. Se
+1. Migración `V50`: columna `interest_rate_periods` TEXT NULL (JSON dentro) en `account`. Se
    lee y escribe siempre entera y nunca se consulta por dentro, así que no
    hace falta tabla aparte.
 2. `SavingsInterestConfig`: periodos + `bandsOn(day)`; validación ahí.
@@ -69,9 +71,10 @@ Validación (400 si falla): `from` obligatorio, sin repetir y ascendente; de 1 a
    `parte del tramo × tasa / 100 / días del año`. Con redondeo `DAILY` se
    redondea la suma, no cada tramo. Es el único punto donde se usa la tasa:
    devengo previo y simulación ya pasan el día.
-4. Comprobación de TAE: `effectiveAnnualRate()` usa 10 000 € desde 2025-01-01,
-   que con tramos no significa nada. Pasa a usar el saldo actual y los tramos
-   de hoy, y se compara con la TAE media de esos tramos.
+4. Comprobación de TAE: cada tramo en uso se comprueba por separado y se enseña
+   la mayor desviación. Comparar las medias daría avisos falsos (con 3500 €,
+   2,51 % real frente a 2,52 % de media), porque el interés se reinvierte al
+   tipo del último tramo. `effectiveAnnualRate` usa el saldo y los tramos de hoy.
 5. `AccountDTO`, `CreateAccountRequest`, `UpdateAccountRequest`,
    `normalizeSavingsInterest`, import/export, `SyncChangeItems` (el campo viaja
    aunque sea nulo) y `SetupMcpTools` (copia los campos uno a uno: hay que
@@ -120,9 +123,9 @@ Desde el 2027-01-25 los 3000 € son para **todas** las cuentas Instant Access
 juntas. Aquí los tramos son por cuenta: con varias cuentas hay que repartir el
 límite a mano.
 
-## Por decidir
+## Decidido (2026-12-25)
 
-1. ¿Tienes más de una cuenta Instant Access? Si no, lo de arriba no importa.
-2. Fecha de inicio: el correo dice que la tasa aparece el 24/12 y se calcula "a
-   los dos días". Propuesta: escribir el 2026-12-26 y comprobarlo con el
-   interés que abone Revolut.
+- Solo hay una cuenta Instant Access: el límite compartido no afecta.
+- El primer periodo empieza el **2026-12-26** (el correo dice que la tasa
+  aparece el 24/12 y se calcula "a los dos días"). Comprobarlo con el interés
+  que abone Revolut.
