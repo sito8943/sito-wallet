@@ -13,13 +13,13 @@ import { InterestPresetId } from "./types";
 export const INTEREST_PRESETS: Record<InterestPresetId, InterestPresetValues> =
   {
     // Revolut Instant Access Savings: daily accrual on ACT/365, paid daily
-    // (credited the next day), rounded at payout. No compounding: the app
-    // quotes AER = NIR (e.g. 1.15% / 1.15%), so paid interest doesn't earn.
+    // (credited the next day), rounded at payout. Paid interest earns too:
+    // Revolut quotes 2.75% AER / 2.72% NIR, which only match compounding daily.
     [InterestPresetId.RevolutInstantAccess]: {
       interestDayCount: InterestDayCount.Act365,
       interestPayoutFrequency: InterestPayoutFrequency.Daily,
       interestPayoutDelayDays: 1,
-      interestCompoundingFrequency: InterestCompoundingFrequency.None,
+      interestCompoundingFrequency: InterestCompoundingFrequency.Daily,
       interestRoundingStage: InterestRoundingStage.Payout,
       interestRoundingMode: InterestRoundingMode.HalfUp,
       interestRoundingScale: 2,

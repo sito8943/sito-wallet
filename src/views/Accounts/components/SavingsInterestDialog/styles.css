@@ -1,0 +1,6 @@
+@reference "../../../../styles/variables.css";
+
+/* Desktop: fixed width, so toggling the advanced settings never resizes it. */
+.savings-interest-dialog.dialog.sito-ui-dialog {
+  @apply sm:w-[34rem] sm:max-w-[calc(100vw-2rem)];
+}
