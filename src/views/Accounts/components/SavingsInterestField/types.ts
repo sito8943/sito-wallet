@@ -1,3 +1,3 @@
-import type { SavingsInterestFieldsPropsType } from "../SavingsInterestFields/types";
+import type { SavingsInterestControlPropsType } from "../SavingsInterestFields/types";
 
-export type SavingsInterestFieldPropsType = SavingsInterestFieldsPropsType;
+export type SavingsInterestFieldPropsType = SavingsInterestControlPropsType;

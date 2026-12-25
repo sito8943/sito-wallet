@@ -251,7 +251,33 @@
       "invalid": "Revisa la configuración de intereses",
       "configure": "Configurar",
       "edit": "Editar",
-      "done": "Listo"
+      "done": "Listo",
+      "periods": {
+        "title": "Tramos por saldo y fecha",
+        "info": "Cada tasa se aplica solo a su parte del saldo. Antes de la primera fecha vale el TIN de arriba.",
+        "add": "Añadir tramos",
+        "addDate": "Añadir cambio de fecha",
+        "addBand": "Añadir tramo",
+        "remove": "Quitar esta fecha",
+        "removeBand": "Quitar este tramo",
+        "from": "Desde",
+        "upTo": "Hasta",
+        "rest": "Resto del saldo",
+        "wholeBalance": "Todo el saldo",
+        "rate": "TIN %",
+        "aer": "TAE %",
+        "nextChange": "Próximo cambio: {{date}}",
+        "errors": {
+          "baseRateRequired": "Escribe también el TIN de arriba: vale antes de la primera fecha",
+          "fromRequired": "Elige la fecha de inicio de cada cambio",
+          "fromDuplicated": "Hay dos cambios con la misma fecha",
+          "upToRequired": "Escribe hasta qué saldo llega cada tramo",
+          "upToOrder": "Cada tramo debe llegar a un saldo mayor que el anterior",
+          "rateRequired": "Escribe el TIN de cada tramo",
+          "rateRange": "El TIN y la TAE deben estar entre 0 y 100",
+          "decimals": "Usa 4 decimales como máximo"
+        }
+      }
     },
     "rewards": {
       "title": "Puntos / recompensas",

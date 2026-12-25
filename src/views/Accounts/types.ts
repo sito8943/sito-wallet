@@ -42,9 +42,27 @@ export interface AccountCardPropsType extends Omit<
 /** Raw form value: inputs/selects emit strings, DTOs bring numbers. */
 export type AccountInterestFormValue = number | string | null | undefined;
 
+/** One rate band as typed in the form. */
+export type InterestRateBandFormType = {
+  /** Ignored in the last band, which covers the rest of the balance. */
+  upTo: AccountInterestFormValue;
+  rate: AccountInterestFormValue;
+  aer: AccountInterestFormValue;
+};
+
+/** Rate bands from a date (YYYY-MM-DD, "" until picked). */
+export type InterestRatePeriodFormType = {
+  from: string;
+  bands: InterestRateBandFormType[];
+};
+
 /** Interest fields as held by the account form (coerced on submit). */
 export type AccountInterestFormType = {
-  [K in keyof AccountInterestConfigDto]?: AccountInterestFormValue;
+  [
+    K in Exclude<keyof AccountInterestConfigDto, "interestRatePeriods">
+  ]?: AccountInterestFormValue;
+} & {
+  interestRatePeriods?: InterestRatePeriodFormType[] | null;
 };
 
 /** Raw rewards value: inputs/selects emit strings, DTOs bring numbers. */

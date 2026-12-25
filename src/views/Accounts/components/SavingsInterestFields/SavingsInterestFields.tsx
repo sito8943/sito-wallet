@@ -14,6 +14,7 @@ import {
 
 // components
 import { Accordion } from "components";
+import { InterestRatePeriodsField } from "../InterestRatePeriodsField";
 
 // lib
 import { Tables } from "lib";
@@ -34,7 +35,7 @@ import { getInterestPresetEntries, numericEnumEntries } from "./utils";
 import "./styles.css";
 
 export function SavingsInterestFields(props: SavingsInterestFieldsPropsType) {
-  const { control, setValue, isLoading } = props;
+  const { control, setValue, isLoading, ratePeriods } = props;
   const { t } = useTranslation();
   const [advancedOpen, setAdvancedOpen] = useState(false);
 
@@ -118,6 +119,7 @@ export function SavingsInterestFields(props: SavingsInterestFieldsPropsType) {
       <p className="savings-interest-hint">
         {t("_entities:account.interest.hint")}
       </p>
+      <InterestRatePeriodsField {...ratePeriods} isLoading={isLoading} />
       <div className="savings-interest-actions">
         <button
           type="button"

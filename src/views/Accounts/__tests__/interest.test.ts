@@ -52,7 +52,19 @@ describe("normalizeInterestConfig", () => {
       interestRoundingStage: InterestRoundingStage.Payout,
       interestRoundingMode: InterestRoundingMode.HalfUp,
       interestRoundingScale: 2,
+      interestRatePeriods: null,
     });
+  });
+
+  it("keeps stored rate bands when the form never had them, clears them when emptied", () => {
+    const bandsOf = (interestRatePeriods: [] | undefined) =>
+      normalizeInterestConfig(AccountType.Saving, {
+        ...savingForm,
+        interestRatePeriods,
+      }).interestRatePeriods;
+
+    expect(bandsOf(undefined)).toBeNull();
+    expect(bandsOf([])).toEqual([]);
   });
 
   it("accepts the type as the raw select string", () => {
@@ -65,6 +77,7 @@ describe("normalizeInterestConfig", () => {
       aer: "",
       interestDayCount: "",
       interestPayoutDelayDays: null,
+      interestRatePeriods: [],
     });
 
     expect(result).toEqual({ ...EMPTY_INTEREST_CONFIG, interestRate: 1.5 });

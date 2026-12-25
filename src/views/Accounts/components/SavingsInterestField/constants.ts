@@ -11,4 +11,5 @@ export const INTEREST_FIELD_NAMES: (keyof AccountInterestConfigDto)[] = [
   "interestRoundingStage",
   "interestRoundingMode",
   "interestRoundingScale",
+  "interestRatePeriods",
 ];
